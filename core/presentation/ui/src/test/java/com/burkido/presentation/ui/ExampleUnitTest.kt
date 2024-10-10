@@ -1,4 +1,4 @@
-package com.burkido.core.presentation
+package com.burkido.presentation.ui
 
 import org.junit.Test
 

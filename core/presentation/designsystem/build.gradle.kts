@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.burkido.core.presentation"
+    namespace = "com.burkido.presentation.designsystem"
     compileSdk = 34
 
     defaultConfig {
@@ -35,7 +35,7 @@ android {
 dependencies {
 
     implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.appcompat)
+    implementation(libs.appcompat)
     implementation(libs.material)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
