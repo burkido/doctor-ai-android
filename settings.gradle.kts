@@ -1,12 +1,7 @@
 pluginManagement {
+    //includeBuild("build-logic")
     repositories {
-        google {
-            content {
-                includeGroupByRegex("com\\.android.*")
-                includeGroupByRegex("com\\.google.*")
-                includeGroupByRegex("androidx.*")
-            }
-        }
+        google()
         mavenCentral()
         gradlePluginPortal()
     }
@@ -19,13 +14,20 @@ dependencyResolutionManagement {
     }
 }
 
+gradle.startParameter.excludedTaskNames.addAll(listOf(":build-logic:convention:testClasses"))
+
 rootProject.name = "MedicineAI"
+enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 include(":app")
 include(":auth:data")
 include(":auth:domain")
 include(":auth:presentation")
-include(":core:presentation")
-include(":core:data")
+include(":core:presentation:designsystem")
+include(":core:presentation:ui")
 include(":core:domain")
+include(":core:data")
 include(":core:database")
 include(":core:network")
+include(":core:presentation:designsystem")
+include(":core:presentation:ui")
+include(":build-logic:convention")
