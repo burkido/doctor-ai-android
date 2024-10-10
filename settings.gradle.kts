@@ -21,3 +21,11 @@ dependencyResolutionManagement {
 
 rootProject.name = "MedicineAI"
 include(":app")
+include(":auth:data")
+include(":auth:domain")
+include(":auth:presentation")
+include(":core:presentation")
+include(":core:data")
+include(":core:domain")
+include(":core:database")
+include(":core:network")
