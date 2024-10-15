@@ -1,5 +1,5 @@
 pluginManagement {
-    //includeBuild("build-logic")
+    includeBuild("build-logic")
     repositories {
         google()
         mavenCentral()
@@ -29,6 +29,3 @@ include(":core:domain")
 include(":core:data")
 include(":core:database")
 include(":core:network")
-include(":core:presentation:designsystem")
-include(":core:presentation:ui")
-include(":build-logic:convention")
