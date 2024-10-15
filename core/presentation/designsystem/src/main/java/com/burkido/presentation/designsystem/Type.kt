@@ -1,4 +1,4 @@
-package com.burkido.medicineai.ui.theme
+package com.burkido.presentation.designsystem
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
