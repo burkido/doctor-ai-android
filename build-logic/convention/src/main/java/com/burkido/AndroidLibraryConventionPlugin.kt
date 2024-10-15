@@ -1,5 +1,3 @@
-package com.burkido
-
 import com.android.build.api.dsl.LibraryExtension
 import com.burkido.convention.ExtensionType
 import com.burkido.convention.configureBuildTypes
