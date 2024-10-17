@@ -32,7 +32,7 @@ fun SimpleGradientBackground(
 }
 
 @Composable
-private fun Modifier.simpleGradient(
+fun Modifier.simpleGradient(
     top: Color = MaterialTheme.colorScheme.primary,
     mid: Color = MaterialTheme.colorScheme.primaryContainer,
     bottom: Color = MaterialTheme.colorScheme.background
