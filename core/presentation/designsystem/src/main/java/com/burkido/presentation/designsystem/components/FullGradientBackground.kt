@@ -1,0 +1,56 @@
+package com.burkido.presentation.designsystem.components
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.tooling.preview.Preview
+import com.burkido.presentation.designsystem.MedicineAITheme
+
+@Composable
+fun SimpleGradientBackground(
+    modifier: Modifier = Modifier,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .simpleGradient()
+    ) {
+        Column(
+            modifier = Modifier.fillMaxSize()
+        ) {
+            content()
+        }
+    }
+}
+
+@Composable
+private fun Modifier.simpleGradient(
+    top: Color = MaterialTheme.colorScheme.primary,
+    mid: Color = MaterialTheme.colorScheme.primaryContainer,
+    bottom: Color = MaterialTheme.colorScheme.background
+): Modifier {
+    return this.drawWithCache {
+        val gradientBrush = Brush.verticalGradient(listOf(top, mid, bottom))
+        onDrawBehind {
+            drawRect(gradientBrush, alpha = 1f)
+        }
+    }
+}
+
+@Preview
+@Composable
+fun SimpleGradientBoxPreview() {
+    MedicineAITheme {
+        SimpleGradientBackground {
+
+        }
+    }
+}
