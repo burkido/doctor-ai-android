@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.medicineai.android.application.compose)
     alias(libs.plugins.medicineai.jvm.ktor)
+    alias(libs.plugins.medicineai.hilt)
 }
 
 android {
@@ -53,12 +54,15 @@ dependencies {
     // Timber
     implementation(libs.timber)
 
+    ksp(libs.hilt.compiler)
+
     implementation(projects.core.presentation.designsystem)
     implementation(projects.core.presentation.ui)
     implementation(projects.core.domain)
     implementation(projects.core.data)
     implementation(projects.core.database)
     implementation(projects.core.network)
+    implementation(projects.core.datastore)
 
     implementation(projects.auth.presentation)
     implementation(projects.auth.domain)
