@@ -21,7 +21,11 @@ fun SimpleGradientBackground(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .simpleGradient()
+            .simpleGradient(
+                MaterialTheme.colorScheme.primary,
+                MaterialTheme.colorScheme.secondary,
+                MaterialTheme.colorScheme.primaryContainer
+            )
     ) {
         Column(
             modifier = Modifier.fillMaxSize()
@@ -31,11 +35,10 @@ fun SimpleGradientBackground(
     }
 }
 
-@Composable
 fun Modifier.simpleGradient(
-    top: Color = MaterialTheme.colorScheme.primary,
-    mid: Color = MaterialTheme.colorScheme.primaryContainer,
-    bottom: Color = MaterialTheme.colorScheme.background
+    top: Color,
+    mid: Color,
+    bottom: Color
 ): Modifier {
     return this.drawWithCache {
         val gradientBrush = Brush.verticalGradient(listOf(top, mid, bottom))

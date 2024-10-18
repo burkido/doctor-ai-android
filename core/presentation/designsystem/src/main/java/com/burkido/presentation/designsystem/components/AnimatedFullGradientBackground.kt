@@ -25,7 +25,7 @@ import kotlin.math.sin
 
 @Composable
 private fun Pulsating() {
-    val transition = rememberInfiniteTransition(label = "a")
+    val transition = rememberInfiniteTransition(label = "pulsating")
     val gradientColors = transition.animateColor(
         initialValue = Color(0xFFDCF1DD),
         targetValue = Color(0xFF6DEE89),
@@ -39,30 +39,8 @@ private fun Pulsating() {
         modifier = Modifier
             .fillMaxSize()
             .simpleGradient(
-                gradientColors.value, gradientColors.value.copy(alpha = 0.7f), Color(
-                    0xFF37D339
-                )
+                gradientColors.value, gradientColors.value.copy(alpha = 0.7f), Color(0xFF37D339)
             )
-    )
-}
-
-
-@Composable
-private fun Sunset() {
-    val transition = rememberInfiniteTransition(label = "e")
-    val colors = transition.animateColor(
-        initialValue = Color(0xFFFFA500),
-        targetValue = Color(0xFFFF4500),
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 1500, easing = LinearEasing),
-            repeatMode = RepeatMode.Reverse
-        ), label = "v"
-    )
-
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .simpleGradient(colors.value, colors.value.copy(alpha = 0.7f), Color(0xFF000080))
     )
 }
 
@@ -71,13 +49,5 @@ private fun Sunset() {
 private fun PulsatingPreview() {
     MedicineAITheme {
         Pulsating()
-    }
-}
-
-@Preview
-@Composable
-private fun SunsetPreview() {
-    MedicineAITheme {
-        Sunset()
     }
 }

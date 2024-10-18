@@ -6,6 +6,7 @@ import androidx.annotation.RequiresApi
 import androidx.compose.animation.core.withInfiniteAnimationFrameMillis
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.ui.Modifier
@@ -26,7 +27,11 @@ fun Modifier.kaleidoscopeBackground(
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
         this.then(KaleidoscopeBackgroundElement(primaryColor, secondaryColor))
     } else {
-        this.then(Modifier.simpleGradient())
+        this.then(Modifier.simpleGradient(
+            MaterialTheme.colorScheme.primary,
+            MaterialTheme.colorScheme.primaryContainer,
+            MaterialTheme.colorScheme.background
+        ))
     }
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
