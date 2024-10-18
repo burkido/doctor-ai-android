@@ -22,7 +22,7 @@ import com.burkido.presentation.designsystem.spacing
 import com.medicineai.core.presentation.designsystem.R
 
 @Composable
-fun RuniqueCloneFloatingActionButton(
+fun MedicineAIFloatingActionButton(
     icon: ImageVector,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -57,9 +57,9 @@ fun RuniqueCloneFloatingActionButton(
 
 @Preview
 @Composable
-private fun RuniqueCloneFloatingButtonPreview() {
+private fun MedicineAIFloatingButtonPreview() {
     MedicineAITheme {
-        RuniqueCloneFloatingActionButton(
+        MedicineAIFloatingActionButton(
             icon = ImageVector.vectorResource(id = R.drawable.ic_outline_bolt_24),
             onClick = { /*TODO*/ }
         )

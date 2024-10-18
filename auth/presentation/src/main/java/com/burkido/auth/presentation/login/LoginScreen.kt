@@ -27,10 +27,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.burkido.presentation.designsystem.BoltIcon
 import com.burkido.presentation.designsystem.MedicineAITheme
-import com.burkido.presentation.designsystem.components.GradientBackground
 import com.burkido.presentation.designsystem.components.MedicineAIActionButton
 import com.burkido.presentation.designsystem.components.MedicineAIPasswordTextField
 import com.burkido.presentation.designsystem.components.MedicineAITextField
+import com.burkido.presentation.designsystem.components.solarFlareShaderBackground
 import com.burkido.presentation.designsystem.spacing
 import com.medicineai.auth.presentation.R
 
@@ -41,95 +41,100 @@ fun LoginScreenRoute() {
 
 @Composable
 private fun LoginScreen() {
-    GradientBackground {
-        Column(
-            modifier = Modifier
-                .verticalScroll(rememberScrollState())
-                .fillMaxSize()
-                .padding(horizontal = MaterialTheme.spacing.medium, vertical = MaterialTheme.spacing.xlarge)
-                .padding(top = MaterialTheme.spacing.medium)
-        ) {
-            Text(
-                text = "Test Header",
-                fontWeight = FontWeight.SemiBold,
-                style = MaterialTheme.typography.headlineMedium
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .solarFlareShaderBackground(
+                baseColor = MaterialTheme.colorScheme.primary,
+                backgroundColor = MaterialTheme.colorScheme.background
             )
-            Text(
-                text = "Test Welcome Text",
-                fontSize = 12.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+            .verticalScroll(rememberScrollState())
+            .padding(
+                horizontal = MaterialTheme.spacing.medium,
+                vertical = MaterialTheme.spacing.xlarge
             )
-            Spacer(modifier = Modifier.height(48.dp))
-            MedicineAITextField(
-                state = TextFieldState(),
-                startIcon = BoltIcon,
-                endIcon = null,
-                keyboardType = KeyboardType.Email,
-                hint = "",
-                title = "",
-                modifier = Modifier.fillMaxWidth()
-            )
-            Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
-            MedicineAIPasswordTextField(
-                state = TextFieldState(),
-                isPasswordVisible = false,
-                onTogglePasswordVisibility = {
+            .padding(top = MaterialTheme.spacing.medium)
+    ) {
+        Text(
+            text = "Test Header",
+            fontWeight = FontWeight.SemiBold,
+            style = MaterialTheme.typography.headlineMedium
+        )
+        Text(
+            text = "Test Welcome Text",
+            fontSize = 12.sp,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Spacer(modifier = Modifier.height(48.dp))
+        MedicineAITextField(
+            state = TextFieldState(),
+            startIcon = BoltIcon,
+            endIcon = null,
+            keyboardType = KeyboardType.Email,
+            hint = "",
+            title = "",
+            modifier = Modifier.fillMaxWidth()
+        )
+        Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
+        MedicineAIPasswordTextField(
+            state = TextFieldState(),
+            isPasswordVisible = false,
+            onTogglePasswordVisibility = {
 
-                },
-                hint = stringResource(id = R.string.password),
-                title = stringResource(id = R.string.password),
-                modifier = Modifier.fillMaxWidth()
-            )
-            Spacer(modifier = Modifier.height(MaterialTheme.spacing.xlarge))
-            MedicineAIActionButton(
-                text = stringResource(id = R.string.login),
-                isLoading = false,
-                enabled = true,
-                onClick = {
+            },
+            hint = stringResource(id = R.string.password),
+            title = stringResource(id = R.string.password),
+            modifier = Modifier.fillMaxWidth()
+        )
+        Spacer(modifier = Modifier.height(MaterialTheme.spacing.xlarge))
+        MedicineAIActionButton(
+            text = stringResource(id = R.string.login),
+            isLoading = false,
+            enabled = true,
+            onClick = {
 
-                },
-            )
+            },
+        )
 
-            val annotatedString = buildAnnotatedString {
+        val annotatedString = buildAnnotatedString {
+            withStyle(
+                style = SpanStyle(
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            ) {
+                append(stringResource(id = R.string.dont_have_an_account) + " ")
+                pushStringAnnotation(
+                    tag = "clickable_text",
+                    annotation = stringResource(id = R.string.sign_up)
+                )
                 withStyle(
                     style = SpanStyle(
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.primary,
                     )
                 ) {
-                    append(stringResource(id = R.string.dont_have_an_account) + " ")
-                    pushStringAnnotation(
-                        tag = "clickable_text",
-                        annotation = stringResource(id = R.string.sign_up)
-                    )
-                    withStyle(
-                        style = SpanStyle(
-                            fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                    ) {
-                        append(stringResource(id = R.string.sign_up))
-                    }
+                    append(stringResource(id = R.string.sign_up))
                 }
             }
-            Box(
-                modifier = Modifier
-                    .align(Alignment.CenterHorizontally)
-                    .weight(1f),
-                contentAlignment = Alignment.BottomCenter
-            ) {
-                ClickableText(
-                    text = annotatedString,
-                    onClick = { offset ->
-                        annotatedString.getStringAnnotations(
-                            tag = "clickable_text",
-                            start = offset,
-                            end = offset
-                        ).firstOrNull()?.let {
+        }
+        Box(
+            modifier = Modifier
+                .align(Alignment.CenterHorizontally)
+                .weight(1f),
+            contentAlignment = Alignment.BottomCenter
+        ) {
+            ClickableText(
+                text = annotatedString,
+                onClick = { offset ->
+                    annotatedString.getStringAnnotations(
+                        tag = "clickable_text",
+                        start = offset,
+                        end = offset
+                    ).firstOrNull()?.let {
 
-                        }
                     }
-                )
-            }
+                }
+            )
         }
     }
 }
