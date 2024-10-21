@@ -19,13 +19,14 @@ import com.burkido.presentation.designsystem.MedicineAITheme
 
 class MainActivity : ComponentActivity() {
 
-    private val viewModel by viewModel<MainViewModel>()
+    //private val viewModel by viewModel<MainViewModel>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         installSplashScreen().apply {
             setKeepOnScreenCondition {
-                viewModel.state.isCheckingAuth
+                false
+                //viewModel.state.isCheckingAuth
             }
         }
         enableEdgeToEdge()
@@ -35,13 +36,13 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    if (!viewModel.state.isCheckingAuth) {
-                        val navController = rememberNavController()
-                        NavigationRoot(
-                            navController = navController,
-                            isLoggedIn = viewModel.state.isLoggedIn
-                        )
-                    }
+//                    if (!viewModel.state.isCheckingAuth) {
+//                        val navController = rememberNavController()
+//                        NavigationRoot(
+//                            navController = navController,
+//                            isLoggedIn = viewModel.state.isLoggedIn
+//                        )
+//                    }
                 }
             }
         }
