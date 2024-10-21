@@ -27,6 +27,7 @@ room = "2.6.1"
 hilt = "2.52"
 hiltExt = "1.2.0"
 dataStore = "1.1.1"
+dataStorePreferences = "1.1.1"
 protobuf = "4.26.1"
 protobufPlugin = "0.9.4"
 appcompat = "1.6.1"
@@ -79,6 +80,7 @@ androidx-compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-
 androidx-compose-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
 androidx-hilt-navigation-compose = { group = "androidx.hilt", name = "hilt-navigation-compose", version.ref = "androidxHiltNavigationCompose" }
 androidx-datastore-core-android = { group = "androidx.datastore", name = "datastore-core", version.ref = "dataStore" }
+androidx-datastore-preferences = { group = "androidx.datastore", name = "datastore-preferences", version = "dataStorePreferences" }
 ktor-client-auth = { module = "io.ktor:ktor-client-auth", version.ref = "ktor" }
 ktor-client-cio = { module = "io.ktor:ktor-client-cio", version.ref = "ktor" }
 ktor-client-content-negotiation = { module = "io.ktor:ktor-client-content-negotiation", version.ref = "ktor" }
