@@ -21,9 +21,9 @@ class AesCipherProvider @Inject constructor(
             init(Cipher.ENCRYPT_MODE, getOrCreateKey())
         }
 
-    override fun decryptCipher(iv: ByteArray): Cipher =
+    override fun decryptCipher(cipher: ByteArray): Cipher =
         Cipher.getInstance(TRANSFORMATION).apply {
-            init(Cipher.DECRYPT_MODE, getOrCreateKey(), IvParameterSpec(iv))
+            init(Cipher.DECRYPT_MODE, getOrCreateKey(), IvParameterSpec(cipher))
         }
 
     private fun getOrCreateKey(): SecretKey =
