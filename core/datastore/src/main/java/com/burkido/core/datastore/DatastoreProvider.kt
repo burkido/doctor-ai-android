@@ -2,7 +2,7 @@ package com.burkido.core.datastore
 
 import kotlinx.coroutines.flow.Flow
 
-interface DataStoreProvider {
+interface DatastoreProvider {
     suspend fun <T : Any> setValue(key: String, value: T)
     fun readStringValueStream(key: String, defaultValue: String): Flow<String>
     fun readBooleanValueStream(key: String, defaultValue: Boolean): Flow<Boolean>
