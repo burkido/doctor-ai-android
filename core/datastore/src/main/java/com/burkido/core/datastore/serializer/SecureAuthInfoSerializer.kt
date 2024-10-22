@@ -1,7 +1,5 @@
 package com.burkido.core.datastore.serializer
 
-import android.content.Context
-import androidx.datastore.core.DataStore
 import androidx.datastore.core.Serializer
 import com.burkido.core.datastore.security.Crypto
 import com.medicineai.core.datastoreproto.AuthInfoOuterClass.AuthInfo
