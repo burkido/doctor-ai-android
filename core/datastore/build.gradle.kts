@@ -15,5 +15,5 @@ dependencies {
     implementation(libs.protobuf.kotlin.lite)
 
     implementation(projects.core.common)
-    implementation(projects.core.datastoreproto)
+    implementation(projects.core.datastoreProto)
 }

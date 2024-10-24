@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.medicineai.core.datastoreproto"
+    namespace = "com.medicineai.core.datastore.proto"
 }
 
 // Setup protobuf configuration, generating lite Java and Kotlin classes
