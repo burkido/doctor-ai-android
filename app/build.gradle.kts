@@ -56,13 +56,16 @@ dependencies {
 
     ksp(libs.hilt.compiler)
 
+    implementation(projects.core.common)
+    //implementation(projects.core.data)
+    //implementation(projects.core.database)
+    //implementation(projects.core.datastore)
+    //implementation(projects.core.datastoreProto)
+    implementation(projects.core.domain)
+    implementation(projects.core.model)
+    //implementation(projects.core.network)
     implementation(projects.core.presentation.designsystem)
     implementation(projects.core.presentation.ui)
-    implementation(projects.core.domain)
-    implementation(projects.core.data)
-    implementation(projects.core.database)
-    implementation(projects.core.network)
-    implementation(projects.core.datastore)
 
     implementation(projects.auth.presentation)
     implementation(projects.auth.domain)
