@@ -35,10 +35,10 @@ class MainActivity : ComponentActivity() {
                 ) {
                     if (!uiState.isCheckingAuth) {
                         val navController = rememberNavController()
-//                        NavigationRoot(
-//                            navController = navController,
-//                            isLoggedIn = viewModel.state.isLoggedIn
-//                        )
+                        MedicineAINavigationRoot(
+                            navController = navController,
+                            startDestination = uiState.startDestination,
+                        )
                     }
                 }
             }

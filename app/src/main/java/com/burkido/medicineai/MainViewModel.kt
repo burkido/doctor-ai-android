@@ -3,7 +3,9 @@ package com.burkido.medicineai
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.burkido.core.domain.SessionStorage
+import com.burkido.core.domain.UserPreferences
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.onStart
@@ -14,13 +16,13 @@ import javax.inject.Inject
 
 @HiltViewModel
 class MainViewModel @Inject constructor(
-    private val sessionStorage: SessionStorage,
+    private val userPreferences: UserPreferences
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(MainState())
     val uiState = _uiState
         .onStart {
-            checkIsLoggedIn()
+            fetchInitialData()
         }
         .stateIn(
             scope = viewModelScope,
@@ -28,10 +30,18 @@ class MainViewModel @Inject constructor(
             initialValue = MainState()
         )
 
-    private fun checkIsLoggedIn() {
+    private fun fetchInitialData() {
         viewModelScope.launch {
             _uiState.update { it.copy(isCheckingAuth = true) }
-            _uiState.value = MainState(isLoggedIn = sessionStorage.isUserLoggedIn())
+
+            val startDestination = userPreferences.getStartDestination()
+
+            _uiState.update {
+                it.copy(
+                    startDestination = startDestination,
+                    isCheckingAuth = false
+                )
+            }
         }
     }
 }

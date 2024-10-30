@@ -1,11 +1,12 @@
 package com.burkido.medicineai
 
 import androidx.compose.runtime.Composable
+import androidx.navigation.NavController
 
-// TODO: we can add start destination too
 @Composable
 fun MedicineAINavigationRoot(
-
+    navController: NavController,
+    startDestination: String,
 ) {
 
 }

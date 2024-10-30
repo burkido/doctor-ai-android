@@ -1,6 +1,6 @@
 package com.burkido.medicineai
 
 data class MainState(
-    val isLoggedIn: Boolean = false,
+    val startDestination: String = "",
     val isCheckingAuth: Boolean = false
 )
