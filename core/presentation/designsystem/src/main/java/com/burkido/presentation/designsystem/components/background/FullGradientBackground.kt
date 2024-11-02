@@ -1,4 +1,4 @@
-package com.burkido.presentation.designsystem.components
+package com.burkido.presentation.designsystem.components.background
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,7 +11,7 @@ import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
-import com.burkido.presentation.designsystem.MedicineAITheme
+import com.burkido.presentation.designsystem.theme.MedicineAITheme
 
 @Composable
 fun SimpleGradientBackground(

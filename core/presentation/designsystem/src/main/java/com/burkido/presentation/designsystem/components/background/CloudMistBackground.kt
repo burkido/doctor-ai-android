@@ -1,4 +1,4 @@
-package com.burkido.presentation.designsystem.components
+package com.burkido.presentation.designsystem.components.background
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -16,7 +16,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import com.burkido.presentation.designsystem.MedicineAITheme
+import com.burkido.presentation.designsystem.theme.MedicineAITheme
 
 @Composable
 fun CloudMistBackground(

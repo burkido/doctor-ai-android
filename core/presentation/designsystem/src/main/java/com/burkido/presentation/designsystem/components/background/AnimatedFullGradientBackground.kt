@@ -1,4 +1,4 @@
-package com.burkido.presentation.designsystem.components
+package com.burkido.presentation.designsystem.components.background
 
 import androidx.compose.animation.animateColor
 import androidx.compose.animation.core.LinearEasing
@@ -15,7 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewLightDark
-import com.burkido.presentation.designsystem.MedicineAITheme
+import com.burkido.presentation.designsystem.theme.MedicineAITheme
 
 @Composable
 fun Pulsating(

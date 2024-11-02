@@ -1,4 +1,4 @@
-package com.burkido.presentation.designsystem.components
+package com.burkido.presentation.designsystem.components.background
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -23,7 +23,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import com.burkido.presentation.designsystem.MedicineAITheme
+import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import kotlinx.coroutines.launch
 
 @Composable

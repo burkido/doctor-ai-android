@@ -1,4 +1,4 @@
-package com.burkido.presentation.designsystem.components
+package com.burkido.presentation.designsystem.components.background
 
 import androidx.compose.animation.core.EaseInOut
 import androidx.compose.animation.core.Easing

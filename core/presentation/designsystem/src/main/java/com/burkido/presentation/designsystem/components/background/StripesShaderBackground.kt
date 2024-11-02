@@ -1,4 +1,4 @@
-package com.burkido.presentation.designsystem.components
+package com.burkido.presentation.designsystem.components.background
 
 import android.graphics.RuntimeShader
 import android.os.Build
@@ -19,7 +19,7 @@ import androidx.compose.ui.node.DrawModifierNode
 import androidx.compose.ui.node.ModifierNodeElement
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.burkido.presentation.designsystem.MedicineAITheme
+import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import kotlinx.coroutines.launch
 import org.intellij.lang.annotations.Language
 
