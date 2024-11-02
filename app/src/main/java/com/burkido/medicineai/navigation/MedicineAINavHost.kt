@@ -1,7 +1,10 @@
 package com.burkido.medicineai.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.navigation.NavGraphBuilder
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
+import androidx.navigation.navigation
 import com.burkido.medicineai.ui.MedicineAIAppState
 
 @Composable
@@ -16,5 +19,14 @@ fun MedicineAINavHost(appState: MedicineAIAppState, startDestination: String) {
 //        authGraph(navController)
 //        homeGraph(navController)
 //        chatsGraph(navController)
+    }
+}
+
+fun NavGraphBuilder.authGraph(navHostController: NavHostController) {
+    navigation(
+        startDestination = "login",
+        route = "auth",
+    ) {
+
     }
 }
