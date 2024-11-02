@@ -9,8 +9,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.burkido.presentation.designsystem.BoltIcon
-import com.burkido.presentation.designsystem.spacing
+import com.burkido.presentation.designsystem.theme.BoltIcon
+import com.burkido.presentation.designsystem.theme.spacing
 
 @Composable
 fun PasswordRequirement(

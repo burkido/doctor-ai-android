@@ -37,9 +37,9 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.burkido.presentation.designsystem.BoltIcon
-import com.burkido.presentation.designsystem.MedicineAITheme
-import com.burkido.presentation.designsystem.spacing
+import com.burkido.presentation.designsystem.theme.BoltIcon
+import com.burkido.presentation.designsystem.theme.MedicineAITheme
+import com.burkido.presentation.designsystem.theme.spacing
 
 @Composable
 fun MedicineAITextField(

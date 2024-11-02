@@ -5,7 +5,7 @@ import androidx.compose.material3.FabPosition
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.burkido.presentation.designsystem.components.GradientBackground
+import com.burkido.presentation.designsystem.components.background.GradientBackground
 
 @Composable
 fun MedicineAIScaffold(
