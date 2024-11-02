@@ -1,4 +1,4 @@
-package com.burkido.presentation.designsystem
+package com.burkido.presentation.designsystem.theme
 
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
