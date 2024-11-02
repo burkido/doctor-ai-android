@@ -6,6 +6,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.navigation
 import com.burkido.medicineai.ui.MedicineAIAppState
+import com.burkido.onboarding.presentation.navigation.onboardingScreen
 
 @Composable
 fun MedicineAINavHost(appState: MedicineAIAppState, startDestination: String) {
