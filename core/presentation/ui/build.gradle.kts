@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.medicineai.android.library.compose)
+    alias(libs.plugins.compose.compiler)
 }
 
 android {

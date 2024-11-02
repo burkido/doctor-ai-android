@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.medicineai.android.feature.ui)
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.compose.compiler)
 }
 
 android {
