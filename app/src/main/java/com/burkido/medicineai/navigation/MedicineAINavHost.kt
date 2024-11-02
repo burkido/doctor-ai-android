@@ -22,11 +22,20 @@ fun MedicineAINavHost(appState: MedicineAIAppState, startDestination: String) {
     }
 }
 
-fun NavGraphBuilder.authGraph(navHostController: NavHostController) {
+fun NavGraphBuilder.onboardingGraph(navHostController: NavHostController) {
     navigation(
-        startDestination = "login",
-        route = "auth",
+        startDestination = "onboarding",
+        route = "onboarding",
     ) {
-
+        onboardingScreen()
     }
 }
+
+//fun NavGraphBuilder.authGraph(navHostController: NavHostController) {
+//    navigation(
+//        startDestination = "login",
+//        route = "auth",
+//    ) {
+//
+//    }
+//}

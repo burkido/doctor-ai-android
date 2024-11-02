@@ -71,4 +71,6 @@ dependencies {
     implementation(projects.auth.domain)
     implementation(projects.auth.data)
 
+    implementation(projects.onboarding.presentation)
+
 }
