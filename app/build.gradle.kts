@@ -77,4 +77,6 @@ dependencies {
     implementation(projects.home.presentation)
 
     implementation(projects.chats.presentation)
+
+    implementation(projects.profile.presentation)
 }
