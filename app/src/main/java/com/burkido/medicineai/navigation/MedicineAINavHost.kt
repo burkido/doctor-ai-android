@@ -32,32 +32,3 @@ fun MedicineAINavHost(appState: MedicineAIAppState, startDestination: String) {
         chatsGraph(navController)
     }
 }
-
-@Serializable data object OnboardingGraph
-fun NavGraphBuilder.onboardingGraph(navHostController: NavHostController) {
-    navigation<OnboardingGraph>(startDestination = OnboardingRoute) {
-        onboardingScreen()
-    }
-}
-
-@Serializable data object AuthGraph
-fun NavGraphBuilder.authGraph(navHostController: NavHostController) {
-    navigation<AuthGraph>(startDestination = LoginRoute) {
-        loginScreen()
-        registerScreen()
-    }
-}
-
-@Serializable data object HomeGraph
-private fun NavGraphBuilder.homeGraph(navController: NavHostController) {
-    navigation<HomeGraph>(startDestination = HomeRoute) {
-        homeScreen()
-    }
-}
-
-@Serializable data object ChatsGraph
-private fun NavGraphBuilder.chatsGraph(navController: NavHostController) {
-    navigation<ChatsGraph>(startDestination = ChatsRoute) {
-        chatsScreen()
-    }
-}
