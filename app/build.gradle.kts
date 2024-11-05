@@ -68,10 +68,13 @@ dependencies {
     implementation(projects.core.presentation.designsystem)
     implementation(projects.core.presentation.ui)
 
+    implementation(projects.onboarding.presentation)
+
     implementation(projects.auth.presentation)
     implementation(projects.auth.domain)
     implementation(projects.auth.data)
 
-    implementation(projects.onboarding.presentation)
+    implementation(projects.home.presentation)
 
+    implementation(projects.chats.presentation)
 }
