@@ -55,7 +55,7 @@ fun MedicineAIApp(
                         },
                         selectedIcon = {
                             Icon(
-                                imageVector = ImageVector.vectorResource(destination.unselectedIcon),
+                                imageVector = ImageVector.vectorResource(destination.selectedIcon),
                                 contentDescription = null,
                             )
                         },
