@@ -35,7 +35,7 @@ import com.burkido.presentation.designsystem.theme.spacing
 import com.medicineai.auth.presentation.R
 
 @Composable
-fun LoginScreenRoute() {
+fun LoginRoute() {
     LoginScreen()
 }
 
