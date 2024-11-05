@@ -5,38 +5,59 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.navigation
+import com.burkido.auth.presentation.login.navigation.LoginRoute
+import com.burkido.auth.presentation.login.navigation.loginScreen
+import com.burkido.auth.presentation.register.navigation.registerScreen
+import com.burkido.chats.presentation.navigation.ChatsRoute
+import com.burkido.chats.presentation.navigation.chatsScreen
+import com.burkido.home.presentation.navigation.HomeRoute
+import com.burkido.home.presentation.navigation.homeScreen
 import com.burkido.medicineai.ui.MedicineAIAppState
+import com.burkido.onboarding.presentation.navigation.OnboardingRoute
 import com.burkido.onboarding.presentation.navigation.onboardingScreen
+import kotlinx.serialization.Serializable
 
 @Composable
 fun MedicineAINavHost(appState: MedicineAIAppState, startDestination: String) {
 
     val navController = appState.navController
+
     NavHost(
         navController = navController,
-        startDestination = startDestination
+        startDestination = ForYouRoute
     ) {
-//        onboardingGraph(navController)
-//        authGraph(navController)
-//        homeGraph(navController)
-//        chatsGraph(navController)
+        onboardingGraph(navController)
+        authGraph(navController)
+        homeGraph(navController)
+        chatsGraph(navController)
     }
 }
 
+@Serializable data object OnboardingGraph
 fun NavGraphBuilder.onboardingGraph(navHostController: NavHostController) {
-    navigation(
-        startDestination = "onboarding",
-        route = "onboarding",
-    ) {
+    navigation<OnboardingGraph>(startDestination = OnboardingRoute) {
         onboardingScreen()
     }
 }
 
-//fun NavGraphBuilder.authGraph(navHostController: NavHostController) {
-//    navigation(
-//        startDestination = "login",
-//        route = "auth",
-//    ) {
-//
-//    }
-//}
+@Serializable data object AuthGraph
+fun NavGraphBuilder.authGraph(navHostController: NavHostController) {
+    navigation<AuthGraph>(startDestination = LoginRoute) {
+        loginScreen()
+        registerScreen()
+    }
+}
+
+@Serializable data object HomeGraph
+private fun NavGraphBuilder.homeGraph(navController: NavHostController) {
+    navigation<HomeGraph>(startDestination = HomeRoute) {
+        homeScreen()
+    }
+}
+
+@Serializable data object ChatsGraph
+private fun NavGraphBuilder.chatsGraph(navController: NavHostController) {
+    navigation<ChatsGraph>(startDestination = ChatsRoute) {
+        chatsScreen()
+    }
+}
