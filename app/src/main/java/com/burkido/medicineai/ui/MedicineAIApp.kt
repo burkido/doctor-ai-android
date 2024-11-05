@@ -37,31 +37,32 @@ fun MedicineAIApp(
     windowAdaptiveInfo: WindowAdaptiveInfo = currentWindowAdaptiveInfo(),
 ) {
     val currentDestination = appState.currentDestination
-    val shouldShowBottomBar = appState.currentTopLevelDestination != null
+    val isTopLevelDestination = appState.topLevelDestinations.any { destination ->
+        currentDestination.isRouteInHierarchy(destination.route)
+    }
 
     MedicineAINavigationSuiteScaffold(
+        isTopLevelDestination = isTopLevelDestination,
         navigationSuiteItems = {
-            if (shouldShowBottomBar) {
-                appState.topLevelDestinations.forEach { destination ->
-                    val selected = currentDestination.isRouteInHierarchy(destination.route)
-                    item(
-                        selected = selected,
-                        onClick = { appState.navigateToTopLevelDestination(destination) },
-                        icon = {
-                            Icon(
-                                imageVector = ImageVector.vectorResource(destination.unselectedIcon),
-                                contentDescription = null,
-                            )
-                        },
-                        selectedIcon = {
-                            Icon(
-                                imageVector = ImageVector.vectorResource(destination.selectedIcon),
-                                contentDescription = null,
-                            )
-                        },
-                        label = { Text(stringResource(destination.iconTextId)) },
-                    )
-                }
+            appState.topLevelDestinations.forEach { destination ->
+                val selected = currentDestination.isRouteInHierarchy(destination.route)
+                item(
+                    selected = selected,
+                    onClick = { appState.navigateToTopLevelDestination(destination) },
+                    icon = {
+                        Icon(
+                            imageVector = ImageVector.vectorResource(destination.unselectedIcon),
+                            contentDescription = null,
+                        )
+                    },
+                    selectedIcon = {
+                        Icon(
+                            imageVector = ImageVector.vectorResource(destination.selectedIcon),
+                            contentDescription = null,
+                        )
+                    },
+                    label = { Text(stringResource(destination.iconTextId)) },
+                )
             }
         },
         windowAdaptiveInfo = windowAdaptiveInfo,

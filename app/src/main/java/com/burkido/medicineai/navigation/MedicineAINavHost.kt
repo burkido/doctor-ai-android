@@ -11,7 +11,7 @@ fun MedicineAINavHost(appState: MedicineAIAppState, startDestination: String) {
 
     NavHost(
         navController = navController,
-        startDestination = HomeGraph
+        startDestination = AuthGraph
     ) {
         onboardingGraph(navController)
         authGraph(navController)
