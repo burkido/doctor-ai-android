@@ -25,17 +25,17 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.burkido.presentation.designsystem.BoltIcon
-import com.burkido.presentation.designsystem.MedicineAITheme
 import com.burkido.presentation.designsystem.components.MedicineAIActionButton
 import com.burkido.presentation.designsystem.components.MedicineAIPasswordTextField
 import com.burkido.presentation.designsystem.components.MedicineAITextField
-import com.burkido.presentation.designsystem.components.solarFlareShaderBackground
-import com.burkido.presentation.designsystem.spacing
+import com.burkido.presentation.designsystem.components.background.solarFlareShaderBackground
+import com.burkido.presentation.designsystem.theme.BoltIcon
+import com.burkido.presentation.designsystem.theme.MedicineAITheme
+import com.burkido.presentation.designsystem.theme.spacing
 import com.medicineai.auth.presentation.R
 
 @Composable
-fun LoginScreenRoute() {
+fun LoginRoute() {
     LoginScreen()
 }
 

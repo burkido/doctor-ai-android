@@ -17,8 +17,8 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.burkido.presentation.designsystem.MedicineAITheme
-import com.burkido.presentation.designsystem.spacing
+import com.burkido.presentation.designsystem.theme.MedicineAITheme
+import com.burkido.presentation.designsystem.theme.spacing
 import com.medicineai.core.presentation.designsystem.R
 
 @Composable

@@ -1,0 +1,19 @@
+package com.burkido.auth.presentation.register.navigation
+
+import androidx.navigation.NavController
+import androidx.navigation.NavGraphBuilder
+import androidx.navigation.NavOptions
+import androidx.navigation.compose.composable
+import com.burkido.auth.presentation.register.RegisterRoute
+import kotlinx.serialization.Serializable
+
+@Serializable object RegisterRoute
+
+fun NavController.navigateToRegister(navOptions: NavOptions) =
+    navigate(route = RegisterRoute, navOptions = navOptions)
+
+fun NavGraphBuilder.registerScreen() {
+    composable<RegisterRoute> {
+        RegisterRoute()
+    }
+}

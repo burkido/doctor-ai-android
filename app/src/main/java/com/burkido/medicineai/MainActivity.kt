@@ -12,10 +12,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.compose.rememberNavController
-import com.burkido.presentation.designsystem.MedicineAITheme
+import com.burkido.medicineai.ui.MedicineAIApp
+import com.burkido.medicineai.ui.rememberMedicineAIAppState
+import com.burkido.presentation.designsystem.theme.MedicineAITheme
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+
 
     private val viewModel: MainViewModel by viewModels()
 
@@ -34,10 +38,10 @@ class MainActivity : ComponentActivity() {
                     color = MaterialTheme.colorScheme.background
                 ) {
                     if (!uiState.isCheckingAuth) {
-                        val navController = rememberNavController()
-                        MedicineAINavigationRoot(
-                            navController = navController,
-                            startDestination = uiState.startDestination,
+                        val appState = rememberMedicineAIAppState()
+                        MedicineAIApp(
+                            appState = appState,
+                            startDestination = uiState.startDestination
                         )
                     }
                 }

@@ -1,0 +1,16 @@
+package com.burkido.medicineai.navigation
+
+import androidx.navigation.NavGraphBuilder
+import androidx.navigation.NavHostController
+import androidx.navigation.navigation
+import com.burkido.home.presentation.navigation.HomeRoute
+import com.burkido.home.presentation.navigation.homeScreen
+import kotlinx.serialization.Serializable
+
+@Serializable data object HomeGraph
+
+fun NavGraphBuilder.homeGraph(navController: NavHostController) {
+    navigation<HomeGraph>(startDestination = HomeRoute) {
+        homeScreen()
+    }
+}

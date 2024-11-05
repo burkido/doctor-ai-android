@@ -23,8 +23,7 @@ class MainViewModel @Inject constructor(
     val uiState = _uiState
         .onStart {
             fetchInitialData()
-        }
-        .stateIn(
+        }     .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(stopTimeoutMillis = 5_000),
             initialValue = MainState()
