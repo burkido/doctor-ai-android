@@ -15,8 +15,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.burkido.medicineai.ui.MedicineAIApp
 import com.burkido.medicineai.ui.rememberMedicineAIAppState
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+
 
     private val viewModel: MainViewModel by viewModels()
 
