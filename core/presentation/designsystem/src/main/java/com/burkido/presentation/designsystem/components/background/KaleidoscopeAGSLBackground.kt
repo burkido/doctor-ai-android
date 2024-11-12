@@ -16,6 +16,7 @@ import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.node.DrawModifierNode
 import androidx.compose.ui.node.ModifierNodeElement
 import androidx.compose.ui.tooling.preview.Preview
+import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import kotlinx.coroutines.launch
 import org.intellij.lang.annotations.Language
 
@@ -27,11 +28,13 @@ fun Modifier.kaleidoscopeBackground(
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
         this.then(KaleidoscopeBackgroundElement(primaryColor, secondaryColor))
     } else {
-        this.then(Modifier.simpleGradient(
-            MaterialTheme.colorScheme.primary,
-            MaterialTheme.colorScheme.primaryContainer,
-            MaterialTheme.colorScheme.background
-        ))
+        this.then(
+            Modifier.simpleGradient(
+                MaterialTheme.colorScheme.primary,
+                MaterialTheme.colorScheme.primaryContainer,
+                MaterialTheme.colorScheme.background
+            )
+        )
     }
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
@@ -101,14 +104,16 @@ private class KaleidoscopeBackgroundNode(
 @Preview
 @Composable
 fun KaleidoscopePreview() {
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .kaleidoscopeBackground(
-                primaryColor = Color.Cyan,
-                secondaryColor = Color.Magenta
-            )
-    )
+    MedicineAITheme {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .kaleidoscopeBackground(
+                    primaryColor = Color.Cyan,
+                    secondaryColor = Color.Magenta
+                )
+        )
+    }
 }
 
 @Language("AGSL")

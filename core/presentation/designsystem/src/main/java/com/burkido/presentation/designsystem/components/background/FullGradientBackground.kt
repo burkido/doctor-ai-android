@@ -22,8 +22,8 @@ fun SimpleGradientBackground(
         modifier = modifier
             .fillMaxSize()
             .simpleGradient(
-                MaterialTheme.colorScheme.primary,
                 MaterialTheme.colorScheme.secondary,
+                MaterialTheme.colorScheme.primary,
                 MaterialTheme.colorScheme.primaryContainer
             )
     ) {
