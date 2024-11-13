@@ -1,8 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="onboarding_title_first">Ask AI Doctor about you and medicine</string>
-    <string name="onboarding_desc_first">MedicineAI can answers questions related to you and theoritical questions</string>
+
     <string name="skip">Skip</string>
     <string name="done">Done</string>
     <string name="next">Next</string>
+
+    <!-- Onboarding Title -->
+    <string name="onboarding_title_first">Ask AI Doctor about you and medicine</string>
+    <string name="onboarding_title_second">Academic Medical Insights</string>
+    <string name="onboarding_title_third">Ask in Any Language</string>
+    <string name="onboarding_title_fourth">Secured Messages</string>
+
+    <!-- Onboarding Description -->
+    <string name="onboarding_desc_first">Ask questions and get personalized suggestions from our AI-powered doctor.</string>
+    <string name="onboarding_desc_second">Ask questions and expand your medical knowledge with expert answers from our AI doctor.</string>
+    <string name="onboarding_desc_third">Our chatbot understands multiple languages, allowing you to ask medical questions comfortably in your native tongue and receive helpful answers.</string>
+    <string name="onboarding_desc_fourth">Ask questions freely—your messages are never stored, ensuring complete privacy and security.</string>
 </resources>
