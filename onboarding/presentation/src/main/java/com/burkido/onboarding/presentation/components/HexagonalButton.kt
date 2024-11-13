@@ -36,7 +36,7 @@ fun HexagonalButton(
         IconButton(
             onClick = onClick,
             modifier = Modifier
-                .size(64.dp)
+                .size(80.dp)
                 .clip(PolygonShape(sides = 6))
                 .background(Color.Black)
         ) {
