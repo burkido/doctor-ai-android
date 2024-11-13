@@ -63,7 +63,7 @@ private fun OnboardingScreen(
         OnboardingPage.FirstScreen,
         OnboardingPage.SecondScreen,
         OnboardingPage.ThirdScreen,
-        OnboardingPage.FourthScreen
+        OnboardingPage.FourthScreen,
     )
 
     val pagerState = rememberPagerState(
@@ -145,11 +145,10 @@ private fun PagerScreen(
             animateIndicator = true,
         )
         Column(
-            modifier = Modifier.fillMaxHeight(),
-            verticalArrangement = if (isSmallDevice)
-                Arrangement.Top
-            else
-                Arrangement.Center
+            modifier = Modifier
+                .fillMaxHeight()
+                .then(if (isSmallDevice) Modifier else Modifier.padding(bottom = 128.dp)),
+            verticalArrangement = if (isSmallDevice) Arrangement.Top else Arrangement.Center
         ) {
             Text(
                 modifier = Modifier
@@ -244,7 +243,6 @@ private fun OnboardingImageHandler(
             LottieAnimation(
                 composition = composition,
                 iterations = LottieConstants.IterateForever,
-                contentScale = ContentScale.Crop,
                 modifier = modifier
                     .fillMaxWidth()
                     .then(if (isSmallDevice) Modifier else Modifier.heightIn(min = LOTTIE_ANIMATION_HEIGHT_IN_DP))
@@ -257,7 +255,7 @@ private fun OnboardingImageHandler(
 private val LOTTIE_ANIMATION_HEIGHT_IN_DP = 360.dp
 
 // The maximum height of a small device in dp
-private val SMALL_DEVICE_MAXIMUM_HEIGHT_IN_DP = 550.dp
+private val SMALL_DEVICE_MAXIMUM_HEIGHT_IN_DP = 650.dp
 
 @Preview
 @Composable
@@ -272,6 +270,16 @@ private fun OnboardingScreenPreview() {
 @Preview(name = "Small Device", device = "spec:width=480px,height=800px,dpi=240")
 @Composable
 private fun OnboardingScreenPreviewSmallDevice() {
+    MedicineAITheme {
+        OnboardingScreen(
+            onOnboardingCompleted = {}
+        )
+    }
+}
+
+@Preview(name = "Mid Device", device = "id:pixel_xl")
+@Composable
+private fun OnboardingScreenPreviewMidDevice() {
     MedicineAITheme {
         OnboardingScreen(
             onOnboardingCompleted = {}
