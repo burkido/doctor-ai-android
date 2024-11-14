@@ -13,4 +13,5 @@
     <string name="example_email">example@mail.com</string>
     <string name="email">Email</string>
     <string name="must_be_a_valid_email">Must be a valid email</string>
+    <string name="enter_your_password">Enter your password</string>
 </resources>
