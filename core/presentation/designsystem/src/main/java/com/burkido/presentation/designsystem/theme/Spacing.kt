@@ -15,6 +15,8 @@ data class Spacing(
     val medium: Dp = 16.dp,
     val large: Dp = 24.dp,
     val xlarge: Dp = 32.dp,
+    val xxlarge: Dp = 48.dp,
+    val xxxlarge: Dp = 64.dp,
 )
 
 val LocalSpacing = compositionLocalOf { Spacing() }
