@@ -67,7 +67,8 @@ fun MedicineAITextField(
             title?.let {
                 Text(
                     text = it,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.titleMedium
                 )
             }
             Text(
@@ -91,9 +92,7 @@ fun MedicineAITextField(
                 .clip(RoundedCornerShape(MaterialTheme.spacing.medium))
                 .background(
                     if (isFocused) {
-                        MaterialTheme.colorScheme.primary.copy(
-                            alpha = 0.05f
-                        )
+                        MaterialTheme.colorScheme.primary.copy(alpha = 0.01f)
                     } else {
                         MaterialTheme.colorScheme.surface
                     }
