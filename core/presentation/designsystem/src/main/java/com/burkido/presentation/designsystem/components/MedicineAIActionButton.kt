@@ -60,9 +60,8 @@ fun MedicineAIActionButton(
             )
             Text(
                 text = text,
-                modifier = Modifier
-                    .alpha(if (isLoading) 0f else 1f),
-                fontWeight = FontWeight.Medium
+                modifier = Modifier.alpha(if (isLoading) 0f else 1f),
+                style = MaterialTheme.typography.labelLarge,
             )
         }
     }
@@ -107,7 +106,7 @@ fun MedicineAIOutlinedActionButton(
                 text = text,
                 modifier = Modifier
                     .alpha(if (isLoading) 0f else 1f),
-                fontWeight = FontWeight.Medium
+                style = MaterialTheme.typography.labelLarge,
             )
         }
     }
