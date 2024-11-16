@@ -34,6 +34,7 @@ import com.medicineai.auth.presentation.R
 
 @Composable
 fun RegisterRoute() {
+    RegisterScreen()
 }
 
 @Composable
@@ -91,7 +92,7 @@ private fun RegisterScreen() {
             MedicineAITextField(
                 state = TextFieldState(),
                 startIcon = BoltIcon,
-                endIcon = if (true) BoltIcon else null,
+                endIcon = BoltIcon,
                 hint = stringResource(id = R.string.example_email),
                 title = stringResource(id = R.string.email),
                 modifier = Modifier.fillMaxWidth(),
