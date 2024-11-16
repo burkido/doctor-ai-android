@@ -17,4 +17,6 @@
     <string name="user_greeting">Hi There!</string>
     <string name="welcome_to_app">Welcome To DoctorAI</string>
     <string name="forgot_password">Forgot Password</string>
+    <string name="send">Send</string>
+    <string name="confirm">Confirm</string>
 </resources>
