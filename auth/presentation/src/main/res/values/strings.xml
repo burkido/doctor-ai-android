@@ -14,4 +14,7 @@
     <string name="email">Email</string>
     <string name="must_be_a_valid_email">Must be a valid email</string>
     <string name="enter_your_password">Enter your password</string>
+    <string name="user_greeting">Hi There!</string>
+    <string name="welcome_to_app">Welcome To DoctorAI</string>
+    <string name="forgot_password">Forgot Password</string>
 </resources>

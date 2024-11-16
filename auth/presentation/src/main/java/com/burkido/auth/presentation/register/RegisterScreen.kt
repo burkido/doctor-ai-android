@@ -1,6 +1,5 @@
 package com.burkido.auth.presentation.register
 
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -21,15 +20,15 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.burkido.auth.presentation.register.components.PasswordRequirement
-import com.burkido.presentation.designsystem.theme.BoltIcon
-import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.components.MedicineAIActionButton
 import com.burkido.presentation.designsystem.components.MedicineAIPasswordTextField
 import com.burkido.presentation.designsystem.components.MedicineAITextField
-import com.burkido.presentation.designsystem.components.background.solarFlareShaderBackground
+import com.burkido.presentation.designsystem.components.background.GradientBackground
+import com.burkido.presentation.designsystem.theme.BoltIcon
+import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.medicineai.auth.presentation.R
 
@@ -39,14 +38,10 @@ fun RegisterRoute() {
 
 @Composable
 private fun RegisterScreen() {
-    Box(modifier = Modifier.fillMaxSize()) {
+    GradientBackground {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .solarFlareShaderBackground(
-                    baseColor = MaterialTheme.colorScheme.primary,
-                    backgroundColor = MaterialTheme.colorScheme.background
-                )
                 .verticalScroll(rememberScrollState())
                 .padding(
                     horizontal = MaterialTheme.spacing.medium,
@@ -146,7 +141,7 @@ private fun RegisterScreen() {
     }
 }
 
-@Preview
+@PreviewLightDark
 @Composable
 fun RegisterScreenPreview() {
     MedicineAITheme {

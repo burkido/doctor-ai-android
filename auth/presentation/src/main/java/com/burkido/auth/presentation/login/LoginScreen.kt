@@ -56,12 +56,13 @@ private fun LoginScreen(
                 .padding(top = MaterialTheme.spacing.medium)
         ) {
             Text(
-                text = "Hi There!",
+                text = stringResource(R.string.user_greeting),
                 fontWeight = FontWeight.SemiBold,
-                style = MaterialTheme.typography.headlineMedium
+                style = MaterialTheme.typography.headlineLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
-                text = "Welcome To DoctorAI",
+                text = stringResource(R.string.welcome_to_app),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 style = MaterialTheme.typography.bodyMedium,
             )
@@ -85,6 +86,14 @@ private fun LoginScreen(
                 hint = stringResource(id = R.string.enter_your_password),
                 title = stringResource(id = R.string.password),
                 modifier = Modifier.fillMaxWidth()
+            )
+            Spacer(modifier = Modifier.height(MaterialTheme.spacing.xlarge))
+            Text(
+                text = stringResource(id = R.string.forgot_password),
+                style = MaterialTheme.typography.bodySmall,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.align(Alignment.CenterHorizontally)
             )
             Spacer(modifier = Modifier.height(MaterialTheme.spacing.xlarge))
             MedicineAIActionButton(

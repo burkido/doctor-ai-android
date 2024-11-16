@@ -68,7 +68,7 @@ fun MedicineAITextField(
                 Text(
                     text = it,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    style = MaterialTheme.typography.titleMedium
+                    style = MaterialTheme.typography.bodyMedium
                 )
             }
             Text(
