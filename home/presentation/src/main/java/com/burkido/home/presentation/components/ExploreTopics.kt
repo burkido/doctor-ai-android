@@ -1,0 +1,100 @@
+package com.burkido.home.presentation.components
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.unit.dp
+import com.burkido.presentation.designsystem.theme.BoltIcon
+import com.burkido.presentation.designsystem.theme.MedicineAITheme
+import com.burkido.presentation.designsystem.theme.spacing
+import com.medicineai.home.presentation.R
+
+data class ExploreTopicItem(
+    val icon: ImageVector,
+    val title: String,
+    val description: String
+)
+
+@Composable
+fun ExploreTopics(items: List<ExploreTopicItem>) {
+    Column(
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Text(
+            text = stringResource(R.string.explore),
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.padding(bottom = MaterialTheme.spacing.small)
+        )
+
+        LazyVerticalGrid(
+            columns = GridCells.Adaptive(minSize = 128.dp),
+            modifier = Modifier.fillMaxSize()
+        ) {
+            items(items) { item ->
+                ExploreTopicItem(item)
+            }
+        }
+    }
+}
+
+@Composable
+fun ExploreTopicItem(item: ExploreTopicItem) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(MaterialTheme.spacing.medium)
+    ) {
+        Icon(
+            imageVector = item.icon,
+            contentDescription = item.title,
+            tint = MaterialTheme.colorScheme.onBackground,
+            modifier = Modifier
+                .size(48.dp)
+                .align(Alignment.CenterHorizontally)
+        )
+        Text(
+            text = item.title,
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.onBackground,
+            modifier = Modifier
+                .padding(top = MaterialTheme.spacing.small)
+                .align(Alignment.CenterHorizontally)
+        )
+        Text(
+            text = item.description,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f),
+            modifier = Modifier
+                .padding(top = MaterialTheme.spacing.extraSmall)
+                .align(Alignment.CenterHorizontally)
+        )
+    }
+
+}
+
+@PreviewLightDark
+@Composable
+fun ExploreTopicsPreview() {
+    val sampleItems = listOf(
+        ExploreTopicItem(BoltIcon, "Title 1", "Description 1"),
+        ExploreTopicItem(BoltIcon, "Title 2", "Description 2"),
+        ExploreTopicItem(BoltIcon, "Title 3", "Description 3")
+    )
+    MedicineAITheme {
+        ExploreTopics(items = sampleItems)
+    }
+}

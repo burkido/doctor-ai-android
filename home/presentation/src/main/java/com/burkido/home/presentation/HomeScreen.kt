@@ -1,11 +1,19 @@
 package com.burkido.home.presentation
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewLightDark
+import com.burkido.home.presentation.components.ExploreTopicItem
+import com.burkido.home.presentation.components.ExploreTopics
+import com.burkido.home.presentation.components.UserRelatedTopBar
+import com.burkido.presentation.designsystem.theme.BoltIcon
+import com.burkido.presentation.designsystem.theme.MedicineAITheme
+import com.burkido.presentation.designsystem.theme.spacing
 
 @Composable
 fun HomeRoute() {
@@ -15,14 +23,38 @@ fun HomeRoute() {
 @Composable
 private fun HomeScreen() {
     Column(
-        modifier = Modifier.fillMaxSize()
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.primaryContainer)
     ) {
-        Text(text = "Home Screen")
+        UserRelatedTopBar(
+            onRemainingCreditClick = {},
+            onInviteFriendClick = {},
+            onProfileClick = {}
+        )
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.primaryContainer)
+                .padding(MaterialTheme.spacing.medium)
+        ) {
+            // OrbAI()
+            ExploreTopics(
+                items = listOf(
+                    ExploreTopicItem(BoltIcon, "Title 1", "Description 1"),
+                    ExploreTopicItem(BoltIcon, "Title 2", "Description 2"),
+                    ExploreTopicItem(BoltIcon, "Title 3", "Description 3"),
+                    // Add more items as needed
+                )
+            )
+        }
     }
 }
 
-@Preview
+@PreviewLightDark
 @Composable
 fun HomePreview() {
-    HomeScreen()
+    MedicineAITheme {
+        HomeScreen()
+    }
 }
