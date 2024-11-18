@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="all">All</string>
+    <string name="favorites">Favorites</string>
+    <string name="new_chat_icon_cd">An icon to start new chat</string>
+    <string name="chats">Chats</string>
+    <string name="app_icon_cd">App icon</string>
+</resources>
