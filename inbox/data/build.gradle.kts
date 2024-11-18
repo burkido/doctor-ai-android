@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.burkido.chats.domain"
+    namespace = "com.burkido.inbox.data"
     compileSdk = 34
 
     defaultConfig {

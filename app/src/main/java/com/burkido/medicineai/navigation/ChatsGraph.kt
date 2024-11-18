@@ -9,7 +9,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object ChatsGraph
 
-fun NavGraphBuilder.chatsGraph(navController: NavHostController) {
+fun NavGraphBuilder.inboxGraph(navController: NavHostController) {
     navigation<ChatsGraph>(startDestination = ChatsRoute) {
         chatsScreen()
     }

@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.medicineai.chats.presentation"
+    namespace = "com.medicineai.inbox.presentation"
 }
 
 dependencies {
