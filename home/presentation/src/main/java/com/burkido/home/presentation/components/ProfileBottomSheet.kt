@@ -9,7 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.burkido.presentation.designsystem.components.MedicineAIBottomModalSheet
 import com.burkido.presentation.designsystem.theme.BoltIcon
@@ -25,19 +25,19 @@ fun ProfileBottomSheet(
     creditCount: Int
 ) {
     if (isExpanded) {
-        MedicineAIBottomModalSheet(onDismissRequest = onDismiss) { closeBottomSheet ->
+        MedicineAIBottomModalSheet(onDismissRequest = onDismiss) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(MaterialTheme.spacing.medium)
             ) {
                 Text(
-                    text = "Profile",
+                    text = stringResource(R.string.profile),
+                    color = MaterialTheme.colorScheme.onSurface,
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.align(Alignment.CenterHorizontally)
                 )
                 Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
-                // Account Type
                 if (isProAccount) {
                     Text(
                         text = "PRO",
@@ -60,14 +60,16 @@ fun ProfileBottomSheet(
                                 horizontal = MaterialTheme.spacing.large
                             )
                     ) {
+                        // TODO: Update FREE text after connecting API
                         Text(
                             text = "FREE",
-                            color = MaterialTheme.colorScheme.primary.copy(0.6f),
+                            color = MaterialTheme.colorScheme.onTertiaryContainer.copy(0.6f),
                             style = MaterialTheme.typography.titleMedium,
                             modifier = Modifier.align(Alignment.CenterHorizontally)
                         )
                         Text(
                             text = "$creditCount ${stringResource(id = R.string.credits)}",
+                            color = MaterialTheme.colorScheme.onTertiaryContainer,
                             style = MaterialTheme.typography.bodyMedium,
                             modifier = Modifier.align(Alignment.CenterHorizontally)
                         )
@@ -76,36 +78,48 @@ fun ProfileBottomSheet(
                 // TODO: Update icon with custom profile icon
                 Icon(
                     imageVector = BoltIcon,
-                    contentDescription = "Profile Icon",
+                    contentDescription = stringResource(R.string.profile_icon_cd),
                     modifier = Modifier
                         .align(Alignment.CenterHorizontally)
                         .padding(MaterialTheme.spacing.medium)
                         .size(48.dp)
                 )
                 Text(
-                    text = "App Language",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onBackground
+                    text = stringResource(R.string.app_language),
+                    color = MaterialTheme.colorScheme.onTertiaryContainer,
+                    style = MaterialTheme.typography.titleMedium
                 )
-                Spacer(modifier = Modifier.height(MaterialTheme.spacing.smedium))
+                Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
                 Text(
                     text = "This update will just change the interface of the application. You can still talk any language you want to DoctorAI",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onBackground
+                    color = MaterialTheme.colorScheme.onTertiaryContainer,
+                    style = MaterialTheme.typography.bodyMedium
                 )
-                Spacer(modifier = Modifier.height(MaterialTheme.spacing.smedium))
+                Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
+                // TODO: Get language name from app settings and update icon
                 SettingItem(
                     languageName = "English",
                     icon = BoltIcon,
                     onClick = {}
                 )
+                Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
                 Text(
-                    text = "Settings",
+                    text = stringResource(R.string.settings),
                     style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onBackground
+                    color = MaterialTheme.colorScheme.onTertiaryContainer
                 )
                 Spacer(modifier = Modifier.height(MaterialTheme.spacing.smedium))
-
+                // TODO: update with real settings when they are set
+                SettingsList(
+                    settings = listOf(
+                        "Notifications" to BoltIcon,
+                        "Privacy Policy" to BoltIcon,
+                        "Terms of Service" to BoltIcon,
+                        "Help" to BoltIcon,
+                        "About" to BoltIcon
+                    ),
+                    onClick = {}
+                )
             }
         }
     }
@@ -113,7 +127,7 @@ fun ProfileBottomSheet(
 
 
 
-@Preview
+@PreviewLightDark
 @Composable
 private fun ProfileBottomSheetPreview() {
     MedicineAITheme {

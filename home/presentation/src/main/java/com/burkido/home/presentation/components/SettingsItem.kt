@@ -2,10 +2,7 @@ package com.burkido.home.presentation.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
@@ -16,6 +13,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
@@ -34,8 +32,8 @@ fun SettingItem(
         modifier = Modifier
             .fillMaxWidth()
             .background(
-                if (isList) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.tertiaryContainer,
-                if (isList) RoundedCornerShape(0.dp) else MaterialTheme.shapes.large
+                color = if (isList) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.tertiaryContainer,
+                shape = if (isList) RoundedCornerShape(0.dp) else MaterialTheme.shapes.large
             )
             .clickable(onClick = onClick)
             .padding(MaterialTheme.spacing.medium),
@@ -72,7 +70,11 @@ fun SettingsList(
 ) {
     Column(
         modifier = Modifier
-            .background(MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.shapes.large)
+            .background(
+                color = MaterialTheme.colorScheme.tertiaryContainer,
+                shape = MaterialTheme.shapes.large
+            )
+            .clip(MaterialTheme.shapes.large)
     ) {
         settings.forEachIndexed { index, (languageName, icon) ->
             SettingItem(

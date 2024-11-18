@@ -21,7 +21,7 @@ fun MedicineAIBottomModalSheet(
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,
         sheetState = bottomSheetState,
-        containerColor = MaterialTheme.colorScheme.onPrimary,
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
     ) {
         content {
             scope.launch {
