@@ -2,4 +2,7 @@
 <resources>
     <string name="invite">Invite</string>
     <string name="explore">Explore</string>
+    <string name="credit">Credit</string>
+    <string name="credits">Credits</string>
+    <string name="no_credit">No credit</string>
 </resources>

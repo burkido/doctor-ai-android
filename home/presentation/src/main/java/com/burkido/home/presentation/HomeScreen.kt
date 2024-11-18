@@ -6,10 +6,15 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.burkido.home.presentation.components.ExploreTopicItem
 import com.burkido.home.presentation.components.ExploreTopics
+import com.burkido.home.presentation.components.ProfileBottomSheet
 import com.burkido.home.presentation.components.UserRelatedTopBar
 import com.burkido.presentation.designsystem.theme.BoltIcon
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
@@ -22,6 +27,9 @@ fun HomeRoute() {
 
 @Composable
 private fun HomeScreen() {
+    var isProfileExpanded by remember { mutableStateOf(false) }
+    var isRemainingCreditExpanded by remember { mutableStateOf(false) }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -49,6 +57,17 @@ private fun HomeScreen() {
             )
         }
     }
+
+    ProfileBottomSheet(
+        isExpanded = isProfileExpanded,
+        onDismiss = { isProfileExpanded = false },
+        isProAccount = false,
+        creditCount = 7
+    )
+//    RemainingCreditsBottomSheet(
+//        isExpanded = isRemainingCreditExpanded,
+//        onDismiss = { isRemainingCreditExpanded = false }
+//    )
 }
 
 @PreviewLightDark
