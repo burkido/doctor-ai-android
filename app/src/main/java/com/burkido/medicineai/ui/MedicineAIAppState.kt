@@ -10,7 +10,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navOptions
-import com.burkido.chats.presentation.navigation.navigateToChats
+import com.burkido.inbox.presentation.navigation.navigateToInbox
 import com.burkido.home.presentation.navigation.navigateToHome
 import com.burkido.medicineai.navigation.TopLevelDestination
 
@@ -53,7 +53,7 @@ data class MedicineAIAppState(val navController: NavHostController) {
 
         when (topLevelDestination) {
             TopLevelDestination.HOME -> navController.navigateToHome(topLevelNavOptions)
-            TopLevelDestination.CHATS -> navController.navigateToChats(topLevelNavOptions)
+            TopLevelDestination.INBOX -> navController.navigateToInbox(topLevelNavOptions)
         }
     }
 
