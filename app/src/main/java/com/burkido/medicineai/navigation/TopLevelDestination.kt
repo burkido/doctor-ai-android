@@ -2,7 +2,7 @@ package com.burkido.medicineai.navigation
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import com.burkido.chats.presentation.navigation.ChatsRoute
+import com.burkido.inbox.presentation.navigation.InboxRoute
 import com.burkido.home.presentation.navigation.HomeRoute
 import com.burkido.medicineai.R
 import com.burkido.presentation.designsystem.theme.MedicineAIICons
@@ -22,11 +22,11 @@ enum class TopLevelDestination(
         titleTextId = R.string.app_name,
         route = HomeRoute::class
     ),
-    CHATS(
+    INBOX(
         selectedIcon = MedicineAIICons.Bolt,
         unselectedIcon = MedicineAIICons.Bolt,
         iconTextId = R.string.app_name,
         titleTextId = R.string.app_name,
-        route = ChatsRoute::class
+        route = InboxRoute::class
     )
 }
