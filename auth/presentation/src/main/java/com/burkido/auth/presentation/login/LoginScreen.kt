@@ -14,6 +14,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -24,6 +28,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.burkido.presentation.designsystem.components.MedicineAIActionButton
 import com.burkido.presentation.designsystem.components.MedicineAIPasswordTextField
 import com.burkido.presentation.designsystem.components.MedicineAITextField
@@ -34,15 +40,68 @@ import com.burkido.presentation.designsystem.theme.spacing
 import com.medicineai.auth.presentation.R
 
 @Composable
-fun LoginRoute() {
+fun <T> ObserveStateChange(
+    state: T,
+    condition: (T) -> Boolean,
+    onEvent: () -> Unit,
+    onClear: () -> Unit
+) {
+    val currentOnChange by rememberUpdatedState(onEvent)
+    val currentClearAction by rememberUpdatedState(onClear)
+
+    LaunchedEffect(state) {
+        if (condition(state)) {
+            currentOnChange()
+            currentClearAction()
+        }
+    }
+}
+
+@Composable
+fun <T> RenderStateChange(
+    state: T,
+    shouldRender: (T) -> Boolean,
+    content: @Composable () -> Unit,
+    onClear: () -> Unit
+) {
+    val currentOnClear by rememberUpdatedState(onClear)
+
+    if (shouldRender(state)) {
+        content() // Render the composable
+        SideEffect {
+            currentOnClear()
+        }
+    }
+}
+
+
+@Composable
+fun LoginRoute(
+    onForgotPasswordClick: () -> Unit,
+    onSignUpClick: () -> Unit,
+    onSuccessfullyLoggedIn: () -> Unit,
+    viewModel: LoginViewModel = hiltViewModel(),
+) {
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
+
+    ObserveAllChanges(
+        state = state,
+        onForgotPasswordClick = onForgotPasswordClick,
+        onSignUpClick = onSignUpClick,
+        onSuccessfullyLoggedIn = onSuccessfullyLoggedIn,
+        viewModel = viewModel
+    )
+
     LoginScreen(
+        state = state,
         onAction = {}
     )
 }
 
 @Composable
 private fun LoginScreen(
-    onAction: (action: LoginAction) -> Unit,
+    state: LoginState,
+    onAction: (action: LoginAction) -> Unit
 ) {
     GradientBackground {
         Column(
@@ -147,12 +206,43 @@ private fun LoginScreen(
     }
 }
 
+@Composable
+private fun ObserveAllChanges(
+    state: LoginState,
+    onForgotPasswordClick: () -> Unit,
+    onSignUpClick: () -> Unit,
+    onSuccessfullyLoggedIn: () -> Unit,
+    viewModel: LoginViewModel
+) {
+    ObserveStateChange(
+        state = state,
+        condition = { it.navigateToForgotPassword },
+        onEvent = onForgotPasswordClick,
+        onClear = { viewModel.onAction(LoginAction.OnConsumeForgotPasswordNavigationEvent) }
+    )
+
+    ObserveStateChange(
+        state = state,
+        condition = { it.navigateToSignUp },
+        onEvent = onSignUpClick,
+        onClear = { viewModel.onAction(LoginAction.OnConsumeSignUpNavigationEvent) }
+    )
+
+    ObserveStateChange(
+        state = state,
+        condition = { it.isLoginSuccessful },
+        onEvent = onSuccessfullyLoggedIn,
+        onClear = { viewModel.onAction(LoginAction.OnConsumeSuccessfulLoginNavigationEvent) }
+    )
+}
+
 @PreviewLightDark
 @Composable
 fun LoginScreenPreview() {
     MedicineAITheme {
         LoginScreen(
-            onAction = {}
+            onAction = {},
+            state = LoginState()
         )
     }
 }

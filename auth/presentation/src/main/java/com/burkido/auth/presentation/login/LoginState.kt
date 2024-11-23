@@ -1,0 +1,25 @@
+package com.burkido.auth.presentation.login
+
+import androidx.compose.foundation.text.input.TextFieldState
+
+/**
+ * Represents the state of the login screen.
+ * @property emailState The state of the email text field.
+ * @property passwordState The state of the password text field.
+ * @property isPasswordVisible Indicates whether the password is visible.
+ * @property isLoginEnabled Indicates whether the login validation has passed.
+ * @property isLoggingIn Indicates whether a login attempt is in progress.
+ * @property isLoginSuccessful Indicates whether the login attempt was successful.
+ * @property navigateToSignUp Event for navigating to the register screen.
+ * @property navigateToForgotPassword Event for navigating to the forgot password screen.
+ */
+data class LoginState(
+    val emailState: TextFieldState = TextFieldState(),
+    val passwordState: TextFieldState = TextFieldState(),
+    val isPasswordVisible: Boolean = false,
+    val isLoginEnabled: Boolean = false,
+    val isLoggingIn: Boolean = false,
+    val isLoginSuccessful: Boolean = false,
+    val navigateToSignUp: Boolean = false,
+    val navigateToForgotPassword: Boolean = false
+)
