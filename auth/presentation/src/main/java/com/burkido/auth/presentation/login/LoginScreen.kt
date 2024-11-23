@@ -14,10 +14,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -37,43 +34,8 @@ import com.burkido.presentation.designsystem.components.background.GradientBackg
 import com.burkido.presentation.designsystem.theme.BoltIcon
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
+import com.burkido.presentation.ui.ObserveStateChange
 import com.medicineai.auth.presentation.R
-
-@Composable
-fun <T> ObserveStateChange(
-    state: T,
-    condition: (T) -> Boolean,
-    onEvent: () -> Unit,
-    onClear: () -> Unit
-) {
-    val currentOnChange by rememberUpdatedState(onEvent)
-    val currentClearAction by rememberUpdatedState(onClear)
-
-    LaunchedEffect(state) {
-        if (condition(state)) {
-            currentOnChange()
-            currentClearAction()
-        }
-    }
-}
-
-@Composable
-fun <T> RenderStateChange(
-    state: T,
-    shouldRender: (T) -> Boolean,
-    content: @Composable () -> Unit,
-    onClear: () -> Unit
-) {
-    val currentOnClear by rememberUpdatedState(onClear)
-
-    if (shouldRender(state)) {
-        content() // Render the composable
-        SideEffect {
-            currentOnClear()
-        }
-    }
-}
-
 
 @Composable
 fun LoginRoute(
