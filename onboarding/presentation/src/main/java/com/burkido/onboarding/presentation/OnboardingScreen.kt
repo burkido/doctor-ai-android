@@ -49,9 +49,11 @@ import com.burkido.presentation.designsystem.theme.spacing
 import kotlinx.coroutines.launch
 
 @Composable
-fun OnboardingRoute() {
+fun OnboardingRoute(
+    onOnboardingCompleted: () -> Unit
+) {
     OnboardingScreen(
-        onOnboardingCompleted = {}
+        onOnboardingCompleted = onOnboardingCompleted
     )
 }
 

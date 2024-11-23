@@ -9,7 +9,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object LoginRoute
 
-fun NavController.navigateToLogin(navOptions: NavOptions) = navigate(
+fun NavController.navigateToLogin(navOptions: NavOptions? = null) = navigate(
     route = LoginRoute,
     navOptions = navOptions
 )

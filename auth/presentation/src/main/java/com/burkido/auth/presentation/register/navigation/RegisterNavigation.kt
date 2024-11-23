@@ -9,7 +9,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable object RegisterRoute
 
-fun NavController.navigateToRegister(navOptions: NavOptions) =
+fun NavController.navigateToRegister(navOptions: NavOptions? = null) =
     navigate(route = RegisterRoute, navOptions = navOptions)
 
 fun NavGraphBuilder.registerScreen() {

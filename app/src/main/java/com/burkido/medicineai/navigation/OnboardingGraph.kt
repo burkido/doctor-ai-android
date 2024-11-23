@@ -3,6 +3,7 @@ package com.burkido.medicineai.navigation
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.navigation
+import com.burkido.auth.presentation.login.navigation.navigateToLogin
 import com.burkido.onboarding.presentation.navigation.OnboardingRoute
 import com.burkido.onboarding.presentation.navigation.onboardingScreen
 import kotlinx.serialization.Serializable
@@ -11,6 +12,10 @@ import kotlinx.serialization.Serializable
 
 fun NavGraphBuilder.onboardingGraph(navHostController: NavHostController) {
     navigation<OnboardingGraph>(startDestination = OnboardingRoute) {
-        onboardingScreen()
+        onboardingScreen(
+            onOnboardingCompleted = {
+                navHostController.navigateToLogin()
+            }
+        )
     }
 }
