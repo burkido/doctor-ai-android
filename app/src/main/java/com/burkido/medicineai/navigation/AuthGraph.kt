@@ -4,17 +4,25 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.navigation
 import com.burkido.auth.presentation.forgotpassword.navigation.forgotPasswordScreen
+import com.burkido.auth.presentation.forgotpassword.navigation.navigateToForgotPassword
 import com.burkido.auth.presentation.login.navigation.LoginRoute
 import com.burkido.auth.presentation.login.navigation.loginScreen
+import com.burkido.auth.presentation.register.navigation.navigateToSignUp
 import com.burkido.auth.presentation.register.navigation.registerScreen
 import com.burkido.auth.presentation.setpassword.navigation.setPasswordScreen
 import kotlinx.serialization.Serializable
 
-@Serializable data object AuthGraph
+@Serializable
+data object AuthGraph
 
+// TODO: Update navigate to home graph after updated code in HomeGraph
 fun NavGraphBuilder.authGraph(navHostController: NavHostController) {
     navigation<AuthGraph>(startDestination = LoginRoute) {
-        loginScreen()
+        loginScreen(
+            onForgotPasswordClick = navHostController::navigateToForgotPassword,
+            onSignUpClick = navHostController::navigateToSignUp,
+            onSuccessfullyLoggedIn = { navHostController.navigate(route = HomeGraph) }
+        )
         registerScreen()
         forgotPasswordScreen()
         setPasswordScreen()

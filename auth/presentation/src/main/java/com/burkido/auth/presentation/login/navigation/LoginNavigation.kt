@@ -14,8 +14,16 @@ fun NavController.navigateToLogin(navOptions: NavOptions? = null) = navigate(
     navOptions = navOptions
 )
 
-fun NavGraphBuilder.loginScreen() {
+fun NavGraphBuilder.loginScreen(
+    onForgotPasswordClick: () -> Unit,
+    onSignUpClick: () -> Unit,
+    onSuccessfullyLoggedIn: () -> Unit
+) {
     composable<LoginRoute> {
-        LoginRoute()
+        LoginRoute(
+            onForgotPasswordClick = onForgotPasswordClick,
+            onSignUpClick = onSignUpClick,
+            onSuccessfullyLoggedIn = onSuccessfullyLoggedIn
+        )
     }
 }
