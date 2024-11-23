@@ -10,7 +10,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object ForgotPasswordRoute
 
-fun NavController.navigateToForgotPassword(navOptions: NavOptions) = navigate(
+fun NavController.navigateToForgotPassword(navOptions: NavOptions? = null) = navigate(
     route = ForgotPasswordRoute,
     navOptions = navOptions
 )
