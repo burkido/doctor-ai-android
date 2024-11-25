@@ -1,5 +1,6 @@
 package com.burkido.auth.presentation.login
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -9,7 +10,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.ClickableText
-import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -56,7 +56,7 @@ fun LoginRoute(
 
     LoginScreen(
         state = state,
-        onAction = {}
+        onAction = viewModel::onAction
     )
 }
 
@@ -89,7 +89,7 @@ private fun LoginScreen(
             )
             Spacer(modifier = Modifier.height(48.dp))
             MedicineAITextField(
-                state = TextFieldState(),
+                state = state.emailState,
                 startIcon = BoltIcon,
                 endIcon = null,
                 keyboardType = KeyboardType.Email,
@@ -99,11 +99,9 @@ private fun LoginScreen(
             )
             Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
             MedicineAIPasswordTextField(
-                state = TextFieldState(),
-                isPasswordVisible = false,
-                onTogglePasswordVisibility = {
-
-                },
+                state = state.passwordState,
+                isPasswordVisible = state.isPasswordVisible,
+                onTogglePasswordVisibility = { onAction(LoginAction.OnTogglePasswordVisibilityClick) },
                 hint = stringResource(id = R.string.enter_your_password),
                 title = stringResource(id = R.string.password),
                 modifier = Modifier.fillMaxWidth()
@@ -114,7 +112,9 @@ private fun LoginScreen(
                 style = MaterialTheme.typography.bodySmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.align(Alignment.CenterHorizontally)
+                modifier = Modifier
+                    .align(Alignment.CenterHorizontally)
+                    .clickable { onAction(LoginAction.OnForgotPasswordClick) }
             )
             Spacer(modifier = Modifier.height(MaterialTheme.spacing.xlarge))
             MedicineAIActionButton(
