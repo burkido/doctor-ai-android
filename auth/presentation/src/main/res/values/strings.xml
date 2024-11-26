@@ -5,6 +5,7 @@
     <string name="dont_have_an_account">Don\'t have an account?</string>
     <string name="sign_up">Sign Up</string>
     <string name="register">Register</string>
+    <string name="at_least_x_characters">At least %d characters</string>
     <string name="at_least_one_number">At least one number</string>
     <string name="contains_lowercase_char">Contains lowercase char</string>
     <string name="contains_uppercase_char">Contains uppercase char</string>

@@ -9,11 +9,16 @@ import kotlinx.serialization.Serializable
 
 @Serializable object RegisterRoute
 
-fun NavController.navigateToSignUp(navOptions: NavOptions? = null) =
+fun NavController.navigateToRegister(navOptions: NavOptions? = null) =
     navigate(route = RegisterRoute, navOptions = navOptions)
 
-fun NavGraphBuilder.registerScreen() {
+fun NavGraphBuilder.registerScreen(
+    onLoginClick: () -> Unit
+) {
     composable<RegisterRoute> {
-        RegisterRoute()
+        RegisterRoute(
+            onLoginClick = onLoginClick,
+            onSuccessfullyRegistered = onLoginClick
+        )
     }
 }
