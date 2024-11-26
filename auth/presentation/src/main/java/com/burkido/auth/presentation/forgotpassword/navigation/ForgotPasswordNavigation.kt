@@ -15,8 +15,10 @@ fun NavController.navigateToForgotPassword(navOptions: NavOptions? = null) = nav
     navOptions = navOptions
 )
 
-fun NavGraphBuilder.forgotPasswordScreen() {
+fun NavGraphBuilder.forgotPasswordScreen(
+    onBackClick: () -> Unit
+) {
     composable<ForgotPasswordRoute> {
-        ForgotPasswordRoute()
+        ForgotPasswordRoute(onBackClick = onBackClick)
     }
 }

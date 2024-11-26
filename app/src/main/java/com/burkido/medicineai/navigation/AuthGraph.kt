@@ -25,10 +25,8 @@ fun NavGraphBuilder.authGraph(navHostController: NavHostController) {
             onSignUpClick = navHostController::navigateToRegister,
             onSuccessfullyLoggedIn = { navHostController.navigate(route = HomeGraph) }
         )
-        registerScreen(
-            onLoginClick = navHostController::navigateToLogin
-        )
-        forgotPasswordScreen()
+        registerScreen(onLoginClick = navHostController::navigateToLogin)
+        forgotPasswordScreen(onBackClick = navHostController::navigateUp)
         setPasswordScreen(
             onSetPasswordSuccessfully = {
                 val navOptions = navOptions {

@@ -7,31 +7,52 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.burkido.presentation.designsystem.components.MedicineAIActionButton
 import com.burkido.presentation.designsystem.components.MedicineAITextField
 import com.burkido.presentation.designsystem.components.background.GradientBackground
 import com.burkido.presentation.designsystem.theme.BoltIcon
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
+import com.burkido.presentation.ui.ObserveStateChange
 import com.medicineai.auth.presentation.R
 
 @Composable
-fun ForgotPasswordRoute() {
-    ForgotPasswordScreen()
+fun ForgotPasswordRoute(
+    onBackClick: () -> Unit,
+    viewModel: ForgotPasswordViewModel = hiltViewModel()
+) {
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
+
+    ObserveStateChange(
+        state = state,
+        condition = { it.navigateToBack },
+        onEvent = onBackClick,
+        onClear = { viewModel.onAction(ForgotPasswordAction.OnConsumeBackClick) }
+    )
+
+    ForgotPasswordScreen(
+        state = state,
+        onAction = viewModel::onAction
+    )
 }
 
 @Composable
-private fun ForgotPasswordScreen() {
+private fun ForgotPasswordScreen(
+    state: ForgotPasswordState,
+    onAction: (ForgotPasswordAction) -> Unit
+) {
     GradientBackground {
         Column(
             modifier = Modifier
@@ -43,38 +64,69 @@ private fun ForgotPasswordScreen() {
                 )
                 .padding(top = MaterialTheme.spacing.medium),
         ) {
-            Text(
-                text = stringResource(id = R.string.forgot_password),
-                style = MaterialTheme.typography.headlineMedium
-            )
-            Spacer(modifier = Modifier.height(48.dp))
-            MedicineAITextField(
-                state = TextFieldState(),
-                startIcon = BoltIcon,
-                endIcon = BoltIcon,
-                hint = stringResource(id = R.string.example_email),
-                title = stringResource(id = R.string.email),
-                modifier = Modifier.fillMaxWidth(),
-                keyboardType = KeyboardType.Email
-            )
-            Spacer(modifier = Modifier.height(MaterialTheme.spacing.xlarge))
-            MedicineAIActionButton(
-                text = stringResource(id = R.string.send),
-                isLoading = false,
-                enabled = true,
-                modifier = Modifier.fillMaxWidth(),
-                onClick = {
-                    // Handle send email action
+            when (state) {
+                is ForgotPasswordState.EmailNotSent -> {
+                    EmailNotSent(
+                        state = state,
+                        onAction = onAction
+                    )
                 }
-            )
+
+                is ForgotPasswordState.EmailSent -> EmailSent()
+            }
         }
     }
+}
+
+@Composable
+private fun EmailNotSent(
+    state: ForgotPasswordState.EmailNotSent,
+    onAction: (ForgotPasswordAction) -> Unit
+) {
+    Text(
+        text = stringResource(id = R.string.forgot_password),
+        style = MaterialTheme.typography.titleLarge
+    )
+    Spacer(modifier = Modifier.height(48.dp))
+    MedicineAITextField(
+        state = state.emailState,
+        startIcon = BoltIcon,
+        endIcon = null,
+        hint = stringResource(id = R.string.example_email),
+        title = stringResource(id = R.string.email),
+        modifier = Modifier.fillMaxWidth(),
+        keyboardType = KeyboardType.Email
+    )
+    Spacer(modifier = Modifier.height(MaterialTheme.spacing.xlarge))
+    MedicineAIActionButton(
+        text = stringResource(id = R.string.send),
+        isLoading = state.isSending,
+        enabled = !state.isSending,
+        modifier = Modifier.fillMaxWidth(),
+        onClick = { onAction(ForgotPasswordAction.OnSendClick) }
+    )
+}
+
+// TODO: Convert page to chat gpt forgot password screen
+@Composable
+private fun EmailSent() {
+    // Email sent icon
+    // Check your email title
+    // Check your email desc
+    // Resend email button. If user clicks return to previous state
+    Text(
+        text = stringResource(id = R.string.email_sent),
+        style = MaterialTheme.typography.titleLarge,
+    )
 }
 
 @PreviewLightDark
 @Composable
 fun ForgotPasswordPreview() {
     MedicineAITheme {
-        ForgotPasswordScreen()
+        ForgotPasswordScreen(
+            state = ForgotPasswordState.EmailNotSent(),
+            onAction = {}
+        )
     }
 }
