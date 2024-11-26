@@ -15,8 +15,8 @@ fun NavController.navigateToSetPassword(navOptions: NavOptions) = navigate(
     navOptions = navOptions
 )
 
-fun NavGraphBuilder.setPasswordScreen() {
+fun NavGraphBuilder.setPasswordScreen(onSetPasswordSuccessfully: () -> Unit) {
     composable<SetPasswordRoute> {
-        SetPasswordRoute()
+        SetPasswordRoute(onSetPasswordSuccessfully = onSetPasswordSuccessfully)
     }
 }

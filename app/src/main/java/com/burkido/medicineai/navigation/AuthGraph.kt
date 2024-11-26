@@ -2,6 +2,7 @@ package com.burkido.medicineai.navigation
 
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
+import androidx.navigation.navOptions
 import androidx.navigation.navigation
 import com.burkido.auth.presentation.forgotpassword.navigation.forgotPasswordScreen
 import com.burkido.auth.presentation.forgotpassword.navigation.navigateToForgotPassword
@@ -10,6 +11,7 @@ import com.burkido.auth.presentation.login.navigation.loginScreen
 import com.burkido.auth.presentation.login.navigation.navigateToLogin
 import com.burkido.auth.presentation.register.navigation.navigateToRegister
 import com.burkido.auth.presentation.register.navigation.registerScreen
+import com.burkido.auth.presentation.setpassword.navigation.SetPasswordRoute
 import com.burkido.auth.presentation.setpassword.navigation.setPasswordScreen
 import kotlinx.serialization.Serializable
 
@@ -27,6 +29,13 @@ fun NavGraphBuilder.authGraph(navHostController: NavHostController) {
             onLoginClick = navHostController::navigateToLogin
         )
         forgotPasswordScreen()
-        setPasswordScreen()
+        setPasswordScreen(
+            onSetPasswordSuccessfully = {
+                val navOptions = navOptions {
+                    popUpTo<SetPasswordRoute>()
+                }
+                navHostController.navigateToLogin(navOptions)
+            }
+        )
     }
 }
