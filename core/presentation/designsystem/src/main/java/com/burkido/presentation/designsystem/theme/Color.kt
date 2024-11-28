@@ -34,7 +34,7 @@ val surfaceDimLight = Color(0xFFD5DBDC)
 val surfaceBrightLight = Color(0xFFF5FAFB)
 val surfaceContainerLowestLight = Color(0xFFFFFFFF)
 val surfaceContainerLowLight = Color(0xFFEFF5F6)
-val surfaceContainerLight = Color(0xFFE9EFF0)
+val surfaceContainerLight = Color(0xFFC8EADC)
 val surfaceContainerHighLight = Color(0xFFE3E9EA)
 val surfaceContainerHighestLight = Color(0xFFDEE3E5)
 

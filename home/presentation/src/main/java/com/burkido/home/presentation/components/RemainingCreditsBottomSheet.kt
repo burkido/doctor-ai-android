@@ -13,6 +13,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.burkido.presentation.designsystem.components.MedicineAIActionButton
 import com.burkido.presentation.designsystem.components.MedicineAIBottomModalSheet
+import com.burkido.presentation.designsystem.theme.MedicineAILogo
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.medicineai.home.presentation.R
@@ -31,9 +32,8 @@ fun RemainingCreditsBottomSheet(
                     .padding(MaterialTheme.spacing.medium),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                // TODO: replace with logo
                 Image(
-                    painter = painterResource(id = com.medicineai.core.presentation.designsystem.R.drawable.ic_outline_bolt_24),
+                    imageVector = MedicineAILogo,
                     contentDescription = stringResource(R.string.app_logo_cd),
                     modifier = Modifier.size(64.dp)
                 )
