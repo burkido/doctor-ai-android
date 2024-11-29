@@ -1,29 +1,20 @@
 package com.burkido.home.presentation
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.grid.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.*
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
-import com.burkido.home.presentation.components.CircleWithDynamicBorderAndContent
-import com.burkido.home.presentation.components.ExploreTopicItem
-import com.burkido.home.presentation.components.ExploreTopics
-import com.burkido.home.presentation.components.ProfileBottomSheet
-import com.burkido.home.presentation.components.RemainingCreditsBottomSheet
-import com.burkido.home.presentation.components.UserRelatedTopBar
-import com.burkido.presentation.designsystem.theme.BoltIcon
-import com.burkido.presentation.designsystem.theme.MedicineAITheme
-import com.burkido.presentation.designsystem.theme.spacing
+import androidx.compose.ui.unit.dp
+import com.burkido.home.presentation.components.*
+import com.burkido.presentation.designsystem.theme.*
+import com.medicineai.home.presentation.R
 
 @Composable
 fun HomeRoute() {
@@ -32,35 +23,52 @@ fun HomeRoute() {
 
 @Composable
 private fun HomeScreen() {
+    val exploreTopicItems = listOf(
+        ExploreTopicItem(BoltIcon, "Title 1", "Description 1"),
+        ExploreTopicItem(BoltIcon, "Title 2", "Description 2"),
+        ExploreTopicItem(BoltIcon, "Title 3", "Description 3"),
+        ExploreTopicItem(BoltIcon, "Title 4", "Description 4"),
+        ExploreTopicItem(BoltIcon, "Title 5", "Description 5"),
+        ExploreTopicItem(BoltIcon, "Title 6", "Description 6"),
+        ExploreTopicItem(BoltIcon, "Title 7", "Description 7"),
+        ExploreTopicItem(BoltIcon, "Title 8", "Description 8"),
+        ExploreTopicItem(BoltIcon, "Title 9", "Description 9"),
+        ExploreTopicItem(BoltIcon, "Title 10", "Description 10"),
+        ExploreTopicItem(BoltIcon, "Title 11", "Description 11"),
+        ExploreTopicItem(BoltIcon, "Title 12", "Description 12"),
+        ExploreTopicItem(BoltIcon, "Title 13", "Description 13"),
+    )
     var isProfileExpanded by remember { mutableStateOf(false) }
     var isRemainingCreditExpanded by remember { mutableStateOf(false) }
 
-    Column(
+    LazyVerticalGrid(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.primaryContainer),
+            .background(MaterialTheme.colorScheme.surface),
+        columns = GridCells.Fixed(2),
+        horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium),
     ) {
-        UserRelatedTopBar(
-            onRemainingCreditClick = {},
-            onInviteFriendClick = {},
-            onProfileClick = {}
-        )
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(MaterialTheme.colorScheme.surfaceContainer)
-                .padding(MaterialTheme.spacing.medium),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            CircleWithDynamicBorderAndContent()
-            Spacer(modifier = Modifier.height(MaterialTheme.spacing.large))
-            ExploreTopics(
-                items = listOf(
-                    ExploreTopicItem(BoltIcon, "Title 1", "Description 1"),
-                    ExploreTopicItem(BoltIcon, "Title 2", "Description 2"),
-                    ExploreTopicItem(BoltIcon, "Title 3", "Description 3"),
-                )
+        item(span = { GridItemSpan(maxLineSpan) }) {
+            UserRelatedTopBar(
+                onRemainingCreditClick = {},
+                onInviteFriendClick = {},
+                onProfileClick = {}
             )
+        }
+        item { Spacer(modifier = Modifier.height(100.dp)) }
+        item(span = { GridItemSpan(maxLineSpan) }) {
+            MessageWriter(onVoiceInputClick = {})
+        }
+        item(span = { GridItemSpan(maxLineSpan) }) {
+            Text(
+                text = stringResource(R.string.explore),
+                color = MaterialTheme.colorScheme.onBackground,
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.padding(MaterialTheme.spacing.medium)
+            )
+        }
+        items(exploreTopicItems) { item ->
+            ExploreTopicItem(item)
         }
     }
 
@@ -70,10 +78,11 @@ private fun HomeScreen() {
         isProAccount = false,
         creditCount = 7
     )
+
     RemainingCreditsBottomSheet(
         isExpanded = isRemainingCreditExpanded,
         onDismiss = { isRemainingCreditExpanded = false },
-        onUpgradeClick = { }
+        onUpgradeClick = {}
     )
 }
 

@@ -13,4 +13,5 @@
     <string name="remaining_credits_info">Using large language models requires computational power and third-party LLM providers require money for it.</string>
     <string name="upgrade_to_pro">You can upgrade your account to Pro plan to send unlimited messages.</string>
     <string name="upgrade">Upgrade</string>
+    <string name="ask_a_question">Ask a question</string>
 </resources>

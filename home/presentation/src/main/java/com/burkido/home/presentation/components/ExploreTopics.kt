@@ -1,5 +1,6 @@
 package com.burkido.home.presentation.components
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -8,12 +9,14 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
@@ -30,9 +33,12 @@ data class ExploreTopicItem(
 )
 
 @Composable
-fun ExploreTopics(items: List<ExploreTopicItem>) {
+fun ExploreTopics(
+    modifier: Modifier = Modifier,
+    items: List<ExploreTopicItem>
+) {
     Column(
-        modifier = Modifier.fillMaxWidth()
+        modifier = modifier.fillMaxWidth()
     ) {
         Text(
             text = stringResource(R.string.explore),
@@ -42,7 +48,6 @@ fun ExploreTopics(items: List<ExploreTopicItem>) {
 
         LazyVerticalGrid(
             columns = GridCells.Adaptive(minSize = 128.dp),
-            modifier = Modifier.fillMaxSize()
         ) {
             items(items) { item ->
                 ExploreTopicItem(item)
@@ -55,8 +60,9 @@ fun ExploreTopics(items: List<ExploreTopicItem>) {
 fun ExploreTopicItem(item: ExploreTopicItem) {
     Column(
         modifier = Modifier
-            .fillMaxSize()
             .padding(MaterialTheme.spacing.medium)
+            .clip(MaterialTheme.shapes.medium)
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
     ) {
         Icon(
             imageVector = item.icon,

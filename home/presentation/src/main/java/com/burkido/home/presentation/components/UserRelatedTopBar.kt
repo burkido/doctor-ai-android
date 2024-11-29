@@ -34,10 +34,10 @@ fun UserRelatedTopBar(
 ) {
     Box(
         modifier = Modifier
-            .height(150.dp)
+            .height(100.dp)
             .solarFlareShaderBackground(
                 baseColor = MaterialTheme.colorScheme.primary,
-                backgroundColor = MaterialTheme.colorScheme.primaryContainer
+                backgroundColor = MaterialTheme.colorScheme.surface
             )
     ) {
         Box(
@@ -85,7 +85,7 @@ private fun RemainingCredit(
 }
 
 @Composable
-fun InviteFriend(onClick: () -> Unit) {
+private fun InviteFriend(onClick: () -> Unit) {
     Row(
         modifier = Modifier
             .background(
@@ -110,7 +110,7 @@ fun InviteFriend(onClick: () -> Unit) {
 }
 
 @Composable
-fun Profile(onClick: () -> Unit) {
+private fun Profile(onClick: () -> Unit) {
     Box(
         modifier = Modifier
             .background(
@@ -130,7 +130,7 @@ fun Profile(onClick: () -> Unit) {
 
 @PreviewLightDark
 @Composable
-fun UserRelatedTopBarPreview() {
+private fun UserRelatedTopBarPreview() {
     MedicineAITheme {
         UserRelatedTopBar(
             onRemainingCreditClick = {},
