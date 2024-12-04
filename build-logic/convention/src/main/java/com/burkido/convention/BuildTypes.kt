@@ -50,7 +50,7 @@ internal fun Project.configureBuildTypes(
 
 private fun BuildType.configureDebugBuildType(apiKey: String) {
     buildConfigField("String", "API_KEY", "\"$apiKey\"")
-    buildConfigField("String", "BASE_URL", "\"UPDATE_HERE\"")
+    buildConfigField("String", "BASE_URL", "\"http://192.168.1.39/api/v1/\"")
 }
 
 private fun BuildType.configureReleaseBuildType(
