@@ -13,9 +13,7 @@ import kotlinx.serialization.Serializable
 fun NavGraphBuilder.onboardingGraph(navHostController: NavHostController) {
     navigation<OnboardingGraph>(startDestination = OnboardingRoute) {
         onboardingScreen(
-            onOnboardingCompleted = {
-                navHostController.navigateToLogin()
-            }
+            onOnboardingCompleted = navHostController::navigateToLogin
         )
     }
 }
