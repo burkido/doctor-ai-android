@@ -3,6 +3,7 @@ package com.burkido.presentation.designsystem.components
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -10,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import com.burkido.presentation.designsystem.theme.BoltIcon
 import com.burkido.presentation.designsystem.theme.spacing
 import com.medicineai.core.presentation.designsystem.R
@@ -23,8 +25,9 @@ fun MedicineAILogo(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Icon(
-            imageVector = BoltIcon,
+            imageVector = com.burkido.presentation.designsystem.theme.MedicineAILogo,
             contentDescription = "Logo",
+            modifier = Modifier.size(24.dp),
             tint = MaterialTheme.colorScheme.onPrimaryContainer
         )
     }
