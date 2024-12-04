@@ -51,9 +51,9 @@ class HttpClientFactory(
                     }
                     refreshTokens {
                         val info = sessionStorage.getAuthInfo()
-                        val response = client.post<AccessTokenRequest, AccessTokenResponse>(
-                            route = "/accessToken",
-                            body = AccessTokenRequest(
+                        val response = client.post<RefreshTokenRequest, RefreshTokenResponse>(
+                            route = "login/refresh-token",
+                            body = RefreshTokenRequest(
                                 refreshToken = info?.refreshToken.orEmpty(),
                             )
                         )
