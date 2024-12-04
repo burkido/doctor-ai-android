@@ -6,7 +6,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
-import com.burkido.core.model.AuthInfo as DomainAuthInfo
+import com.burkido.core.domain.AuthInfo as DomainAuthInfo
 
 class SecureDatastoreProviderImpl @Inject constructor(
     private val dataStoreAuthInfo: DataStore<AuthInfo>,
@@ -26,7 +26,6 @@ class SecureDatastoreProviderImpl @Inject constructor(
             DomainAuthInfo(
                 accessToken = it.accessToken,
                 refreshToken = it.refreshToken,
-                userId = it.userId
             )
         }
     }
@@ -36,7 +35,6 @@ class SecureDatastoreProviderImpl @Inject constructor(
             DomainAuthInfo(
                 accessToken = it.accessToken,
                 refreshToken = it.refreshToken,
-                userId = it.userId
             )
         }
     }
