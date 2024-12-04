@@ -9,6 +9,7 @@ import com.burkido.auth.presentation.forgotpassword.navigation.navigateToForgotP
 import com.burkido.auth.presentation.login.navigation.LoginRoute
 import com.burkido.auth.presentation.login.navigation.loginScreen
 import com.burkido.auth.presentation.login.navigation.navigateToLogin
+import com.burkido.auth.presentation.register.navigation.RegisterRoute
 import com.burkido.auth.presentation.register.navigation.navigateToRegister
 import com.burkido.auth.presentation.register.navigation.registerScreen
 import com.burkido.auth.presentation.setpassword.navigation.SetPasswordRoute
@@ -25,7 +26,7 @@ fun NavGraphBuilder.authGraph(navHostController: NavHostController) {
             onSignUpClick = navHostController::navigateToRegister,
             onSuccessfullyLoggedIn = { navHostController.navigate(route = HomeGraph) }
         )
-        registerScreen(onLoginClick = navHostController::navigateToLogin)
+        registerScreen(onLoginClick = navHostController::navigateUp)
         forgotPasswordScreen(onBackClick = navHostController::navigateUp)
         setPasswordScreen(
             onSetPasswordSuccessfully = {
