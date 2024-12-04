@@ -5,10 +5,12 @@ plugins {
 }
 
 android {
-    namespace = "com.medicineai.run.network"
+    namespace = "com.medicineai.core.network"
 }
 
 dependencies {
+    implementation(libs.timber)
+
     implementation(projects.core.domain)
     implementation(projects.core.data)
 }

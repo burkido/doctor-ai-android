@@ -63,7 +63,7 @@ dependencies {
     //implementation(projects.core.datastore)
     //implementation(projects.core.datastoreProto)
     implementation(projects.core.domain)
-    implementation(projects.core.model)
+    //implementation(projects.core.model)
     //implementation(projects.core.network)
     implementation(projects.core.presentation.designsystem)
     implementation(projects.core.presentation.ui)

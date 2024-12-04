@@ -1,6 +1,6 @@
 package com.burkido.core.datastore
 
-import com.burkido.core.model.AuthInfo
+import com.burkido.core.domain.AuthInfo
 import kotlinx.coroutines.flow.Flow
 
 interface SecureDatastoreProvider {

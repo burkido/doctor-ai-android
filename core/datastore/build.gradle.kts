@@ -15,5 +15,5 @@ dependencies {
 
     implementation(projects.core.datastoreProto)
     implementation(projects.core.common)
-    implementation(projects.core.model)
+    implementation(projects.core.domain)
 }

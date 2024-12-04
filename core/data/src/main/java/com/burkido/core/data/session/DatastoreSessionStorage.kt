@@ -2,7 +2,7 @@ package com.burkido.core.data.session
 
 import com.burkido.core.datastore.SecureDatastoreProvider
 import com.burkido.core.domain.SessionStorage
-import com.burkido.core.model.AuthInfo
+import com.burkido.core.domain.AuthInfo
 import javax.inject.Inject
 
 class DatastoreSessionStorage @Inject constructor(
