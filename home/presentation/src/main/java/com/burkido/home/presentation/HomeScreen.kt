@@ -67,7 +67,10 @@ private fun HomeScreen() {
                 modifier = Modifier.padding(MaterialTheme.spacing.medium)
             )
         }
-        items(exploreTopicItems) { item ->
+        items(
+            items = exploreTopicItems,
+            key = { item -> item.title },
+        ) { item ->
             ExploreTopicItem(item)
         }
     }
