@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
@@ -52,9 +53,7 @@ import kotlinx.coroutines.launch
 fun OnboardingRoute(
     onOnboardingCompleted: () -> Unit
 ) {
-    OnboardingScreen(
-        onOnboardingCompleted = onOnboardingCompleted
-    )
+    OnboardingScreen(onOnboardingCompleted = onOnboardingCompleted)
 }
 
 @Composable
@@ -74,6 +73,10 @@ private fun OnboardingScreen(
     ) { pages.size }
 
     val scope = rememberCoroutineScope()
+    val configuration = LocalConfiguration.current
+    val screenHeightInDp = configuration.screenHeightDp.dp
+    val isSmallDevice = screenHeightInDp < SMALL_DEVICE_MAXIMUM_HEIGHT_IN_DP
+    val buttonSize = if (isSmallDevice) 60.dp else 80.dp
 
     Box(
         modifier = Modifier
@@ -104,7 +107,8 @@ private fun OnboardingScreen(
         HexagonalButton(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .padding(bottom = 32.dp),
+                .padding(bottom = MaterialTheme.spacing.xlarge),
+            iconSize = buttonSize,
             onClick = {
                 if (pagerState.currentPage < pages.size - 1) {
                     scope.launch {
@@ -130,7 +134,7 @@ private fun PagerScreen(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(top = MaterialTheme.spacing.xlarge),
+            .padding(top = MaterialTheme.spacing.xxlarge),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         OnboardingImageHandler(
@@ -140,7 +144,7 @@ private fun PagerScreen(
         HorizontalPagerIndicator(
             pagerState = pagerState,
             indicatorModifier = Modifier
-                .padding(top = MaterialTheme.spacing.large)
+                .padding(top = MaterialTheme.spacing.medium)
                 .padding(MaterialTheme.spacing.extraSmall)
                 .height(MaterialTheme.spacing.small)
                 .clip(CircleShape),

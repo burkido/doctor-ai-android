@@ -19,6 +19,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
@@ -28,6 +29,7 @@ import kotlin.math.sin
 @Composable
 fun HexagonalButton(
     modifier: Modifier = Modifier,
+    iconSize: Dp = 80.dp,
     onClick: () -> Unit
 ) {
     Box(
@@ -36,7 +38,7 @@ fun HexagonalButton(
         IconButton(
             onClick = onClick,
             modifier = Modifier
-                .size(80.dp)
+                .size(iconSize)
                 .clip(PolygonShape(sides = 6))
                 .background(Color.Black)
         ) {
