@@ -12,5 +12,5 @@ dependencies {
     implementation(libs.timber)
 
     implementation(projects.core.domain)
-    implementation(projects.core.data)
+    //implementation(projects.core.data)
 }
