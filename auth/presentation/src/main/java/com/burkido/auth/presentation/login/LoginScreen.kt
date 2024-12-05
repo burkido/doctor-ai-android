@@ -14,6 +14,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -36,6 +37,7 @@ import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.burkido.presentation.ui.ObserveStateChange
 import com.medicineai.auth.presentation.R
+import timber.log.Timber
 
 @Composable
 fun LoginRoute(
@@ -45,6 +47,11 @@ fun LoginRoute(
     viewModel: LoginViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+
+    LaunchedEffect(state.emailState) {
+        Timber.d("loginke-test Starting input collection")
+        viewModel.onAction(LoginAction.StartInputCollect)
+    }
 
     ObserveAllChanges(
         state = state,
@@ -120,7 +127,7 @@ private fun LoginScreen(
             MedicineAIActionButton(
                 text = stringResource(id = R.string.login),
                 isLoading = false,
-                enabled = true,
+                enabled = state.isLoginEnabled,
                 onClick = { onAction(LoginAction.OnLoginClick) },
             )
 
@@ -192,7 +199,7 @@ private fun ObserveAllChanges(
 
     ObserveStateChange(
         state = state,
-        condition = { it.isLoginSuccessful },
+        condition = { it.navigateToHome },
         onEvent = onSuccessfullyLoggedIn,
         onClear = { viewModel.onAction(LoginAction.OnConsumeSuccessfulLoginNavigationEvent) }
     )

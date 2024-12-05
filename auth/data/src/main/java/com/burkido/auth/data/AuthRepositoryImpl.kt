@@ -9,8 +9,9 @@ import com.burkido.core.domain.result.Result
 import com.burkido.core.domain.result.asEmptyDataResult
 import com.burkido.core.network.post
 import io.ktor.client.HttpClient
+import javax.inject.Inject
 
-class AuthRepositoryImpl(
+class AuthRepositoryImpl @Inject constructor(
     private val httpClient: HttpClient,
     private val sessionStorage: SessionStorage
 ) : AuthRepository {

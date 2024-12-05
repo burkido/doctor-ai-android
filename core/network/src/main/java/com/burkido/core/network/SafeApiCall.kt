@@ -1,13 +1,13 @@
 package com.burkido.core.network
 
 import com.burkido.core.domain.result.DataError
+import com.burkido.core.domain.result.Result
+import com.medicineai.core.network.BuildConfig
 import io.ktor.client.call.body
 import io.ktor.client.statement.HttpResponse
 import io.ktor.util.network.UnresolvedAddressException
 import kotlinx.serialization.SerializationException
 import kotlin.coroutines.cancellation.CancellationException
-import com.burkido.core.domain.result.Result
-import com.medicineai.core.data.BuildConfig
 
 suspend inline fun <reified T> safeApiCall(execute: () -> HttpResponse): Result<T, DataError.Network> {
     return try {
