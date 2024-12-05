@@ -31,12 +31,7 @@ class LoginViewModel @Inject constructor(
 
     fun onAction(action: LoginAction) {
         when (action) {
-            LoginAction.StartInputCollect -> {
-                viewModelScope.launch {
-                    startInputCollect()
-                }
-            }
-
+            LoginAction.StartInputCollect -> startInputCollect()
             LoginAction.OnLoginClick -> onLoginClick()
             LoginAction.OnSignUpClick -> onSignUpClick()
             LoginAction.OnForgotPasswordClick -> onForgotPasswordClick()
@@ -47,45 +42,41 @@ class LoginViewModel @Inject constructor(
         }
     }
 
-    private suspend fun startInputCollect() {
-        combine(
-            snapshotFlow { _uiState.value.emailState.text },
-            snapshotFlow { _uiState.value.passwordState.text }
-        ) { emailState, passwordState ->
-            emailState to passwordState
-        }
-            .debounce(300)
-            .collectLatest { (emailState, passwordState) ->
-                val isValidEmail = userDataValidator.isValidEmail(emailState.toString().trim())
-                val isValidPassword = userDataValidator.validatePassword(passwordState.toString()).isValidPassword
-
-                _uiState.update { it.copy(isLoginEnabled = isValidEmail && isValidPassword) }
+    private fun startInputCollect() {
+        viewModelScope.launch {
+            combine(
+                snapshotFlow { _uiState.value.emailState.text },
+                snapshotFlow { _uiState.value.passwordState.text }
+            ) { emailState, passwordState ->
+                emailState to passwordState
             }
+                .debounce(300)
+                .collectLatest { (emailState, passwordState) ->
+                    val isValidEmail = userDataValidator.isValidEmail(emailState.toString().trim())
+                    val isValidPassword = userDataValidator.validatePassword(passwordState.toString()).isValidPassword
+
+                    _uiState.update { it.copy(isLoginEnabled = isValidEmail && isValidPassword) }
+                }
+        }
     }
 
 
     private fun onLoginClick() {
-        _uiState.update { it.copy(isLoggingIn = true) }
-        viewModelScope.launch {
-            val email = _uiState.value.emailState.text.toString().trim()
-            val password = _uiState.value.passwordState.text.toString()
-            val response = authRepository.login(email, password)
-            when (response) {
-                is Result.Success -> {
-                    _uiState.update {
-                        it.copy(
-                            isLoggingIn = false,
-                            navigateToHome = true,
-                        )
-                    }
-                }
+    _uiState.update { it.copy(isLoggingIn = true) }
+    viewModelScope.launch {
+        val email = _uiState.value.emailState.text.toString().trim()
+        val password = _uiState.value.passwordState.text.toString()
 
-                is Result.Failure -> {
-                    _uiState.update { it.copy(isLoggingIn = false /*userMessage*/) }
-                }
+        when (authRepository.login(email, password)) {
+            is Result.Success -> _uiState.update {
+                it.copy(isLoggingIn = false, navigateToHome = true)
+            }
+            is Result.Failure -> _uiState.update {
+                it.copy(isLoggingIn = false /*userMessage*/)
             }
         }
     }
+}
 
     private fun onSignUpClick() {
         _uiState.update { it.copy(navigateToSignUp = true) }

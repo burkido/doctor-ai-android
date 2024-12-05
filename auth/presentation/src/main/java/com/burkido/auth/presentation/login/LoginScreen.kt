@@ -37,7 +37,6 @@ import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.burkido.presentation.ui.ObserveStateChange
 import com.medicineai.auth.presentation.R
-import timber.log.Timber
 
 @Composable
 fun LoginRoute(
@@ -48,8 +47,7 @@ fun LoginRoute(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
-    LaunchedEffect(state.emailState) {
-        Timber.d("loginke-test Starting input collection")
+    LaunchedEffect(Unit) {
         viewModel.onAction(LoginAction.StartInputCollect)
     }
 
