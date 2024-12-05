@@ -24,6 +24,7 @@ suspend inline fun <reified T> safeApiCall(execute: () -> HttpResponse): Result<
 }
 
 suspend inline fun <reified T> responseToResult(response: HttpResponse): Result<T, DataError.Network> {
+    // can be converted to parsing error body. It depends on the backend implementation
     return when (response.status.value) {
         in 200..299 -> Result.Success(response.body<T>())
         401 -> Result.Failure(DataError.Network.UNAUTHORIZED)
