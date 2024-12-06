@@ -7,7 +7,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.burkido.auth.domain.AuthRepository
 import com.burkido.auth.domain.UserDataValidator
+import com.burkido.core.domain.result.DataError
 import com.burkido.core.domain.result.Result
+import com.burkido.presentation.ui.UiText
+import com.burkido.presentation.ui.asUiText
+import com.medicineai.auth.presentation.R
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -18,6 +22,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import timber.log.Timber
 import javax.inject.Inject
 
 @HiltViewModel
@@ -36,6 +41,7 @@ class LoginViewModel @Inject constructor(
             LoginAction.OnSignUpClick -> onSignUpClick()
             LoginAction.OnForgotPasswordClick -> onForgotPasswordClick()
             LoginAction.OnTogglePasswordVisibilityClick -> onTogglePasswordVisibilityClick()
+            LoginAction.OnConsumeUserMessageEvent -> onConsumeUserMessageEvent()
             LoginAction.OnConsumeForgotPasswordNavigationEvent -> onConsumeForgotPasswordNavigationEvent()
             LoginAction.OnConsumeSignUpNavigationEvent -> onConsumeSignUpNavigationEvent()
             LoginAction.OnConsumeSuccessfulLoginNavigationEvent -> onConsumeSuccessfulLoginNavigationEvent()
@@ -60,23 +66,33 @@ class LoginViewModel @Inject constructor(
         }
     }
 
-
     private fun onLoginClick() {
-    _uiState.update { it.copy(isLoggingIn = true) }
-    viewModelScope.launch {
-        val email = _uiState.value.emailState.text.toString().trim()
-        val password = _uiState.value.passwordState.text.toString()
+        _uiState.update { it.copy(isLoggingIn = true) }
+        viewModelScope.launch {
+            val email = _uiState.value.emailState.text.toString().trim()
+            val password = _uiState.value.passwordState.text.toString()
 
-        when (authRepository.login(email, password)) {
-            is Result.Success -> _uiState.update {
-                it.copy(isLoggingIn = false, navigateToHome = true)
-            }
-            is Result.Failure -> _uiState.update {
-                it.copy(isLoggingIn = false /*userMessage*/)
+            when (val result = authRepository.login(email, password)) {
+                is Result.Success -> _uiState.update {
+                    it.copy(isLoggingIn = false, navigateToHome = true)
+                }
+
+                is Result.Failure -> _uiState.update {
+                    if (result.error == DataError.Network.UNAUTHORIZED) {
+                        it.copy(
+                            isLoggingIn = false,
+                            userMessage = UiText.StringResource(R.string.invalid_credentials)
+                        )
+                    } else {
+                        it.copy(
+                            isLoggingIn = false,
+                            userMessage = result.error.asUiText()
+                        )
+                    }
+                }
             }
         }
     }
-}
 
     private fun onSignUpClick() {
         _uiState.update { it.copy(navigateToSignUp = true) }
@@ -88,6 +104,10 @@ class LoginViewModel @Inject constructor(
 
     private fun onTogglePasswordVisibilityClick() {
         _uiState.update { it.copy(isPasswordVisible = !it.isPasswordVisible) }
+    }
+
+    private fun onConsumeUserMessageEvent() {
+        _uiState.update { it.copy(userMessage = UiText.Empty) }
     }
 
     private fun onConsumeForgotPasswordNavigationEvent() {

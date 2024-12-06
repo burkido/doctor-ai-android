@@ -1,6 +1,7 @@
 package com.burkido.auth.presentation.login
 
 import androidx.compose.foundation.text.input.TextFieldState
+import com.burkido.presentation.ui.UiText
 
 /**
  * Represents the state of the login screen.
@@ -19,6 +20,8 @@ data class LoginState(
     val isPasswordVisible: Boolean = false,
     val isLoginEnabled: Boolean = false,
     val isLoggingIn: Boolean = false,
+    // Events
+    val userMessage: UiText = UiText.Empty,
     val navigateToHome: Boolean = false,
     val navigateToSignUp: Boolean = false,
     val navigateToForgotPassword: Boolean = false

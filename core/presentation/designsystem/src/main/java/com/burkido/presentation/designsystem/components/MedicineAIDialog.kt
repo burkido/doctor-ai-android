@@ -1,4 +1,4 @@
-package com.burkido.core.presentation.designsystem.components
+package com.burkido.presentation.designsystem.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -16,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -27,7 +28,7 @@ fun MedicineAIDialog(
     onDismiss: () -> Unit,
     description: String,
     modifier: Modifier = Modifier,
-    primaryButton: @Composable RowScope.() -> Unit,
+    primaryButton: @Composable RowScope.() -> Unit = {},
     secondaryButton: @Composable RowScope.() -> Unit = {}
 ) {
     Dialog(onDismissRequest = onDismiss) {
@@ -41,17 +42,14 @@ fun MedicineAIDialog(
         ) {
             Text(
                 text = title,
-                fontWeight = FontWeight.SemiBold,
-                textAlign = TextAlign.Center,
+                style = MaterialTheme.typography.headlineSmall,
                 color = MaterialTheme.colorScheme.onSurface
             )
             Text(
                 text = description,
-                fontSize = 12.sp,
-                textAlign = TextAlign.Center,
+                style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
-
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium),
@@ -62,4 +60,20 @@ fun MedicineAIDialog(
             }
         }
     }
+}
+
+@Preview
+@Composable
+fun MedicineAIDialogPreview() {
+    MedicineAIDialog(
+        title = "Title",
+        onDismiss = {},
+        description = "Description",
+        primaryButton = {
+            Text("Primary")
+        },
+        secondaryButton = {
+            Text("Secondary")
+        }
+    )
 }

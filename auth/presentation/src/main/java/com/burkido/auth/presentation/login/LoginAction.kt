@@ -6,6 +6,7 @@ sealed interface LoginAction {
     data object OnSignUpClick : LoginAction
     data object OnForgotPasswordClick: LoginAction
     data object OnTogglePasswordVisibilityClick : LoginAction
+    data object OnConsumeUserMessageEvent: LoginAction
     data object OnConsumeForgotPasswordNavigationEvent : LoginAction
     data object OnConsumeSignUpNavigationEvent : LoginAction
     data object OnConsumeSuccessfulLoginNavigationEvent : LoginAction

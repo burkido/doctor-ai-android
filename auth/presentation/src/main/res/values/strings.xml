@@ -21,4 +21,10 @@
     <string name="send">Send</string>
     <string name="confirm">Confirm</string>
     <string name="email_sent">Email sent!. Please check your email</string>
+    <string name="password_confirm">Password Confirm</string>
+    <string name="passwords_match">Passwords match</string>
+    <string name="invalid_credentials">Invalid Credentials</string>
+    <string name="email_already_regisered">Email already registered.</string>
+    <string name="error">Error</string>
+    <string name="valid_email">Valid email</string>
 </resources>

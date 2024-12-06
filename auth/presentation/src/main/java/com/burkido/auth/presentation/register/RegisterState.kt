@@ -2,15 +2,32 @@ package com.burkido.auth.presentation.register
 
 import androidx.compose.foundation.text.input.TextFieldState
 import com.burkido.auth.domain.PasswordValidationState
+import com.burkido.presentation.ui.UiText
 
+/**
+ * Data class representing the state of the registration screen.
+ *
+ * @property passwordState The state of the password text field.
+ * @property passwordConfirmationState The state of the password confirmation text field.
+ * @property passwordValidationState The state of the password validation.
+ * @property isPasswordVisible Flag indicating if the password is visible.
+ * @property isConfirmPasswordVisible Flag indicating if the password confirmation is visible.
+ * @property isRegistering Flag indicating if the registration process is ongoing.
+ * @property isRegisterEnabled Flag indicating if the register button is enabled.
+ * @property navigateToLogin Flag indicating if navigation to the login screen should occur.
+ */
 data class RegisterState(
-    val email: TextFieldState = TextFieldState(),
-    val password: TextFieldState = TextFieldState(),
-    val isEmailValid: Boolean = false,
+    val emailState: TextFieldState = TextFieldState(),
+    val passwordState: TextFieldState = TextFieldState(),
+    val passwordConfirmationState: TextFieldState = TextFieldState(),
     val passwordValidationState: PasswordValidationState = PasswordValidationState(),
+    val passwordMatch: Boolean = false,
+    val validEmail: Boolean = false,
     val isPasswordVisible: Boolean = false,
     val isConfirmPasswordVisible: Boolean = false,
     val isRegistering: Boolean = false,
-    val canRegister: Boolean = false,
+    val isRegisterEnabled: Boolean = false,
+    // Events
+    val userMessage: UiText = UiText.Empty,
     val navigateToLogin: Boolean = false,
 )

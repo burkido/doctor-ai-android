@@ -8,17 +8,18 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.ClickableText
-import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
@@ -27,33 +28,46 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.burkido.auth.domain.UserDataValidator
 import com.burkido.auth.presentation.register.components.PasswordRequirement
 import com.burkido.presentation.designsystem.components.MedicineAIActionButton
+import com.burkido.presentation.designsystem.components.MedicineAIDialog
 import com.burkido.presentation.designsystem.components.MedicineAIPasswordTextField
+import com.burkido.presentation.designsystem.components.MedicineAITextField
 import com.burkido.presentation.designsystem.components.background.GradientBackground
+import com.burkido.presentation.designsystem.theme.BoltIcon
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.burkido.presentation.ui.ObserveStateChange
+import com.burkido.presentation.ui.RenderStateChange
+import com.burkido.presentation.ui.UiText
 import com.medicineai.auth.presentation.R
 
 @Composable
 fun RegisterRoute(
-    onLoginClick: () -> Unit,
-    onSuccessfullyRegistered: () -> Unit,
+    onNavigateToLogin: () -> Unit,
     viewModel: RegisterViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
-    ObserveStateChange(
-        state = state,
-        condition = { state.navigateToLogin },
-        onEvent = onLoginClick,
-        onClear = { viewModel.onAction(RegisterAction.OnConsumeLoginNavigationEvent) }
-    )
+    LaunchedEffect(Unit) {
+        viewModel.onAction(RegisterAction.StartInputCollect)
+    }
 
     ObserveStateChange(
         state = state,
-        condition = { state.isRegistering },
-        onEvent = onSuccessfullyRegistered,
-        onClear = { viewModel.onAction(RegisterAction.OnConsumeRegistrationEvent) }
+        condition = { it.navigateToLogin },
+        onEvent = onNavigateToLogin, // successful registration or login click
+        onClear = { viewModel.onAction(RegisterAction.OnConsumeLoginNavigationEvent) }
+    )
+
+    RenderStateChange(
+        state = state,
+        shouldRender = { it.userMessage != UiText.Empty },
+        content = {
+            MedicineAIDialog(
+                title = stringResource(id = R.string.error),
+                onDismiss = { viewModel.onAction(RegisterAction.OnConsumeUserMessageEvent) },
+                description = state.userMessage.asString(),
+            )
+        },
     )
 
     RegisterScreen(
@@ -118,8 +132,18 @@ private fun RegisterScreen(
                 }
             )
             Spacer(modifier = Modifier.height(48.dp))
+            MedicineAITextField(
+                state = state.emailState,
+                startIcon = BoltIcon,
+                endIcon = null,
+                keyboardType = KeyboardType.Email,
+                hint = stringResource(R.string.example_email),
+                title = stringResource(R.string.email),
+                modifier = Modifier.fillMaxWidth()
+            )
+            Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
             MedicineAIPasswordTextField(
-                state = TextFieldState(),
+                state = state.passwordState,
                 isPasswordVisible = state.isPasswordVisible,
                 onTogglePasswordVisibility = { onAction(RegisterAction.OnTogglePasswordVisibilityClick) },
                 hint = stringResource(id = R.string.password),
@@ -128,14 +152,24 @@ private fun RegisterScreen(
             )
             Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
             MedicineAIPasswordTextField(
-                state = TextFieldState(),
+                state = state.passwordConfirmationState,
                 isPasswordVisible = state.isConfirmPasswordVisible,
                 onTogglePasswordVisibility = { onAction(RegisterAction.OnToggleConfirmPasswordVisibilityClick) },
-                hint = stringResource(id = R.string.password),
-                title = stringResource(id = R.string.password),
+                hint = stringResource(id = R.string.password_confirm),
+                title = stringResource(id = R.string.password_confirm),
                 modifier = Modifier.fillMaxWidth()
             )
             Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
+            PasswordRequirement(
+                text = stringResource(id = R.string.valid_email),
+                isValid = state.validEmail
+            )
+            Spacer(modifier = Modifier.height(MaterialTheme.spacing.extraSmall))
+            PasswordRequirement(
+                text = stringResource(id = R.string.passwords_match),
+                isValid = state.passwordMatch
+            )
+            Spacer(modifier = Modifier.height(MaterialTheme.spacing.extraSmall))
             PasswordRequirement(
                 text = stringResource(
                     id = R.string.at_least_x_characters,
@@ -161,8 +195,8 @@ private fun RegisterScreen(
             Spacer(modifier = Modifier.height(MaterialTheme.spacing.xlarge))
             MedicineAIActionButton(
                 text = stringResource(id = R.string.register),
-                isLoading = false,
-                enabled = true,
+                isLoading = state.isRegistering,
+                enabled = state.isRegisterEnabled,
                 modifier = Modifier.fillMaxWidth(),
                 onClick = { onAction(RegisterAction.OnRegisterClick) },
             )
@@ -170,12 +204,35 @@ private fun RegisterScreen(
     }
 }
 
+@Composable
+private fun ObserveAllChanges(
+    state: RegisterState,
+    onLoginClick: () -> Unit,
+    onSuccessfullyRegistered: () -> Unit,
+    onClearLoginEvent: () -> Unit,
+    onClearRegistrationEvent: () -> Unit
+) {
+    ObserveStateChange(
+        state = state,
+        condition = { it.navigateToLogin },
+        onEvent = onLoginClick,
+        onClear = onClearLoginEvent
+    )
+
+    ObserveStateChange(
+        state = state,
+        condition = { it.isRegistering },
+        onEvent = onSuccessfullyRegistered,
+        onClear = onClearRegistrationEvent
+    )
+}
+
 @PreviewLightDark
 @Composable
 fun RegisterScreenPreview() {
     MedicineAITheme {
         RegisterScreen(
-            state = RegisterState(),
+            state = RegisterState(isRegisterEnabled = true),
             onAction = {}
         )
     }

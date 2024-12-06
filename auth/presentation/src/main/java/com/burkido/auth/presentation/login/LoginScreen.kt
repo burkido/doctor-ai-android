@@ -28,7 +28,9 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.burkido.auth.presentation.register.RegisterAction
 import com.burkido.presentation.designsystem.components.MedicineAIActionButton
+import com.burkido.presentation.designsystem.components.MedicineAIDialog
 import com.burkido.presentation.designsystem.components.MedicineAIPasswordTextField
 import com.burkido.presentation.designsystem.components.MedicineAITextField
 import com.burkido.presentation.designsystem.components.background.GradientBackground
@@ -36,6 +38,8 @@ import com.burkido.presentation.designsystem.theme.BoltIcon
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.burkido.presentation.ui.ObserveStateChange
+import com.burkido.presentation.ui.RenderStateChange
+import com.burkido.presentation.ui.UiText
 import com.medicineai.auth.presentation.R
 
 @Composable
@@ -51,12 +55,36 @@ fun LoginRoute(
         viewModel.onAction(LoginAction.StartInputCollect)
     }
 
-    ObserveAllChanges(
+    ObserveStateChange(
         state = state,
-        onForgotPasswordClick = onForgotPasswordClick,
-        onSignUpClick = onSignUpClick,
-        onSuccessfullyLoggedIn = onSuccessfullyLoggedIn,
-        viewModel = viewModel
+        condition = { it.navigateToForgotPassword },
+        onEvent = onForgotPasswordClick,
+        onClear = { viewModel.onAction(LoginAction.OnConsumeForgotPasswordNavigationEvent) })
+
+    ObserveStateChange(
+        state = state,
+        condition = { it.navigateToSignUp },
+        onEvent = onSignUpClick,
+        onClear = { viewModel.onAction(LoginAction.OnConsumeSignUpNavigationEvent) }
+    )
+
+    ObserveStateChange(
+        state = state,
+        condition = { it.navigateToHome },
+        onEvent = onSuccessfullyLoggedIn,
+        onClear = { viewModel.onAction(LoginAction.OnConsumeSuccessfulLoginNavigationEvent) }
+    )
+
+    RenderStateChange(
+        state = state,
+        shouldRender = { it.userMessage != UiText.Empty },
+        content = {
+            MedicineAIDialog(
+                title = stringResource(id = R.string.error),
+                onDismiss = { viewModel.onAction(LoginAction.OnConsumeUserMessageEvent) },
+                description = state.userMessage.asString(),
+            )
+        },
     )
 
     LoginScreen(
@@ -171,6 +199,17 @@ private fun LoginScreen(
             }
         }
     }
+    RenderStateChange(
+        state = state,
+        shouldRender = { it.userMessage != UiText.Empty },
+        content = {
+            MedicineAIDialog(
+                title = stringResource(id = R.string.error),
+                onDismiss = { onAction(LoginAction.OnConsumeUserMessageEvent) },
+                description = state.userMessage.asString(),
+            )
+        },
+    )
 }
 
 @Composable
@@ -179,27 +218,29 @@ private fun ObserveAllChanges(
     onForgotPasswordClick: () -> Unit,
     onSignUpClick: () -> Unit,
     onSuccessfullyLoggedIn: () -> Unit,
-    viewModel: LoginViewModel
+    onClearForgotPasswordEvent: () -> Unit,
+    onClearSignUpEvent: () -> Unit,
+    onClearSuccessfulLoginEvent: () -> Unit
 ) {
     ObserveStateChange(
         state = state,
         condition = { it.navigateToForgotPassword },
         onEvent = onForgotPasswordClick,
-        onClear = { viewModel.onAction(LoginAction.OnConsumeForgotPasswordNavigationEvent) }
+        onClear = onClearForgotPasswordEvent
     )
 
     ObserveStateChange(
         state = state,
         condition = { it.navigateToSignUp },
         onEvent = onSignUpClick,
-        onClear = { viewModel.onAction(LoginAction.OnConsumeSignUpNavigationEvent) }
+        onClear = onClearSignUpEvent
     )
 
     ObserveStateChange(
         state = state,
         condition = { it.navigateToHome },
         onEvent = onSuccessfullyLoggedIn,
-        onClear = { viewModel.onAction(LoginAction.OnConsumeSuccessfulLoginNavigationEvent) }
+        onClear = onClearSuccessfulLoginEvent
     )
 }
 

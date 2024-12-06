@@ -22,6 +22,13 @@ class UserDataValidator(
         )
     }
 
+    fun passwordsMatch(password: String, passwordConfirmation: String): Boolean {
+        if (password.isEmpty() || passwordConfirmation.isEmpty()) {
+            return false
+        }
+        return password == passwordConfirmation
+    }
+
     companion object {
         const val MIN_PASSWORD_LENGTH = 9
     }

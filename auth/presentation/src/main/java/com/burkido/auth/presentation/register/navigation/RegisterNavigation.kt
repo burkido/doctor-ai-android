@@ -13,12 +13,11 @@ fun NavController.navigateToRegister(navOptions: NavOptions? = null) =
     navigate(route = RegisterRoute, navOptions = navOptions)
 
 fun NavGraphBuilder.registerScreen(
-    onLoginClick: () -> Unit
+    onNavigateToLogin: () -> Unit
 ) {
     composable<RegisterRoute> {
         RegisterRoute(
-            onLoginClick = onLoginClick,
-            onSuccessfullyRegistered = onLoginClick
+            onNavigateToLogin = onNavigateToLogin,
         )
     }
 }
