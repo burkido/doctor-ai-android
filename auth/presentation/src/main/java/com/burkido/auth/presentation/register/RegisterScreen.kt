@@ -35,8 +35,8 @@ import com.burkido.presentation.designsystem.components.background.GradientBackg
 import com.burkido.presentation.designsystem.theme.BoltIcon
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
-import com.burkido.presentation.ui.ObserveStateChange
-import com.burkido.presentation.ui.RenderStateChange
+import com.burkido.presentation.ui.HandleOneTimeEvent
+import com.burkido.presentation.ui.HandleOneTimeEventWithComposable
 import com.burkido.presentation.ui.UiText
 import com.medicineai.auth.presentation.R
 
@@ -51,14 +51,14 @@ fun RegisterRoute(
         viewModel.onAction(RegisterAction.StartInputCollect)
     }
 
-    ObserveStateChange(
+    HandleOneTimeEvent(
         state = state,
         condition = { it.navigateToLogin },
         onEvent = onNavigateToLogin, // successful registration or login click
         onClear = { viewModel.onAction(RegisterAction.OnConsumeLoginNavigationEvent) }
     )
 
-    RenderStateChange(
+    HandleOneTimeEventWithComposable(
         state = state,
         shouldRender = { it.userMessage != UiText.Empty },
         content = {
@@ -212,14 +212,14 @@ private fun ObserveAllChanges(
     onClearLoginEvent: () -> Unit,
     onClearRegistrationEvent: () -> Unit
 ) {
-    ObserveStateChange(
+    HandleOneTimeEvent(
         state = state,
         condition = { it.navigateToLogin },
         onEvent = onLoginClick,
         onClear = onClearLoginEvent
     )
 
-    ObserveStateChange(
+    HandleOneTimeEvent(
         state = state,
         condition = { it.isRegistering },
         onEvent = onSuccessfullyRegistered,

@@ -28,7 +28,6 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.burkido.auth.presentation.register.RegisterAction
 import com.burkido.presentation.designsystem.components.MedicineAIActionButton
 import com.burkido.presentation.designsystem.components.MedicineAIDialog
 import com.burkido.presentation.designsystem.components.MedicineAIPasswordTextField
@@ -37,8 +36,8 @@ import com.burkido.presentation.designsystem.components.background.GradientBackg
 import com.burkido.presentation.designsystem.theme.BoltIcon
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
-import com.burkido.presentation.ui.ObserveStateChange
-import com.burkido.presentation.ui.RenderStateChange
+import com.burkido.presentation.ui.HandleOneTimeEvent
+import com.burkido.presentation.ui.HandleOneTimeEventWithComposable
 import com.burkido.presentation.ui.UiText
 import com.medicineai.auth.presentation.R
 
@@ -55,27 +54,27 @@ fun LoginRoute(
         viewModel.onAction(LoginAction.StartInputCollect)
     }
 
-    ObserveStateChange(
+    HandleOneTimeEvent(
         state = state,
         condition = { it.navigateToForgotPassword },
         onEvent = onForgotPasswordClick,
         onClear = { viewModel.onAction(LoginAction.OnConsumeForgotPasswordNavigationEvent) })
 
-    ObserveStateChange(
+    HandleOneTimeEvent(
         state = state,
         condition = { it.navigateToSignUp },
         onEvent = onSignUpClick,
         onClear = { viewModel.onAction(LoginAction.OnConsumeSignUpNavigationEvent) }
     )
 
-    ObserveStateChange(
+    HandleOneTimeEvent(
         state = state,
         condition = { it.navigateToHome },
         onEvent = onSuccessfullyLoggedIn,
         onClear = { viewModel.onAction(LoginAction.OnConsumeSuccessfulLoginNavigationEvent) }
     )
 
-    RenderStateChange(
+    HandleOneTimeEventWithComposable(
         state = state,
         shouldRender = { it.userMessage != UiText.Empty },
         content = {
@@ -199,7 +198,7 @@ private fun LoginScreen(
             }
         }
     }
-    RenderStateChange(
+    HandleOneTimeEventWithComposable(
         state = state,
         shouldRender = { it.userMessage != UiText.Empty },
         content = {
@@ -222,21 +221,21 @@ private fun ObserveAllChanges(
     onClearSignUpEvent: () -> Unit,
     onClearSuccessfulLoginEvent: () -> Unit
 ) {
-    ObserveStateChange(
+    HandleOneTimeEvent(
         state = state,
         condition = { it.navigateToForgotPassword },
         onEvent = onForgotPasswordClick,
         onClear = onClearForgotPasswordEvent
     )
 
-    ObserveStateChange(
+    HandleOneTimeEvent(
         state = state,
         condition = { it.navigateToSignUp },
         onEvent = onSignUpClick,
         onClear = onClearSignUpEvent
     )
 
-    ObserveStateChange(
+    HandleOneTimeEvent(
         state = state,
         condition = { it.navigateToHome },
         onEvent = onSuccessfullyLoggedIn,

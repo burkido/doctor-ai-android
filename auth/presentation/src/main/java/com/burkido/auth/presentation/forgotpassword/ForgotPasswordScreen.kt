@@ -25,7 +25,7 @@ import com.burkido.presentation.designsystem.components.background.GradientBackg
 import com.burkido.presentation.designsystem.theme.BoltIcon
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
-import com.burkido.presentation.ui.ObserveStateChange
+import com.burkido.presentation.ui.HandleOneTimeEvent
 import com.medicineai.auth.presentation.R
 
 @Composable
@@ -35,7 +35,7 @@ fun ForgotPasswordRoute(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
-    ObserveStateChange(
+    HandleOneTimeEvent(
         state = state,
         condition = { it.navigateToBack },
         onEvent = onBackClick,

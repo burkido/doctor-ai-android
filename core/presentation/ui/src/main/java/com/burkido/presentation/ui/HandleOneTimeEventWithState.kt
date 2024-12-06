@@ -6,7 +6,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 
 @Composable
-fun <T> ObserveStateChange(
+fun <T> HandleOneTimeEvent(
     state: T,
     condition: (T) -> Boolean,
     onEvent: () -> Unit,
@@ -24,7 +24,7 @@ fun <T> ObserveStateChange(
 }
 
 @Composable
-fun <T> RenderStateChange(
+fun <T> HandleOneTimeEventWithComposable(
     state: T,
     shouldRender: (T) -> Boolean,
     content: @Composable () -> Unit,
