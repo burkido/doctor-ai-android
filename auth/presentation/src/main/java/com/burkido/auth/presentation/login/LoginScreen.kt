@@ -37,7 +37,7 @@ import com.burkido.presentation.designsystem.theme.BoltIcon
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.burkido.presentation.ui.HandleOneTimeEvent
-import com.burkido.presentation.ui.HandleOneTimeEventWithComposable
+import com.burkido.presentation.ui.HandleOneTimeEventContent
 import com.burkido.presentation.ui.UiText
 import com.medicineai.auth.presentation.R
 
@@ -74,7 +74,7 @@ fun LoginRoute(
         onClear = { viewModel.onAction(LoginAction.OnConsumeSuccessfulLoginNavigationEvent) }
     )
 
-    HandleOneTimeEventWithComposable(
+    HandleOneTimeEventContent(
         state = state,
         shouldRender = { it.userMessage != UiText.Empty },
         content = {
@@ -198,7 +198,7 @@ private fun LoginScreen(
             }
         }
     }
-    HandleOneTimeEventWithComposable(
+    HandleOneTimeEventContent(
         state = state,
         shouldRender = { it.userMessage != UiText.Empty },
         content = {

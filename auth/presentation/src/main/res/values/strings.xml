@@ -27,4 +27,6 @@
     <string name="email_already_regisered">Email already registered.</string>
     <string name="error">Error</string>
     <string name="valid_email">Valid email</string>
+    <string name="password_successfully_updated">Password successfully updated</string>
+    <string name="success">Success</string>
 </resources>
