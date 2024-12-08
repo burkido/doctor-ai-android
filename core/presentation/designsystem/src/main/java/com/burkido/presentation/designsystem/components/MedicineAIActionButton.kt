@@ -15,14 +15,22 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
+import com.medicineai.core.presentation.designsystem.R
+import kotlinx.coroutines.delay
 
 @Composable
 fun MedicineAIActionButton(
@@ -104,12 +112,49 @@ fun MedicineAIOutlinedActionButton(
             )
             Text(
                 text = text,
-                modifier = Modifier
-                    .alpha(if (isLoading) 0f else 1f),
+                modifier = Modifier.alpha(if (isLoading) 0f else 1f),
+                color = MaterialTheme.colorScheme.onBackground,
                 style = MaterialTheme.typography.labelLarge,
             )
         }
     }
+}
+
+@Composable
+fun MedicineAITimerActionButton(
+    initialTimerValue: Int,
+    textWhenEnabledRes: Int,
+    textWhenDisabledRes: Int,
+    modifier: Modifier = Modifier,
+    isLoading: Boolean = false,
+    onClick: () -> Unit
+) {
+    var timerValue by remember { mutableIntStateOf(initialTimerValue) }
+    var isTimerRunning by remember { mutableStateOf(initialTimerValue > 0) }
+
+    LaunchedEffect(isTimerRunning) {
+        if (isTimerRunning) {
+            while (timerValue > 0) {
+                delay(1_000L)
+                timerValue--
+            }
+            isTimerRunning = false
+        }
+    }
+
+    val buttonText = if (isTimerRunning) {
+        "${stringResource(id = textWhenEnabledRes)} $timerValue"
+    } else {
+        stringResource(id = textWhenDisabledRes)
+    }
+
+    MedicineAIActionButton(
+        text = buttonText,
+        isLoading = isLoading,
+        enabled = !isTimerRunning && !isLoading,
+        onClick = onClick,
+        modifier = modifier
+    )
 }
 
 @PreviewLightDark
@@ -135,3 +180,17 @@ private fun MedicineAIOutlinedActionButtonPreview() {
         )
     }
 }
+
+@PreviewLightDark
+@Composable
+fun TimerActionButtonPreview() {
+    MedicineAITheme {
+        MedicineAITimerActionButton(
+            initialTimerValue = 10, // Set to a short timer for preview
+            textWhenEnabledRes = R.string.timer_button_enabled_send,
+            textWhenDisabledRes = R.string.resend,
+            onClick = { }
+        )
+    }
+}
+

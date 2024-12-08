@@ -5,4 +5,10 @@
     <string name="go_back">Go back</string>
     <string name="open_menu">Open menu</string>
     <string name="app_name">MedicineAI</string>
+
+    <!-- Preview -->
+    <string name="timer_button_enabled_send">Resend in</string>
+    <string name="resend">Resend</string>
+    <string name="app_logo_icon">App Logo Icon</string>
+    <!-- Preview -->
 </resources>

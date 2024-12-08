@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.burkido.presentation.designsystem.theme.BoltIcon
 import com.burkido.presentation.designsystem.theme.spacing
@@ -18,7 +19,8 @@ import com.medicineai.core.presentation.designsystem.R
 
 @Composable
 fun MedicineAILogo(
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    iconSize: Dp = 24.dp
 ) {
     Column(
         modifier = modifier,
@@ -26,8 +28,8 @@ fun MedicineAILogo(
     ) {
         Icon(
             imageVector = com.burkido.presentation.designsystem.theme.MedicineAILogo,
-            contentDescription = "Logo",
-            modifier = Modifier.size(24.dp),
+            contentDescription = stringResource(R.string.app_logo_icon),
+            modifier = Modifier.size(iconSize),
             tint = MaterialTheme.colorScheme.onPrimaryContainer
         )
     }
@@ -43,7 +45,7 @@ fun MedicineAILogoWithText(
     ) {
         Icon(
             imageVector = BoltIcon,
-            contentDescription = "Logo",
+            contentDescription = stringResource(R.string.app_logo_icon),
             tint = MaterialTheme.colorScheme.onBackground
         )
         Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))

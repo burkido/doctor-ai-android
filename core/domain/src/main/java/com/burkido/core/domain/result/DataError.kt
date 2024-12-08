@@ -11,6 +11,7 @@ sealed interface DataError : Error {
         TOO_MANY_REQUESTS,
         SERVER_ERROR,
         SERIALIZATION,
+        NOT_FOUND,
         UNKNOWN
     }
 

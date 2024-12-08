@@ -20,7 +20,7 @@
     <string name="forgot_password">Forgot Password</string>
     <string name="send">Send</string>
     <string name="confirm">Confirm</string>
-    <string name="email_sent">Email sent!. Please check your email</string>
+    <string name="email_sent">Please check the email address for reset your password.</string>
     <string name="password_confirm">Password Confirm</string>
     <string name="passwords_match">Passwords match</string>
     <string name="invalid_credentials">Invalid Credentials</string>
@@ -29,4 +29,8 @@
     <string name="valid_email">Valid email</string>
     <string name="password_successfully_updated">Password successfully updated</string>
     <string name="success">Success</string>
+    <string name="email_not_found">Email not found</string>
+    <string name="check_your_email">Check Your Email</string>
+    <string name="resend_email">Resend email</string>
+    <string name="resend_email_with_time">Resend in</string>
 </resources>
