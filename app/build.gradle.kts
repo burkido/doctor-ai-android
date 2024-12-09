@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.medicineai.jvm.ktor)
     alias(libs.plugins.medicineai.hilt)
     alias(libs.plugins.compose.compiler)
+    alias(libs.plugins.medicineai.android.application.firebase)
 }
 
 android {
