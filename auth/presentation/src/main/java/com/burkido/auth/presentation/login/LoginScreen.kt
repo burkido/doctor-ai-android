@@ -1,5 +1,6 @@
 package com.burkido.auth.presentation.login
 
+import androidx.activity.ComponentActivity
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,8 +17,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -26,8 +30,10 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import androidx.credentials.GetCredentialRequest
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.burkido.auth.presentation.AccountManager
 import com.burkido.presentation.designsystem.components.MedicineAIActionButton
 import com.burkido.presentation.designsystem.components.MedicineAIDialog
 import com.burkido.presentation.designsystem.components.MedicineAIPasswordTextField
@@ -39,7 +45,12 @@ import com.burkido.presentation.designsystem.theme.spacing
 import com.burkido.presentation.ui.HandleOneTimeEvent
 import com.burkido.presentation.ui.HandleOneTimeEventContent
 import com.burkido.presentation.ui.UiText
+import com.google.android.libraries.identity.googleid.GetGoogleIdOption
+import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.medicineai.auth.presentation.R
+import kotlinx.coroutines.launch
+import java.security.MessageDigest
+import java.util.UUID
 
 @Composable
 fun LoginRoute(
@@ -92,11 +103,48 @@ fun LoginRoute(
     )
 }
 
+fun createNonce(): String {
+    val rawNonce = UUID.randomUUID().toString()
+    val bytes = rawNonce.toByteArray()
+    val md = MessageDigest.getInstance("SHA-256")
+    val digest = md.digest(bytes)
+    return digest.fold(initial = "") { str, it ->
+        str + "%02x".format(it)
+    }
+}
+
 @Composable
 private fun LoginScreen(
     state: LoginState,
     onAction: (action: LoginAction) -> Unit
 ) {
+    val componentActivity = LocalContext.current as ComponentActivity
+    val scope = rememberCoroutineScope()
+    val accountManager = remember { AccountManager(componentActivity) }
+
+    LaunchedEffect(true) {
+        val result = accountManager.signIn()
+        //onRetrieveCredential(result)
+    }
+
+
+    val signInWithGoogleOption: GetSignInWithGoogleOption =
+        GetSignInWithGoogleOption.Builder("775318479403-ll65vpgudhnri56scec7c6vo56774kc0.apps.googleusercontent.com")
+            .setNonce(createNonce())
+            .build()
+
+    val googleIdOption: GetGoogleIdOption = GetGoogleIdOption.Builder()
+        .setFilterByAuthorizedAccounts(true)
+        .setServerClientId("775318479403-ll65vpgudhnri56scec7c6vo56774kc0.apps.googleusercontent.com")
+        .setAutoSelectEnabled(true)
+        .setNonce(createNonce())
+    .build()
+
+    val request: GetCredentialRequest = GetCredentialRequest.Builder()
+        .addCredentialOption(googleIdOption)
+        .build()
+
+
     GradientBackground {
         Column(
             modifier = Modifier

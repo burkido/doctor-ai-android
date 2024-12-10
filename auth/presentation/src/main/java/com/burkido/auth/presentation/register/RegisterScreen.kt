@@ -14,7 +14,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -26,6 +29,8 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.burkido.auth.domain.UserDataValidator
+import com.burkido.auth.presentation.GoogleAuthClient
+import com.burkido.auth.presentation.register.components.GoogleAuthenticationButton
 import com.burkido.auth.presentation.register.components.PasswordRequirement
 import com.burkido.presentation.designsystem.components.MedicineAIActionButton
 import com.burkido.presentation.designsystem.components.MedicineAIDialog
@@ -39,6 +44,7 @@ import com.burkido.presentation.ui.HandleOneTimeEvent
 import com.burkido.presentation.ui.HandleOneTimeEventContent
 import com.burkido.presentation.ui.UiText
 import com.medicineai.auth.presentation.R
+import kotlinx.coroutines.launch
 
 @Composable
 fun RegisterRoute(
@@ -81,6 +87,9 @@ private fun RegisterScreen(
     state: RegisterState,
     onAction: (RegisterAction) -> Unit,
 ) {
+    val applicationContext = LocalContext.current
+    val googleAuthClient = remember { GoogleAuthClient(applicationContext) }
+
     GradientBackground {
         Column(
             modifier = Modifier
@@ -200,31 +209,20 @@ private fun RegisterScreen(
                 modifier = Modifier.fillMaxWidth(),
                 onClick = { onAction(RegisterAction.OnRegisterClick) },
             )
+            val scope = rememberCoroutineScope()
+            GoogleAuthenticationButton(
+                text = stringResource(id = R.string.sign_up_with_google),
+                onClick = {
+                    scope.launch {
+                        googleAuthClient.signIn()
+                    }
+                },
+                modifier = Modifier
+                    .padding(top = MaterialTheme.spacing.medium)
+                    .fillMaxWidth()
+            )
         }
     }
-}
-
-@Composable
-private fun ObserveAllChanges(
-    state: RegisterState,
-    onLoginClick: () -> Unit,
-    onSuccessfullyRegistered: () -> Unit,
-    onClearLoginEvent: () -> Unit,
-    onClearRegistrationEvent: () -> Unit
-) {
-    HandleOneTimeEvent(
-        state = state,
-        condition = { it.navigateToLogin },
-        onEvent = onLoginClick,
-        onClear = onClearLoginEvent
-    )
-
-    HandleOneTimeEvent(
-        state = state,
-        condition = { it.isRegistering },
-        onEvent = onSuccessfullyRegistered,
-        onClear = onClearRegistrationEvent
-    )
 }
 
 @PreviewLightDark
