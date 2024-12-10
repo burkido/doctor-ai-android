@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
@@ -37,6 +36,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.airbnb.lottie.compose.LottieAnimation
 import com.airbnb.lottie.compose.LottieCompositionSpec
@@ -80,7 +80,7 @@ private fun OnboardingScreen(
 
     Box(
         modifier = Modifier
-            .background(MaterialTheme.colorScheme.secondary)
+            .background(Color(0xFF054140))
             .fillMaxSize()
     ) {
         Canvas(
@@ -163,7 +163,7 @@ private fun PagerScreen(
                 text = stringResource(id = onBoardingPage.title),
                 style = MaterialTheme.typography.headlineSmall,
                 textAlign = TextAlign.Center,
-                color = MaterialTheme.colorScheme.onPrimary
+                color = Color(0xFFFFFFFF)
             )
             if (isSmallDevice.not()) {
                 Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
@@ -174,10 +174,9 @@ private fun PagerScreen(
                     text = stringResource(id = onBoardingPage.description),
                     style = MaterialTheme.typography.bodyLarge,
                     textAlign = TextAlign.Center,
-                    color = MaterialTheme.colorScheme.onPrimary
+                    color = Color(0xFFFFFFFF)
                 )
             }
-
         }
     }
 }
@@ -195,8 +194,8 @@ private fun HorizontalPagerIndicator(
     ) {
         repeat(pagerState.pageCount) { index ->
             val color =
-                if (pagerState.currentPage == index) MaterialTheme.colorScheme.inversePrimary
-                else MaterialTheme.colorScheme.onPrimary
+                if (pagerState.currentPage == index) Color(0xFF226A4C)
+                else Color(0xFF003824)
 
             Indicator(
                 isSelected = index == pagerState.currentPage,
@@ -222,7 +221,7 @@ private fun Indicator(
     Box(
         modifier = modifier
             .width(width.value)
-            .background(if (isSelected) color else MaterialTheme.colorScheme.onPrimary)
+            .background(if (isSelected) color else Color(0xFF003824))
     )
 }
 
@@ -263,7 +262,7 @@ private val LOTTIE_ANIMATION_HEIGHT_IN_DP = 360.dp
 // The maximum height of a small device in dp
 private val SMALL_DEVICE_MAXIMUM_HEIGHT_IN_DP = 650.dp
 
-@Preview
+@PreviewLightDark
 @Composable
 private fun OnboardingScreenPreview() {
     MedicineAITheme {
