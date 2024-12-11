@@ -24,6 +24,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import javax.inject.Inject
+import kotlin.math.log
 
 @HiltViewModel
 class LoginViewModel @Inject constructor(
@@ -38,6 +39,7 @@ class LoginViewModel @Inject constructor(
         when (action) {
             LoginAction.StartInputCollect -> startInputCollect()
             LoginAction.OnLoginClick -> onLoginClick()
+            LoginAction.OnGoogleClick -> onGoogleClick()
             LoginAction.OnSignUpClick -> onSignUpClick()
             LoginAction.OnForgotPasswordClick -> onForgotPasswordClick()
             LoginAction.OnTogglePasswordVisibilityClick -> onTogglePasswordVisibilityClick()
@@ -90,6 +92,48 @@ class LoginViewModel @Inject constructor(
                         )
                     }
                 }
+            }
+        }
+    }
+
+    private fun onGoogleClick() {
+        /**
+         * 1) Send login request with user's google account
+         * 2) If the user doesn't have an account, register the user else login the user
+         * 3) After registration, login the user
+         * */
+        viewModelScope.launch {
+            val googleLoginResult = authRepository.googleSignIn()
+
+            if (googleLoginResult is Result.Failure) {
+                _uiState.update { it.copy(userMessage = googleLoginResult.error.asUiText()) }
+                return@launch
+            }
+            _uiState.update { it.copy(isLoggingIn = true) }
+
+            val loginOverGoogleResultFirstAttempt = authRepository.loginOverGoogle((googleLoginResult as Result.Success).data.email)
+            if (loginOverGoogleResultFirstAttempt is Result.Success) {
+                _uiState.update { it.copy(isLoggingIn = false, navigateToHome = true) }
+                return@launch
+            }
+
+            val registerOverGoogleResult = authRepository.registerOverGoogle(
+                googleId = googleLoginResult.data.id,
+                email = googleLoginResult.data.email,
+                fullName = googleLoginResult.data.username
+            )
+
+            if (registerOverGoogleResult is Result.Failure && registerOverGoogleResult.error != DataError.Network.CONFLICT) {
+                _uiState.update { it.copy(isLoggingIn = false, userMessage = registerOverGoogleResult.error.asUiText()) }
+                return@launch
+            }
+
+            val loginOverGoogleResult = authRepository.loginOverGoogle(email = googleLoginResult.data.email)
+
+            if (loginOverGoogleResult is Result.Failure) {
+                _uiState.update { it.copy(isLoggingIn = false, userMessage = UiText.StringResource(R.string.google_login_failure)) }
+            } else {
+                _uiState.update { it.copy(isLoggingIn = false, navigateToHome = true) }
             }
         }
     }

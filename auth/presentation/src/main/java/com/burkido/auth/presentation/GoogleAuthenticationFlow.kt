@@ -15,73 +15,50 @@ import kotlinx.coroutines.tasks.await
 import timber.log.Timber
 import kotlin.coroutines.cancellation.CancellationException
 
-class GoogleAuthClient(
-    private val context: Context,
-) {
+data class SocialLoginResult(
+    val id: String? = null,
+    val username: String? = null,
+)
+
+class GoogleAuthClient(private val context: Context) {
 
     private val credentialManager = CredentialManager.create(context)
     private val firebaseAuth = FirebaseAuth.getInstance()
 
     fun isSignedIn(): Boolean {
-        if (firebaseAuth.currentUser != null) {
-            Timber.d("Already signed in")
-            println("already signed in")
-            return true
-        }
-
-        return false
+        return firebaseAuth.currentUser != null
     }
 
-    suspend fun signIn(): Boolean {
-        if (isSignedIn()) {
-            return true
-        }
-
-        try {
+    suspend fun signIn(): SocialLoginResult? {
+        return try {
             val result = buildCredentialRequest()
-            return handleSingIn(result)
+            handleSignIn(result)
         } catch (e: Exception) {
-            e.printStackTrace()
             if (e is CancellationException) throw e
-
             Timber.e(e, "signIn error: ${e.message}")
-            return false
+            null
         }
     }
 
-    private suspend fun handleSingIn(result: GetCredentialResponse): Boolean {
+    private suspend fun handleSignIn(result: GetCredentialResponse): SocialLoginResult? {
         val credential = result.credential
-
-        if (
-            credential is CustomCredential &&
-            credential.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
-        ) {
-
-            try {
-
+        if (credential is CustomCredential && credential.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
+            return try {
                 val tokenCredential = GoogleIdTokenCredential.createFrom(credential.data)
-
-                Timber.d("name: ${tokenCredential.displayName}")
-                Timber.d("email: ${tokenCredential.id}")
-                Timber.d("image: ${tokenCredential.profilePictureUri}")
-
-                val authCredential = GoogleAuthProvider.getCredential(
-                    tokenCredential.idToken, null
-                )
+                val authCredential = GoogleAuthProvider.getCredential(tokenCredential.idToken, null)
                 val authResult = firebaseAuth.signInWithCredential(authCredential).await()
-
-                return authResult.user != null
-
+                Timber.d("signInWithCredential: ${authResult.user}")
+                SocialLoginResult(
+                    id = authResult.user?.uid,
+                    username = authResult.user?.displayName
+                )
             } catch (e: GoogleIdTokenParsingException) {
                 Timber.e(e, "GoogleIdTokenParsingException: ${e.message}")
-                return false
+                null
             }
-
-        } else {
-            Timber.e("credential is not GoogleIdTokenCredential")
-            return false
         }
-
+        Timber.e("credential is not GoogleIdTokenCredential")
+        return null
     }
 
     private suspend fun buildCredentialRequest(): GetCredentialResponse {
@@ -95,16 +72,11 @@ class GoogleAuthClient(
             )
             .build()
 
-        return credentialManager.getCredential(
-            request = request, context = context
-        )
+        return credentialManager.getCredential(request = request, context = context)
     }
 
     suspend fun signOut() {
-        credentialManager.clearCredentialState(
-            ClearCredentialStateRequest()
-        )
+        credentialManager.clearCredentialState(ClearCredentialStateRequest())
         firebaseAuth.signOut()
     }
-
 }

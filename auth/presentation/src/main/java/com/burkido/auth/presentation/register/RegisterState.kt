@@ -30,4 +30,5 @@ data class RegisterState(
     // Events
     val userMessage: UiText = UiText.Empty,
     val navigateToLogin: Boolean = false,
+    val navigateToHome: Boolean = false
 )

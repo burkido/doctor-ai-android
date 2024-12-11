@@ -3,6 +3,7 @@ package com.burkido.auth.presentation.login
 sealed interface LoginAction {
     data object StartInputCollect : LoginAction
     data object OnLoginClick : LoginAction
+    data object OnGoogleClick : LoginAction
     data object OnSignUpClick : LoginAction
     data object OnForgotPasswordClick: LoginAction
     data object OnTogglePasswordVisibilityClick : LoginAction

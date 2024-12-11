@@ -34,4 +34,5 @@
     <string name="resend_email">Resend email</string>
     <string name="resend_email_with_time">Resend in</string>
     <string name="sign_up_with_google">Google Register</string>
+    <string name="google_login_failure">An error occured while logging in with Google</string>
 </resources>

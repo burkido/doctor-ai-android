@@ -1,3 +1,4 @@
+// GoogleAuthenticationButton.kt
 package com.burkido.auth.presentation.register.components
 
 import androidx.compose.foundation.Image
@@ -23,14 +24,13 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
-import com.burkido.presentation.designsystem.theme.spacing
 import com.medicineai.auth.presentation.R
 
 @Composable
 fun GoogleAuthenticationButton(
     text: String,
+    modifier: Modifier = Modifier,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
 ) {
     Button(
         onClick = onClick,
@@ -70,7 +70,7 @@ fun GoogleAuthenticationButtonPreview() {
     MedicineAITheme {
         GoogleAuthenticationButton(
             text = "Sign in with Google",
-            onClick = {}
+            onClick = {},
         )
     }
 }

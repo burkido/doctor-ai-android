@@ -1,6 +1,9 @@
 package com.burkido.auth.data
 
+import com.burkido.auth.di.GoogleAuthentication
 import com.burkido.auth.domain.AuthRepository
+import com.burkido.auth.domain.SocialAuthentication
+import com.burkido.auth.domain.SocialLoginResult
 import com.burkido.core.domain.AuthInfo
 import com.burkido.core.domain.SessionStorage
 import com.burkido.core.domain.result.DataError
@@ -13,6 +16,7 @@ import javax.inject.Inject
 
 class AuthRepositoryImpl @Inject constructor(
     private val httpClient: HttpClient,
+    @GoogleAuthentication private val googleAuthClient: SocialAuthentication,
     private val sessionStorage: SessionStorage
 ) : AuthRepository {
 
@@ -38,6 +42,32 @@ class AuthRepositoryImpl @Inject constructor(
         return result.asEmptyDataResult()
     }
 
+    override suspend fun loginOverGoogle(email: String): EmptyDataResult<DataError.Network> {
+        val result = httpClient.post<LoginOverGoogleRequest, LoginResponse>(
+            route = "auth/login-google",
+            body = LoginOverGoogleRequest(email = email)
+        )
+        if (result is Result.Success) {
+            sessionStorage.setAuthInfo(
+                AuthInfo(
+                    accessToken = result.data.accessToken,
+                    refreshToken = result.data.refreshToken
+                )
+            )
+        }
+        return result.asEmptyDataResult()
+    }
+
+    override suspend fun googleSignIn(): Result<SocialLoginResult, DataError.Network> {
+        return try {
+            googleAuthClient.connectSocialAccount()?.let { socialLoginResult ->
+                Result.Success(socialLoginResult)
+            } ?: Result.Failure(DataError.Network.UNKNOWN)
+        } catch (e: Exception) {
+            Result.Failure(DataError.Network.UNKNOWN)
+        }
+    }
+
     override suspend fun register(
         email: String,
         password: String
@@ -47,6 +77,22 @@ class AuthRepositoryImpl @Inject constructor(
             body = RegisterRequest(
                 email = email,
                 password = password
+            )
+        )
+        return result.asEmptyDataResult()
+    }
+
+    override suspend fun registerOverGoogle(
+        googleId: String,
+        email: String,
+        fullName: String
+    ): EmptyDataResult<DataError.Network> {
+        val result = httpClient.post<RegisterOverGoogleRequest, Unit>(
+            route = "auth/register-google",
+            body = RegisterOverGoogleRequest(
+                googleId = googleId,
+                email = email,
+                fullName = fullName
             )
         )
         return result.asEmptyDataResult()

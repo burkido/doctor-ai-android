@@ -37,11 +37,13 @@ class RegisterViewModel @Inject constructor(
         when (action) {
             RegisterAction.StartInputCollect -> startInputCollect()
             RegisterAction.OnLoginClick -> onLoginClick()
+            RegisterAction.OnGoogleClick -> onGoogleClick()
             RegisterAction.OnTogglePasswordVisibilityClick -> onTogglePasswordVisibilityClick()
             RegisterAction.OnToggleConfirmPasswordVisibilityClick -> onToggleConfirmPasswordVisibilityClick()
             RegisterAction.OnRegisterClick -> onRegisterClick()
             RegisterAction.OnConsumeUserMessageEvent -> onConsumeUserMessageEvent()
             RegisterAction.OnConsumeLoginNavigationEvent -> onConsumeLoginNavigationEvent()
+            RegisterAction.OnConsumeHomeNavigationEvent -> onConsumeHomeNavigationEvent()
         }
     }
 
@@ -77,6 +79,41 @@ class RegisterViewModel @Inject constructor(
 
     private fun onLoginClick() {
         _uiState.update { it.copy(navigateToLogin = true) }
+    }
+
+    private fun onGoogleClick() {
+        viewModelScope.launch {
+            val googleRegisterResult = authRepository.googleSignIn()
+
+            // when can't get the account from google
+            if (googleRegisterResult is Result.Failure) {
+                _uiState.update { it.copy(userMessage = googleRegisterResult.error.asUiText()) }
+                return@launch
+            }
+
+            _uiState.update { it.copy(isRegistering = true) }
+
+            val registerOverGoogleResult = authRepository.registerOverGoogle(
+                googleId = (googleRegisterResult as Result.Success).data.id,
+                email = googleRegisterResult.data.email,
+                fullName = googleRegisterResult.data.username
+            )
+
+            // when register failed somehow and user hasn't an account
+            if (registerOverGoogleResult is Result.Failure && registerOverGoogleResult.error != DataError.Network.CONFLICT) {
+                _uiState.update { it.copy(isRegistering = false, userMessage = registerOverGoogleResult.error.asUiText()) }
+                return@launch
+            }
+
+            val loginOverGoogleResult = authRepository.loginOverGoogle(email = googleRegisterResult.data.email)
+
+            if (loginOverGoogleResult is Result.Failure) {
+                _uiState.update { it.copy(isRegistering = false, userMessage = UiText.StringResource(R.string.google_login_failure)) }
+                return@launch
+            }
+
+            _uiState.update { it.copy(isRegistering = false, navigateToHome = true) }
+        }
     }
 
     private fun onTogglePasswordVisibilityClick() {
@@ -116,5 +153,9 @@ class RegisterViewModel @Inject constructor(
 
     private fun onConsumeLoginNavigationEvent() {
         _uiState.update { it.copy(navigateToLogin = false) }
+    }
+
+    private fun onConsumeHomeNavigationEvent() {
+        _uiState.update { it.copy(navigateToHome = false) }
     }
 }

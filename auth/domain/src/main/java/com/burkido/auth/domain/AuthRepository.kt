@@ -2,12 +2,19 @@ package com.burkido.auth.domain
 
 import com.burkido.core.domain.result.DataError
 import com.burkido.core.domain.result.EmptyDataResult
+import com.burkido.core.domain.result.Result
 
 interface AuthRepository {
 
     suspend fun login(email: String, password: String): EmptyDataResult<DataError.Network>
 
+    suspend fun loginOverGoogle(email: String): EmptyDataResult<DataError.Network>
+
+    suspend fun googleSignIn(): Result<SocialLoginResult, DataError.Network>
+
     suspend fun register(email: String, password: String): EmptyDataResult<DataError.Network>
+
+    suspend fun registerOverGoogle(googleId: String, email: String, fullName: String): EmptyDataResult<DataError.Network>
 
     suspend fun forgotPassword(email: String): EmptyDataResult<DataError.Network>
 
