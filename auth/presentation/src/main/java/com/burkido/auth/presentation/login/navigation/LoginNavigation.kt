@@ -9,10 +9,17 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object LoginRoute
 
-fun NavController.navigateToLogin(navOptions: NavOptions? = null) = navigate(
-    route = LoginRoute,
-    navOptions = navOptions
-)
+fun NavController.navigateToLogin(navOptions: NavOptions? = null) {
+    navigate(route = LoginRoute, navOptions = navOptions)
+}
+
+fun NavController.navigateToLoginAndClearBackStack() {
+    navigate(route = LoginRoute) {
+        popUpTo(graph.startDestinationId) {
+            inclusive = true
+        }
+    }
+}
 
 fun NavGraphBuilder.loginScreen(
     onForgotPasswordClick: () -> Unit,

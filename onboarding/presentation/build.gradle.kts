@@ -9,8 +9,10 @@ android {
 }
 
 dependencies {
-    implementation(libs.kotlinx.serialization.json)
     implementation(libs.coil.compose)
     implementation(libs.coil.gif)
+    implementation(libs.kotlinx.serialization.json)
     implementation(libs.lottie.compose)
+
+    implementation(projects.core.domain)
 }

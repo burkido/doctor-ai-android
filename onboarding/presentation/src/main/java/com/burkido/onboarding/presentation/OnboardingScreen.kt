@@ -38,6 +38,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.airbnb.lottie.compose.LottieAnimation
 import com.airbnb.lottie.compose.LottieCompositionSpec
 import com.airbnb.lottie.compose.LottieConstants
@@ -47,18 +49,31 @@ import com.burkido.onboarding.presentation.components.OnboardingPage
 import com.burkido.onboarding.presentation.model.ImageSource
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
+import com.burkido.presentation.ui.HandleOneTimeEvent
+import com.burkido.presentation.ui.HandleOneTimeEventContent
 import kotlinx.coroutines.launch
 
 @Composable
 fun OnboardingRoute(
-    onOnboardingCompleted: () -> Unit
+    onOnboardingCompleted: () -> Unit,
+    viewModel: OnboardingViewModel = hiltViewModel()
 ) {
-    OnboardingScreen(onOnboardingCompleted = onOnboardingCompleted)
+
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
+
+    HandleOneTimeEvent(
+        state = state,
+        condition = { it.navigateToLogin },
+        onEvent = onOnboardingCompleted,
+        onClear = { } // do not need reset because this page will be cleared from backstack
+    )
+
+    OnboardingScreen(onAction = viewModel::onAction)
 }
 
 @Composable
 private fun OnboardingScreen(
-    onOnboardingCompleted: () -> Unit
+    onAction: (OnboardingAction) -> Unit,
 ) {
     val pages = listOf(
         OnboardingPage.FirstScreen,
@@ -115,7 +130,7 @@ private fun OnboardingScreen(
                         pagerState.animateScrollToPage(pagerState.currentPage + 1)
                     }
                 } else {
-                    onOnboardingCompleted()
+                    onAction(OnboardingAction.OnOnboardingCompleted)
                 }
             }
         )
@@ -267,7 +282,7 @@ private val SMALL_DEVICE_MAXIMUM_HEIGHT_IN_DP = 650.dp
 private fun OnboardingScreenPreview() {
     MedicineAITheme {
         OnboardingScreen(
-            onOnboardingCompleted = {}
+            onAction = {}
         )
     }
 }
@@ -277,7 +292,7 @@ private fun OnboardingScreenPreview() {
 private fun OnboardingScreenPreviewSmallDevice() {
     MedicineAITheme {
         OnboardingScreen(
-            onOnboardingCompleted = {}
+            onAction = {}
         )
     }
 }
@@ -287,7 +302,7 @@ private fun OnboardingScreenPreviewSmallDevice() {
 private fun OnboardingScreenPreviewMidDevice() {
     MedicineAITheme {
         OnboardingScreen(
-            onOnboardingCompleted = {}
+            onAction = {}
         )
     }
 }

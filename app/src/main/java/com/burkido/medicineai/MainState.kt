@@ -12,9 +12,9 @@ data class MainState(
 
 fun String.toKClassRoute(): KClass<*> {
     return when (this) {
-        "onboarding" -> OnboardingGraph::class
-        "login" -> AuthGraph::class
-        "home" -> HomeGraph::class
+        "ONBOARDING" -> OnboardingGraph::class
+        "LOGIN" -> AuthGraph::class
+        "HOME" -> HomeGraph::class
         else -> OnboardingGraph::class
     }
 }
