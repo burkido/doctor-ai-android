@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.burkido.auth.domain.AuthRepository
 import com.burkido.auth.domain.UserDataValidator
+import com.burkido.core.domain.UserPreferences
 import com.burkido.core.domain.result.DataError
 import com.burkido.core.domain.result.Result
 import com.burkido.presentation.ui.UiText
@@ -27,7 +28,8 @@ import javax.inject.Inject
 @HiltViewModel
 class RegisterViewModel @Inject constructor(
     private val authRepository: AuthRepository,
-    private val userDataValidator: UserDataValidator
+    private val userDataValidator: UserDataValidator,
+    private val userPreferences: UserPreferences
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(RegisterState())
@@ -112,6 +114,7 @@ class RegisterViewModel @Inject constructor(
                 return@launch
             }
 
+            userPreferences.setStartDestination("home")
             _uiState.update { it.copy(isRegistering = false, navigateToHome = true) }
         }
     }

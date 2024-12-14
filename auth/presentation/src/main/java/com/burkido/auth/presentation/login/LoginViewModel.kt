@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.burkido.auth.domain.AuthRepository
 import com.burkido.auth.domain.UserDataValidator
+import com.burkido.core.domain.UserPreferences
 import com.burkido.core.domain.result.DataError
 import com.burkido.core.domain.result.Result
 import com.burkido.presentation.ui.UiText
@@ -22,14 +23,13 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import timber.log.Timber
 import javax.inject.Inject
-import kotlin.math.log
 
 @HiltViewModel
 class LoginViewModel @Inject constructor(
     private val authRepository: AuthRepository,
-    private val userDataValidator: UserDataValidator
+    private val userDataValidator: UserDataValidator,
+    private val userPreferences: UserPreferences
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(LoginState())
@@ -61,7 +61,8 @@ class LoginViewModel @Inject constructor(
                 .debounce(300)
                 .collectLatest { (emailState, passwordState) ->
                     val isValidEmail = userDataValidator.isValidEmail(emailState.toString().trim())
-                    val isValidPassword = userDataValidator.validatePassword(passwordState.toString()).isValidPassword
+                    val isValidPassword =
+                        userDataValidator.validatePassword(passwordState.toString()).isValidPassword
 
                     _uiState.update { it.copy(isLoginEnabled = isValidEmail && isValidPassword) }
                 }
@@ -75,8 +76,9 @@ class LoginViewModel @Inject constructor(
             val password = _uiState.value.passwordState.text.toString()
 
             when (val result = authRepository.login(email, password)) {
-                is Result.Success -> _uiState.update {
-                    it.copy(isLoggingIn = false, navigateToHome = true)
+                is Result.Success -> {
+                    userPreferences.setStartDestination("home")
+                    _uiState.update { it.copy(isLoggingIn = false, navigateToHome = true) }
                 }
 
                 is Result.Failure -> _uiState.update {
@@ -97,11 +99,6 @@ class LoginViewModel @Inject constructor(
     }
 
     private fun onGoogleClick() {
-        /**
-         * 1) Send login request with user's google account
-         * 2) If the user doesn't have an account, register the user else login the user
-         * 3) After registration, login the user
-         * */
         viewModelScope.launch {
             val googleLoginResult = authRepository.googleSignIn()
 
@@ -111,28 +108,41 @@ class LoginViewModel @Inject constructor(
             }
             _uiState.update { it.copy(isLoggingIn = true) }
 
-            val loginOverGoogleResultFirstAttempt = authRepository.loginOverGoogle((googleLoginResult as Result.Success).data.email)
-            if (loginOverGoogleResultFirstAttempt is Result.Success) {
+            val email = (googleLoginResult as Result.Success).data.email
+            val loginResult = authRepository.loginOverGoogle(email)
+
+            if (loginResult is Result.Success) {
+                userPreferences.setStartDestination("home")
                 _uiState.update { it.copy(isLoggingIn = false, navigateToHome = true) }
                 return@launch
             }
 
-            val registerOverGoogleResult = authRepository.registerOverGoogle(
+            val registerResult = authRepository.registerOverGoogle(
                 googleId = googleLoginResult.data.id,
                 email = googleLoginResult.data.email,
                 fullName = googleLoginResult.data.username
             )
 
-            if (registerOverGoogleResult is Result.Failure && registerOverGoogleResult.error != DataError.Network.CONFLICT) {
-                _uiState.update { it.copy(isLoggingIn = false, userMessage = registerOverGoogleResult.error.asUiText()) }
+            if (registerResult is Result.Failure && registerResult.error != DataError.Network.CONFLICT) {
+                _uiState.update {
+                    it.copy(
+                        isLoggingIn = false,
+                        userMessage = registerResult.error.asUiText()
+                    )
+                }
                 return@launch
             }
 
-            val loginOverGoogleResult = authRepository.loginOverGoogle(email = googleLoginResult.data.email)
-
-            if (loginOverGoogleResult is Result.Failure) {
-                _uiState.update { it.copy(isLoggingIn = false, userMessage = UiText.StringResource(R.string.google_login_failure)) }
+            val finalLoginResult = authRepository.loginOverGoogle(email)
+            if (finalLoginResult is Result.Failure) {
+                _uiState.update {
+                    it.copy(
+                        isLoggingIn = false,
+                        userMessage = UiText.StringResource(R.string.google_login_failure)
+                    )
+                }
             } else {
+                userPreferences.setStartDestination("home")
                 _uiState.update { it.copy(isLoggingIn = false, navigateToHome = true) }
             }
         }
