@@ -18,6 +18,8 @@ class DatastoreUserPreferences @Inject constructor(
 
 }
 
+// TODO: move navigation into its own module and manage the routes over there
+
 private const val START_DESTINATION = "start_destination"
 // START DESTINATION ROUTES
 private const val ONBOARDING = "onboarding"
