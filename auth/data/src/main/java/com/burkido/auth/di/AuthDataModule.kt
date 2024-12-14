@@ -18,5 +18,5 @@ abstract class AuthDataModule {
 
     @Binds
     @GoogleAuthentication
-    abstract fun bindGoogleAuthentication(googleAuthClient: GoogleAuthClient): SocialAuthentication
+    abstract fun bindGoogleAuthentication(client: GoogleAuthClient): SocialAuthentication
 }

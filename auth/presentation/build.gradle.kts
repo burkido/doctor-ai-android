@@ -9,12 +9,7 @@ android {
     namespace = "com.medicineai.auth.presentation"
 }
 
-// TODO: Fix the unused dependencies
 dependencies {
-    implementation(libs.androidx.credentials)
-    implementation(libs.androidx.credentials.play.services.auth)
-    implementation(libs.firebase.auth.ktx)
-    implementation(libs.googleid)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.timber)
 
