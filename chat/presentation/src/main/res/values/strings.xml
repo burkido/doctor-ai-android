@@ -2,4 +2,8 @@
 <resources>
     <string name="me">Me</string>
     <string name="now">Now</string>
+    <string name="credit_over_title">Credit Over</string>
+    <string name="credit_over_description">If you want to see the response you can watch ad by clicking the button below. Also, getting a membership lets you chat however you want and remove the ads.</string>
+    <string name="primary_text_credit_over_label">Watch ads to earn 3 credits</string>
+    <string name="secondary_text_credit_over_label">Get A Membership</string>
 </resources>

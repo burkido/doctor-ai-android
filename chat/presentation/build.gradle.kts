@@ -9,6 +9,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.compose.cloudy)
     implementation(libs.kotlinx.serialization.json)
 
     implementation(projects.core.domain)

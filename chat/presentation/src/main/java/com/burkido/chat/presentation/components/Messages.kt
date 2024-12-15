@@ -1,11 +1,15 @@
 package com.burkido.chat.presentation.components
 
 import android.util.Log
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
@@ -18,63 +22,155 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.burkido.presentation.designsystem.components.MedicineAILogo
+import com.burkido.presentation.designsystem.theme.BoltIcon
 import com.burkido.presentation.designsystem.theme.spacing
+import com.skydoves.cloudy.cloudy
 
 @Composable
 fun ChatMessages(messages: List<Message>) {
-    LazyColumn {
+    LazyColumn(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium),
+    ) {
         items(
             items = messages,
             key = { item -> item.id },
         ) { item ->
-            MessageItem(message = item)
+            MessageItem(
+                message = item,
+                isCreditOver = item.creditOver,
+                onWatchAdsClick = {}
+            )
         }
     }
 }
 
 @Composable
-fun MessageItem(message: Message) {
+fun MessageItem(
+    message: Message,
+    isCreditOver: Boolean,
+    onWatchAdsClick: () -> Unit
+) {
     Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.Start,
-        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = MaterialTheme.spacing.medium, vertical = MaterialTheme.spacing.small),
+        verticalAlignment = Alignment.CenterVertically
     ) {
         if (message.isSystem) {
-            MedicineAILogo()
+            MedicineAILogo(modifier = Modifier.align(Alignment.Top))
         } else {
             Icon(
                 imageVector = Icons.Outlined.Person,
                 contentDescription = "User profile",
                 tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                modifier = Modifier.size(24.dp)
+                modifier = Modifier
+                    .size(20.dp)
+                    .align(Alignment.Top)
             )
         }
+        Spacer(modifier = Modifier.width(MaterialTheme.spacing.small))
+
+        val textModifier = if (isCreditOver) Modifier.cloudy() else Modifier
         val isLastAndSystemMessage = message.isSystem && message.id == messages.last().id
-        if (isLastAndSystemMessage) {
+
+        if (!isCreditOver && isLastAndSystemMessage) {
+            // Show Typewriter effect only if credits are not over and it is the last system message
             TypewriterText(
                 text = message.content,
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
-                modifier = Modifier.padding(MaterialTheme.spacing.medium),
+                color = MaterialTheme.colorScheme.primary,
                 onFinished = {
                     Log.d("ChatScreen", "Typewriter effect finished")
-                }
+                },
+                modifier = textModifier.weight(1f)
             )
         } else {
+            // Show plain text for all other cases (including when credits are over)
             Text(
                 text = message.content,
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
-                modifier = Modifier.padding(MaterialTheme.spacing.medium)
+                color = MaterialTheme.colorScheme.primary,
+                modifier = textModifier.weight(1f)
+            )
+        }
+    }
+
+    // Add "Watch Ads" content below if credits are over
+    if (isCreditOver) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onWatchAdsClick),
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                imageVector = BoltIcon, // Replace with desired icon
+                contentDescription = "Watch Ads",
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(16.dp)
+            )
+            Text(
+                text = "Watch an ad to display the message.",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.primary
+            )
+            Spacer(modifier = Modifier.width(MaterialTheme.spacing.extraSmall))
+            Icon(
+                imageVector = BoltIcon, // Replace with desired icon
+                contentDescription = "Watch Ads",
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(16.dp)
             )
         }
     }
 }
 
-data class Message(val id: Int, val content: String, val isSystem: Boolean)
+
+
+data class Message(
+    val id: Int,
+    val content: String,
+    val isSystem: Boolean,
+    val creditOver: Boolean
+)
 
 val messages = listOf(
-    Message(1, "Hi", false),
-    Message(2, "Hi! How can I help you today", true),
-    Message(3, "I have a backpain what should I do I am sitting on my computer all day long", false)
+    Message(
+        id = 1,
+        content = "Hi",
+        isSystem = false,
+        creditOver = false
+    ),
+    Message(
+        id = 2,
+        content = "Hi! How can I help you today",
+        isSystem = true,
+        creditOver = false
+    ),
+    Message(
+        3,
+        "I have a backpain what should I do I am sitting on my computer all day long",
+        isSystem = false,
+        creditOver = false,
+    ),
+    Message(
+        id = 4,
+        content = "Do exercises, take breaks every 30 minutes and stretch in each 1 hour. If the pain persists, consult a doctor",
+        isSystem = true,
+        creditOver = false
+    ),
+    Message(
+        5,
+        "What about exercises?",
+        isSystem = false,
+        creditOver = false,
+    ),
+    Message(
+        6,
+        "You can do yoga, pilates, gym or simple stretching exercises. You can find some exercises on our website",
+        isSystem = true,
+        creditOver = true,
+    ),
 )

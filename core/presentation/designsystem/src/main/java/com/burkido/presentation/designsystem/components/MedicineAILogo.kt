@@ -20,7 +20,7 @@ import com.medicineai.core.presentation.designsystem.R
 @Composable
 fun MedicineAILogo(
     modifier: Modifier = Modifier,
-    iconSize: Dp = 24.dp
+    iconSize: Dp = 20.dp
 ) {
     Column(
         modifier = modifier,

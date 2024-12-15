@@ -10,6 +10,7 @@ desugar_jdk_libs = "2.0.4"
 googleId = "1.1.1"
 kotlin = "2.0.20"
 coreKtx = "1.12.0"
+cloudy = "0.2.3"
 firebaseBom = "33.7.0"
 firebaseCrashlyticsPlugin = "2.9.9"
 gmsPlugin = "4.4.2"
@@ -97,6 +98,7 @@ androidx-compose-material3-windowSizeClass = { group = "androidx.compose.materia
 androidx-datastore-core-android = { group = "androidx.datastore", name = "datastore-core", version.ref = "dataStore" }
 androidx-datastore-preferences = { group = "androidx.datastore", name = "datastore-preferences", version = "dataStorePreferences" }
 appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
+compose-cloudy = { module = "com.github.skydoves:cloudy", version.ref = "cloudy" }
 coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "coil" }
 coil-gif = { group = "io.coil-kt", name = "coil-gif", version.ref = "coil" }
 firebase-auth = { group = "com.google.firebase", name = "firebase-auth" }
