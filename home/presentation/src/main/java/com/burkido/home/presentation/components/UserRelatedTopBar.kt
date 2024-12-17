@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Person
@@ -34,7 +35,7 @@ fun UserRelatedTopBar(
 ) {
     Box(
         modifier = Modifier
-            .height(100.dp)
+            .height(125.dp)
             .solarFlareShaderBackground(
                 baseColor = MaterialTheme.colorScheme.primary,
                 backgroundColor = MaterialTheme.colorScheme.surface
@@ -43,7 +44,8 @@ fun UserRelatedTopBar(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(MaterialTheme.spacing.small)
+                .statusBarsPadding()
+                .padding(MaterialTheme.spacing.medium)
         ) {
             Row {
                 RemainingCredit("100", onClick = onRemainingCreditClick)

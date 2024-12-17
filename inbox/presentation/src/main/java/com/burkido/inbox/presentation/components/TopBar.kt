@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Icon
@@ -18,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.burkido.presentation.designsystem.components.background.solarFlareShaderBackground
+import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.medicineai.inbox.presentation.R
 
@@ -32,7 +34,8 @@ fun TopBar(
                 baseColor = MaterialTheme.colorScheme.primaryContainer,
                 backgroundColor = MaterialTheme.colorScheme.surfaceContainer
             )
-            .padding(MaterialTheme.spacing.small),
+            .statusBarsPadding()
+            .padding(horizontal = MaterialTheme.spacing.medium, vertical = MaterialTheme.spacing.large),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -71,5 +74,7 @@ fun NewChatIcon(
 @Preview
 @Composable
 fun TopAppBarPreview() {
-    TopBar(onNewChatClick = {})
+    MedicineAITheme {
+        TopBar(onNewChatClick = {})
+    }
 }

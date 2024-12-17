@@ -5,6 +5,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.navigation
 import com.burkido.home.presentation.navigation.HomeRoute
 import com.burkido.home.presentation.navigation.homeScreen
+import com.burkido.inbox.presentation.navigation.inboxScreen
 import com.burkido.profile.presentation.navigation.profileScreen
 import kotlinx.serialization.Serializable
 
@@ -13,6 +14,7 @@ import kotlinx.serialization.Serializable
 fun NavGraphBuilder.homeGraph(navController: NavHostController) {
     navigation<HomeGraph>(startDestination = HomeRoute) {
         homeScreen()
+        inboxScreen()
         profileScreen()
     }
 }

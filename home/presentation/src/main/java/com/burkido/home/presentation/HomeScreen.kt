@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -53,8 +54,10 @@ private fun HomeScreen() {
         ExploreTopicItem(BoltIcon, "Title 12", "Description 12"),
         ExploreTopicItem(BoltIcon, "Title 13", "Description 13"),
     )
-    var isProfileExpanded by remember { mutableStateOf(false) }
+
     var isRemainingCreditExpanded by remember { mutableStateOf(false) }
+    var isInviteFriendExpanded by remember { mutableStateOf(false) }
+    var isProfileExpanded by remember { mutableStateOf(false) }
 
     LazyVerticalGrid(
         modifier = Modifier
@@ -65,9 +68,9 @@ private fun HomeScreen() {
     ) {
         item(span = { GridItemSpan(maxLineSpan) }) {
             UserRelatedTopBar(
-                onRemainingCreditClick = {},
-                onInviteFriendClick = {},
-                onProfileClick = {}
+                onRemainingCreditClick = { isRemainingCreditExpanded = true },
+                onInviteFriendClick = { isInviteFriendExpanded = true },
+                onProfileClick = { isProfileExpanded = true }
             )
         }
         item { Spacer(modifier = Modifier.height(100.dp)) }
@@ -90,17 +93,21 @@ private fun HomeScreen() {
         }
     }
 
-    ProfileBottomSheet(
-        isExpanded = isProfileExpanded,
-        onDismiss = { isProfileExpanded = false },
-        isProAccount = false,
-        creditCount = 7
-    )
 
     RemainingCreditsBottomSheet(
         isExpanded = isRemainingCreditExpanded,
         onDismiss = { isRemainingCreditExpanded = false },
         onUpgradeClick = {}
+    )
+//    InviteFriendBottomSheet(
+//        isExpanded = isInviteFriendExpanded,
+//        onDismiss = { isInviteFriendExpanded = false }
+//    )
+    ProfileBottomSheet(
+        isExpanded = isProfileExpanded,
+        onDismiss = { isProfileExpanded = false },
+        isProAccount = false,
+        creditCount = 7
     )
 }
 

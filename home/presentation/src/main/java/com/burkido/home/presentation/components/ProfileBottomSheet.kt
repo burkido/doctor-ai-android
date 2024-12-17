@@ -2,6 +2,8 @@ package com.burkido.home.presentation.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -30,11 +32,12 @@ fun ProfileBottomSheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(MaterialTheme.spacing.medium)
+                    .verticalScroll(rememberScrollState())
             ) {
                 Text(
                     text = stringResource(R.string.profile),
                     color = MaterialTheme.colorScheme.onSurface,
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.titleLarge,
                     modifier = Modifier.align(Alignment.CenterHorizontally)
                 )
                 Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
@@ -52,7 +55,7 @@ fun ProfileBottomSheet(
                         modifier = Modifier
                             .align(Alignment.CenterHorizontally)
                             .background(
-                                MaterialTheme.colorScheme.primaryContainer.copy(0.2f),
+                                MaterialTheme.colorScheme.tertiaryContainer,
                                 MaterialTheme.shapes.extraLarge
                             )
                             .padding(
@@ -109,14 +112,21 @@ fun ProfileBottomSheet(
                     color = MaterialTheme.colorScheme.onTertiaryContainer
                 )
                 Spacer(modifier = Modifier.height(MaterialTheme.spacing.smedium))
-                // TODO: update with real settings when they are set
+                SettingsList(
+                    settings = listOf(
+                        "Redeem Code" to BoltIcon,
+                        "User Id" to BoltIcon,
+                    ),
+                    onClick = {}
+                )
+                Spacer(modifier = Modifier.height(MaterialTheme.spacing.large))
                 SettingsList(
                     settings = listOf(
                         "Notifications" to BoltIcon,
-                        "Privacy Policy" to BoltIcon,
-                        "Terms of Service" to BoltIcon,
                         "Help" to BoltIcon,
-                        "About" to BoltIcon
+                        "Rate Us" to BoltIcon,
+                        "Privacy Policy" to BoltIcon,
+                        "Terms of Service" to BoltIcon
                     ),
                     onClick = {}
                 )
