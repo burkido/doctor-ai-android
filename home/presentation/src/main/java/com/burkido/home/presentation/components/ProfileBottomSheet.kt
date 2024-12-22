@@ -33,6 +33,7 @@ import com.burkido.presentation.designsystem.theme.BoltIcon
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.medicineai.home.presentation.R
+import java.util.Locale
 
 @Composable
 fun ProfileBottomSheet(
@@ -42,7 +43,6 @@ fun ProfileBottomSheet(
     creditCount: Int
 ) {
     val context = LocalContext.current
-    var isLanguageOptionExpanded by remember { mutableStateOf(false) }
 
     if (isExpanded) {
         MedicineAIBottomModalSheet(onDismissRequest = onDismiss) {
@@ -118,9 +118,10 @@ fun ProfileBottomSheet(
                         style = MaterialTheme.typography.bodyMedium
                     )
                     Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
-                    // TODO: Get language name from app settings and update icon
+                    // TODO: Update icon with profile icon
+                    val currentLanguage = Locale.getDefault().displayLanguage
                     SettingItem(
-                        languageName = "English",
+                        languageName = currentLanguage,
                         icon = BoltIcon,
                         onClick = {
                             val intent = Intent(Settings.ACTION_APP_LOCALE_SETTINGS)
@@ -158,34 +159,7 @@ fun ProfileBottomSheet(
             }
         }
     }
-
-    if (isLanguageOptionExpanded) {
-        LanguageOptionBottomSheet(
-            onDismiss = { isLanguageOptionExpanded = false }
-        )
-    }
 }
-
-@Composable
-fun LanguageOptionBottomSheet(onDismiss: () -> Unit) {
-    MedicineAIBottomModalSheet(onDismissRequest = onDismiss) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(MaterialTheme.spacing.medium)
-                .verticalScroll(rememberScrollState())
-        ) {
-            Text(
-                text = "stringResource(R.string.select_language)",
-                color = MaterialTheme.colorScheme.onSurface,
-                style = MaterialTheme.typography.titleLarge,
-                modifier = Modifier.align(Alignment.CenterHorizontally)
-            )
-            Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
-        }
-    }
-}
-
 
 @PreviewLightDark
 @Composable

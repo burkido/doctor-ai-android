@@ -23,4 +23,6 @@
     <string name="redeem_code">Redeem Code</string>
     <string name="user_id">User Id</string>
     <string name="pro">PRO</string>
+    <string name="example_email">example@mail.com</string>
+    <string name="email">Email</string>
 </resources>
