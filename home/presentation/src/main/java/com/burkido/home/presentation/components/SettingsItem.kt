@@ -76,11 +76,11 @@ fun SettingsList(
             )
             .clip(MaterialTheme.shapes.large)
     ) {
-        settings.forEachIndexed { index, (languageName, icon) ->
+        settings.forEachIndexed { index, (settingName, icon) ->
             SettingItem(
-                languageName = languageName,
+                languageName = settingName,
                 icon = icon,
-                onClick = { onClick(languageName) },
+                onClick = { onClick(settingName) },
                 isList = true
             )
             if (index < settings.size - 1) {

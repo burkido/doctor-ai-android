@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="password">Contraseña</string>
+    <string name="login">Iniciar sesión</string>
+    <string name="dont_have_an_account">¿No tienes una cuenta?</string>
+    <string name="sign_up">Registrarse</string>
+    <string name="register">Registrar</string>
+    <string name="at_least_x_characters">Al menos %d caracteres</string>
+    <string name="at_least_one_number">Al menos un número</string>
+    <string name="contains_lowercase_char">Contiene una letra minúscula</string>
+    <string name="contains_uppercase_char">Contiene una letra mayúscula</string>
+    <string name="new_account">Nueva cuenta</string>
+    <string name="already_have_an_account">¿Ya tienes una cuenta?</string>
+    <string name="example_email">ejemplo@email.com</string>
+    <string name="email">Correo electrónico</string>
+    <string name="must_be_a_valid_email">Debe ser un correo electrónico válido</string>
+    <string name="enter_your_password">Ingresa tu contraseña</string>
+    <string name="user_greeting">¡Hola!</string>
+    <string name="welcome_to_app">Bienvenido a DoctorAI</string>
+    <string name="forgot_password">Olvidé mi contraseña</string>
+    <string name="send">Enviar</string>
+    <string name="confirm">Confirmar</string>
+    <string name="email_sent">Por favor revisa tu correo para restablecer tu contraseña.</string>
+    <string name="password_confirm">Confirmar contraseña</string>
+    <string name="passwords_match">Las contraseñas coinciden</string>
+    <string name="invalid_credentials">Credenciales inválidas</string>
+    <string name="email_already_regisered">El correo ya está registrado.</string>
+    <string name="error">Error</string>
+    <string name="valid_email">Correo válido</string>
+    <string name="password_successfully_updated">Contraseña actualizada con éxito</string>
+    <string name="success">Éxito</string>
+    <string name="email_not_found">Correo no encontrado</string>
+    <string name="check_your_email">Revisa tu correo</string>
+    <string name="resend_email">Reenviar correo</string>
+    <string name="resend_email_with_time">Reenviar en</string>
+    <string name="sign_up_with_google">Registrar con Google</string>
+    <string name="google_login_failure">Ocurrió un error al iniciar sesión con Google</string>
+</resources>

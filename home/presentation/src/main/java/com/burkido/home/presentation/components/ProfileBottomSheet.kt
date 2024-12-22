@@ -1,18 +1,33 @@
 package com.burkido.home.presentation.components
 
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import android.provider.Settings
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat.startActivity
 import com.burkido.presentation.designsystem.components.MedicineAIBottomModalSheet
 import com.burkido.presentation.designsystem.theme.BoltIcon
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
@@ -26,6 +41,9 @@ fun ProfileBottomSheet(
     isProAccount: Boolean,
     creditCount: Int
 ) {
+    val context = LocalContext.current
+    var isLanguageOptionExpanded by remember { mutableStateOf(false) }
+
     if (isExpanded) {
         MedicineAIBottomModalSheet(onDismissRequest = onDismiss) {
             Column(
@@ -43,7 +61,7 @@ fun ProfileBottomSheet(
                 Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
                 if (isProAccount) {
                     Text(
-                        text = "PRO",
+                        text = stringResource(R.string.pro),
                         style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier
                             .align(Alignment.CenterHorizontally)
@@ -87,25 +105,32 @@ fun ProfileBottomSheet(
                         .padding(MaterialTheme.spacing.medium)
                         .size(48.dp)
                 )
-                Text(
-                    text = stringResource(R.string.app_language),
-                    color = MaterialTheme.colorScheme.onTertiaryContainer,
-                    style = MaterialTheme.typography.titleMedium
-                )
-                Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
-                Text(
-                    text = "This update will just change the interface of the application. You can still talk any language you want to DoctorAI",
-                    color = MaterialTheme.colorScheme.onTertiaryContainer,
-                    style = MaterialTheme.typography.bodyMedium
-                )
-                Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
-                // TODO: Get language name from app settings and update icon
-                SettingItem(
-                    languageName = "English",
-                    icon = BoltIcon,
-                    onClick = {}
-                )
-                Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    Text(
+                        text = stringResource(R.string.app_language),
+                        color = MaterialTheme.colorScheme.onTertiaryContainer,
+                        style = MaterialTheme.typography.titleMedium
+                    )
+                    Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
+                    Text(
+                        text = stringResource(R.string.language_info_msg),
+                        color = MaterialTheme.colorScheme.onTertiaryContainer,
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                    Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
+                    // TODO: Get language name from app settings and update icon
+                    SettingItem(
+                        languageName = "English",
+                        icon = BoltIcon,
+                        onClick = {
+                            val intent = Intent(Settings.ACTION_APP_LOCALE_SETTINGS)
+                            val uri = Uri.fromParts("package", context.packageName, null)
+                            intent.data = uri
+                            startActivity(context, intent, null)
+                        }
+                    )
+                    Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
+                }
                 Text(
                     text = stringResource(R.string.settings),
                     style = MaterialTheme.typography.titleMedium,
@@ -114,27 +139,52 @@ fun ProfileBottomSheet(
                 Spacer(modifier = Modifier.height(MaterialTheme.spacing.smedium))
                 SettingsList(
                     settings = listOf(
-                        "Redeem Code" to BoltIcon,
-                        "User Id" to BoltIcon,
+                        stringResource(R.string.redeem_code) to BoltIcon,
+                        stringResource(R.string.user_id) to BoltIcon,
                     ),
                     onClick = {}
                 )
                 Spacer(modifier = Modifier.height(MaterialTheme.spacing.large))
                 SettingsList(
                     settings = listOf(
-                        "Notifications" to BoltIcon,
-                        "Help" to BoltIcon,
-                        "Rate Us" to BoltIcon,
-                        "Privacy Policy" to BoltIcon,
-                        "Terms of Service" to BoltIcon
+                        stringResource(R.string.notifications) to BoltIcon,
+                        stringResource(R.string.help) to BoltIcon,
+                        stringResource(R.string.rate_us) to BoltIcon,
+                        stringResource(R.string.privacy_policy) to BoltIcon,
+                        stringResource(R.string.terms_of_service) to BoltIcon
                     ),
                     onClick = {}
                 )
             }
         }
     }
+
+    if (isLanguageOptionExpanded) {
+        LanguageOptionBottomSheet(
+            onDismiss = { isLanguageOptionExpanded = false }
+        )
+    }
 }
 
+@Composable
+fun LanguageOptionBottomSheet(onDismiss: () -> Unit) {
+    MedicineAIBottomModalSheet(onDismissRequest = onDismiss) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(MaterialTheme.spacing.medium)
+                .verticalScroll(rememberScrollState())
+        ) {
+            Text(
+                text = "stringResource(R.string.select_language)",
+                color = MaterialTheme.colorScheme.onSurface,
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.align(Alignment.CenterHorizontally)
+            )
+            Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
+        }
+    }
+}
 
 
 @PreviewLightDark
