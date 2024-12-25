@@ -35,7 +35,8 @@ class AuthRepositoryImpl @Inject constructor(
             sessionStorage.setAuthInfo(
                 AuthInfo(
                     accessToken = result.data.accessToken,
-                    refreshToken = result.data.refreshToken
+                    refreshToken = result.data.refreshToken,
+                    userId = result.data.userId
                 )
             )
         }
@@ -51,7 +52,8 @@ class AuthRepositoryImpl @Inject constructor(
             sessionStorage.setAuthInfo(
                 AuthInfo(
                     accessToken = result.data.accessToken,
-                    refreshToken = result.data.refreshToken
+                    refreshToken = result.data.refreshToken,
+                    userId = result.data.userId
                 )
             )
         }
