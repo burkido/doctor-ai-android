@@ -17,6 +17,8 @@ import com.burkido.presentation.ui.UiText
  * @property navigateToLogin Flag indicating if navigation to the login screen should occur.
  */
 data class RegisterState(
+    val invitedUserId: String? = null,
+    val invitationCodeState: TextFieldState = TextFieldState(),
     val emailState: TextFieldState = TextFieldState(),
     val passwordState: TextFieldState = TextFieldState(),
     val passwordConfirmationState: TextFieldState = TextFieldState(),

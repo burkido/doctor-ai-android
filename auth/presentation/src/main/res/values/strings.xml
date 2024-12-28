@@ -35,4 +35,7 @@
     <string name="resend_email_with_time">Resend in</string>
     <string name="sign_up_with_google">Google Register</string>
     <string name="google_login_failure">An error occured while logging in with Google</string>
+    <string name="invite_code">Invite Code</string>
+    <string name="example_invite_code">123456</string>
+    <string name="invited_title">You\'ve been invited to the Doctor Assistant AI app! Enter your code to sign up and kickstart with 50 bonus credits.</string>
 </resources>

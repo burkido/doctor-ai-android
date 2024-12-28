@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.ClickableText
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -20,6 +21,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
@@ -140,7 +142,24 @@ private fun RegisterScreen(
                     }
                 }
             )
-            Spacer(modifier = Modifier.height(48.dp))
+            Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
+            if (state.invitationCodeState.text.isNotEmpty()) {
+                Text(
+                    text = stringResource(R.string.invited_title),
+                    color = MaterialTheme.colorScheme.onBackground,
+                    style = MaterialTheme.typography.titleSmall
+                )
+                Spacer(modifier = Modifier.height(MaterialTheme.spacing.small))
+                MedicineAITextField(
+                    state = TextFieldState(),
+                    startIcon = BoltIcon,
+                    endIcon = null,
+                    hint = stringResource(id = R.string.example_invite_code),
+                    title = stringResource(id = R.string.invite_code),
+                    modifier = Modifier.fillMaxWidth(),
+                    keyboardType = KeyboardType.Text
+                )
+            }
             MedicineAITextField(
                 state = state.emailState,
                 startIcon = BoltIcon,

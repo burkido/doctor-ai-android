@@ -72,13 +72,17 @@ class AuthRepositoryImpl @Inject constructor(
 
     override suspend fun register(
         email: String,
-        password: String
+        password: String,
+        inviteCode: String?,
+        inviterId: String?
     ): EmptyDataResult<DataError.Network> {
         val result = httpClient.post<RegisterRequest, Unit>(
             route = "auth/register",
             body = RegisterRequest(
                 email = email,
-                password = password
+                password = password,
+                inviteCode = inviteCode,
+                inviterId = inviterId
             )
         )
         return result.asEmptyDataResult()
@@ -87,14 +91,18 @@ class AuthRepositoryImpl @Inject constructor(
     override suspend fun registerOverGoogle(
         googleId: String,
         email: String,
-        fullName: String
+        fullName: String,
+        inviteCode: String?,
+        inviterId: String?
     ): EmptyDataResult<DataError.Network> {
         val result = httpClient.post<RegisterOverGoogleRequest, Unit>(
             route = "auth/register-google",
             body = RegisterOverGoogleRequest(
                 googleId = googleId,
                 email = email,
-                fullName = fullName
+                fullName = fullName,
+                inviteCode = inviteCode,
+                inviterId = inviterId
             )
         )
         return result.asEmptyDataResult()

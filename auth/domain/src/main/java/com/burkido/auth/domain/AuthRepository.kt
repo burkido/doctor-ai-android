@@ -6,17 +6,34 @@ import com.burkido.core.domain.result.Result
 
 interface AuthRepository {
 
-    suspend fun login(email: String, password: String): EmptyDataResult<DataError.Network>
+    suspend fun login(
+        email: String,
+        password: String
+    ): EmptyDataResult<DataError.Network>
 
     suspend fun loginOverGoogle(email: String): EmptyDataResult<DataError.Network>
 
     suspend fun googleSignIn(): Result<SocialLoginResult, DataError.Network>
 
-    suspend fun register(email: String, password: String): EmptyDataResult<DataError.Network>
+    suspend fun register(
+        email: String,
+        password: String,
+        inviteCode: String?,
+        inviterId: String?
+    ): EmptyDataResult<DataError.Network>
 
-    suspend fun registerOverGoogle(googleId: String, email: String, fullName: String): EmptyDataResult<DataError.Network>
+    suspend fun registerOverGoogle(
+        googleId: String,
+        email: String,
+        fullName: String,
+        inviteCode: String?,
+        inviterId: String?
+    ): EmptyDataResult<DataError.Network>
 
     suspend fun forgotPassword(email: String): EmptyDataResult<DataError.Network>
 
-    suspend fun resetPassword(token: String, newPassword: String): EmptyDataResult<DataError.Network>
+    suspend fun resetPassword(
+        token: String,
+        newPassword: String
+    ): EmptyDataResult<DataError.Network>
 }

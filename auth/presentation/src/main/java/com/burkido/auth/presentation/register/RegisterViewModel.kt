@@ -2,7 +2,9 @@
 
 package com.burkido.auth.presentation.register
 
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.runtime.snapshotFlow
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.burkido.auth.domain.AuthRepository
@@ -29,11 +31,21 @@ import javax.inject.Inject
 class RegisterViewModel @Inject constructor(
     private val authRepository: AuthRepository,
     private val userDataValidator: UserDataValidator,
-    private val userPreferences: UserPreferences
+    private val userPreferences: UserPreferences,
+    savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(RegisterState())
     val uiState: StateFlow<RegisterState> = _uiState.asStateFlow()
+
+    init {
+        savedStateHandle.get<String>("inviterId")?.let { id ->
+            _uiState.update { it.copy(invitedUserId = id) }
+        }
+        savedStateHandle.get<String>("inviteCode")?.let { code ->
+            _uiState.value.invitationCodeState.setTextAndPlaceCursorAtEnd(code)
+        }
+    }
 
     fun onAction(action: RegisterAction) {
         when (action) {
@@ -132,8 +144,9 @@ class RegisterViewModel @Inject constructor(
         viewModelScope.launch {
             val email = _uiState.value.emailState.text.toString().trim()
             val password = _uiState.value.passwordState.text.toString()
+            val invitationCode = _uiState.value.invitationCodeState.text.toString().trim()
 
-            when (val result = authRepository.register(email, password)) {
+            when (val result = authRepository.register(email, password, invitationCode)) {
                 is Result.Success -> _uiState.update {
                     it.copy(navigateToLogin = true, isRegistering = false)
                 }
