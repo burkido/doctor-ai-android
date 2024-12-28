@@ -27,9 +27,7 @@ fun RemainingCreditsBottomSheet(
     if (isExpanded) {
         MedicineAIBottomModalSheet(onDismissRequest = onDismiss) {
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(MaterialTheme.spacing.medium),
+                modifier = Modifier.padding(MaterialTheme.spacing.medium),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Image(
