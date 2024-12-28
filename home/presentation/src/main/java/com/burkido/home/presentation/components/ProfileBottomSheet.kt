@@ -5,6 +5,7 @@ import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -17,12 +18,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
@@ -38,9 +36,15 @@ import java.util.Locale
 @Composable
 fun ProfileBottomSheet(
     isExpanded: Boolean,
-    onDismiss: () -> Unit,
     isProAccount: Boolean,
-    creditCount: Int
+    creditCount: Int,
+    onDismiss: () -> Unit,
+    onFreeCreditClick: () -> Unit,
+    onEnterRedeemCodeClick: () -> Unit,
+    onHelpClick: () -> Unit,
+    onRateUsClick: () -> Unit,
+    onPrivacyPolicyClick: () -> Unit,
+    onTermsOfServiceClick: () -> Unit,
 ) {
     val context = LocalContext.current
 
@@ -72,18 +76,16 @@ fun ProfileBottomSheet(
                     Column(
                         modifier = Modifier
                             .align(Alignment.CenterHorizontally)
-                            .background(
-                                MaterialTheme.colorScheme.tertiaryContainer,
-                                MaterialTheme.shapes.extraLarge
-                            )
+                            .clip(MaterialTheme.shapes.extraLarge)
+                            .background(MaterialTheme.colorScheme.tertiaryContainer)
+                            .clickable { onFreeCreditClick() }
                             .padding(
                                 vertical = MaterialTheme.spacing.medium,
                                 horizontal = MaterialTheme.spacing.large
                             )
                     ) {
-                        // TODO: Update FREE text after connecting API
                         Text(
-                            text = "FREE",
+                            text = "FREE", // TODO: Update text after connecting API
                             color = MaterialTheme.colorScheme.onTertiaryContainer.copy(0.6f),
                             style = MaterialTheme.typography.titleMedium,
                             modifier = Modifier.align(Alignment.CenterHorizontally)
@@ -96,9 +98,8 @@ fun ProfileBottomSheet(
                         )
                     }
                 }
-                // TODO: Update icon with custom profile icon
                 Icon(
-                    imageVector = BoltIcon,
+                    imageVector = BoltIcon, // TODO: Replace with a custom profile icon
                     contentDescription = stringResource(R.string.profile_icon_cd),
                     modifier = Modifier
                         .align(Alignment.CenterHorizontally)
@@ -118,11 +119,10 @@ fun ProfileBottomSheet(
                         style = MaterialTheme.typography.bodyMedium
                     )
                     Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
-                    // TODO: Update icon with profile icon
                     val currentLanguage = Locale.getDefault().displayLanguage
                     SettingItem(
                         languageName = currentLanguage,
-                        icon = BoltIcon,
+                        icon = BoltIcon, // TODO: Replace with a language icon
                         onClick = {
                             val intent = Intent(Settings.ACTION_APP_LOCALE_SETTINGS)
                             val uri = Uri.fromParts("package", context.packageName, null)
@@ -138,28 +138,52 @@ fun ProfileBottomSheet(
                     color = MaterialTheme.colorScheme.onTertiaryContainer
                 )
                 Spacer(modifier = Modifier.height(MaterialTheme.spacing.smedium))
-                SettingsList(
-                    settings = listOf(
-                        stringResource(R.string.redeem_code) to BoltIcon,
-                        stringResource(R.string.user_id) to BoltIcon,
-                    ),
-                    onClick = {}
-                )
+                SettingsList {
+                    SettingItem(
+                        languageName = stringResource(R.string.redeem_code),
+                        icon = BoltIcon,
+                        isList = true,
+                        onClick = { onEnterRedeemCodeClick() }
+                    )
+                    SettingItem(
+                        languageName = stringResource(R.string.user_id),
+                        icon = BoltIcon,
+                        isList = true,
+                        onClick = { /* Do nothing */ }
+                    )
+                }
                 Spacer(modifier = Modifier.height(MaterialTheme.spacing.large))
-                SettingsList(
-                    settings = listOf(
-                        stringResource(R.string.notifications) to BoltIcon,
-                        stringResource(R.string.help) to BoltIcon,
-                        stringResource(R.string.rate_us) to BoltIcon,
-                        stringResource(R.string.privacy_policy) to BoltIcon,
-                        stringResource(R.string.terms_of_service) to BoltIcon
-                    ),
-                    onClick = {}
-                )
+                SettingsList {
+                    SettingItem(
+                        languageName = stringResource(R.string.help),
+                        icon = BoltIcon,
+                        isList = true,
+                        onClick = { onHelpClick() }
+                    )
+                    SettingItem(
+                        languageName = stringResource(R.string.rate_us),
+                        icon = BoltIcon,
+                        isList = true,
+                        onClick = { onRateUsClick() }
+                    )
+                    SettingItem(
+                        languageName = stringResource(R.string.privacy_policy),
+                        icon = BoltIcon,
+                        isList = true,
+                        onClick = { onPrivacyPolicyClick() }
+                    )
+                    SettingItem(
+                        languageName = stringResource(R.string.terms_of_service),
+                        icon = BoltIcon,
+                        isList = true,
+                        onClick = { onTermsOfServiceClick() }
+                    )
+                }
             }
         }
     }
 }
+
 
 @PreviewLightDark
 @Composable
@@ -167,9 +191,15 @@ private fun ProfileBottomSheetPreview() {
     MedicineAITheme {
         ProfileBottomSheet(
             isExpanded = true,
-            onDismiss = {},
             isProAccount = false,
-            creditCount = 10
+            creditCount = 10,
+            onDismiss = {},
+            onFreeCreditClick = {},
+            onEnterRedeemCodeClick = {},
+            onHelpClick = {},
+            onRateUsClick = {},
+            onPrivacyPolicyClick = {},
+            onTermsOfServiceClick = {}
         )
     }
 }

@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -23,6 +22,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.burkido.home.presentation.components.ExploreTopicItem
 import com.burkido.home.presentation.components.InviteFriendBottomSheet
 import com.burkido.home.presentation.components.MessageWriter
@@ -35,12 +36,22 @@ import com.burkido.presentation.designsystem.theme.spacing
 import com.medicineai.home.presentation.R
 
 @Composable
-fun HomeRoute() {
-    HomeScreen()
+fun HomeRoute(
+    viewModel: HomeViewModel = hiltViewModel()
+) {
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
+
+    HomeScreen(
+        state = state,
+        onAction = viewModel::onAction
+    )
 }
 
 @Composable
-private fun HomeScreen() {
+private fun HomeScreen(
+    state: HomeState,
+    onAction: (HomeAction) -> Unit
+) {
     val exploreTopicItems = listOf(
         ExploreTopicItem(BoltIcon, "Title 1", "Description 1"),
         ExploreTopicItem(BoltIcon, "Title 2", "Description 2"),
@@ -98,21 +109,25 @@ private fun HomeScreen() {
     RemainingCreditsBottomSheet(
         isExpanded = isRemainingCreditExpanded,
         onDismiss = { isRemainingCreditExpanded = false },
-        onUpgradeClick = {}
+        onUpgradeClick = { onAction(HomeAction.OnUpgradeClick) }
     )
     InviteFriendBottomSheet(
         emailState = remember { TextFieldState() },
         isExpanded = isInviteFriendExpanded,
         onDismiss = { isInviteFriendExpanded = false },
-        onInviteClick = {
-            // TODO: Call API to invite friend
-        }
+        onInviteClick = { onAction(HomeAction.OnInviteFriendClick(state.invitedFriendEmailState.text.toString())) }
     )
     ProfileBottomSheet(
         isExpanded = isProfileExpanded,
         onDismiss = { isProfileExpanded = false },
-        isProAccount = false,
-        creditCount = 7
+        isProAccount = state.isPro,
+        creditCount = state.remainingCreditCount,
+        onFreeCreditClick = { onAction(HomeAction.OnFreeCreditClick) },
+        onEnterRedeemCodeClick = { onAction(HomeAction.OnEnterRedeemCodeClick) },
+        onHelpClick = { onAction(HomeAction.OnHelpClick) },
+        onRateUsClick = { onAction(HomeAction.OnRateUsClick) },
+        onPrivacyPolicyClick = { onAction(HomeAction.OnPrivacyPolicyClick) },
+        onTermsOfServiceClick = { onAction(HomeAction.OnTermsOfServiceClick) }
     )
 }
 
@@ -120,6 +135,9 @@ private fun HomeScreen() {
 @Composable
 fun HomePreview() {
     MedicineAITheme {
-        HomeScreen()
+        HomeScreen(
+            state = HomeState(),
+            onAction = {}
+        )
     }
 }

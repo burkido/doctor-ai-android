@@ -64,10 +64,7 @@ fun SettingItem(
 }
 
 @Composable
-fun SettingsList(
-    settings: List<Pair<String, ImageVector?>>,
-    onClick: (String) -> Unit
-) {
+fun SettingsList(content: @Composable ColumnScope.() -> Unit) {
     Column(
         modifier = Modifier
             .background(
@@ -76,23 +73,10 @@ fun SettingsList(
             )
             .clip(MaterialTheme.shapes.large)
     ) {
-        settings.forEachIndexed { index, (settingName, icon) ->
-            SettingItem(
-                languageName = settingName,
-                icon = icon,
-                onClick = { onClick(settingName) },
-                isList = true
-            )
-            if (index < settings.size - 1) {
-                HorizontalDivider(
-                    modifier = Modifier.padding(horizontal = MaterialTheme.spacing.medium),
-                    thickness = 1.dp,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)
-                )
-            }
-        }
+        content()
     }
 }
+
 
 @PreviewLightDark
 @Composable
@@ -110,13 +94,24 @@ private fun SettingItemPreview() {
 @Composable
 private fun SettingsListPreview() {
     MedicineAITheme {
-        SettingsList(
-            settings = listOf(
-                "English" to BoltIcon,
-                "Spanish" to BoltIcon,
-                "French" to BoltIcon
-            ),
-            onClick = {}
-        )
+        SettingsList {
+            SettingItem(
+                languageName = "English",
+                icon = BoltIcon,
+                onClick = {}
+            )
+            HorizontalDivider()
+            SettingItem(
+                languageName = "Spanish",
+                icon = BoltIcon,
+                onClick = {}
+            )
+            HorizontalDivider()
+            SettingItem(
+                languageName = "French",
+                icon = BoltIcon,
+                onClick = {}
+            )
+        }
     }
 }
