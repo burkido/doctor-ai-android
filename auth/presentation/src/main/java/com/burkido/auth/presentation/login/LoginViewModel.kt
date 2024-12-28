@@ -120,7 +120,9 @@ class LoginViewModel @Inject constructor(
             val registerResult = authRepository.registerOverGoogle(
                 googleId = googleLoginResult.data.id,
                 email = googleLoginResult.data.email,
-                fullName = googleLoginResult.data.username
+                fullName = googleLoginResult.data.username,
+                inviteCode = null,
+                inviterId = null
             )
 
             if (registerResult is Result.Failure && registerResult.error != DataError.Network.CONFLICT) {

@@ -40,7 +40,7 @@ class RegisterViewModel @Inject constructor(
 
     init {
         savedStateHandle.get<String>("inviterId")?.let { id ->
-            _uiState.update { it.copy(invitedUserId = id) }
+            _uiState.update { it.copy(inviterId = id) }
         }
         savedStateHandle.get<String>("inviteCode")?.let { code ->
             _uiState.value.invitationCodeState.setTextAndPlaceCursorAtEnd(code)
@@ -110,7 +110,9 @@ class RegisterViewModel @Inject constructor(
             val registerOverGoogleResult = authRepository.registerOverGoogle(
                 googleId = (googleRegisterResult as Result.Success).data.id,
                 email = googleRegisterResult.data.email,
-                fullName = googleRegisterResult.data.username
+                fullName = googleRegisterResult.data.username,
+                inviteCode = _uiState.value.invitationCodeState.text.toString().trim(),
+                inviterId = _uiState.value.inviterId
             )
 
             // when register failed somehow and user hasn't an account
@@ -145,8 +147,9 @@ class RegisterViewModel @Inject constructor(
             val email = _uiState.value.emailState.text.toString().trim()
             val password = _uiState.value.passwordState.text.toString()
             val invitationCode = _uiState.value.invitationCodeState.text.toString().trim()
+            val inviterId = _uiState.value.inviterId
 
-            when (val result = authRepository.register(email, password, invitationCode)) {
+            when (val result = authRepository.register(email, password, invitationCode, inviterId)) {
                 is Result.Success -> _uiState.update {
                     it.copy(navigateToLogin = true, isRegistering = false)
                 }

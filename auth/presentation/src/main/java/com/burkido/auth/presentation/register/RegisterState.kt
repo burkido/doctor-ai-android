@@ -7,17 +7,24 @@ import com.burkido.presentation.ui.UiText
 /**
  * Data class representing the state of the registration screen.
  *
+ * @property inviterId The ID of the inviter, if any.
+ * @property invitationCodeState The state of the invitation code text field.
+ * @property emailState The state of the email text field.
  * @property passwordState The state of the password text field.
  * @property passwordConfirmationState The state of the password confirmation text field.
  * @property passwordValidationState The state of the password validation.
+ * @property passwordMatch Flag indicating if the password matches the confirmation password.
+ * @property validEmail Flag indicating if the email is valid.
  * @property isPasswordVisible Flag indicating if the password is visible.
  * @property isConfirmPasswordVisible Flag indicating if the password confirmation is visible.
  * @property isRegistering Flag indicating if the registration process is ongoing.
  * @property isRegisterEnabled Flag indicating if the register button is enabled.
+ * @property userMessage The message to be displayed to the user.
  * @property navigateToLogin Flag indicating if navigation to the login screen should occur.
+ * @property navigateToHome Flag indicating if navigation to the home screen should occur.
  */
 data class RegisterState(
-    val invitedUserId: String? = null,
+    val inviterId: String? = null,
     val invitationCodeState: TextFieldState = TextFieldState(),
     val emailState: TextFieldState = TextFieldState(),
     val passwordState: TextFieldState = TextFieldState(),

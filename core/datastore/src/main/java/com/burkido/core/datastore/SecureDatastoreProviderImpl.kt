@@ -26,6 +26,7 @@ class SecureDatastoreProviderImpl @Inject constructor(
             DomainAuthInfo(
                 accessToken = it.accessToken,
                 refreshToken = it.refreshToken,
+                userId = it.userId,
             )
         }
     }
@@ -35,6 +36,7 @@ class SecureDatastoreProviderImpl @Inject constructor(
             DomainAuthInfo(
                 accessToken = it.accessToken,
                 refreshToken = it.refreshToken,
+                userId = it.userId,
             )
         }
     }
