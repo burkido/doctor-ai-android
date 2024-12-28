@@ -18,6 +18,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
@@ -65,12 +66,10 @@ private fun RemainingCredit(
 ) {
     Row(
         modifier = Modifier
-            .background(
-                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f),
-                shape = MaterialTheme.shapes.small
-            )
-            .padding(MaterialTheme.spacing.extraSmall)
-            .clickable(onClick = onClick),
+            .clip(MaterialTheme.shapes.small)
+            .background(color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f))
+            .clickable(onClick = onClick)
+            .padding(MaterialTheme.spacing.extraSmall),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
@@ -90,12 +89,10 @@ private fun RemainingCredit(
 private fun InviteFriend(onClick: () -> Unit) {
     Row(
         modifier = Modifier
-            .background(
-                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f),
-                shape = MaterialTheme.shapes.small
-            )
-            .padding(MaterialTheme.spacing.extraSmall)
-            .clickable(onClick = onClick),
+            .clip(MaterialTheme.shapes.small)
+            .background(color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f))
+            .clickable(onClick = onClick)
+            .padding(MaterialTheme.spacing.extraSmall),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
@@ -115,12 +112,10 @@ private fun InviteFriend(onClick: () -> Unit) {
 private fun Profile(onClick: () -> Unit) {
     Box(
         modifier = Modifier
-            .background(
-                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f),
-                shape = MaterialTheme.shapes.small
-            )
-            .padding(MaterialTheme.spacing.extraSmall)
+            .clip(MaterialTheme.shapes.small)
+            .background(color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f))
             .clickable(onClick = onClick)
+            .padding(MaterialTheme.spacing.extraSmall)
     ) {
         Icon(
             imageVector = Icons.Default.Person,
