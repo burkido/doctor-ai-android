@@ -1,6 +1,7 @@
 package com.burkido.home.presentation.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -25,12 +26,14 @@ import com.medicineai.home.presentation.R
 @Composable
 fun MessageWriter(
     onVoiceInputClick: () -> Unit,
+    onStartChatClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(MaterialTheme.spacing.medium),
+            .padding(MaterialTheme.spacing.medium)
+            .clickable { onStartChatClick() },
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(

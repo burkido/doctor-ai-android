@@ -17,6 +17,6 @@ fun MedicineAINavHost(appState: MedicineAIAppState, startDestination: String) {
         onboardingGraph(navController)
         authGraph(navController)
         homeGraph(navController)
-        inboxGraph(navController)
+        //inboxGraph(navController)
     }
 }
