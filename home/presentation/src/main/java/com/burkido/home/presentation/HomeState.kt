@@ -23,6 +23,7 @@ data class HomeState(
     val remainingCreditCount: Int = 0,
     val invitedFriendEmailState: TextFieldState = TextFieldState(),
     val topicItems: List<ExploreTopicItem> = emptyList(),
+    val clickedTopicItem: String = "",
     val isInviteEmailSending: Boolean = false,
     // Events
     val navigateToSubscription: Boolean = false,

@@ -13,7 +13,11 @@ import kotlinx.serialization.Serializable
 
 fun NavGraphBuilder.homeGraph(navController: NavHostController) {
     navigation<HomeGraph>(startDestination = HomeRoute) {
-        homeScreen()
+        homeScreen(
+            onStartChatClick = { topicTitle ->
+                navController.navigate("chat/$topicTitle")
+            }
+        )
         inboxScreen()
         profileScreen()
     }

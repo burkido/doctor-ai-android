@@ -7,7 +7,7 @@ import androidx.navigation.compose.composable
 import com.burkido.chat.presentation.ChatRoute
 import kotlinx.serialization.Serializable
 
-@Serializable data object ChatRoute
+@Serializable data class ChatRoute(val topicTitle: String)
 
 fun NavController.navigateToChat(navOptions: NavOptions) = navigate(
     route = ChatRoute,

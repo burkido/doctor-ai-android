@@ -37,6 +37,7 @@ import com.medicineai.home.presentation.R
 
 @Composable
 fun HomeRoute(
+    onStartChatClick: (String) -> Unit,
     viewModel: HomeViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -88,7 +89,10 @@ private fun HomeScreen(
         }
         item { Spacer(modifier = Modifier.height(100.dp)) }
         item(span = { GridItemSpan(maxLineSpan) }) {
-            MessageWriter(onVoiceInputClick = {})
+            MessageWriter(
+                onVoiceInputClick = { /* Not yet implemented */},
+                onStartChatClick = { onAction(HomeAction.OnStartChatClick(state.clickedTopicItem)) }
+            )
         }
         item(span = { GridItemSpan(maxLineSpan) }) {
             Text(
@@ -102,7 +106,10 @@ private fun HomeScreen(
             items = exploreTopicItems,
             key = { item -> item.title },
         ) { item ->
-            ExploreTopicItem(item)
+            ExploreTopicItem(
+                item = item,
+                onClick = { onAction(HomeAction.OnStartChatClick(item.title)) }
+            )
         }
     }
 

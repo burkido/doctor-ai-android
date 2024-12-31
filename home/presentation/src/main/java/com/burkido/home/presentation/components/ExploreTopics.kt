@@ -1,6 +1,7 @@
 package com.burkido.home.presentation.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -35,7 +36,8 @@ data class ExploreTopicItem(
 @Composable
 fun ExploreTopics(
     modifier: Modifier = Modifier,
-    items: List<ExploreTopicItem>
+    items: List<ExploreTopicItem>,
+    onClick: (String) -> Unit
 ) {
     Column(
         modifier = modifier.fillMaxWidth()
@@ -50,19 +52,23 @@ fun ExploreTopics(
             columns = GridCells.Adaptive(minSize = 128.dp),
         ) {
             items(items) { item ->
-                ExploreTopicItem(item)
+                ExploreTopicItem(item, onClick = { onClick(item.title) })
             }
         }
     }
 }
 
 @Composable
-fun ExploreTopicItem(item: ExploreTopicItem) {
+fun ExploreTopicItem(
+    item: ExploreTopicItem,
+    onClick: () -> Unit
+) {
     Column(
         modifier = Modifier
             .padding(MaterialTheme.spacing.medium)
             .clip(MaterialTheme.shapes.medium)
             .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .clickable { onClick() }
     ) {
         Icon(
             imageVector = item.icon,
@@ -89,7 +95,6 @@ fun ExploreTopicItem(item: ExploreTopicItem) {
                 .align(Alignment.CenterHorizontally)
         )
     }
-
 }
 
 @PreviewLightDark
@@ -101,6 +106,9 @@ fun ExploreTopicsPreview() {
         ExploreTopicItem(BoltIcon, "Title 3", "Description 3")
     )
     MedicineAITheme {
-        ExploreTopics(items = sampleItems)
+        ExploreTopics(
+            items = sampleItems,
+            onClick = {}
+        )
     }
 }

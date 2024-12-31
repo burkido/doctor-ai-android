@@ -27,15 +27,14 @@ class HomeViewModel @Inject constructor(
     fun onAction(action: HomeAction) {
         when (action) {
             HomeAction.OnUpgradeClick -> onUpgradeClick()
-            is HomeAction.OnInviteFriendClick -> onInviteFriendClick(action.invitedEmail)
+            is HomeAction.OnInviteFriendClick -> onInviteFriendClick(action.invitedFriendEmail)
             HomeAction.OnFreeCreditClick -> onFreeCreditClick()
             HomeAction.OnEnterRedeemCodeClick -> onEnterRedeemCodeClick()
             HomeAction.OnHelpClick -> onHelpClick()
             HomeAction.OnRateUsClick -> onRateUsClick()
             HomeAction.OnPrivacyPolicyClick -> onPrivacyPolicyClick()
             HomeAction.OnTermsOfServiceClick -> onTermsOfServiceClick()
-            HomeAction.OnStartChatClick -> onStartChatClick()
-            is HomeAction.OnTopicClick -> onTopicClick(action.topicId)
+            is HomeAction.OnStartChatClick -> onStartChatClick(action.topicTitle)
             HomeAction.OnConsumeSubscription -> onConsumeSubscription()
             HomeAction.OnConsumeChat -> onConsumeChat()
             HomeAction.OnConsumeHelp -> onConsumeHelp()
@@ -51,10 +50,8 @@ class HomeViewModel @Inject constructor(
         _uiState.update { it.copy(navigateToSubscription = true) }
     }
 
-    private fun onInviteFriendClick(invitedEmail: Boolean) {
-        _uiState.update { it.copy(isInviteEmailSending = true) }
-        // Simulate sending invite email
-        _uiState.update { it.copy(isInviteEmailSending = false) }
+    private fun onInviteFriendClick(invitedFriendEmail: String) {
+
     }
 
     private fun onFreeCreditClick() {
@@ -81,12 +78,8 @@ class HomeViewModel @Inject constructor(
         _uiState.update { it.copy(navigateToTermsOfService = true) }
     }
 
-    private fun onStartChatClick() {
-        _uiState.update { it.copy(navigateToChat = true) }
-    }
-
-    private fun onTopicClick(topicId: String) {
-        // Simulate topic click action
+    private fun onStartChatClick(topicTitle: String?) {
+        _uiState.update { it.copy(clickedTopicItem = topicTitle.orEmpty(), navigateToChat = true) }
     }
 
     private fun onConsumeSubscription() {
