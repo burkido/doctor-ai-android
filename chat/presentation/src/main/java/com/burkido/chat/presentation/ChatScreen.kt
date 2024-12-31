@@ -20,7 +20,9 @@ import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 
 @Composable
-fun ChatRoute() {
+fun ChatScreen(
+    onBackClick: () -> Unit,
+) {
     ChatScreen()
 }
 
