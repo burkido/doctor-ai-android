@@ -1,0 +1,50 @@
+package com.burkido.chat.presentation
+
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.navigation.toRoute
+import com.burkido.chat.presentation.navigation.ChatRoute
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import javax.inject.Inject
+
+class ChatViewModel @Inject constructor(
+    savedStateHandle: SavedStateHandle
+) : ViewModel() {
+
+    val topicTitle: String = savedStateHandle.toRoute<ChatRoute>().topicTitle
+
+    private val _uiState = MutableStateFlow(ChatState())
+    val uiState: StateFlow<ChatState> = _uiState.asStateFlow()
+
+    fun onAction(action: ChatAction) {
+        when (action) {
+            ChatAction.OnBackClick -> onBackClick()
+            is ChatAction.OnClearChat -> onDeleteChat(action.chatId)
+            is ChatAction.OnDeleteMessage -> onDeleteMessage(action.messageId)
+            is ChatAction.OnSendMessage -> onSendMessage(action.message)
+            ChatAction.OnClickWatchAd -> onClickWatchAd()
+        }
+    }
+
+    private fun onBackClick() {
+        _uiState.value = _uiState.value.copy(navigateToBack = true)
+    }
+
+    private fun onDeleteChat(chatId: String) {
+        // TODO: Not yet implemented
+    }
+
+    private fun onDeleteMessage(messageId: String) {
+        // TODO: Not yet implemented
+    }
+
+    private fun onSendMessage(message: String) {
+        // TODO: Not yet implemented
+    }
+
+    private fun onClickWatchAd() {
+        TODO("Not yet implemented")
+    }
+}
