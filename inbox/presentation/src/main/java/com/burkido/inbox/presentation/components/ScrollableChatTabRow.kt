@@ -23,6 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.burkido.inbox.presentation.model.TabItem
+import com.burkido.presentation.designsystem.theme.MedicineAITheme
 
 @Composable
 fun ScrollableChatTabRow(
@@ -49,21 +50,19 @@ fun ScrollableChatTabRow(
         modifier = Modifier.fillMaxSize()
     ) {
         TabRow(selectedTabIndex = selectedTabIndex) {
-            tabItems.forEachIndexed { index, item ->
+            tabItems.forEachIndexed { index, tabItem ->
                 Tab(
                     selected = index == selectedTabIndex,
                     onClick = {
                         selectedTabIndex = index
                     },
                     text = {
-                        Text(text = stringResource(item.title))
+                        Text(text = stringResource(tabItem.title))
                     },
                     icon = {
                         Icon(
-                            imageVector = if (index == selectedTabIndex) {
-                                ImageVector.vectorResource(item.selectedIcon)
-                            } else ImageVector.vectorResource(item.unselectedIcon),
-                            contentDescription = stringResource(item.title)
+                            imageVector = if (index == selectedTabIndex) ImageVector.vectorResource(tabItem.selectedIcon) else ImageVector.vectorResource(tabItem.unselectedIcon),
+                            contentDescription = stringResource(tabItem.title)
                         )
                     }
                 )
@@ -80,12 +79,8 @@ fun ScrollableChatTabRow(
                 contentAlignment = Alignment.TopStart
             ) {
                 when (index) {
-                    ALL -> {
-                        allContent()
-                    }
-                    FAVORITES -> {
-                        favoritesContent()
-                    }
+                    ALL -> { allContent() }
+                    FAVORITES -> { favoritesContent() }
                 }
             }
         }
@@ -98,8 +93,10 @@ private const val FAVORITES = 1
 @Preview
 @Composable
 private fun ScrollableChatTabRowPreview() {
-    ScrollableChatTabRow(
-        allContent = { Text(text = "All Chats") },
-        favoritesContent = { Text(text = "Favorites") }
-    )
+    MedicineAITheme {
+        ScrollableChatTabRow(
+            allContent = { Text(text = "All Chats") },
+            favoritesContent = { Text(text = "Favorites") }
+        )
+    }
 }

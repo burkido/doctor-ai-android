@@ -29,9 +29,11 @@ import com.medicineai.inbox.presentation.R
 @Composable
 fun InboxListItem(
     item: InboxItem,
-    onFavoriteClick: (Int) -> Unit
+    onFavoriteClick: (Int) -> Unit,
+    onChatClick: (Int, String) -> Unit
 ) {
     ListItem(
+        modifier = Modifier.clickable { onChatClick(item.id, item.chatTitle) },
         leadingContent = {
             Icon(
                 imageVector = ImageVector.vectorResource(id = item.appIcon),
@@ -96,7 +98,8 @@ private fun InboxListItemPreview() {
                 date = "21 April",
                 isFavorite = true
             ),
-            onFavoriteClick = { }
+            onFavoriteClick = { },
+            onChatClick = { _, _ -> }
         )
     }
 }

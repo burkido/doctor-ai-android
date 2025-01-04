@@ -3,28 +3,70 @@ package com.burkido.inbox.presentation
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.burkido.inbox.presentation.components.AllContent
 import com.burkido.inbox.presentation.components.FavoritesContent
 import com.burkido.inbox.presentation.components.ScrollableChatTabRow
 import com.burkido.inbox.presentation.components.TopBar
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
+import com.burkido.presentation.ui.HandleOneTimeEvent
 
 @Composable
-fun InboxRoute() {
-    InboxScreen()
+fun InboxRoute(
+    onNewChatClick: () -> Unit,
+    onChatClick: (Int, String) -> Unit,
+    viewModel: InboxViewModel = hiltViewModel()
+) {
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
+
+    HandleOneTimeEvent(
+        state = state.navigateToNewChat,
+        condition = { it },
+        onEvent = {  },
+        onClear = { viewModel.onAction(InboxAction.OnConsumeNavigateToNewChat) }
+    )
+
+    HandleOneTimeEvent(
+        state = state.navigateToChat,
+        condition = { it },
+        onEvent = { onChatClick(state.clickedInboxId, state.clickedInboxTitle) },
+        onClear = { viewModel.onAction(InboxAction.OnConsumeNavigateToChat) }
+    )
+
+    InboxScreen(
+        state = state,
+        onAction = viewModel::onAction,
+    )
 }
 
 @Composable
-private fun InboxScreen() {
+private fun InboxScreen(
+    state: InboxState,
+    onAction: (InboxAction) -> Unit
+) {
     Column(
         modifier = Modifier.fillMaxSize()
     ) {
-        TopBar(onNewChatClick = { })
+        TopBar(onNewChatClick = { onAction(InboxAction.OnNewChatClick) })
         ScrollableChatTabRow(
-            allContent = { AllContent(onFavoriteClick = {}) },
-            favoritesContent = { FavoritesContent(onFavoriteClick = {}) }
+            allContent = {
+                AllContent(
+                    inboxItems = state.items,
+                    onFavoriteClick = { id -> onAction(InboxAction.OnFavoriteClick(id)) },
+                    onChatClick = { id, title -> onAction(InboxAction.OnChatClick(id, title)) }
+                )
+            },
+            favoritesContent = {
+                FavoritesContent(
+                    inboxItems = state.items,
+                    onFavoriteClick = { id -> onAction(InboxAction.OnFavoriteClick(id)) },
+                    onChatClick = { id, title -> onAction(InboxAction.OnChatClick(id, title)) }
+                )
+            }
         )
     }
 }
@@ -33,6 +75,9 @@ private fun InboxScreen() {
 @Composable
 fun InboxPreview() {
     MedicineAITheme {
-        InboxScreen()
+        InboxScreen(
+            state = InboxState(),
+            onAction = {}
+        )
     }
 }

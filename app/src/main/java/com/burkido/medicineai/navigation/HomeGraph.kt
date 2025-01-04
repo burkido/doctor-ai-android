@@ -4,6 +4,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.navigation
 import com.burkido.chat.presentation.navigation.navigateToChat
+import com.burkido.chat.presentation.navigation.navigateToChatStart
 import com.burkido.home.presentation.navigation.HomeRoute
 import com.burkido.home.presentation.navigation.homeScreen
 import com.burkido.inbox.presentation.navigation.inboxScreen
@@ -17,7 +18,10 @@ fun NavGraphBuilder.homeGraph(navController: NavHostController) {
         homeScreen(
             onStartChatClick = navController::navigateToChat
         )
-        inboxScreen()
+        inboxScreen(
+            onNewChatClick = navController::navigateToChatStart,
+            onChatClick = navController::navigateToChat
+        )
         profileScreen()
     }
 }

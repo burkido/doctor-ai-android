@@ -37,7 +37,7 @@ import com.medicineai.home.presentation.R
 
 @Composable
 fun HomeRoute(
-    onStartChatClick: (String) -> Unit,
+    onStartChatClick: (Int, String) -> Unit,
     viewModel: HomeViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()

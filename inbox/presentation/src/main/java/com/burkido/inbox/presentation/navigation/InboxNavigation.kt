@@ -14,8 +14,14 @@ fun NavController.navigateToInbox(navOptions: NavOptions) = navigate(
     navOptions = navOptions
 )
 
-fun NavGraphBuilder.inboxScreen() {
+fun NavGraphBuilder.inboxScreen(
+    onNewChatClick : () -> Unit,
+    onChatClick: (Int, String) -> Unit
+) {
     composable<InboxRoute> {
-        InboxRoute()
+        InboxRoute(
+            onNewChatClick = onNewChatClick,
+            onChatClick = onChatClick
+        )
     }
 }
