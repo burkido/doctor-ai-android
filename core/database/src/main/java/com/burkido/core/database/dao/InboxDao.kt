@@ -12,11 +12,8 @@ interface InboxDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertInbox(inboxEntity: InboxEntity): Long
 
-    @Delete
-    suspend fun deleteInbox(inboxEntity: InboxEntity)
-
-    @Update
-    suspend fun updateInbox(inboxEntity: InboxEntity)
+    @Query("DELETE FROM inbox WHERE id = :inboxId")
+    suspend fun deleteInbox(inboxId: Long)
 
     @Query("UPDATE inbox SET lastMessage = :content, timestamp = :timestamp WHERE id = :inboxId")
     suspend fun updateLastMessage(inboxId: Long, content: String, timestamp: Long)

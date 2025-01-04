@@ -4,6 +4,7 @@ import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import com.burkido.core.model.data.chat.Message
 
 @Entity(
     tableName = "messages",
@@ -23,5 +24,11 @@ data class MessageEntity(
     val content: String,
     val timestamp: Long,
     val isSentByUser: Boolean
+)
+
+fun MessageEntity.toExternalModel() = Message(
+    content = content,
+    timestamp = timestamp,
+    isSentByUser = isSentByUser
 )
 
