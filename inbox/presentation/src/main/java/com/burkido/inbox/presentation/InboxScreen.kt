@@ -26,7 +26,7 @@ fun InboxRoute(
     HandleOneTimeEvent(
         state = state.navigateToNewChat,
         condition = { it },
-        onEvent = {  },
+        onEvent = onNewChatClick,
         onClear = { viewModel.onAction(InboxAction.OnConsumeNavigateToNewChat) }
     )
 

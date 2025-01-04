@@ -13,7 +13,7 @@ class ChatViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
-    val topicTitle: String = savedStateHandle.toRoute<ChatRoute>().topicTitle
+    val topicTitle: String = savedStateHandle.toRoute<ChatRoute>().title
 
     private val _uiState = MutableStateFlow(ChatState())
     val uiState: StateFlow<ChatState> = _uiState.asStateFlow()
