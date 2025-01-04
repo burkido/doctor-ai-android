@@ -1,0 +1,24 @@
+package com.burkido.core.database
+
+import androidx.room.Database
+import androidx.room.RoomDatabase
+import com.burkido.core.database.dao.InboxDao
+import com.burkido.core.database.dao.MessageDao
+import com.burkido.core.database.dao.MessageFtsDao
+import com.burkido.core.database.entity.InboxEntity
+import com.burkido.core.database.entity.MessageEntity
+import com.burkido.core.database.entity.MessageFtsEntity
+
+@Database(
+    entities = [
+        InboxEntity::class,
+        MessageEntity::class,
+        MessageFtsEntity::class
+    ],
+    version = 1
+)
+internal abstract class MedicineAIDatabase : RoomDatabase() {
+    abstract fun inboxDao(): InboxDao
+    abstract fun messageDao(): MessageDao
+    abstract fun messageFtsDao(): MessageFtsDao
+}
