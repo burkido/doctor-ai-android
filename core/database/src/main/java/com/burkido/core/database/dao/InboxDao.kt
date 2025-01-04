@@ -1,20 +1,27 @@
 package com.burkido.core.database.dao
 
-import androidx.room.*
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
 import com.burkido.core.database.entity.InboxEntity
+import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface InboxDao {
 
     @Query("SELECT * FROM inbox ORDER BY timestamp DESC")
-    suspend fun getAllInboxItems(): List<InboxEntity>
+    fun getAllInboxItems(): Flow<List<InboxEntity>>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertInbox(inboxEntity: InboxEntity): Long
 
+    @Query("UPDATE inbox SET lastMessage = :content, timestamp = :timestamp WHERE id = :inboxId")
+    suspend fun updateLastMessage(inboxId: Long, content: String, timestamp: Long)
+
     @Query("DELETE FROM inbox WHERE id = :inboxId")
     suspend fun deleteInbox(inboxId: Long)
 
-    @Query("UPDATE inbox SET lastMessage = :content, timestamp = :timestamp WHERE id = :inboxId")
-    suspend fun updateLastMessage(inboxId: Long, content: String, timestamp: Long)
+    @Query("DELETE FROM inbox")
+    suspend fun deleteAllInboxItems()
 }
