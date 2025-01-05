@@ -14,6 +14,7 @@ class ChatViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
+    val inboxId: Int = savedStateHandle.toRoute<ChatRoute>().inboxId
     val topicTitle: String = savedStateHandle.toRoute<ChatRoute>().title
 
     private val _uiState = MutableStateFlow(ChatState())
@@ -22,9 +23,9 @@ class ChatViewModel @Inject constructor(
     fun onAction(action: ChatAction) {
         when (action) {
             ChatAction.OnBackClick -> onBackClick()
+            is ChatAction.OnSendMessage -> onSendMessage(action.message)
             is ChatAction.OnClearChat -> onDeleteChat(action.chatId)
             is ChatAction.OnDeleteMessage -> onDeleteMessage(action.messageId)
-            is ChatAction.OnSendMessage -> onSendMessage(action.message)
             ChatAction.OnClickWatchAd -> onClickWatchAd()
             ChatAction.OnClickUpgrade -> onClickUpgrade()
             ChatAction.OnConsumeBackClick -> onConsumeBackClick()
@@ -36,15 +37,15 @@ class ChatViewModel @Inject constructor(
         _uiState.update { it.copy(navigateToBack = true) }
     }
 
+    private fun onSendMessage(message: String) {
+        // TODO: Not yet implemented
+    }
+
     private fun onDeleteChat(chatId: String) {
         // TODO: Not yet implemented
     }
 
     private fun onDeleteMessage(messageId: String) {
-        // TODO: Not yet implemented
-    }
-
-    private fun onSendMessage(message: String) {
         // TODO: Not yet implemented
     }
 
