@@ -1,4 +1,4 @@
-package com.burkido.chat.data
+package com.burkido.chat.data.repository
 
 import com.burkido.chat.domain.ChatRepository
 import com.burkido.core.database.dao.InboxDao

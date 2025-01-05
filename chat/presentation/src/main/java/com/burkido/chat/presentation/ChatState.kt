@@ -1,11 +1,14 @@
 package com.burkido.chat.presentation
 
 import androidx.compose.foundation.text.input.TextFieldState
+import com.burkido.core.model.data.chat.Message
 
 data class ChatState(
+    val isLoading : Boolean = false,
     val messageState: TextFieldState = TextFieldState(),
     val topicTitle: String = "",
-    val messages: List<String> = emptyList(), // todo update after message model is added
+    val isCreditOver: Boolean = false,
+    val messages: List<Message> = emptyList(),
     // Events
     val navigateToBack: Boolean = false,
     val navigateToInboxScreen: Boolean = false, // Will be true after clearing the chat

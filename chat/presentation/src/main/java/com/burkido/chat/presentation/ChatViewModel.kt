@@ -7,6 +7,7 @@ import com.burkido.chat.presentation.navigation.ChatRoute
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import javax.inject.Inject
 
 class ChatViewModel @Inject constructor(
@@ -25,11 +26,14 @@ class ChatViewModel @Inject constructor(
             is ChatAction.OnDeleteMessage -> onDeleteMessage(action.messageId)
             is ChatAction.OnSendMessage -> onSendMessage(action.message)
             ChatAction.OnClickWatchAd -> onClickWatchAd()
+            ChatAction.OnClickUpgrade -> onClickUpgrade()
+            ChatAction.OnConsumeBackClick -> onConsumeBackClick()
+            ChatAction.OnConsumeNavigateToInboxScreen -> onConsumeNavigateToInboxScreen()
         }
     }
 
     private fun onBackClick() {
-        _uiState.value = _uiState.value.copy(navigateToBack = true)
+        _uiState.update { it.copy(navigateToBack = true) }
     }
 
     private fun onDeleteChat(chatId: String) {
@@ -46,5 +50,17 @@ class ChatViewModel @Inject constructor(
 
     private fun onClickWatchAd() {
         TODO("Not yet implemented")
+    }
+
+    private fun onClickUpgrade() {
+        TODO("Not yet implemented")
+    }
+
+    private fun onConsumeBackClick() {
+        _uiState.update { it.copy(navigateToBack = false) }
+    }
+
+    private fun onConsumeNavigateToInboxScreen() {
+        _uiState.update { it.copy(navigateToInboxScreen = false) }
     }
 }

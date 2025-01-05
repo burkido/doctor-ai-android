@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -21,24 +20,29 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.burkido.core.model.data.chat.Message
 import com.burkido.presentation.designsystem.components.MedicineAILogo
 import com.burkido.presentation.designsystem.theme.BoltIcon
 import com.burkido.presentation.designsystem.theme.spacing
 import com.skydoves.cloudy.cloudy
 
 @Composable
-fun ChatMessages(messages: List<Message>) {
+fun ChatMessages(
+    isCreditOver: Boolean,
+    messages: List<Message>
+) {
     LazyColumn(
         modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium),
     ) {
         items(
             items = messages,
-            key = { item -> item.id },
+            key = { item -> item.timestamp },
         ) { item ->
             MessageItem(
                 message = item,
-                isCreditOver = item.creditOver,
+                isCreditOver = isCreditOver,
+                isLastAndSystemMessage = item.isSentByUser.not() && item.timestamp == messages.last().timestamp,
                 onWatchAdsClick = {}
             )
         }
@@ -49,15 +53,18 @@ fun ChatMessages(messages: List<Message>) {
 fun MessageItem(
     message: Message,
     isCreditOver: Boolean,
+    isLastAndSystemMessage: Boolean,
     onWatchAdsClick: () -> Unit
 ) {
+    val textModifier = if (isCreditOver) Modifier.cloudy() else Modifier
+
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = MaterialTheme.spacing.medium, vertical = MaterialTheme.spacing.small),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        if (message.isSystem) {
+        if (message.isSentByUser.not()) {
             MedicineAILogo(modifier = Modifier.align(Alignment.Top))
         } else {
             Icon(
@@ -70,9 +77,6 @@ fun MessageItem(
             )
         }
         Spacer(modifier = Modifier.width(MaterialTheme.spacing.small))
-
-        val textModifier = if (isCreditOver) Modifier.cloudy() else Modifier
-        val isLastAndSystemMessage = message.isSystem && message.id == messages.last().id
 
         if (!isCreditOver && isLastAndSystemMessage) {
             // Show Typewriter effect only if credits are not over and it is the last system message
@@ -128,49 +132,49 @@ fun MessageItem(
 }
 
 
+//
+//data class Message(
+//    val id: Int,
+//    val content: String,
+//    val isSystem: Boolean,
+//    val creditOver: Boolean
+//)
 
-data class Message(
-    val id: Int,
-    val content: String,
-    val isSystem: Boolean,
-    val creditOver: Boolean
-)
-
-val messages = listOf(
-    Message(
-        id = 1,
-        content = "Hi",
-        isSystem = false,
-        creditOver = false
-    ),
-    Message(
-        id = 2,
-        content = "Hi! How can I help you today",
-        isSystem = true,
-        creditOver = false
-    ),
-    Message(
-        3,
-        "I have a backpain what should I do I am sitting on my computer all day long",
-        isSystem = false,
-        creditOver = false,
-    ),
-    Message(
-        id = 4,
-        content = "Do exercises, take breaks every 30 minutes and stretch in each 1 hour. If the pain persists, consult a doctor",
-        isSystem = true,
-        creditOver = false
-    ),
-    Message(
-        5,
-        "What about exercises?",
-        isSystem = false,
-        creditOver = false,
-    ),
-    Message(
-        6,
-        "You can do yoga, pilates, gym or simple stretching exercises. You can find some exercises on our website",
-        isSystem = true,
-        creditOver = true,
-    ),
-)
+//val messages = listOf(
+//    Message(
+//        id = 1,
+//        content = "Hi",
+//        isSystem = false,
+//        creditOver = false
+//    ),
+//    Message(
+//        id = 2,
+//        content = "Hi! How can I help you today",
+//        isSystem = true,
+//        creditOver = false
+//    ),
+//    Message(
+//        3,
+//        "I have a backpain what should I do I am sitting on my computer all day long",
+//        isSystem = false,
+//        creditOver = false,
+//    ),
+//    Message(
+//        id = 4,
+//        content = "Do exercises, take breaks every 30 minutes and stretch in each 1 hour. If the pain persists, consult a doctor",
+//        isSystem = true,
+//        creditOver = false
+//    ),
+//    Message(
+//        5,
+//        "What about exercises?",
+//        isSystem = false,
+//        creditOver = false,
+//    ),
+//    Message(
+//        6,
+//        "You can do yoga, pilates, gym or simple stretching exercises. You can find some exercises on our website",
+//        isSystem = true,
+//        creditOver = true,
+//    ),
+//)

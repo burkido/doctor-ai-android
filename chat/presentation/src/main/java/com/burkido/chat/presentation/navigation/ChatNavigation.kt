@@ -20,10 +20,12 @@ fun NavController.navigateToChatWithEmpty(navOptions: NavOptions? = null) {
 
 fun NavGraphBuilder.chatScreen(
     onBackClick: () -> Unit,
+    onChatCleared: () -> Unit
 ) {
     composable<ChatRoute> {
         ChatScreen(
-            onBackClick = onBackClick
+            onBackClick = onBackClick,
+            onChatCleared = onChatCleared
         )
     }
 }

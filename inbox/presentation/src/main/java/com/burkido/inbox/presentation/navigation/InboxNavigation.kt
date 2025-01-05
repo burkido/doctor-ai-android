@@ -9,7 +9,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object InboxRoute
 
-fun NavController.navigateToInbox(navOptions: NavOptions) = navigate(
+fun NavController.navigateToInbox(navOptions: NavOptions? = null) = navigate(
     route = InboxRoute,
     navOptions = navOptions
 )

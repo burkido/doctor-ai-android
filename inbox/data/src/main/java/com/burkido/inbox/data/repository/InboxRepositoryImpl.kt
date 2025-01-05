@@ -1,4 +1,4 @@
-package com.burkido.inbox.data
+package com.burkido.inbox.data.repository
 
 import com.burkido.core.database.dao.InboxDao
 import com.burkido.core.database.entity.InboxEntity

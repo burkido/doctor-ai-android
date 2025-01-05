@@ -13,5 +13,6 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
 
     implementation(projects.core.domain)
+    implementation(projects.core.model)
     implementation(projects.auth.domain)
 }

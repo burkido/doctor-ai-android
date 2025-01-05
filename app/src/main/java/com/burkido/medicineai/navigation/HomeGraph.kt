@@ -3,11 +3,13 @@ package com.burkido.medicineai.navigation
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.navigation
+import com.burkido.chat.presentation.navigation.chatScreen
 import com.burkido.chat.presentation.navigation.navigateToChatWithInboxAndTopic
 import com.burkido.chat.presentation.navigation.navigateToChatWithEmpty
 import com.burkido.home.presentation.navigation.HomeRoute
 import com.burkido.home.presentation.navigation.homeScreen
 import com.burkido.inbox.presentation.navigation.inboxScreen
+import com.burkido.inbox.presentation.navigation.navigateToInbox
 import com.burkido.profile.presentation.navigation.profileScreen
 import kotlinx.serialization.Serializable
 
@@ -21,6 +23,10 @@ fun NavGraphBuilder.homeGraph(navController: NavHostController) {
         inboxScreen(
             onNewChatClick = navController::navigateToChatWithEmpty,
             onChatClick = navController::navigateToChatWithInboxAndTopic
+        )
+        chatScreen(
+            onBackClick = navController::popBackStack,
+            onChatCleared = navController::navigateToInbox
         )
         profileScreen()
     }
