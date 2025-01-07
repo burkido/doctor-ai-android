@@ -1,34 +1,22 @@
 package com.burkido.core.database.entity
 
 import androidx.room.Entity
-import androidx.room.ForeignKey
-import androidx.room.Index
 import androidx.room.PrimaryKey
 import com.burkido.core.model.data.chat.Message
 
-@Entity(
-    tableName = "messages",
-    foreignKeys = [
-        ForeignKey(
-            entity = InboxEntity::class,
-            parentColumns = ["id"],
-            childColumns = ["inboxItemId"],
-            onDelete = ForeignKey.CASCADE
-        )
-    ],
-    indices = [Index(value = ["inboxItemId"])]
-)
+@Entity(tableName = "messages")
 data class MessageEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    val inboxItemId: Long, // Foreign key linking to ChatItem
+    val inboxId: Long,
     val content: String,
     val timestamp: Long,
-    val isSentByUser: Boolean
+    val role: String,
+    val failed: Boolean = false
 )
 
 fun MessageEntity.toExternalModel() = Message(
     content = content,
     timestamp = timestamp,
-    isSentByUser = isSentByUser
+    role = role,
+    failed = failed
 )
-

@@ -9,8 +9,9 @@ data class InboxEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val chatTitle: String,
     val topicTitle: String,
-    val icon: Int, // Store the resource name or URL if needed
-    val timestamp: Long, // Use epoch time for easier sorting
+    val namespace: String,
+    val icon: Int,
+    val timestamp: Long,
     val isFavorite: Boolean = false,
     val lastMessage: String
 )
@@ -18,6 +19,7 @@ data class InboxEntity(
 fun InboxEntity.toExternalModel() = Inbox(
     topicTitle = topicTitle,
     chatTitle = chatTitle,
-    description = lastMessage,
+    namespace = namespace,
+    lastMessage = lastMessage,
     timestamp = timestamp
 )

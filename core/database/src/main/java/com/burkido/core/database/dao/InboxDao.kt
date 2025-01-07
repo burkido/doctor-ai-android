@@ -19,6 +19,9 @@ interface InboxDao {
     @Query("UPDATE inbox SET lastMessage = :content, timestamp = :timestamp WHERE id = :inboxId")
     suspend fun updateLastMessage(inboxId: Long, content: String, timestamp: Long)
 
+    @Query("UPDATE inbox SET chatTitle = :chatTitle WHERE id = :inboxId")
+    suspend fun updateChatTitle(inboxId: Long, chatTitle: String)
+
     @Query("DELETE FROM inbox WHERE id = :inboxId")
     suspend fun deleteInbox(inboxId: Long)
 
