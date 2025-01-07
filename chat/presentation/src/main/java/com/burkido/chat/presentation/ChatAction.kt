@@ -3,8 +3,9 @@ package com.burkido.chat.presentation
 sealed interface ChatAction {
     data object OnBackClick : ChatAction
     data class OnSendMessage(val message: String) : ChatAction
-    data class OnDeleteMessage(val messageId: String) : ChatAction
-    data class OnClearChat(val chatId: String) : ChatAction
+    data class OnDeleteMessage(val messageId: Long) : ChatAction
+    data class OnDeleteSelectedMessages(val selectedMessageIds: List<Long>) : ChatAction
+    data class OnClearChat(val inboxId: Long) : ChatAction
     data object OnClickWatchAd : ChatAction
     data object OnClickUpgrade : ChatAction
     // Consume Events

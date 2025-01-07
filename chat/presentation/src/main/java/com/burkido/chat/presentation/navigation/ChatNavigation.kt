@@ -8,14 +8,14 @@ import com.burkido.chat.presentation.ChatScreen
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class ChatRoute(val inboxId: Int, val title: String)
+data class ChatRoute(val inboxId: Long, val title: String, val namespace: String)
 
-fun NavController.navigateToChatWithInboxAndTopic(inboxId: Int, topicTitle: String, navOptions: NavOptions? = null) {
-    navigate(route = ChatRoute(inboxId, topicTitle), navOptions = navOptions)
+fun NavController.navigateToChatWithInboxAndTopic(inboxId: Long, topicTitle: String, namespace: String, navOptions: NavOptions? = null) {
+    navigate(route = ChatRoute(inboxId, topicTitle, namespace), navOptions = navOptions)
 }
 
 fun NavController.navigateToChatWithEmpty(navOptions: NavOptions? = null) {
-    navigate(route = ChatRoute(-1, ""), navOptions = navOptions)
+    navigate(route = ChatRoute(-1, "", ""), navOptions = navOptions)
 }
 
 fun NavGraphBuilder.chatScreen(

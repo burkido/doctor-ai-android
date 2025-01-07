@@ -18,7 +18,7 @@ import com.burkido.presentation.ui.HandleOneTimeEvent
 @Composable
 fun InboxRoute(
     onNewChatClick: () -> Unit,
-    onChatClick: (Int, String) -> Unit,
+    onChatClick: (Long, String, String) -> Unit,
     viewModel: InboxViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -33,7 +33,7 @@ fun InboxRoute(
     HandleOneTimeEvent(
         state = state.navigateToChat,
         condition = { it },
-        onEvent = { onChatClick(state.clickedInboxId, state.clickedInboxTitle) },
+        onEvent = { onChatClick(state.clickedInboxId, state.clickedInboxTitle, state.clickedInboxTitle) },
         onClear = { viewModel.onAction(InboxAction.OnConsumeNavigateToChat) }
     )
 
