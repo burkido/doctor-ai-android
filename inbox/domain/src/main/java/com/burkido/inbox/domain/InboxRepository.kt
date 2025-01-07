@@ -11,6 +11,8 @@ interface InboxRepository {
 
     suspend fun updateLatestInboxMessage(inboxId: Long, message: String, timestamp: Long)
 
+    suspend fun updateChatTitle(inboxId: Long, chatTitle: String)
+
     suspend fun deleteInboxItem(id: Long)
 
     suspend fun deleteAllInboxItems()

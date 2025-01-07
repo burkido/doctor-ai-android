@@ -25,13 +25,18 @@ class InboxRepositoryImpl @Inject constructor(
             topicTitle = inboxItem.topicTitle,
             icon = 0, // Assuming a default value for icon
             timestamp = inboxItem.timestamp,
-            lastMessage = inboxItem.description
+            lastMessage = inboxItem.lastMessage,
+            namespace = inboxItem.namespace
         )
         inboxDao.insertInbox(inboxEntity)
     }
 
     override suspend fun updateLatestInboxMessage(inboxId: Long, message: String, timestamp: Long) {
         inboxDao.updateLastMessage(inboxId, message, timestamp)
+    }
+
+    override suspend fun updateChatTitle(inboxId: Long, chatTitle: String) {
+        inboxDao.updateChatTitle(inboxId, chatTitle)
     }
 
     override suspend fun deleteInboxItem(id: Long) {
