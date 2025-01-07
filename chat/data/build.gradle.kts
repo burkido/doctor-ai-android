@@ -12,6 +12,10 @@ dependencies {
     implementation(libs.timber)
 
     implementation(projects.core.database)
+    implementation(projects.core.data)
+    implementation(projects.core.domain)
+    implementation(projects.core.network)
     implementation(projects.core.model)
+
     implementation(projects.chat.domain)
 }
