@@ -2,6 +2,7 @@ package com.burkido.chat.presentation
 
 import androidx.compose.foundation.text.input.TextFieldState
 import com.burkido.core.model.data.chat.Message
+import com.burkido.presentation.ui.UiText
 
 data class ChatState(
     val isLoading : Boolean = false,
@@ -10,6 +11,7 @@ data class ChatState(
     val isCreditOver: Boolean = false,
     val messages: List<Message> = emptyList(),
     // Events
+    val userMessage: UiText = UiText.Empty,
     val navigateToBack: Boolean = false,
     val navigateToInboxScreen: Boolean = false, // Will be true after clearing the chat
 )

@@ -42,7 +42,7 @@ fun ChatMessages(
             MessageItem(
                 message = item,
                 isCreditOver = isCreditOver,
-                isLastAndSystemMessage = item.isSentByUser.not() && item.timestamp == messages.last().timestamp,
+                isLastAndSystemMessage = item.role == "system" && item.timestamp == messages.last().timestamp,
                 onWatchAdsClick = {}
             )
         }
@@ -64,7 +64,7 @@ fun MessageItem(
             .padding(horizontal = MaterialTheme.spacing.medium, vertical = MaterialTheme.spacing.small),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        if (message.isSentByUser.not()) {
+        if (message.role == "system") {
             MedicineAILogo(modifier = Modifier.align(Alignment.Top))
         } else {
             Icon(
