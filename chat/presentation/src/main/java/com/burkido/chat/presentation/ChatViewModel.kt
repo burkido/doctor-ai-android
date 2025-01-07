@@ -2,30 +2,54 @@ package com.burkido.chat.presentation
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
+import com.burkido.chat.domain.ChatRepository
 import com.burkido.chat.presentation.navigation.ChatRoute
+import com.burkido.core.domain.result.DataError
+import com.burkido.core.domain.result.Result
+import com.burkido.core.model.data.chat.HistoryItem
+import com.burkido.core.model.data.chat.Message
+import com.burkido.core.model.data.chat.toHistoryItem
+import com.burkido.presentation.ui.UiText
+import com.burkido.presentation.ui.asUiText
+import com.medicineai.chat.presentation.R
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 class ChatViewModel @Inject constructor(
+    private val chatRepository: ChatRepository,
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
-    val inboxId: Int = savedStateHandle.toRoute<ChatRoute>().inboxId
-    val topicTitle: String = savedStateHandle.toRoute<ChatRoute>().title
+    private val inboxId: Long = savedStateHandle.toRoute<ChatRoute>().inboxId
+    private val topicTitle: String = savedStateHandle.toRoute<ChatRoute>().title
+    private val namespace: String = savedStateHandle.toRoute<ChatRoute>().namespace
 
     private val _uiState = MutableStateFlow(ChatState())
-    val uiState: StateFlow<ChatState> = _uiState.asStateFlow()
+    val uiState = _uiState
+        .onStart {
+            handleParameters()
+            getChatHistory()
+        }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.Lazily,
+            initialValue = ChatState()
+        )
 
     fun onAction(action: ChatAction) {
         when (action) {
             ChatAction.OnBackClick -> onBackClick()
             is ChatAction.OnSendMessage -> onSendMessage(action.message)
-            is ChatAction.OnClearChat -> onDeleteChat(action.chatId)
+            is ChatAction.OnClearChat -> onClearChat(action.inboxId)
             is ChatAction.OnDeleteMessage -> onDeleteMessage(action.messageId)
+            is ChatAction.OnDeleteSelectedMessages -> onDeleteSelectedMessages(action.selectedMessageIds)
             ChatAction.OnClickWatchAd -> onClickWatchAd()
             ChatAction.OnClickUpgrade -> onClickUpgrade()
             ChatAction.OnConsumeBackClick -> onConsumeBackClick()
@@ -37,16 +61,58 @@ class ChatViewModel @Inject constructor(
         _uiState.update { it.copy(navigateToBack = true) }
     }
 
-    private fun onSendMessage(message: String) {
-        // TODO: Not yet implemented
+    private fun onSendMessage(content: String) {
+        viewModelScope.launch {
+            val timestamp = System.currentTimeMillis()
+            val userMessage = Message(content, timestamp, role = "user", failed = false)
+
+            // Save the message locally
+            val localResult = chatRepository.sendMessage(inboxId, userMessage)
+            if (localResult is Result.Failure) {
+                _uiState.update { it.copy(userMessage = localResult.error.asUiText()) }
+                return@launch
+            }
+
+            val localMessageId = (localResult as Result.Success).data
+            val history = _uiState.value.messages.map { it.toHistoryItem() }
+
+            // Send the message to the server
+            val apiResult = chatRepository.postMessage(history, content, namespace)
+            if (apiResult is Result.Failure) {
+                _uiState.update { it.copy(userMessage = apiResult.error.asUiText()) }
+                chatRepository.updateMessageFailure(localMessageId, failed = true)
+                return@launch
+            }
+
+            val messages = (apiResult as Result.Success).data
+            val assistantMessage = Message(messages.content, System.currentTimeMillis(), role = "assistant", failed = false)
+
+            // Save the assistant message locally
+            val insertResult = chatRepository.sendMessage(inboxId, assistantMessage)
+            if (insertResult is Result.Failure) {
+                _uiState.update { it.copy(userMessage = insertResult.error.asUiText()) }
+                return@launch
+            }
+        }
     }
 
-    private fun onDeleteChat(chatId: String) {
-        // TODO: Not yet implemented
+    private fun onClearChat(inboxId: Long) {
+        viewModelScope.launch {
+            chatRepository.clearChat(inboxId)
+            _uiState.update { it.copy(navigateToInboxScreen = true) }
+        }
     }
 
-    private fun onDeleteMessage(messageId: String) {
-        // TODO: Not yet implemented
+    private fun onDeleteMessage(messageId: Long) {
+        viewModelScope.launch {
+            chatRepository.deleteMessage(messageId)
+        }
+    }
+
+    private fun onDeleteSelectedMessages(selectedMessageIds: List<Long>) {
+        viewModelScope.launch {
+            chatRepository.deleteSelectedMessages(selectedMessageIds)
+        }
     }
 
     private fun onClickWatchAd() {
@@ -63,5 +129,17 @@ class ChatViewModel @Inject constructor(
 
     private fun onConsumeNavigateToInboxScreen() {
         _uiState.update { it.copy(navigateToInboxScreen = false) }
+    }
+
+    private fun handleParameters() {
+        _uiState.update { it.copy(topicTitle = topicTitle) }
+    }
+
+    private fun getChatHistory() {
+        viewModelScope.launch {
+            chatRepository.getMessages().collect { messages ->
+                _uiState.update { it.copy(messages = messages) }
+            }
+        }
     }
 }

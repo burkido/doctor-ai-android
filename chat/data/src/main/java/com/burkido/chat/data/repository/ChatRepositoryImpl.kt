@@ -1,51 +1,59 @@
 package com.burkido.chat.data.repository
 
+import com.burkido.chat.data.datasource.KtorRemoteChatDataSource
 import com.burkido.chat.domain.ChatRepository
-import com.burkido.core.database.dao.InboxDao
-import com.burkido.core.database.dao.MessageDao
-import com.burkido.core.database.entity.MessageEntity
-import com.burkido.core.database.entity.toExternalModel
+import com.burkido.chat.domain.LocalChatDataSource
+import com.burkido.core.domain.result.DataError
+import com.burkido.core.domain.result.EmptyDataResult
+import com.burkido.core.domain.result.Result
+import com.burkido.core.model.data.chat.ChatResponse
+import com.burkido.core.model.data.chat.HistoryItem
 import com.burkido.core.model.data.chat.Message
+import com.burkido.core.model.data.inbox.Inbox
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 
 class ChatRepositoryImpl @Inject constructor(
-    private val messageDao: MessageDao,
-    private val inboxDao: InboxDao,
+    private val localChatDataSource: LocalChatDataSource,
+    private val remoteChatDataSource: KtorRemoteChatDataSource
 ) : ChatRepository {
 
     override fun getMessages(): Flow<List<Message>> {
-        return messageDao.getAllMessages().map { messageEntities ->
-            messageEntities.map { it.toExternalModel() }
-        }
+        return localChatDataSource.getMessages()
     }
 
-    override suspend fun sendMessage(message: Message) {
-        val messageEntity = MessageEntity(
-            content = message.content,
-            timestamp = message.timestamp,
-            isSentByUser = message.isSentByUser,
-            inboxItemId = 0 // Assuming a default value for inboxItemId
-        )
-        messageDao.insertMessage(messageEntity)
+    override suspend fun sendMessage(
+        inboxId: Long,
+        message: Message
+    ): Result<Long, DataError.Local> {
+        return localChatDataSource.sendMessage(inboxId, message)
     }
 
-    override suspend fun updateMessage(inboxId: Long, message: Message) {
-        val messageEntity = MessageEntity(
-            content = message.content,
-            timestamp = message.timestamp,
-            isSentByUser = message.isSentByUser,
-            inboxItemId = inboxId // Assuming a default value for inboxItemId
-        )
-        messageDao.updateMessage(messageEntity)
+    override suspend fun postMessage(
+        history: List<HistoryItem>,
+        message: String,
+        namespace: String
+    ): Result<ChatResponse, DataError.Network> {
+        return remoteChatDataSource.postMessage(history, message, namespace)
     }
 
-    override suspend fun deleteMessage(id: Long) {
-        messageDao.deleteMessage(id)
+    override suspend fun deleteMessage(id: Long): EmptyDataResult<DataError.Local> {
+        return localChatDataSource.deleteMessage(id)
     }
 
-    override suspend fun deleteAllMessages(inboxId: Long) {
-        inboxDao.deleteInbox(inboxId)
+    override suspend fun deleteSelectedMessages(messageIds: List<Long>): EmptyDataResult<DataError.Local> {
+        return localChatDataSource.deleteSelectedMessages(messageIds)
+    }
+
+    override suspend fun updateMessageFailure(messageId: Long, failed: Boolean) {
+        localChatDataSource.updateFailure(messageId, failed)
+    }
+
+    override suspend fun generateInbox(inbox: Inbox): EmptyDataResult<DataError.Local> {
+        return localChatDataSource.generateInbox(inbox)
+    }
+
+    override suspend fun clearChat(inboxId: Long): EmptyDataResult<DataError.Local> {
+        return localChatDataSource.clearChat(inboxId)
     }
 }
