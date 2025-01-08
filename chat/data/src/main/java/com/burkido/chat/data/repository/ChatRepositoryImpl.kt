@@ -1,8 +1,8 @@
 package com.burkido.chat.data.repository
 
-import com.burkido.chat.data.datasource.KtorRemoteChatDataSource
 import com.burkido.chat.domain.ChatRepository
 import com.burkido.chat.domain.LocalChatDataSource
+import com.burkido.chat.domain.RemoteChatDataSource
 import com.burkido.core.domain.result.DataError
 import com.burkido.core.domain.result.EmptyDataResult
 import com.burkido.core.domain.result.Result
@@ -15,7 +15,7 @@ import javax.inject.Inject
 
 class ChatRepositoryImpl @Inject constructor(
     private val localChatDataSource: LocalChatDataSource,
-    private val remoteChatDataSource: KtorRemoteChatDataSource
+    private val remoteChatDataSource: RemoteChatDataSource
 ) : ChatRepository {
 
     override fun getMessages(): Flow<List<Message>> {

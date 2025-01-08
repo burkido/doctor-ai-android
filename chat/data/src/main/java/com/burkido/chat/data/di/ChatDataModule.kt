@@ -16,17 +16,11 @@ import dagger.hilt.components.SingletonComponent
 abstract class ChatDataModule {
 
     @Binds
-    internal abstract fun bindLocalChatDataSource(
-        dataSource: RoomLocalChatDataSource
-    ): LocalChatDataSource
+    abstract fun bindChatRepository(impl: ChatRepositoryImpl): ChatRepository
 
     @Binds
-    internal abstract fun bindRemoteChatDataSource(
-        dataSource: KtorRemoteChatDataSource
-    ): RemoteChatDataSource
+    abstract fun bindLocalChatDataSource(dataSource: RoomLocalChatDataSource): LocalChatDataSource
 
     @Binds
-    internal abstract fun bindChatRepository(
-        impl: ChatRepositoryImpl
-    ): ChatRepository
+    abstract fun bindRemoteChatDataSource(dataSource: KtorRemoteChatDataSource): RemoteChatDataSource
 }
