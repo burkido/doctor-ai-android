@@ -2,6 +2,7 @@ package com.burkido.home.presentation
 
 import androidx.compose.foundation.text.input.TextFieldState
 import com.burkido.home.presentation.components.ExploreTopicItem
+import com.burkido.home.presentation.model.ExploreTopicItem
 
 /**
  * Data class representing the state of the Home screen.
@@ -10,6 +11,8 @@ import com.burkido.home.presentation.components.ExploreTopicItem
  * @property remainingCreditCount The number of remaining credits the user has.
  * @property invitedFriendEmailState The state of the text field for inviting a friend via email.
  * @property topicItems A list of topics to be explored on the Home screen.
+ * @property clickedTopicItem The title of the topic item that was clicked.
+ * @property clickedNamespaceItem The namespace of the topic item that was clicked.
  * @property isInviteEmailSending Indicates if an invite email is currently being sent.
  * @property navigateToSubscription Event flag to navigate to the subscription screen.
  * @property navigateToChat Event flag to navigate to the chat screen.
@@ -24,6 +27,7 @@ data class HomeState(
     val invitedFriendEmailState: TextFieldState = TextFieldState(),
     val topicItems: List<ExploreTopicItem> = emptyList(),
     val clickedTopicItem: String = "",
+    val clickedNamespaceItem: String = "",
     val isInviteEmailSending: Boolean = false,
     // Events
     val navigateToSubscription: Boolean = false,

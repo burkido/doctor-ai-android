@@ -20,18 +20,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import com.burkido.home.presentation.model.ExploreTopicItem
 import com.burkido.presentation.designsystem.theme.BoltIcon
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.medicineai.home.presentation.R
-
-data class ExploreTopicItem(
-    val icon: ImageVector,
-    val title: String,
-    val description: String
-)
 
 @Composable
 fun ExploreTopics(
@@ -90,6 +86,7 @@ fun ExploreTopicItem(
             text = item.description,
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f),
+            textAlign = TextAlign.Center,
             modifier = Modifier
                 .padding(top = MaterialTheme.spacing.extraSmall)
                 .align(Alignment.CenterHorizontally)
@@ -101,9 +98,9 @@ fun ExploreTopicItem(
 @Composable
 fun ExploreTopicsPreview() {
     val sampleItems = listOf(
-        ExploreTopicItem(BoltIcon, "Title 1", "Description 1"),
-        ExploreTopicItem(BoltIcon, "Title 2", "Description 2"),
-        ExploreTopicItem(BoltIcon, "Title 3", "Description 3")
+        ExploreTopicItem(BoltIcon, "Title 1", "Description 1", "namespace"),
+        ExploreTopicItem(BoltIcon, "Title 2", "Description 2", "namespace"),
+        ExploreTopicItem(BoltIcon, "Title 3", "Description 3", "namespace"),
     )
     MedicineAITheme {
         ExploreTopics(

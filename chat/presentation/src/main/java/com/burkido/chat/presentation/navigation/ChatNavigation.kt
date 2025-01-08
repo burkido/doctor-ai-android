@@ -14,6 +14,10 @@ fun NavController.navigateToChatWithInboxAndTopic(inboxId: Long, topicTitle: Str
     navigate(route = ChatRoute(inboxId, topicTitle, namespace), navOptions = navOptions)
 }
 
+fun NavController.navigateToChatWithoutInbox(topicTitle: String, namespace: String, navOptions: NavOptions? = null) {
+    navigate(route = ChatRoute(-1, topicTitle, namespace), navOptions = navOptions)
+}
+
 fun NavController.navigateToChatWithEmpty(navOptions: NavOptions? = null) {
     navigate(route = ChatRoute(-1, "", ""), navOptions = navOptions)
 }

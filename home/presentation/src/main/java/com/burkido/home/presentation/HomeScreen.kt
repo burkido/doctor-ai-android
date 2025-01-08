@@ -30,17 +30,26 @@ import com.burkido.home.presentation.components.MessageWriter
 import com.burkido.home.presentation.components.ProfileBottomSheet
 import com.burkido.home.presentation.components.RemainingCreditsBottomSheet
 import com.burkido.home.presentation.components.UserRelatedTopBar
+import com.burkido.home.presentation.model.ExploreTopicItem
 import com.burkido.presentation.designsystem.theme.BoltIcon
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
+import com.burkido.presentation.ui.HandleOneTimeEvent
 import com.medicineai.home.presentation.R
 
 @Composable
 fun HomeRoute(
-    onStartChatClick: (Long, String, String) -> Unit,
+    onStartChatClick: (String, String) -> Unit,
     viewModel: HomeViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+
+    HandleOneTimeEvent(
+        state = state.clickedTopicItem,
+        condition = { it.isNotEmpty() },
+        onEvent = { onStartChatClick(state.clickedTopicItem, state.clickedNamespaceItem) },
+        onClear = { viewModel.onAction(HomeAction.OnConsumeChat) }
+    )
 
     HomeScreen(
         state = state,
@@ -54,20 +63,20 @@ private fun HomeScreen(
     onAction: (HomeAction) -> Unit
 ) {
     val exploreTopicItems = listOf(
-        ExploreTopicItem(BoltIcon, "Title 1", "Description 1"),
-        ExploreTopicItem(BoltIcon, "Title 2", "Description 2"),
-        ExploreTopicItem(BoltIcon, "Title 3", "Description 3"),
-        ExploreTopicItem(BoltIcon, "Title 4", "Description 4"),
-        ExploreTopicItem(BoltIcon, "Title 5", "Description 5"),
-        ExploreTopicItem(BoltIcon, "Title 6", "Description 6"),
-        ExploreTopicItem(BoltIcon, "Title 7", "Description 7"),
-        ExploreTopicItem(BoltIcon, "Title 8", "Description 8"),
-        ExploreTopicItem(BoltIcon, "Title 9", "Description 9"),
-        ExploreTopicItem(BoltIcon, "Title 10", "Description 10"),
-        ExploreTopicItem(BoltIcon, "Title 11", "Description 11"),
-        ExploreTopicItem(BoltIcon, "Title 12", "Description 12"),
-        ExploreTopicItem(BoltIcon, "Title 13", "Description 13"),
-    )
+    ExploreTopicItem(BoltIcon, "Title 1", "Description 1", "Namespace 1"),
+    ExploreTopicItem(BoltIcon, "Title 2", "Description 2", "Namespace 2"),
+    ExploreTopicItem(BoltIcon, "Title 3", "Description 3", "Namespace 3"),
+    ExploreTopicItem(BoltIcon, "Title 4", "Description 4", "Namespace 4"),
+    ExploreTopicItem(BoltIcon, "Title 5", "Description 5", "Namespace 5"),
+    ExploreTopicItem(BoltIcon, "Title 6", "Description 6", "Namespace 6"),
+    ExploreTopicItem(BoltIcon, "Title 7", "Description 7", "Namespace 7"),
+    ExploreTopicItem(BoltIcon, "Title 8", "Description 8", "Namespace 8"),
+    ExploreTopicItem(BoltIcon, "Title 9", "Description 9", "Namespace 9"),
+    ExploreTopicItem(BoltIcon, "Title 10", "Description 10", "Namespace 10"),
+    ExploreTopicItem(BoltIcon, "Title 11", "Description 11", "Namespace 11"),
+    ExploreTopicItem(BoltIcon, "Title 12", "Description 12", "Namespace 12"),
+    ExploreTopicItem(BoltIcon, "Title 13", "Description 13", "Namespace 13"),
+)
 
     var isRemainingCreditExpanded by remember { mutableStateOf(false) }
     var isInviteFriendExpanded by remember { mutableStateOf(false) }
@@ -91,7 +100,7 @@ private fun HomeScreen(
         item(span = { GridItemSpan(maxLineSpan) }) {
             MessageWriter(
                 onVoiceInputClick = { /* Not yet implemented */},
-                onStartChatClick = { onAction(HomeAction.OnStartChatClick(state.clickedTopicItem)) }
+                onStartChatClick = { onAction(HomeAction.OnStartChatClick(state.clickedTopicItem, state.clickedNamespaceItem)) }
             )
         }
         item(span = { GridItemSpan(maxLineSpan) }) {
@@ -108,7 +117,7 @@ private fun HomeScreen(
         ) { item ->
             ExploreTopicItem(
                 item = item,
-                onClick = { onAction(HomeAction.OnStartChatClick(item.title)) }
+                onClick = { onAction(HomeAction.OnStartChatClick(item.title, item.namespace)) }
             )
         }
     }

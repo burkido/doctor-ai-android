@@ -10,7 +10,7 @@ sealed interface HomeAction {
     data object OnRateUsClick : HomeAction
     data object OnPrivacyPolicyClick : HomeAction
     data object OnTermsOfServiceClick : HomeAction
-    data class OnStartChatClick(val topicTitle: String?) : HomeAction
+    data class OnStartChatClick(val topicTitle: String, val namespace: String) : HomeAction
     //data class OnTopicClick(val topicTitle: String) : HomeAction
     data object OnConsumeSubscription : HomeAction
     data object OnConsumeChat : HomeAction

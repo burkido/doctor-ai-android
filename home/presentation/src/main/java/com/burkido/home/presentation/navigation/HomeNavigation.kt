@@ -16,7 +16,7 @@ fun NavController.navigateToHome(navOptions: NavOptions? = null) = navigate(
 )
 
 fun NavGraphBuilder.homeScreen(
-    onStartChatClick: (Long, String, String) -> Unit
+    onStartChatClick: (String, String) -> Unit
 ) {
     composable<HomeRoute> {
         HomeRoute(

@@ -32,8 +32,7 @@ fun MessageWriter(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(MaterialTheme.spacing.medium)
-            .clickable { onStartChatClick() },
+            .padding(MaterialTheme.spacing.medium),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
@@ -49,7 +48,8 @@ fun MessageWriter(
                 .height(56.dp)
                 .clip(RoundedCornerShape(28.dp))
                 .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                .padding(horizontal = 16.dp)
+                .clickable { onStartChatClick() }
+                .padding(horizontal = MaterialTheme.spacing.medium)
         ) {
             Text(
                 text = stringResource(R.string.ask_a_question),

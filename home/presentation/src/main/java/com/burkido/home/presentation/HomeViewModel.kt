@@ -44,7 +44,7 @@ class HomeViewModel @Inject constructor(
         }
     }
 
-    private fun getHome() { }
+    private fun getHome() {}
 
     private fun onUpgradeClick() {
         _uiState.update { it.copy(navigateToSubscription = true) }
@@ -87,7 +87,13 @@ class HomeViewModel @Inject constructor(
     }
 
     private fun onConsumeChat() {
-        _uiState.update { it.copy(navigateToChat = false) }
+        _uiState.update {
+            it.copy(
+                navigateToChat = false,
+                clickedTopicItem = "",
+                clickedNamespaceItem = ""
+            )
+        }
     }
 
     private fun onConsumeHelp() {
