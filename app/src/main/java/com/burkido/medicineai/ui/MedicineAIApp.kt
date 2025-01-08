@@ -10,8 +10,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.adaptive.WindowAdaptiveInfo
-import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -22,66 +20,66 @@ import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
 import com.burkido.medicineai.navigation.MedicineAINavHost
-import com.burkido.presentation.designsystem.components.MedicineAINavigationSuiteScaffold
+import com.burkido.presentation.designsystem.components.MedicineAINavigationBar
+import com.burkido.presentation.designsystem.components.MedicineAINavigationBarItem
 import kotlin.reflect.KClass
 
 @Composable
 fun MedicineAIApp(
     appState: MedicineAIAppState,
     startDestination: String,
-    modifier: Modifier = Modifier,
-    windowAdaptiveInfo: WindowAdaptiveInfo = currentWindowAdaptiveInfo(),
+    modifier: Modifier = Modifier
 ) {
     val currentDestination = appState.currentDestination
     val isTopLevelDestination = appState.topLevelDestinations.any { destination ->
         currentDestination.isRouteInHierarchy(destination.route)
     }
 
-    MedicineAINavigationSuiteScaffold(
-        isTopLevelDestination = isTopLevelDestination,
-        navigationSuiteItems = {
-            appState.topLevelDestinations.forEach { destination ->
-                val selected = currentDestination.isRouteInHierarchy(destination.route)
-                item(
-                    selected = selected,
-                    onClick = { appState.navigateToTopLevelDestination(destination) },
-                    icon = {
-                        Icon(
-                            imageVector = ImageVector.vectorResource(destination.unselectedIcon),
-                            contentDescription = null,
+    Scaffold(
+        modifier = modifier,
+        containerColor = Color.Transparent,
+        contentColor = MaterialTheme.colorScheme.onBackground,
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
+        bottomBar = {
+            if (isTopLevelDestination) {
+                MedicineAINavigationBar {
+                    appState.topLevelDestinations.forEach { destination ->
+                        val selected = currentDestination.isRouteInHierarchy(destination.route)
+                        MedicineAINavigationBarItem(
+                            selected = selected,
+                            onClick = { appState.navigateToTopLevelDestination(destination) },
+                            icon = {
+                                Icon(
+                                    imageVector = ImageVector.vectorResource(destination.unselectedIcon),
+                                    contentDescription = null,
+                                )
+                            },
+                            selectedIcon = {
+                                Icon(
+                                    imageVector = ImageVector.vectorResource(destination.selectedIcon),
+                                    contentDescription = null,
+                                )
+                            },
+                            label = { Text(stringResource(destination.iconTextId)) },
                         )
-                    },
-                    selectedIcon = {
-                        Icon(
-                            imageVector = ImageVector.vectorResource(destination.selectedIcon),
-                            contentDescription = null,
-                        )
-                    },
-                    label = { Text(stringResource(destination.iconTextId)) },
-                )
+                    }
+                }
             }
         },
-        windowAdaptiveInfo = windowAdaptiveInfo,
-    ) {
-        Scaffold(
-            modifier = modifier,
-            containerColor = Color.Transparent,
-            contentColor = MaterialTheme.colorScheme.onBackground,
-            contentWindowInsets = WindowInsets(0, 0, 0, 0)
-        ) { padding ->
-            Column(
-                Modifier
-                    .fillMaxSize()
-                    .padding(padding)
-                    .navigationBarsPadding()
-            ) {
-                Box {
-                    MedicineAINavHost(appState = appState, startDestination)
-                }
+    ) { padding ->
+        Column(
+            Modifier
+                .fillMaxSize()
+                .padding(padding)
+                .navigationBarsPadding()
+        ) {
+            Box {
+                MedicineAINavHost(appState = appState, startDestination)
             }
         }
     }
 }
+
 
 private fun NavDestination?.isRouteInHierarchy(route: KClass<*>) =
     this?.hierarchy?.any { it.hasRoute(route) } ?: false
