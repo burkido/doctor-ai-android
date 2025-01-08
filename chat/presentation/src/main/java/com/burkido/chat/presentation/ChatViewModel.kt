@@ -10,6 +10,7 @@ import com.burkido.core.domain.result.Result
 import com.burkido.core.model.data.chat.Message
 import com.burkido.core.model.data.chat.toHistoryItem
 import com.burkido.presentation.ui.asUiText
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.onStart
@@ -18,6 +19,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+@HiltViewModel
 class ChatViewModel @Inject constructor(
     private val chatRepository: ChatRepository,
     savedStateHandle: SavedStateHandle
