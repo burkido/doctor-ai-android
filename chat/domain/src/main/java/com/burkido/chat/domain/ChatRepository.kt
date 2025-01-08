@@ -13,7 +13,7 @@ interface ChatRepository {
 
     fun getMessages(): Flow<List<Message>>
 
-    suspend fun sendMessage(inboxId: Long, message: Message): Result<Long, DataError.Local>
+    suspend fun insertMessage(inboxId: Long, message: Message): Result<Long, DataError.Local>
 
     suspend fun postMessage(
         history: List<HistoryItem>,
@@ -26,6 +26,8 @@ interface ChatRepository {
     suspend fun deleteSelectedMessages(messageIds: List<Long>): EmptyDataResult<DataError.Local>
 
     suspend fun updateMessageFailure(messageId: Long, failed: Boolean)
+
+    suspend fun updateMessageRead(messageId: Long, isRead: Boolean)
 
     suspend fun generateInbox(inbox: Inbox): EmptyDataResult<DataError.Local>
 

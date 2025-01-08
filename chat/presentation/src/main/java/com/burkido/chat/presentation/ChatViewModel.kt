@@ -6,14 +6,10 @@ import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import com.burkido.chat.domain.ChatRepository
 import com.burkido.chat.presentation.navigation.ChatRoute
-import com.burkido.core.domain.result.DataError
 import com.burkido.core.domain.result.Result
-import com.burkido.core.model.data.chat.HistoryItem
 import com.burkido.core.model.data.chat.Message
 import com.burkido.core.model.data.chat.toHistoryItem
-import com.burkido.presentation.ui.UiText
 import com.burkido.presentation.ui.asUiText
-import com.medicineai.chat.presentation.R
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.onStart
@@ -47,6 +43,7 @@ class ChatViewModel @Inject constructor(
         when (action) {
             ChatAction.OnBackClick -> onBackClick()
             is ChatAction.OnSendMessage -> onSendMessage(action.message)
+            is ChatAction.OnAssistantMessageAnimationIsOver -> onAssistantMessageAnimationIsOver(action.messageId)
             is ChatAction.OnClearChat -> onClearChat(action.inboxId)
             is ChatAction.OnDeleteMessage -> onDeleteMessage(action.messageId)
             is ChatAction.OnDeleteSelectedMessages -> onDeleteSelectedMessages(action.selectedMessageIds)
@@ -64,10 +61,10 @@ class ChatViewModel @Inject constructor(
     private fun onSendMessage(content: String) {
         viewModelScope.launch {
             val timestamp = System.currentTimeMillis()
-            val userMessage = Message(content, timestamp, role = "user", failed = false)
+            val userMessage = Message(content = content, timestamp = timestamp, role = "user")
 
             // Save the message locally
-            val localResult = chatRepository.sendMessage(inboxId, userMessage)
+            val localResult = chatRepository.insertMessage(inboxId, userMessage)
             if (localResult is Result.Failure) {
                 _uiState.update { it.copy(userMessage = localResult.error.asUiText()) }
                 return@launch
@@ -88,11 +85,17 @@ class ChatViewModel @Inject constructor(
             val assistantMessage = Message(messages.content, System.currentTimeMillis(), role = "assistant", failed = false)
 
             // Save the assistant message locally
-            val insertResult = chatRepository.sendMessage(inboxId, assistantMessage)
+            val insertResult = chatRepository.insertMessage(inboxId, assistantMessage)
             if (insertResult is Result.Failure) {
                 _uiState.update { it.copy(userMessage = insertResult.error.asUiText()) }
                 return@launch
             }
+        }
+    }
+
+    private fun onAssistantMessageAnimationIsOver(messageId: Long) {
+        viewModelScope.launch {
+            chatRepository. updateMessageRead(messageId, true)
         }
     }
 

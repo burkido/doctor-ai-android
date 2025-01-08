@@ -20,6 +20,7 @@ import com.burkido.chat.presentation.components.AnimatedBlurryText
 import com.burkido.chat.presentation.components.ChatMessages
 import com.burkido.chat.presentation.components.ChatTopBar
 import com.burkido.chat.presentation.components.CreditOverBottomSheet
+import com.burkido.core.model.data.chat.Message
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.burkido.presentation.ui.HandleOneTimeEvent
@@ -78,7 +79,10 @@ private fun ChatScreen(
             Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
             ChatMessages(
                 messages = state.messages,
-                isCreditOver = state.isCreditOver
+                isCreditOver = state.isCreditOver,
+                onAssistantMessageAnimationIsOver = { messageId ->
+                    onAction(ChatAction.OnAssistantMessageAnimationIsOver(messageId))
+                }
             )
             if (state.isLoading) {
                 AnimatedBlurryText(
@@ -100,9 +104,40 @@ private fun ChatScreen(
 @Composable
 fun ChatScreenPreview() {
     MedicineAITheme {
+        val sampleMessages = listOf(
+            Message(
+                content = "Hello!",
+                timestamp = 1633036800000,
+                role = "user",
+                failed = false,
+                isRead = true
+            ),
+            Message(
+                content = "Hi there! How can I help you today?",
+                timestamp = 1633036860000,
+                role = "assistant",
+                failed = false,
+                isRead = true
+            ),
+            Message(
+                content = "I need some information about your services.",
+                timestamp = 1633036920000,
+                role = "user",
+                failed = false,
+                isRead = true
+            ),
+            Message(
+                content = "Sure, we offer a variety of services including consultations, prescriptions, and more. How can I assist you further?",
+                timestamp = 1633036980000,
+                role = "assistant",
+                failed = false,
+                isRead = false
+            )
+        )
+
         ChatScreen(
-            onBackClick = {},
-            onChatCleared = {}
+            state = ChatState(messages = sampleMessages),
+            onAction = {}
         )
     }
 }

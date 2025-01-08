@@ -29,7 +29,8 @@ import com.skydoves.cloudy.cloudy
 @Composable
 fun ChatMessages(
     isCreditOver: Boolean,
-    messages: List<Message>
+    messages: List<Message>,
+    onAssistantMessageAnimationIsOver: (Long) -> Unit
 ) {
     LazyColumn(
         modifier = Modifier.fillMaxWidth(),
@@ -42,7 +43,8 @@ fun ChatMessages(
             MessageItem(
                 message = item,
                 isCreditOver = isCreditOver,
-                isLastAndSystemMessage = item.role == "system" && item.timestamp == messages.last().timestamp,
+                isLastAndSystemMessage = item.role == "assistant" && item.timestamp == messages.last().timestamp,
+                onAssistantMessageAnimationIsOver = onAssistantMessageAnimationIsOver,
                 onWatchAdsClick = {}
             )
         }
@@ -54,6 +56,7 @@ fun MessageItem(
     message: Message,
     isCreditOver: Boolean,
     isLastAndSystemMessage: Boolean,
+    onAssistantMessageAnimationIsOver: (Long) -> Unit,
     onWatchAdsClick: () -> Unit
 ) {
     val textModifier = if (isCreditOver) Modifier.cloudy() else Modifier
@@ -64,7 +67,7 @@ fun MessageItem(
             .padding(horizontal = MaterialTheme.spacing.medium, vertical = MaterialTheme.spacing.small),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        if (message.role == "system") {
+        if (message.role == "assistant") {
             MedicineAILogo(modifier = Modifier.align(Alignment.Top))
         } else {
             Icon(
@@ -78,13 +81,14 @@ fun MessageItem(
         }
         Spacer(modifier = Modifier.width(MaterialTheme.spacing.small))
 
-        if (!isCreditOver && isLastAndSystemMessage) {
-            // Show Typewriter effect only if credits are not over and it is the last system message
+        if (!isCreditOver && isLastAndSystemMessage ) {
+            // Show Typewriter effect only if credits are not over and it is the last system message and not read
             TypewriterText(
                 text = message.content,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.primary,
                 onFinished = {
+                    onAssistantMessageAnimationIsOver(message.timestamp)
                     Log.d("ChatScreen", "Typewriter effect finished")
                 },
                 modifier = textModifier.weight(1f)

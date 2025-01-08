@@ -19,6 +19,8 @@ interface LocalChatDataSource {
 
     suspend fun updateFailure(messageId: Long, failed: Boolean)
 
+    suspend fun updateMessageRead(messageId: Long, isRead: Boolean)
+
     suspend fun generateInbox(inbox: Inbox): EmptyDataResult<DataError.Local>
 
     suspend fun clearChat(inboxId: Long): EmptyDataResult<DataError.Local>

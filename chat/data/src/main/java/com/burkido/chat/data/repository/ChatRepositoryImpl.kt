@@ -22,7 +22,7 @@ class ChatRepositoryImpl @Inject constructor(
         return localChatDataSource.getMessages()
     }
 
-    override suspend fun sendMessage(
+    override suspend fun insertMessage(
         inboxId: Long,
         message: Message
     ): Result<Long, DataError.Local> {
@@ -47,6 +47,10 @@ class ChatRepositoryImpl @Inject constructor(
 
     override suspend fun updateMessageFailure(messageId: Long, failed: Boolean) {
         localChatDataSource.updateFailure(messageId, failed)
+    }
+
+    override suspend fun updateMessageRead(messageId: Long, isRead: Boolean) {
+        localChatDataSource.updateMessageRead(messageId, isRead)
     }
 
     override suspend fun generateInbox(inbox: Inbox): EmptyDataResult<DataError.Local> {

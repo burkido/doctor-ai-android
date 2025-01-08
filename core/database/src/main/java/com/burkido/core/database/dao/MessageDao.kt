@@ -19,6 +19,9 @@ interface MessageDao {
     @Query("UPDATE messages SET failed = :failed WHERE id = :messageId")
     suspend fun updateMessageFailure(messageId: Long, failed: Boolean)
 
+    @Query("UPDATE messages SET isRead = :isRead WHERE id = :messageId")
+    suspend fun updateMessageRead(messageId: Long, isRead: Boolean)
+
     @Query("DELETE FROM messages WHERE id = :id")
     suspend fun deleteMessage(id: Long)
 
