@@ -10,7 +10,7 @@ data class InboxItem(
     val lastMessage: String,
     val date: String,
     val isFavorite: Boolean,
-    val id: Int
+    val id: Long
 )
 
 val inboxItems = listOf(

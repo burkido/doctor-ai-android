@@ -11,8 +11,8 @@ import com.burkido.presentation.designsystem.theme.MedicineAITheme
 @Composable
 fun AllContent(
     inboxItems: List<InboxItem>,
-    onFavoriteClick: (Int) -> Unit,
-    onChatClick: (Int, String) -> Unit
+    onFavoriteClick: (Long) -> Unit,
+    onChatClick: (Long, String) -> Unit
 ) {
     LazyColumn {
         items(

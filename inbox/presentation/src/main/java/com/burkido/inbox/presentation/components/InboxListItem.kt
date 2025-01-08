@@ -29,8 +29,8 @@ import com.medicineai.inbox.presentation.R
 @Composable
 fun InboxListItem(
     item: InboxItem,
-    onFavoriteClick: (Int) -> Unit,
-    onChatClick: (Int, String) -> Unit
+    onFavoriteClick: (Long) -> Unit,
+    onChatClick: (Long, String) -> Unit
 ) {
     ListItem(
         modifier = Modifier.clickable { onChatClick(item.id, item.chatTitle) },

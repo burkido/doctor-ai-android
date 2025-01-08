@@ -29,7 +29,7 @@ class InboxViewModel @Inject constructor(
         _uiState.update { it.copy(navigateToNewChat = true) }
     }
 
-    private fun onChatClick(inboxId: Int, topicTitle: String) {
+    private fun onChatClick(inboxId: Long, topicTitle: String) {
         _uiState.update {
             it.copy(
                 navigateToChat = true,
@@ -39,11 +39,11 @@ class InboxViewModel @Inject constructor(
         }
     }
 
-    private fun onFavoriteClick(id: Int) {
+    private fun onFavoriteClick(id: Long) {
         TODO("Not yet implemented")
     }
 
-    private fun onDeleteChats(ids: List<Int>) {
+    private fun onDeleteChats(ids: List<Long>) {
         TODO("Not yet implemented")
     }
 
