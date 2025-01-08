@@ -74,14 +74,6 @@ fun MedicineAIApp(
                     .fillMaxSize()
                     .padding(padding)
                     .navigationBarsPadding()
-//                    .statusBarsPadding()
-//                    .consumeWindowInsets(padding)
-//                    .windowInsetsPadding(
-//                        WindowInsets.safeDrawing.only(
-//                            WindowInsetsSides.Horizontal,
-//                        ),
-//                    ),
-
             ) {
                 Box {
                     MedicineAINavHost(appState = appState, startDestination)
@@ -92,6 +84,4 @@ fun MedicineAIApp(
 }
 
 private fun NavDestination?.isRouteInHierarchy(route: KClass<*>) =
-    this?.hierarchy?.any {
-        it.hasRoute(route)
-    } ?: false
+    this?.hierarchy?.any { it.hasRoute(route) } ?: false

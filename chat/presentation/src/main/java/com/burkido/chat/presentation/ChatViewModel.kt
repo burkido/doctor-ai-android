@@ -1,5 +1,6 @@
 package com.burkido.chat.presentation
 
+import android.util.Log
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -28,6 +29,10 @@ class ChatViewModel @Inject constructor(
     private val inboxId: Long = savedStateHandle.toRoute<ChatRoute>().inboxId
     private val topicTitle: String = savedStateHandle.toRoute<ChatRoute>().title
     private val namespace: String = savedStateHandle.toRoute<ChatRoute>().namespace
+
+    init {
+        Log.d("ChatViewModel", "inboxId: $inboxId, topicTitle: $topicTitle, namespace: $namespace")
+    }
 
     private val _uiState = MutableStateFlow(ChatState())
     val uiState = _uiState

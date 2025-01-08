@@ -2,6 +2,7 @@ package com.burkido.home.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.burkido.core.domain.orFallback
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -34,7 +35,7 @@ class HomeViewModel @Inject constructor(
             HomeAction.OnRateUsClick -> onRateUsClick()
             HomeAction.OnPrivacyPolicyClick -> onPrivacyPolicyClick()
             HomeAction.OnTermsOfServiceClick -> onTermsOfServiceClick()
-            is HomeAction.OnStartChatClick -> onStartChatClick(action.topicTitle)
+            is HomeAction.OnStartChatClick -> onStartChatClick(action.topicTitle, action.namespace)
             HomeAction.OnConsumeSubscription -> onConsumeSubscription()
             HomeAction.OnConsumeChat -> onConsumeChat()
             HomeAction.OnConsumeHelp -> onConsumeHelp()
@@ -78,8 +79,14 @@ class HomeViewModel @Inject constructor(
         _uiState.update { it.copy(navigateToTermsOfService = true) }
     }
 
-    private fun onStartChatClick(topicTitle: String?) {
-        _uiState.update { it.copy(clickedTopicItem = topicTitle.orEmpty(), navigateToChat = true) }
+    private fun onStartChatClick(topicTitle: String?, namespace: String) {
+        _uiState.update {
+            it.copy(
+                clickedTopicItem = topicTitle.orFallback("DoctorAI"),
+                clickedNamespaceItem = namespace,
+                navigateToChat = true
+            )
+        }
     }
 
     private fun onConsumeSubscription() {

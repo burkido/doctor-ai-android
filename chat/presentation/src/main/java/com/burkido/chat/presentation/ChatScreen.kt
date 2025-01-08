@@ -35,8 +35,8 @@ fun ChatScreen(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
     HandleOneTimeEvent(
-        state = state.navigateToBack,
-        condition = { it },
+        state = state,
+        condition = { it.navigateToBack },
         onEvent = onBackClick,
         onClear = { viewModel.onAction(ChatAction.OnConsumeBackClick) }
     )
@@ -74,6 +74,7 @@ private fun ChatScreen(
                 .background(MaterialTheme.colorScheme.surfaceContainer)
         ) {
             ChatTopBar(
+                topicTitle = state.topicTitle,
                 onBackClick = { onAction(ChatAction.OnBackClick) },
             )
             Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))

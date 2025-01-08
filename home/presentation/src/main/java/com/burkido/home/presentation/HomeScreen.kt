@@ -45,8 +45,8 @@ fun HomeRoute(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
     HandleOneTimeEvent(
-        state = state.clickedTopicItem,
-        condition = { it.isNotEmpty() },
+        state = state.navigateToChat,
+        condition = { it },
         onEvent = { onStartChatClick(state.clickedTopicItem, state.clickedNamespaceItem) },
         onClear = { viewModel.onAction(HomeAction.OnConsumeChat) }
     )
@@ -100,7 +100,7 @@ private fun HomeScreen(
         item(span = { GridItemSpan(maxLineSpan) }) {
             MessageWriter(
                 onVoiceInputClick = { /* Not yet implemented */},
-                onStartChatClick = { onAction(HomeAction.OnStartChatClick(state.clickedTopicItem, state.clickedNamespaceItem)) }
+                onStartChatClick = { onAction(HomeAction.OnStartChatClick(state.clickedTopicItem, "")) }
             )
         }
         item(span = { GridItemSpan(maxLineSpan) }) {

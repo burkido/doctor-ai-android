@@ -10,6 +10,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -22,7 +23,10 @@ import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 
 @Composable
-fun ChatTopBar(onBackClick: () -> Unit) {
+fun ChatTopBar(
+    topicTitle: String,
+    onBackClick: () -> Unit
+) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -34,27 +38,31 @@ fun ChatTopBar(onBackClick: () -> Unit) {
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(
-            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-            contentDescription = "Back",
-            modifier = Modifier.padding(MaterialTheme.spacing.medium),
-            tint = MaterialTheme.colorScheme.onPrimaryContainer
-        )
+        IconButton(
+            onClick = onBackClick,
+        ) {
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = "Back",
+                tint = MaterialTheme.colorScheme.onPrimaryContainer
+            )
+        }
         Text(
-            text = "DoctorAI - Anatomy",
+            text = topicTitle,
             style = MaterialTheme.typography.titleSmall,
             color = MaterialTheme.colorScheme.onPrimaryContainer,
             modifier = Modifier.padding(MaterialTheme.spacing.medium)
         )
         // TODO: Handle click event for displaying choices
-        Icon(
-            imageVector = Icons.Filled.MoreVert,
-            contentDescription = "More",
-            modifier = Modifier
-                .padding(MaterialTheme.spacing.medium)
-                .clickable { },
-            tint = MaterialTheme.colorScheme.onPrimaryContainer
-        )
+        IconButton(onClick = {}) {
+            Icon(
+                imageVector = Icons.Filled.MoreVert,
+                contentDescription = "More",
+                modifier = Modifier
+                    .clickable { },
+                tint = MaterialTheme.colorScheme.onPrimaryContainer
+            )
+        }
     }
 }
 
@@ -62,6 +70,9 @@ fun ChatTopBar(onBackClick: () -> Unit) {
 @Composable
 fun ChatTopBarPreview() {
     MedicineAITheme {
-        ChatTopBar(onBackClick = {})
+        ChatTopBar(
+            topicTitle = "Topic Title",
+            onBackClick = {}
+        )
     }
 }
