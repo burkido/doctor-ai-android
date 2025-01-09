@@ -1,7 +1,9 @@
 package com.burkido.medicineai
 
+import android.content.res.Configuration
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
@@ -10,6 +12,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.burkido.medicineai.ui.MedicineAIApp
@@ -27,7 +31,19 @@ class MainActivity : ComponentActivity() {
         installSplashScreen().apply {
             setKeepOnScreenCondition { viewModel.uiState.value.isCheckingAuth }
         }
-        enableEdgeToEdge()
+        val surfaceContainerLight = Color(0xFFC8EADC)
+        val surfaceContainerDark = Color(0xFF1B2122)
+
+        val currentNightMode = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
+        val systemBarStyle = when (currentNightMode) {
+            Configuration.UI_MODE_NIGHT_NO -> SystemBarStyle.light(surfaceContainerLight.toArgb(), surfaceContainerDark.toArgb())
+            Configuration.UI_MODE_NIGHT_YES -> SystemBarStyle.dark(surfaceContainerDark.toArgb())
+            else -> SystemBarStyle.auto(lightScrim = surfaceContainerLight.toArgb(), darkScrim = surfaceContainerDark.toArgb())
+        }
+        enableEdgeToEdge(
+            navigationBarStyle = systemBarStyle,
+        )
+
         setContent {
             MedicineAITheme {
                 val uiState by viewModel.uiState.collectAsStateWithLifecycle()
