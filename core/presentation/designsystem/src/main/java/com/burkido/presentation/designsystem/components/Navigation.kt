@@ -1,6 +1,8 @@
 package com.burkido.presentation.designsystem.components
 
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -13,6 +15,22 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.burkido.presentation.designsystem.theme.BoltIcon
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
+
+/**
+ * Custom bottom navigation bar.
+ */
+@Composable
+fun MedicineAINavigationBar(
+    modifier: Modifier = Modifier,
+    content: @Composable RowScope.() -> Unit,
+) {
+    NavigationBar(
+        modifier = modifier,
+        contentColor = MedicineAINavigationDefaults.navigationContentColor(),
+        tonalElevation = 0.dp,
+        content = content,
+    )
+}
 
 /**
  * Custom navigation bar item for the bottom navigation bar.
@@ -43,22 +61,6 @@ fun RowScope.MedicineAINavigationBarItem(
             unselectedTextColor = MedicineAINavigationDefaults.navigationContentColor(),
             indicatorColor = MedicineAINavigationDefaults.navigationIndicatorColor(),
         ),
-    )
-}
-
-/**
- * Custom bottom navigation bar.
- */
-@Composable
-fun MedicineAINavigationBar(
-    modifier: Modifier = Modifier,
-    content: @Composable RowScope.() -> Unit,
-) {
-    NavigationBar(
-        modifier = modifier,
-        contentColor = MedicineAINavigationDefaults.navigationContentColor(),
-        tonalElevation = 0.dp,
-        content = content,
     )
 }
 

@@ -36,7 +36,7 @@ fun MedicineAIApp(
     }
 
     Scaffold(
-        modifier = modifier,
+        modifier = modifier.navigationBarsPadding(),
         containerColor = Color.Transparent,
         contentColor = MaterialTheme.colorScheme.onBackground,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
@@ -60,22 +60,17 @@ fun MedicineAIApp(
                                     contentDescription = null,
                                 )
                             },
-                            label = { Text(stringResource(destination.iconTextId)) },
+                            label = { Text(stringResource(destination.titleTextId)) },
                         )
                     }
                 }
             }
         },
     ) { padding ->
-        Column(
-            Modifier
-                .fillMaxSize()
-                .padding(padding)
-                .navigationBarsPadding()
+        Box(
+            Modifier.padding(padding)
         ) {
-            Box {
-                MedicineAINavHost(appState = appState, startDestination)
-            }
+            MedicineAINavHost(appState = appState, startDestination, padding)
         }
     }
 }

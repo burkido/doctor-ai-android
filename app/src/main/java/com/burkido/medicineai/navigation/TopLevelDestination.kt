@@ -19,14 +19,14 @@ enum class TopLevelDestination(
         selectedIcon = MedicineAIICons.Bolt,
         unselectedIcon = MedicineAIICons.Bolt,
         iconTextId = R.string.app_name,
-        titleTextId = R.string.app_name,
+        titleTextId = R.string.home,
         route = HomeRoute::class
     ),
     INBOX(
         selectedIcon = MedicineAIICons.Bolt,
         unselectedIcon = MedicineAIICons.Bolt,
         iconTextId = R.string.app_name,
-        titleTextId = R.string.app_name,
+        titleTextId = R.string.inbox,
         route = InboxRoute::class
     )
 }
