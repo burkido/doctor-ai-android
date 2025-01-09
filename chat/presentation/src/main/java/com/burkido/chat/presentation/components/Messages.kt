@@ -81,8 +81,8 @@ fun MessageItem(
         }
         Spacer(modifier = Modifier.width(MaterialTheme.spacing.small))
 
-        if (!isCreditOver && isLastAndSystemMessage ) {
-            // Show Typewriter effect only if credits are not over and it is the last system message and not read
+        if (!isCreditOver && isLastAndSystemMessage) {
+            // Display Typewriter effect only if credits are not over and it is the last system message and not read
             TypewriterText(
                 text = message.content,
                 style = MaterialTheme.typography.bodyMedium,
@@ -94,7 +94,7 @@ fun MessageItem(
                 modifier = textModifier.weight(1f)
             )
         } else {
-            // Show plain text for all other cases (including when credits are over)
+            // Display text for all other cases (including when credits are over)
             Text(
                 text = message.content,
                 style = MaterialTheme.typography.bodyMedium,

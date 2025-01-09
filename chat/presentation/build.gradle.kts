@@ -14,6 +14,7 @@ dependencies {
 
     implementation(projects.core.domain)
     implementation(projects.core.model)
+    //implementation(projects.core.presentation.designsystem)
+
     implementation(projects.chat.domain)
-    //implementation(projects.auth.domain)
 }

@@ -2,10 +2,8 @@ package com.burkido.medicineai
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.burkido.core.domain.SessionStorage
 import com.burkido.core.domain.UserPreferences
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.onStart
@@ -21,9 +19,8 @@ class MainViewModel @Inject constructor(
 
     private val _uiState = MutableStateFlow(MainState())
     val uiState = _uiState
-        .onStart {
-            fetchInitialData()
-        }     .stateIn(
+        .onStart { fetchInitialData() }
+        .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(stopTimeoutMillis = 5_000),
             initialValue = MainState()
@@ -37,8 +34,8 @@ class MainViewModel @Inject constructor(
 
             _uiState.update {
                 it.copy(
-                    //startDestination = startDestination,
-                    startDestination = "HOME",
+                    startDestination = startDestination,
+                    //startDestination = "HOME",
                     isCheckingAuth = false
                 )
             }
