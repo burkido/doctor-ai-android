@@ -52,7 +52,7 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    if (!uiState.isCheckingAuth) {
+                    if (uiState.startDestination.isNotEmpty()) {
                         val appState = rememberMedicineAIAppState()
                         MedicineAIApp(
                             appState = appState,

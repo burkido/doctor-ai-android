@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
@@ -50,7 +51,6 @@ import com.burkido.onboarding.presentation.model.ImageSource
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.burkido.presentation.ui.HandleOneTimeEvent
-import com.burkido.presentation.ui.HandleOneTimeEventContent
 import kotlinx.coroutines.launch
 
 @Composable
@@ -95,8 +95,9 @@ private fun OnboardingScreen(
 
     Box(
         modifier = Modifier
-            .background(Color(0xFF054140))
             .fillMaxSize()
+            .background(Color(0xFF054140))
+            .safeDrawingPadding()
     ) {
         Canvas(
             modifier = Modifier
@@ -110,15 +111,19 @@ private fun OnboardingScreen(
                 center = Offset(size.width / 2, size.height / 1.8f)
             )
         }
+        HorizontalPagerIndicator(
+            pagerState = pagerState,
+            indicatorModifier = Modifier
+                .padding(top = MaterialTheme.spacing.medium)
+                .padding(MaterialTheme.spacing.extraSmall)
+                .height(MaterialTheme.spacing.small)
+                .clip(CircleShape),
+            animateIndicator = true,
+        )
         HorizontalPager(
             state = pagerState,
             verticalAlignment = Alignment.Top,
-        ) { position ->
-            PagerScreen(
-                onBoardingPage = pages[position],
-                pagerState = pagerState
-            )
-        }
+        ) { position -> PagerScreen(onBoardingPage = pages[position]) }
         HexagonalButton(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
@@ -138,10 +143,7 @@ private fun OnboardingScreen(
 }
 
 @Composable
-private fun PagerScreen(
-    onBoardingPage: OnboardingPage,
-    pagerState: PagerState
-) {
+private fun PagerScreen(onBoardingPage: OnboardingPage) {
     val configuration = LocalConfiguration.current
     val screenHeightInDp = configuration.screenHeightDp.dp
     val isSmallDevice = screenHeightInDp < SMALL_DEVICE_MAXIMUM_HEIGHT_IN_DP
@@ -155,15 +157,6 @@ private fun PagerScreen(
         OnboardingImageHandler(
             imageSource = onBoardingPage.image,
             isSmallDevice = isSmallDevice
-        )
-        HorizontalPagerIndicator(
-            pagerState = pagerState,
-            indicatorModifier = Modifier
-                .padding(top = MaterialTheme.spacing.medium)
-                .padding(MaterialTheme.spacing.extraSmall)
-                .height(MaterialTheme.spacing.small)
-                .clip(CircleShape),
-            animateIndicator = true,
         )
         Column(
             modifier = Modifier
@@ -208,13 +201,10 @@ private fun HorizontalPagerIndicator(
         horizontalArrangement = Arrangement.Center,
     ) {
         repeat(pagerState.pageCount) { index ->
-            val color =
-                if (pagerState.currentPage == index) Color(0xFF226A4C)
-                else Color(0xFF003824)
-
             Indicator(
                 isSelected = index == pagerState.currentPage,
-                color = color,
+                selectedColor = Color(0xFF3CA46D),
+                unSelectedColor = Color(0xFF226A4C),
                 modifier = indicatorModifier,
                 animate = animateIndicator
             )
@@ -226,17 +216,18 @@ private fun HorizontalPagerIndicator(
 private fun Indicator(
     modifier: Modifier,
     isSelected: Boolean,
+    selectedColor: Color,
+    unSelectedColor: Color,
     animate: Boolean = true,
-    color: Color,
 ) {
     val width = animateDpAsState(
-        targetValue = if (isSelected && animate) 30.dp else 10.dp,
+        targetValue = if (isSelected && animate) 50.dp else 20.dp,
         label = "indicatorWidth",
     )
     Box(
         modifier = modifier
             .width(width.value)
-            .background(if (isSelected) color else Color(0xFF003824))
+            .background(if (isSelected) selectedColor else unSelectedColor)
     )
 }
 

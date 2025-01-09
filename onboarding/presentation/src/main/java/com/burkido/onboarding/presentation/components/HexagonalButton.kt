@@ -40,7 +40,7 @@ fun HexagonalButton(
             modifier = Modifier
                 .size(iconSize)
                 .clip(PolygonShape(sides = 6))
-                .background(Color.Black)
+                .background(Color(0xFF054140))
         ) {
             Icon(
                 imageVector = Icons.Default.ArrowForward,
