@@ -8,4 +8,5 @@
     <string name="secondary_text_credit_over_label">Get A Membership</string>
     <string name="thinking">Thinking</string>
     <string name="message_saving_error">An unknown error occured on while saving message.</string>
+    <string name="today">Today</string>
 </resources>

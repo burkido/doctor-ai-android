@@ -163,6 +163,34 @@ fun ChatScreenPreview() {
                 role = "assistant",
                 failed = false,
                 isRead = false
+            ),
+            Message(
+                content = "I need some information about your services.",
+                timestamp = System.currentTimeMillis() - 2,
+                role = "user",
+                failed = false,
+                isRead = true
+            ),
+            Message(
+                content = "Sure, we offer a variety of services including consultations, prescriptions, and more. How can I assist you further?",
+                timestamp = System.currentTimeMillis() - 1,
+                role = "assistant",
+                failed = false,
+                isRead = false
+            ),
+            Message(
+                content = "Thanks",
+                timestamp = System.currentTimeMillis(),
+                role = "user",
+                failed = false,
+                isRead = true
+            ),
+            Message(
+                content = "You're welcome!",
+                timestamp = System.currentTimeMillis(),
+                role = "assistant",
+                failed = false,
+                isRead = false
             )
         )
 
