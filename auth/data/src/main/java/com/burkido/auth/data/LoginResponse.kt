@@ -5,10 +5,12 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class LoginResponse(
-    @SerialName("user_id")
-    val userId: String,
     @SerialName("access_token")
     val accessToken: String,
     @SerialName("refresh_token")
-    val refreshToken: String
+    val refreshToken: String,
+    @SerialName("token_type")
+    val tokenType: String,
+    @SerialName("user_id")
+    val userId: String
 )

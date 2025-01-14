@@ -9,15 +9,14 @@ import com.burkido.auth.presentation.register.RegisterRoute
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class RegisterRoute(val userId: String? = null, val inviteCode: String? = null)
+data class RegisterRoute(val inviterId: String? = null, val inviteCode: String? = null)
 
 fun NavController.navigateToRegister(
     userId: String? = null,
     inviteCode: String? = null,
     navOptions: NavOptions? = null
 ) {
-    val route = "register?inviterId=${userId ?: ""}&inviteCode=${inviteCode ?: ""}"
-    navigate(route = route, navOptions = navOptions)
+    navigate(route = RegisterRoute(userId, inviteCode), navOptions = navOptions)
 }
 
 fun NavGraphBuilder.registerScreen(
@@ -25,10 +24,10 @@ fun NavGraphBuilder.registerScreen(
     onNavigateToHome: () -> Unit
 ) {
     composable<RegisterRoute>(
-        deepLinks = listOf(navDeepLink<RegisterRoute>(basePath = "https://$DEEPLINK_DOMAIN/register"))
+        deepLinks = listOf(navDeepLink {
+            uriPattern = "assistant://doctor/register/{inviterId}/{inviteCode}"
+        })
     ) {
-        val userId = it.arguments?.getString("inviterId")
-        val inviteCode = it.arguments?.getString("inviteCode")
         RegisterRoute(
             onNavigateToLogin = onNavigateToLogin,
             onNavigateToHome = onNavigateToHome
@@ -36,4 +35,5 @@ fun NavGraphBuilder.registerScreen(
     }
 }
 
-private const val DEEPLINK_DOMAIN = "doctor.assistant.ai"
+
+private const val DEEPLINK_DOMAIN = "assistant.ai"

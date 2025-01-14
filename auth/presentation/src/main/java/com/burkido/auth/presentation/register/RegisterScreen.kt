@@ -64,9 +64,9 @@ fun RegisterRoute(
 
     HandleOneTimeEvent(
         state = state,
-        condition = { it.navigateToLogin },
+        condition = { it.navigateToHome },
         onEvent = onNavigateToHome, // successful registration or login click
-        onClear = { viewModel.onAction(RegisterAction.OnConsumeLoginNavigationEvent) }
+        onClear = { viewModel.onAction(RegisterAction.OnConsumeHomeNavigationEvent) }
     )
 
     HandleOneTimeEventContent(
@@ -151,7 +151,7 @@ private fun RegisterScreen(
                 )
                 Spacer(modifier = Modifier.height(MaterialTheme.spacing.small))
                 MedicineAITextField(
-                    state = TextFieldState(),
+                    state = state.invitationCodeState,
                     startIcon = BoltIcon,
                     endIcon = null,
                     hint = stringResource(id = R.string.example_invite_code),
@@ -244,7 +244,11 @@ private fun RegisterScreen(
 fun RegisterScreenPreview() {
     MedicineAITheme {
         RegisterScreen(
-            state = RegisterState(isRegisterEnabled = true),
+            state = RegisterState(
+                inviterId = "1111-2222-3333-4444",
+                invitationCodeState = TextFieldState(),
+                isRegisterEnabled = true
+            ),
             onAction = {}
         )
     }

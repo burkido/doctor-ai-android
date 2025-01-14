@@ -80,7 +80,6 @@ class LoginViewModel @Inject constructor(
                     userPreferences.setStartDestination("home")
                     _uiState.update { it.copy(isLoggingIn = false, navigateToHome = true) }
                 }
-
                 is Result.Failure -> _uiState.update {
                     if (result.error == DataError.Network.UNAUTHORIZED) {
                         it.copy(
@@ -95,6 +94,7 @@ class LoginViewModel @Inject constructor(
                     }
                 }
             }
+
         }
     }
 

@@ -145,48 +145,48 @@ fun ChatScreenPreview() {
             ),
             Message(
                 content = "Hi there! How can I help you today?",
-                timestamp = 1633036860000,
+                timestamp = 1633036860001,
                 role = "assistant",
                 failed = false,
                 isRead = true
             ),
             Message(
                 content = "I need some information about your services.",
-                timestamp = 1633036920000,
+                timestamp = 1633036920002,
                 role = "user",
                 failed = false,
                 isRead = true
             ),
             Message(
                 content = "Sure, we offer a variety of services including consultations, prescriptions, and more. How can I assist you further?",
-                timestamp = 1633036980000,
+                timestamp = 1633036980003,
                 role = "assistant",
                 failed = false,
                 isRead = false
             ),
             Message(
                 content = "I need some information about your services.",
-                timestamp = System.currentTimeMillis() - 2,
+                timestamp = System.currentTimeMillis() - 5,
                 role = "user",
                 failed = false,
                 isRead = true
             ),
             Message(
                 content = "Sure, we offer a variety of services including consultations, prescriptions, and more. How can I assist you further?",
-                timestamp = System.currentTimeMillis() - 1,
+                timestamp = System.currentTimeMillis() - 4,
                 role = "assistant",
                 failed = false,
                 isRead = false
             ),
             Message(
                 content = "Thanks",
-                timestamp = System.currentTimeMillis(),
+                timestamp = System.currentTimeMillis() - 3,
                 role = "user",
                 failed = false,
                 isRead = true
             ),
             Message(
-                content = "You're welcome!",
+                content = "You're welcome!döfşld dfölş dkmdf mlkdfgm dfngkjdmfngdfg",
                 timestamp = System.currentTimeMillis(),
                 role = "assistant",
                 failed = false,

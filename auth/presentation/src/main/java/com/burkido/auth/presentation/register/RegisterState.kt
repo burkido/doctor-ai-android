@@ -24,8 +24,8 @@ import com.burkido.presentation.ui.UiText
  * @property navigateToHome Flag indicating if navigation to the home screen should occur.
  */
 data class RegisterState(
-    val inviterId: String? = null,
-    val invitationCodeState: TextFieldState = TextFieldState(),
+    val inviterId: String,
+    val invitationCodeState: TextFieldState,
     val emailState: TextFieldState = TextFieldState(),
     val passwordState: TextFieldState = TextFieldState(),
     val passwordConfirmationState: TextFieldState = TextFieldState(),

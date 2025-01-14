@@ -2,13 +2,15 @@
 
 package com.burkido.auth.presentation.register
 
-import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.toRoute
 import com.burkido.auth.domain.AuthRepository
 import com.burkido.auth.domain.UserDataValidator
+import com.burkido.auth.presentation.register.navigation.RegisterRoute
 import com.burkido.core.domain.UserPreferences
 import com.burkido.core.domain.result.DataError
 import com.burkido.core.domain.result.Result
@@ -35,17 +37,16 @@ class RegisterViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(RegisterState())
-    val uiState: StateFlow<RegisterState> = _uiState.asStateFlow()
+    private val inviterId = savedStateHandle.toRoute<RegisterRoute>().inviterId
+    private val inviteCode = savedStateHandle.toRoute<RegisterRoute>().inviteCode
 
-    init {
-        savedStateHandle.get<String>("inviterId")?.let { id ->
-            _uiState.update { it.copy(inviterId = id) }
-        }
-        savedStateHandle.get<String>("inviteCode")?.let { code ->
-            _uiState.value.invitationCodeState.setTextAndPlaceCursorAtEnd(code)
-        }
-    }
+    private val _uiState = MutableStateFlow(
+        RegisterState(
+            invitationCodeState = TextFieldState(initialText = inviteCode.orEmpty()),
+            inviterId = inviterId.orEmpty()
+        )
+    )
+    val uiState: StateFlow<RegisterState> = _uiState.asStateFlow()
 
     fun onAction(action: RegisterAction) {
         when (action) {
@@ -117,14 +118,25 @@ class RegisterViewModel @Inject constructor(
 
             // when register failed somehow and user hasn't an account
             if (registerOverGoogleResult is Result.Failure && registerOverGoogleResult.error != DataError.Network.CONFLICT) {
-                _uiState.update { it.copy(isRegistering = false, userMessage = registerOverGoogleResult.error.asUiText()) }
+                _uiState.update {
+                    it.copy(
+                        isRegistering = false,
+                        userMessage = registerOverGoogleResult.error.asUiText()
+                    )
+                }
                 return@launch
             }
 
-            val loginOverGoogleResult = authRepository.loginOverGoogle(email = googleRegisterResult.data.email)
+            val loginOverGoogleResult =
+                authRepository.loginOverGoogle(email = googleRegisterResult.data.email)
 
             if (loginOverGoogleResult is Result.Failure) {
-                _uiState.update { it.copy(isRegistering = false, userMessage = UiText.StringResource(R.string.google_login_failure)) }
+                _uiState.update {
+                    it.copy(
+                        isRegistering = false,
+                        userMessage = UiText.StringResource(R.string.google_login_failure)
+                    )
+                }
                 return@launch
             }
 
@@ -149,7 +161,8 @@ class RegisterViewModel @Inject constructor(
             val invitationCode = _uiState.value.invitationCodeState.text.toString().trim()
             val inviterId = _uiState.value.inviterId
 
-            when (val result = authRepository.register(email, password, invitationCode, inviterId)) {
+            when (val result =
+                authRepository.register(email, password, invitationCode, inviterId)) {
                 is Result.Success -> _uiState.update {
                     it.copy(navigateToLogin = true, isRegistering = false)
                 }

@@ -11,7 +11,9 @@ import com.burkido.core.domain.result.EmptyDataResult
 import com.burkido.core.domain.result.Result
 import com.burkido.core.domain.result.asEmptyDataResult
 import com.burkido.core.network.post
+import com.burkido.core.network.postFormUrlEncoded
 import io.ktor.client.HttpClient
+import timber.log.Timber
 import javax.inject.Inject
 
 class AuthRepositoryImpl @Inject constructor(
@@ -24,13 +26,24 @@ class AuthRepositoryImpl @Inject constructor(
         email: String,
         password: String
     ): EmptyDataResult<DataError.Network> {
-        val result = httpClient.post<LoginRequest, LoginResponse>(
-            route = "auth/login",
-            body = LoginRequest(
-                email = email,
-                password = password
-            )
+        // Prepare form parameters
+        val formParameters = mapOf(
+            "username" to email, // Match "username" field expected by OAuth2PasswordRequestForm
+            "password" to password,
+            "grant_type" to "", // Optional field
+            "scope" to "", // Optional field
+            "client_id" to "", // Optional field
+            "client_secret" to "" // Optional field
         )
+
+        // Make the form-encoded request
+        val result = httpClient.postFormUrlEncoded<LoginResponse>(
+            route = "auth/login",
+            formParameters = formParameters
+        )
+
+        Timber.d("login result: $result")
+
         if (result is Result.Success) {
             sessionStorage.setAuthInfo(
                 AuthInfo(
@@ -40,8 +53,10 @@ class AuthRepositoryImpl @Inject constructor(
                 )
             )
         }
+
         return result.asEmptyDataResult()
     }
+
 
     override suspend fun loginOverGoogle(email: String): EmptyDataResult<DataError.Network> {
         val result = httpClient.post<LoginOverGoogleRequest, LoginResponse>(

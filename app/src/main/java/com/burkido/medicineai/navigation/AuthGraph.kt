@@ -26,7 +26,7 @@ fun NavGraphBuilder.authGraph(navHostController: NavHostController) {
             onSuccessfullyLoggedIn = { navHostController.navigate(route = HomeGraph) }
         )
         registerScreen(
-            onNavigateToLogin = navHostController::navigateUp,
+            onNavigateToLogin = navHostController::navigateToLogin,
             onNavigateToHome = navHostController::navigateToHome
         )
         forgotPasswordScreen(onBackClick = navHostController::navigateUp)
