@@ -34,8 +34,8 @@ class MainViewModel @Inject constructor(
 
             _uiState.update {
                 it.copy(
-                    startDestination = startDestination,
-                    //startDestination = "HOME",
+                    //startDestination = startDestination,
+                    startDestination = "HOME",
                     isCheckingAuth = false
                 )
             }

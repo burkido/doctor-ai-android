@@ -47,20 +47,23 @@ dependencies {
     // Crypto
     implementation(libs.androidx.security.crypto.ktx)
 
+    // Splash screen
+    implementation(libs.androidx.core.splashscreen)
+
+    // Mobile Ads
+    implementation(libs.play.services.ads)
+
+    // Timber
+    implementation(libs.timber)
+
+    ksp(libs.hilt.compiler)
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
-
-    // Splash screen
-    implementation(libs.androidx.core.splashscreen)
-
-    // Timber
-    implementation(libs.timber)
-
-    ksp(libs.hilt.compiler)
 
     implementation(projects.core.common)
     //implementation(projects.core.data)

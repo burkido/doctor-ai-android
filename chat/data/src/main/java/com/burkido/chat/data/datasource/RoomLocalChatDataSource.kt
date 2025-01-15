@@ -14,6 +14,7 @@ import com.burkido.core.domain.result.Result
 import com.burkido.core.model.data.chat.Message
 import com.burkido.core.model.data.inbox.Inbox
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 
@@ -22,10 +23,86 @@ class RoomLocalChatDataSource @Inject constructor(
     private val inboxDao: InboxDao
 ) : LocalChatDataSource {
 
+//    override fun getMessages(): Flow<List<Message>> {
+//        return messageDao.getAllMessages().map { messageEntities ->
+//            messageEntities.map { it.toExternalModel() }
+//        }
+//    }
+
     override fun getMessages(): Flow<List<Message>> {
-        return messageDao.getAllMessages().map { messageEntities ->
-            messageEntities.map { it.toExternalModel() }
-        }
+        val sampleMessages = listOf(
+            Message(
+                content = "Hello!",
+                timestamp = 1633036800000,
+                role = "user",
+                failed = false,
+                isRead = true
+            ),
+            Message(
+                content = "Hi there! How can I help you today?",
+                timestamp = 1633036860001,
+                role = "assistant",
+                failed = false,
+                isRead = true
+            ),
+            Message(
+                content = "I need some information about your services.",
+                timestamp = 1633036920002,
+                role = "user",
+                failed = false,
+                isRead = true
+            ),
+            Message(
+                content = "Sure, we offer a variety of services including consultations, prescriptions, and more. How can I assist you further?",
+                timestamp = 1633036980003,
+                role = "assistant",
+                failed = false,
+                isRead = false
+            ),
+            Message(
+                content = "I need some information about your services.",
+                timestamp = System.currentTimeMillis() - 5,
+                role = "user",
+                failed = false,
+                isRead = true
+            ),
+            Message(
+                content = "Sure, we offer a variety of services including consultations, prescriptions, and more. How can I assist you further?",
+                timestamp = System.currentTimeMillis() - 4,
+                role = "assistant",
+                failed = false,
+                isRead = false
+            ),
+            Message(
+                content = "Thanks",
+                timestamp = System.currentTimeMillis() - 3,
+                role = "user",
+                failed = false,
+                isRead = true
+            ),
+            Message(
+                content = "You're welcome! If you have any other questions, feel free to ask.",
+                timestamp = System.currentTimeMillis() - 2,
+                role = "assistant",
+                failed = false,
+                isRead = true
+            ),
+            Message(
+                content = "What should I do if I have an emergency? The story is that I have a severe headache and I don't know what to do. It's been going on for a few hours now.",
+                timestamp = System.currentTimeMillis() - 1,
+                role = "user",
+                failed = false,
+                isRead = true
+            ),
+            Message(
+                content = "I'm sorry to hear that. If you're experiencing a severe headache that's been going on for a few hours, it's important to seek medical attention immediately. You can call emergency services or go to the nearest hospital for help. It's better to be safe than sorry. I hope you feel better soon.",
+                timestamp = System.currentTimeMillis(),
+                role = "assistant",
+                failed = false,
+                isRead = false
+            )
+        )
+        return flowOf(sampleMessages)
     }
 
     override suspend fun sendMessage(

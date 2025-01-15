@@ -19,7 +19,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.burkido.medicineai.ui.MedicineAIApp
 import com.burkido.medicineai.ui.rememberMedicineAIAppState
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
+import com.google.android.gms.ads.MobileAds
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -43,6 +47,12 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge(
             navigationBarStyle = systemBarStyle,
         )
+
+        val backgroundScope = CoroutineScope(Dispatchers.IO)
+        backgroundScope.launch {
+            // Initialize the Google Mobile Ads SDK on a background thread.
+            MobileAds.initialize(this@MainActivity) {}
+        }
 
         setContent {
             MedicineAITheme {

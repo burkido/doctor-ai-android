@@ -11,10 +11,11 @@ android {
 dependencies {
     implementation(libs.compose.cloudy)
     implementation(libs.kotlinx.serialization.json)
+    implementation(libs.play.services.ads)
+    implementation(libs.timber)
 
     implementation(projects.core.domain)
     implementation(projects.core.model)
-    //implementation(projects.core.presentation.designsystem)
 
     implementation(projects.chat.domain)
 }

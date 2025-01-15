@@ -34,7 +34,7 @@ fun ChatTopBar(
                 baseColor = MaterialTheme.colorScheme.primaryContainer,
                 backgroundColor = MaterialTheme.colorScheme.surfaceContainer
             )
-            .height(100.dp),
+            .height(120.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {

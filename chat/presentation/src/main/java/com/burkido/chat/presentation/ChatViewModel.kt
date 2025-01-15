@@ -30,10 +30,6 @@ class ChatViewModel @Inject constructor(
     private val topicTitle: String = savedStateHandle.toRoute<ChatRoute>().title
     private val namespace: String = savedStateHandle.toRoute<ChatRoute>().namespace
 
-    init {
-        Log.d("ChatViewModel", "inboxId: $inboxId, topicTitle: $topicTitle, namespace: $namespace")
-    }
-
     private val _uiState = MutableStateFlow(ChatState())
     val uiState = _uiState
         .onStart {
@@ -51,6 +47,7 @@ class ChatViewModel @Inject constructor(
             ChatAction.OnBackClick -> onBackClick()
             is ChatAction.OnSendMessage -> onSendMessage(action.message)
             is ChatAction.OnAssistantMessageAnimationIsOver -> onAssistantMessageAnimationIsOver(action.messageId)
+            is ChatAction.OnRewardEarned -> onRewardEarned(action.reward)
             is ChatAction.OnClearChat -> onClearChat(action.inboxId)
             is ChatAction.OnDeleteMessage -> onDeleteMessage(action.messageId)
             is ChatAction.OnDeleteSelectedMessages -> onDeleteSelectedMessages(action.selectedMessageIds)
@@ -104,6 +101,10 @@ class ChatViewModel @Inject constructor(
         viewModelScope.launch {
             chatRepository. updateMessageRead(messageId, true)
         }
+    }
+
+    private fun onRewardEarned(reward: Int) {
+        // TODO: Not yet implemented
     }
 
     private fun onClearChat(inboxId: Long) {

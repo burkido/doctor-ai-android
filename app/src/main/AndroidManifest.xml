@@ -40,6 +40,11 @@
             android:value="ca-app-pub-5291885153292560~7493122456">
         </meta-data>
 
+        <property
+            android:name="android.adservices.AD_SERVICES_CONFIG"
+            android:resource="@xml/gma_ad_services_config"
+            tools:replace="android:resource" />
+
     </application>
 
 </manifest>

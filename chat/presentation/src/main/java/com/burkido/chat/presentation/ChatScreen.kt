@@ -1,5 +1,7 @@
 package com.burkido.chat.presentation
 
+import android.app.Activity
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,6 +28,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.PreviewLightDark
@@ -42,7 +45,14 @@ import com.burkido.presentation.designsystem.components.MedicineAITextField
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.burkido.presentation.ui.HandleOneTimeEvent
+import com.google.android.gms.ads.AdError
+import com.google.android.gms.ads.AdRequest
+import com.google.android.gms.ads.FullScreenContentCallback
+import com.google.android.gms.ads.LoadAdError
+import com.google.android.gms.ads.rewarded.RewardedAd
+import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
 import com.medicineai.chat.presentation.R
+import timber.log.Timber
 
 @Composable
 fun ChatScreen(
@@ -73,15 +83,39 @@ fun ChatScreen(
 }
 
 @Composable
-private fun ChatScreen(
+fun ChatScreen(
     state: ChatState,
     onAction: (ChatAction) -> Unit
 ) {
-    var isExpandedCreditBottomSheet by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+
+    var isCreditBottomSheetExpanded by remember { mutableStateOf(false) }
+    var watchAdClicked by remember { mutableStateOf(false) }
+    var rewardedAd by remember { mutableStateOf<RewardedAd?>(null) }
+
+    LaunchedEffect(true) {
+        val adRequest = AdRequest.Builder().build()
+
+        RewardedAd.load(
+            context,
+            "ca-app-pub-3940256099942544/5224354917",
+            adRequest,
+            object : RewardedAdLoadCallback() {
+                override fun onAdFailedToLoad(adError: LoadAdError) {
+                    Timber.e("Ad failed to load: ${adError.message}")
+                    rewardedAd = null
+                }
+
+                override fun onAdLoaded(ad: RewardedAd) {
+                    Timber.d("Ad loaded successfully Amount is: ${ad.rewardItem.amount}")
+                    rewardedAd = ad
+                }
+            })
+    }
 
     LaunchedEffect(state.isCreditOver) {
         if (state.isCreditOver) {
-            isExpandedCreditBottomSheet = true
+            isCreditBottomSheetExpanded = true
         }
     }
 
@@ -90,20 +124,30 @@ private fun ChatScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.surfaceContainer)
-                .padding(bottom = MaterialTheme.spacing.medium) // Reserve space for UserInput
         ) {
             ChatTopBar(
                 topicTitle = state.topicTitle,
                 onBackClick = { onAction(ChatAction.OnBackClick) },
             )
             Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
-            ChatMessages(
-                messages = state.messages,
-                isCreditOver = state.isCreditOver,
-                onAssistantMessageAnimationIsOver = { messageId ->
-                    onAction(ChatAction.OnAssistantMessageAnimationIsOver(messageId))
-                }
-            )
+
+            // Add a weight to allow ChatMessages to use available space
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(bottom = MaterialTheme.spacing.large) // Reserve space for UserInput
+            ) {
+                ChatMessages(
+                    messages = state.messages,
+                    isCreditOver = state.isCreditOver,
+                    onAssistantMessageAnimationIsOver = { messageId ->
+                        onAction(ChatAction.OnAssistantMessageAnimationIsOver(messageId))
+                    },
+                    onWatchAdsClick = { watchAdClicked = true },
+                    onRefreshClick = { }
+                )
+            }
+
             if (state.isLoading) {
                 AnimatedBlurryText(
                     text = stringResource(R.string.thinking),
@@ -112,24 +156,37 @@ private fun ChatScreen(
             }
         }
 
-        // UserInput at the bottom
-        UserInput(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth(),
-            userInputState = TextFieldState(),
-            onClickSendMessage = { onAction(ChatAction.OnSendMessage(state.messageState.text.toString())) }
-        )
+//        UserInput(
+//            modifier = Modifier
+//                .align(Alignment.BottomCenter)
+//                .fillMaxWidth(),
+//            userInputState = TextFieldState(),
+//            onClickSendMessage = {
+//                val messageText = state.messageState.text.toString()
+//                if (messageText.isNotBlank()) {
+//                    onAction(ChatAction.OnSendMessage(messageText))
+//                }
+//            }
+//        )
 
-        // Credit Over Bottom Sheet
         CreditOverBottomSheet(
-            isExpanded = isExpandedCreditBottomSheet,
-            onDismiss = { isExpandedCreditBottomSheet = false },
-            onWatchAdsClick = { onAction(ChatAction.OnClickWatchAd) },
+            isExpanded = isCreditBottomSheetExpanded,
+            onDismiss = { isCreditBottomSheetExpanded = false },
+            onWatchAdsClick = { watchAdClicked = true },
             onUpgradeClick = { onAction(ChatAction.OnClickUpgrade) }
         )
+
+        if (watchAdClicked) {
+            rewardedAd?.show(context as Activity) { rewardItem ->
+                val rewardAmount = rewardItem.amount
+                val rewardType = rewardItem.type
+                Timber.d("User earned the reward: $rewardAmount $rewardType")
+                onAction(ChatAction.OnRewardEarned(rewardAmount))
+            }
+        }
     }
 }
+
 
 @PreviewLightDark
 @Composable
@@ -186,7 +243,21 @@ fun ChatScreenPreview() {
                 isRead = true
             ),
             Message(
-                content = "You're welcome!döfşld dfölş dkmdf mlkdfgm dfngkjdmfngdfg",
+                content = "You're welcome! If you have any other questions, feel free to ask.",
+                timestamp = System.currentTimeMillis() - 2,
+                role = "assistant",
+                failed = false,
+                isRead = true
+            ),
+            Message(
+                content = "What should I do if I have an emergency? The story is that I have a severe headache and I don't know what to do. It's been going on for a few hours now.",
+                timestamp = System.currentTimeMillis() - 1,
+                role = "user",
+                failed = false,
+                isRead = true
+            ),
+            Message(
+                content = "I'm sorry to hear that. If you're experiencing a severe headache that's been going on for a few hours, it's important to seek medical attention immediately. You can call emergency services or go to the nearest hospital for help. It's better to be safe than sorry. I hope you feel better soon.",
                 timestamp = System.currentTimeMillis(),
                 role = "assistant",
                 failed = false,
@@ -195,7 +266,10 @@ fun ChatScreenPreview() {
         )
 
         ChatScreen(
-            state = ChatState(messages = sampleMessages),
+            state = ChatState(
+                messages = sampleMessages,
+                isCreditOver = true,
+            ),
             onAction = {}
         )
     }

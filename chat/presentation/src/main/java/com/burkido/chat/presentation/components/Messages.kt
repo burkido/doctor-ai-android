@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Person
@@ -26,6 +27,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -45,6 +47,7 @@ import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.medicineai.chat.presentation.R
 import com.skydoves.cloudy.cloudy
+import timber.log.Timber
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
@@ -54,17 +57,28 @@ import java.util.Locale
 fun ChatMessages(
     isCreditOver: Boolean,
     messages: List<Message>,
-    onAssistantMessageAnimationIsOver: (Long) -> Unit
+    onAssistantMessageAnimationIsOver: (Long) -> Unit,
+    onWatchAdsClick: () -> Unit,
+    onRefreshClick: () -> Unit
 ) {
+    val listState = rememberLazyListState()
+
+    LaunchedEffect(messages.size) {
+        if (messages.isNotEmpty()) {
+            listState.animateScrollToItem(messages.size - 1)
+        }
+    }
+
     val processedDates = remember { mutableSetOf<String>() }
 
     LazyColumn(
         modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium),
+        state = listState
     ) {
         items(
             items = messages,
-            key = { item -> item.timestamp }
+            key = { item -> item.timestamp },
         ) { message ->
             val dateString = remember(message.timestamp) {
                 SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
@@ -86,7 +100,8 @@ fun ChatMessages(
                 isCreditOver = isCreditOver,
                 isLastAndSystemMessage = message.role == "assistant" && message.timestamp == messages.last().timestamp,
                 onAssistantMessageAnimationIsOver = onAssistantMessageAnimationIsOver,
-                onWatchAdsClick = {}
+                onWatchAdsClick = onWatchAdsClick,
+                onRefreshClick = onRefreshClick
             )
         }
     }
@@ -128,12 +143,13 @@ private fun isToday(timestamp: Long): Boolean {
 }
 
 @Composable
-fun MessageItem(
+private fun MessageItem(
     message: Message,
     isCreditOver: Boolean,
     isLastAndSystemMessage: Boolean,
     onAssistantMessageAnimationIsOver: (Long) -> Unit,
-    onWatchAdsClick: () -> Unit
+    onWatchAdsClick: () -> Unit,
+    onRefreshClick: () -> Unit
 ) {
     val textModifier = if (isCreditOver) Modifier.cloudy() else Modifier
 
@@ -145,34 +161,6 @@ fun MessageItem(
                 vertical = MaterialTheme.spacing.small
             )
     ) {
-        val currentDate = Calendar.getInstance()
-        val messageDate = Calendar.getInstance().apply { timeInMillis = message.timestamp }
-
-        // Check if the message is from the current day
-        val isToday = currentDate.get(Calendar.YEAR) == messageDate.get(Calendar.YEAR) &&
-                currentDate.get(Calendar.DAY_OF_YEAR) == messageDate.get(Calendar.DAY_OF_YEAR)
-
-        val dateFormat = SimpleDateFormat("MMM d, yyyy", Locale.getDefault())
-        val formattedDate = dateFormat.format(Date(message.timestamp))
-
-//        if (!isToday) {
-//            Row(
-//                modifier = Modifier
-//                    .fillMaxWidth()
-//                    .padding(vertical = 8.dp),
-//                verticalAlignment = Alignment.CenterVertically
-//            ) {
-//                HorizontalDivider(modifier = Modifier.weight(1f))
-//                Text(
-//                    text = formattedDate,
-//                    style = MaterialTheme.typography.labelSmall,
-//                    color = Color.Gray,
-//                    modifier = Modifier.padding(horizontal = 8.dp)
-//                )
-//                HorizontalDivider(modifier = Modifier.weight(1f))
-//            }
-//        }
-
         Row(
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -190,14 +178,13 @@ fun MessageItem(
             }
             Spacer(modifier = Modifier.width(MaterialTheme.spacing.small))
             if (!isCreditOver && isLastAndSystemMessage && !message.isRead) {
-                // Display Typewriter effect only if credits are not over and it is the last system message and not read
+                // Display Typewriter effect only if credits are not over, it is the last system message and not read
                 TypewriterText(
                     text = message.content,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.primary,
                     onFinished = {
                         onAssistantMessageAnimationIsOver(message.timestamp)
-                        Log.d("ChatScreen", "Typewriter effect finished")
                     },
                     modifier = textModifier.weight(1f)
                 )
@@ -207,37 +194,10 @@ fun MessageItem(
                     content = message.content,
                     timestamp = message.timestamp,
                     failed = message.failed,
-                    onRefreshClick = {}
-                )
-            }
-        }
-
-        // Add "Watch Ads" content below if credits are over
-        if (isCreditOver) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable(onClick = onWatchAdsClick),
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(
-                    imageVector = BoltIcon, // Replace with desired icon
-                    contentDescription = "Watch Ads",
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(16.dp)
-                )
-                Text(
-                    text = "Watch an ad to display the message.",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.primary
-                )
-                Spacer(modifier = Modifier.width(MaterialTheme.spacing.extraSmall))
-                Icon(
-                    imageVector = BoltIcon, // Replace with desired icon
-                    contentDescription = "Watch Ads",
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(16.dp)
+                    isCreditOver = isCreditOver,
+                    isLastAndSystemMessage = isLastAndSystemMessage,
+                    onRefreshClick = onRefreshClick,
+                    onWatchAdsClick = onWatchAdsClick
                 )
             }
         }
@@ -249,7 +209,10 @@ fun GeneralMessage(
     content: String,
     timestamp: Long,
     failed: Boolean,
-    onRefreshClick: () -> Unit
+    isCreditOver: Boolean,
+    isLastAndSystemMessage: Boolean,
+    onRefreshClick: () -> Unit,
+    onWatchAdsClick: () -> Unit
 ) {
     val timeFormat = SimpleDateFormat("h:mm a", Locale.getDefault())
     val formattedTime = timeFormat.format(Date(timestamp))
@@ -268,7 +231,11 @@ fun GeneralMessage(
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier
                     .weight(1f)
-                    .padding(end = 8.dp),
+                    .padding(end = 8.dp)
+                    .conditional(
+                        condition = isCreditOver && isLastAndSystemMessage,
+                        ifTrue = { cloudy() },
+                    ),
                 color = if (failed) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onBackground
             )
             Text(
@@ -281,7 +248,9 @@ fun GeneralMessage(
         if (failed) {
             Spacer(modifier = Modifier.height(MaterialTheme.spacing.small))
             Row(
-                modifier = Modifier.align(Alignment.Start),
+                modifier = Modifier
+                    .align(Alignment.Start)
+                    .clickable { onRefreshClick() },
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
@@ -298,7 +267,48 @@ fun GeneralMessage(
                 )
             }
         }
+
+        // Add "Watch Ads" content below if credits are over
+        if (isCreditOver && isLastAndSystemMessage) {
+            Spacer(modifier = Modifier.height(MaterialTheme.spacing.small))
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable(onClick = onWatchAdsClick),
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    imageVector = BoltIcon, // Replace with desired icon
+                    contentDescription = stringResource(R.string.cd_click_to_display_the_message_it_will_show_you_an_ad_and_add_credit),
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(16.dp)
+                )
+                Text(
+                    text = stringResource(R.string.blur_message_ad_title),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Spacer(modifier = Modifier.width(MaterialTheme.spacing.extraSmall))
+                Icon(
+                    imageVector = BoltIcon, // Replace with desired icon
+                    contentDescription = stringResource(R.string.cd_click_to_display_the_message_it_will_show_you_an_ad_and_add_credit),
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(16.dp)
+                )
+            }
+        }
     }
+}
+
+inline fun Modifier.conditional(
+    condition: Boolean,
+    ifTrue: Modifier.() -> Modifier,
+    ifFalse: Modifier.() -> Modifier = { this },
+): Modifier = if (condition) {
+    then(ifTrue(Modifier))
+} else {
+    then(ifFalse(Modifier))
 }
 
 @Preview(showBackground = true)
@@ -329,7 +339,9 @@ fun ChatMessagesPreview() {
         ChatMessages(
             isCreditOver = false,
             messages = messages,
-            onAssistantMessageAnimationIsOver = {}
+            onAssistantMessageAnimationIsOver = {},
+            onWatchAdsClick = {},
+            onRefreshClick = {}
         )
     }
 }
