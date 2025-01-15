@@ -34,6 +34,12 @@
             </intent-filter>
 
         </activity>
+
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-5291885153292560~7493122456">
+        </meta-data>
+
     </application>
 
 </manifest>
