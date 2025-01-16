@@ -10,6 +10,7 @@ data class ChatState(
     val topicTitle: String = "",
     val isCreditOver: Boolean = false,
     val messages: List<Message> = emptyList(),
+    val listFirstVisibleItem: Int = messages.size - 1,
     // Events
     val userMessage: UiText = UiText.Empty,
     val navigateToBack: Boolean = false,

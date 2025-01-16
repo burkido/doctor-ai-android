@@ -137,15 +137,17 @@ fun ChatScreen(
                     .weight(1f)
                     .padding(bottom = MaterialTheme.spacing.large) // Reserve space for UserInput
             ) {
-                ChatMessages(
-                    messages = state.messages,
-                    isCreditOver = state.isCreditOver,
-                    onAssistantMessageAnimationIsOver = { messageId ->
-                        onAction(ChatAction.OnAssistantMessageAnimationIsOver(messageId))
-                    },
-                    onWatchAdsClick = { watchAdClicked = true },
-                    onRefreshClick = { }
-                )
+                if (state.messages.isNotEmpty()) {
+                    ChatMessages(
+                        messages = state.messages,
+                        isCreditOver = state.isCreditOver,
+                        onAssistantMessageAnimationIsOver = { messageId ->
+                            onAction(ChatAction.OnAssistantMessageAnimationIsOver(messageId))
+                        },
+                        onWatchAdsClick = { watchAdClicked = true },
+                        onRefreshClick = { }
+                    )
+                }
             }
 
             if (state.isLoading) {
@@ -179,8 +181,6 @@ fun ChatScreen(
         if (watchAdClicked) {
             rewardedAd?.show(context as Activity) { rewardItem ->
                 val rewardAmount = rewardItem.amount
-                val rewardType = rewardItem.type
-                Timber.d("User earned the reward: $rewardAmount $rewardType")
                 onAction(ChatAction.OnRewardEarned(rewardAmount))
             }
         }
