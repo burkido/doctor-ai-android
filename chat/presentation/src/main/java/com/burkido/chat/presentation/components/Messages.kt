@@ -10,14 +10,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
@@ -27,9 +26,8 @@ import com.burkido.presentation.designsystem.components.MedicineAILogo
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.skydoves.cloudy.cloudy
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
+import java.time.Instant
+import java.time.ZoneId
 
 @Composable
 fun ChatMessages(
@@ -41,29 +39,18 @@ fun ChatMessages(
 ) {
     val listState = rememberLazyListState(initialFirstVisibleItemIndex = messages.lastIndex)
 
-    val processedDates = remember { mutableSetOf<String>() }
-
     LazyColumn(
         modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium),
         state = listState,
     ) {
-        items(
+        itemsIndexed(
             items = messages,
-            key = { item -> item.timestamp },
-        ) { message ->
-            val dateString = remember(message.timestamp) {
-                SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
-                    .format(Date(message.timestamp))
-            }
+            key = { _, item -> item.timestamp },
+        ) { index, message ->
+            val showDateHeader = index == 0 || !isSameDay(message.timestamp, messages[index - 1].timestamp)
 
-            val shouldShowDate = remember(dateString) {
-                val isNewDate = !processedDates.contains(dateString)
-                if (isNewDate) processedDates.add(dateString)
-                isNewDate
-            }
-
-            if (shouldShowDate) {
+            if (showDateHeader) {
                 DateHeader(timestamp = message.timestamp)
             }
 
@@ -156,6 +143,13 @@ private fun MessageItem(
         }
     }
 }
+
+private fun isSameDay(timestamp1: Long, timestamp2: Long): Boolean {
+    val date1 = Instant.ofEpochMilli(timestamp1).atZone(ZoneId.systemDefault()).toLocalDate()
+    val date2 = Instant.ofEpochMilli(timestamp2).atZone(ZoneId.systemDefault()).toLocalDate()
+    return date1 == date2
+}
+
 
 inline fun Modifier.conditional(
     condition: Boolean,
