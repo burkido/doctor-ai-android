@@ -22,12 +22,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.burkido.core.model.data.chat.Message
+import com.burkido.chat.domain.Message
 import com.burkido.presentation.designsystem.components.MedicineAILogo
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.skydoves.cloudy.cloudy
-import timber.log.Timber
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale

@@ -2,7 +2,6 @@ package com.burkido.core.database.entity
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.burkido.core.model.data.chat.Message
 
 /**
  * Represents a message entity in the database.
@@ -24,16 +23,4 @@ data class MessageEntity(
     val role: String,
     val failed: Boolean = false,
     val isRead: Boolean = false
-)
-
-/**
- * Converts a MessageEntity to its external model representation.
- *
- * @return A Message object representing the external model.
- */
-fun MessageEntity.toExternalModel() = Message(
-    content = content,
-    timestamp = timestamp,
-    role = role,
-    failed = failed
 )

@@ -5,10 +5,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import com.burkido.chat.domain.ChatRepository
+import com.burkido.chat.domain.Message
+import com.burkido.chat.domain.toHistoryItem
 import com.burkido.chat.presentation.navigation.ChatRoute
 import com.burkido.core.domain.result.Result
-import com.burkido.core.model.data.chat.Message
-import com.burkido.core.model.data.chat.toHistoryItem
 import com.burkido.presentation.ui.asUiText
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow

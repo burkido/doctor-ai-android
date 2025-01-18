@@ -1,7 +1,7 @@
 package com.burkido.chat.presentation
 
 import androidx.compose.foundation.text.input.TextFieldState
-import com.burkido.core.model.data.chat.Message
+import com.burkido.chat.domain.Message
 import com.burkido.presentation.ui.UiText
 
 data class ChatState(

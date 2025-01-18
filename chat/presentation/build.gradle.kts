@@ -15,7 +15,7 @@ dependencies {
     implementation(libs.timber)
 
     implementation(projects.core.domain)
-    implementation(projects.core.model)
+    //implementation(projects.core.model)
 
     implementation(projects.chat.domain)
 }

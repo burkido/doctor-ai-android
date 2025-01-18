@@ -1,16 +1,22 @@
 package com.burkido.chat.data.repository
 
+import com.burkido.chat.data.toDomain
+import com.burkido.chat.data.toEntity
+import com.burkido.chat.data.toRequest
+import com.burkido.chat.domain.AssistantAnswer
 import com.burkido.chat.domain.ChatRepository
-import com.burkido.chat.domain.LocalChatDataSource
-import com.burkido.chat.domain.RemoteChatDataSource
+import com.burkido.chat.domain.HistoryItem
+import com.burkido.chat.domain.Inbox
+import com.burkido.chat.domain.Message
+import com.burkido.chat.remote.ChatRequest
+import com.burkido.chat.remote.RemoteChatDataSource
+import com.burkido.core.database.LocalChatDataSource
 import com.burkido.core.domain.result.DataError
 import com.burkido.core.domain.result.EmptyDataResult
 import com.burkido.core.domain.result.Result
-import com.burkido.core.model.data.chat.ChatResponse
-import com.burkido.core.model.data.chat.HistoryItem
-import com.burkido.core.model.data.chat.Message
-import com.burkido.core.model.data.inbox.Inbox
+import com.burkido.core.domain.result.map
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 
 class ChatRepositoryImpl @Inject constructor(
@@ -19,22 +25,27 @@ class ChatRepositoryImpl @Inject constructor(
 ) : ChatRepository {
 
     override fun getMessages(): Flow<List<Message>> {
-        return localChatDataSource.getMessages()
+        return localChatDataSource
+            .getMessages()
+            .map { messages -> messages.map { it.toDomain() } }
     }
 
     override suspend fun insertMessage(
         inboxId: Long,
         message: Message
     ): Result<Long, DataError.Local> {
-        return localChatDataSource.sendMessage(inboxId, message)
+        return localChatDataSource.sendMessage(inboxId, message.toEntity(inboxId))
     }
 
     override suspend fun postMessage(
         history: List<HistoryItem>,
         message: String,
         namespace: String
-    ): Result<ChatResponse, DataError.Network> {
-        return remoteChatDataSource.postMessage(history, message, namespace)
+    ): Result<AssistantAnswer, DataError.Network> {
+        val request = ChatRequest(history.toRequest(), message, namespace)
+        return remoteChatDataSource
+            .postMessage(request)
+            .map { it.toDomain() }
     }
 
     override suspend fun deleteMessage(id: Long): EmptyDataResult<DataError.Local> {
@@ -54,7 +65,8 @@ class ChatRepositoryImpl @Inject constructor(
     }
 
     override suspend fun generateInbox(inbox: Inbox): EmptyDataResult<DataError.Local> {
-        return localChatDataSource.generateInbox(inbox)
+        return localChatDataSource
+            .generateInbox(inbox.toEntity())
     }
 
     override suspend fun clearChat(inboxId: Long): EmptyDataResult<DataError.Local> {

@@ -2,7 +2,7 @@ package com.burkido.core.database.dao
 
 import androidx.room.Dao
 import androidx.room.Query
-import com.burkido.core.model.data.inbox.Inbox
+import com.burkido.core.database.model.InboxResource
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -20,6 +20,6 @@ interface InboxMessageDao {
         GROUP BY inbox.id
         ORDER BY inbox.timestamp DESC
     """)
-    fun getInboxItemsWithLatestMessage(): Flow<List<Inbox>>
+    fun getInboxItemsWithLatestMessage(): Flow<List<InboxResource>>
 
 }

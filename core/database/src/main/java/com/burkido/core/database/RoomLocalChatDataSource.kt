@@ -1,21 +1,14 @@
-package com.burkido.chat.data.datasource
+package com.burkido.core.database
 
-import com.burkido.chat.domain.LocalChatDataSource
 import com.burkido.core.database.dao.InboxDao
 import com.burkido.core.database.dao.MessageDao
 import com.burkido.core.database.entity.InboxEntity
 import com.burkido.core.database.entity.MessageEntity
-import com.burkido.core.database.entity.toExternalModel
-import com.burkido.core.database.safeDbCall
-import com.burkido.core.database.safeDbCallData
 import com.burkido.core.domain.result.DataError
 import com.burkido.core.domain.result.EmptyDataResult
 import com.burkido.core.domain.result.Result
-import com.burkido.core.model.data.chat.Message
-import com.burkido.core.model.data.inbox.Inbox
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
-import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 
 class RoomLocalChatDataSource @Inject constructor(
@@ -29,72 +22,82 @@ class RoomLocalChatDataSource @Inject constructor(
 //        }
 //    }
 
-    override fun getMessages(): Flow<List<Message>> {
+    override fun getMessages(): Flow<List<MessageEntity>> {
         val sampleMessages = listOf(
-            Message(
+            MessageEntity(
+                inboxId = 1,
                 content = "Hello!",
                 timestamp = 1633036800000,
                 role = "user",
                 failed = false,
                 isRead = true
             ),
-            Message(
+            MessageEntity(
+                inboxId = 1,
                 content = "Hi there! How can I help you today?",
                 timestamp = 1633036860001,
                 role = "assistant",
                 failed = false,
                 isRead = true
             ),
-            Message(
+            MessageEntity(
+                inboxId = 1,
                 content = "I need some information about your services.",
                 timestamp = 1633036920002,
                 role = "user",
                 failed = false,
                 isRead = true
             ),
-            Message(
+            MessageEntity(
+                inboxId = 1,
                 content = "Sure, we offer a variety of services including consultations, prescriptions, and more. How can I assist you further?",
                 timestamp = 1633036980003,
                 role = "assistant",
                 failed = false,
                 isRead = false
             ),
-            Message(
+            MessageEntity(
+                inboxId = 1,
                 content = "I need some information about your services.",
                 timestamp = System.currentTimeMillis() - 5,
                 role = "user",
                 failed = false,
                 isRead = true
             ),
-            Message(
+            MessageEntity(
+                inboxId = 1,
                 content = "Sure, we offer a variety of services including consultations, prescriptions, and more. How can I assist you further?",
                 timestamp = System.currentTimeMillis() - 4,
                 role = "assistant",
                 failed = false,
                 isRead = false
             ),
-            Message(
+            MessageEntity(
+                inboxId = 1,
                 content = "Thanks",
                 timestamp = System.currentTimeMillis() - 3,
                 role = "user",
                 failed = false,
                 isRead = true
             ),
-            Message(
+            MessageEntity(
+                inboxId = 1,
                 content = "You're welcome! If you have any other questions, feel free to ask.",
                 timestamp = System.currentTimeMillis() - 2,
                 role = "assistant",
                 failed = false,
                 isRead = true
             ),
-            Message(
+            MessageEntity(
+                inboxId = 1,
                 content = "What should I do if I have an emergency? The story is that I have a severe headache and I don't know what to do. It's been going on for a few hours now.",
                 timestamp = System.currentTimeMillis() - 1,
                 role = "user",
                 failed = false,
                 isRead = true
             ),
-            Message(
+            MessageEntity(
+                inboxId = 1,
                 content = "I'm sorry to hear that. If you're experiencing a severe headache that's been going on for a few hours, it's important to seek medical attention immediately. You can call emergency services or go to the nearest hospital for help. It's better to be safe than sorry. I hope you feel better soon.",
                 timestamp = System.currentTimeMillis(),
                 role = "assistant",
@@ -107,7 +110,7 @@ class RoomLocalChatDataSource @Inject constructor(
 
     override suspend fun sendMessage(
         inboxId: Long,
-        message: Message
+        message: MessageEntity
     ): Result<Long, DataError.Local> {
         return safeDbCallData {
             messageDao.insertMessage(
@@ -142,15 +145,15 @@ class RoomLocalChatDataSource @Inject constructor(
         messageDao.updateMessageRead(messageId, isRead)
     }
 
-    override suspend fun generateInbox(inbox: Inbox): EmptyDataResult<DataError.Local> {
+    override suspend fun generateInbox(entity: InboxEntity): EmptyDataResult<DataError.Local> {
         return safeDbCall {
             val inboxEntity = InboxEntity(
-                chatTitle = inbox.chatTitle,
-                topicTitle = inbox.topicTitle,
-                namespace = inbox.namespace,
+                chatTitle = entity.chatTitle,
+                topicTitle = entity.topicTitle,
+                namespace = entity.namespace,
                 icon = 1,
-                timestamp = inbox.timestamp,
-                lastMessage = inbox.lastMessage,
+                timestamp = entity.timestamp,
+                lastMessage = entity.lastMessage,
             )
             inboxDao.insertInbox(inboxEntity)
         }

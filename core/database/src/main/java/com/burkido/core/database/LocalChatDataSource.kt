@@ -1,17 +1,17 @@
-package com.burkido.chat.domain
+package com.burkido.core.database
 
+import com.burkido.core.database.entity.InboxEntity
+import com.burkido.core.database.entity.MessageEntity
 import com.burkido.core.domain.result.DataError
 import com.burkido.core.domain.result.EmptyDataResult
 import com.burkido.core.domain.result.Result
-import com.burkido.core.model.data.chat.Message
-import com.burkido.core.model.data.inbox.Inbox
 import kotlinx.coroutines.flow.Flow
 
 interface LocalChatDataSource {
 
-    fun getMessages(): Flow<List<Message>>
+    fun getMessages(): Flow<List<MessageEntity>>
 
-    suspend fun sendMessage(inboxId: Long, message: Message): Result<Long, DataError.Local>
+    suspend fun sendMessage(inboxId: Long, message: MessageEntity): Result<Long, DataError.Local>
 
     suspend fun deleteMessage(id: Long): EmptyDataResult<DataError.Local>
 
@@ -21,7 +21,7 @@ interface LocalChatDataSource {
 
     suspend fun updateMessageRead(messageId: Long, isRead: Boolean)
 
-    suspend fun generateInbox(inbox: Inbox): EmptyDataResult<DataError.Local>
+    suspend fun generateInbox(entity: InboxEntity): EmptyDataResult<DataError.Local>
 
     suspend fun clearChat(inboxId: Long): EmptyDataResult<DataError.Local>
 }
