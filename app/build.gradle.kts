@@ -85,9 +85,11 @@ dependencies {
     implementation(projects.home.presentation)
 
     implementation(projects.inbox.presentation)
+    implementation(projects.inbox.data)
 
     implementation(projects.chat.presentation)
     implementation(projects.chat.data)
+
 
     implementation(projects.profile.presentation)
 }

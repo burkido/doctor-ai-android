@@ -31,13 +31,9 @@ fun ScrollableChatTabRow(
     favoritesContent: @Composable () -> Unit
 ) {
     val tabItems: List<TabItem> = TabItem.entries
+    var selectedTabIndex by remember { mutableIntStateOf(0) }
+    val pagerState = rememberPagerState { tabItems.size }
 
-    var selectedTabIndex by remember {
-        mutableIntStateOf(0)
-    }
-    val pagerState = rememberPagerState {
-        tabItems.size
-    }
     LaunchedEffect(selectedTabIndex) {
         pagerState.animateScrollToPage(selectedTabIndex)
     }
@@ -46,41 +42,39 @@ fun ScrollableChatTabRow(
             selectedTabIndex = pagerState.currentPage
         }
     }
+
     Column(
         modifier = Modifier.fillMaxSize()
     ) {
-        TabRow(selectedTabIndex = selectedTabIndex) {
+        TabRow(
+            selectedTabIndex = selectedTabIndex,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
             tabItems.forEachIndexed { index, tabItem ->
                 Tab(
                     selected = index == selectedTabIndex,
-                    onClick = {
-                        selectedTabIndex = index
-                    },
+                    onClick = { selectedTabIndex = index },
                     text = {
                         Text(text = stringResource(tabItem.title))
                     },
                     icon = {
                         Icon(
-                            imageVector = if (index == selectedTabIndex) ImageVector.vectorResource(tabItem.selectedIcon) else ImageVector.vectorResource(tabItem.unselectedIcon),
+                            imageVector = if (index == selectedTabIndex) ImageVector.vectorResource(tabItem.selectedIcon)
+                            else ImageVector.vectorResource(tabItem.unselectedIcon),
                             contentDescription = stringResource(tabItem.title)
                         )
                     }
                 )
             }
         }
-        HorizontalPager(
-            state = pagerState,
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f)
-        ) { index ->
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.TopStart
-            ) {
+        Box {
+            HorizontalPager(
+                state = pagerState,
+                modifier = Modifier.fillMaxSize()
+            ) { index ->
                 when (index) {
-                    ALL -> { allContent() }
-                    FAVORITES -> { favoritesContent() }
+                    ALL -> allContent()
+                    FAVORITES -> favoritesContent()
                 }
             }
         }

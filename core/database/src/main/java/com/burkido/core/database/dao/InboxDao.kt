@@ -22,8 +22,14 @@ interface InboxDao {
     @Query("UPDATE inbox SET chatTitle = :chatTitle WHERE id = :inboxId")
     suspend fun updateChatTitle(inboxId: Long, chatTitle: String)
 
+    @Query("UPDATE inbox SET isFavorite = :isFavorite WHERE id = :inboxId")
+    suspend fun updateFavorite(inboxId: Long, isFavorite: Boolean)
+
     @Query("DELETE FROM inbox WHERE id = :inboxId")
     suspend fun deleteInbox(inboxId: Long)
+
+    @Query("DELETE FROM inbox WHERE id IN (:ids)")
+    suspend fun deleteInboxes(ids: List<Long>)
 
     @Query("DELETE FROM inbox")
     suspend fun deleteAllInboxItems()

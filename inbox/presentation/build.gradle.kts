@@ -10,7 +10,10 @@ android {
 
 dependencies {
     implementation(libs.kotlinx.serialization.json)
+    implementation(libs.play.services.ads)
+    implementation(libs.coil.compose)
+    implementation(libs.timber)
 
     implementation(projects.core.domain)
-    implementation(projects.auth.domain)
+    implementation(projects.inbox.domain)
 }

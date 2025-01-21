@@ -3,9 +3,14 @@ package com.burkido.inbox.presentation.components
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredWidth
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Star
@@ -21,67 +26,76 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
-import com.burkido.inbox.presentation.model.InboxItem
+import androidx.compose.ui.unit.dp
+import com.burkido.inbox.presentation.model.InboxUi
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
+import com.burkido.presentation.ui.UiText
 import com.medicineai.inbox.presentation.R
 
 @Composable
 fun InboxListItem(
-    item: InboxItem,
+    item: InboxUi,
     onFavoriteClick: (Long) -> Unit,
     onChatClick: (Long, String) -> Unit
 ) {
-    ListItem(
-        modifier = Modifier.clickable { onChatClick(item.id, item.chatTitle) },
-        leadingContent = {
-            Icon(
-                imageVector = ImageVector.vectorResource(id = item.appIcon),
-                contentDescription = stringResource(R.string.app_icon_cd),
-            )
-        },
-        overlineContent = {
-            Text(
-                text = item.chatTitle,
-                style = MaterialTheme.typography.titleMedium,
-            )
-        },
-        headlineContent = {
-            Text(
-                text = item.topicTitle,
-                style = MaterialTheme.typography.titleSmall,
-                modifier = Modifier.padding(top = MaterialTheme.spacing.extraSmall)
-            )
-        },
-        supportingContent = {
-            Text(
-                text = item.lastMessage,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
-                maxLines = 1,
-                style = MaterialTheme.typography.bodySmall,
-                modifier = Modifier.padding(top = MaterialTheme.spacing.extraSmall)
-            )
-        },
-        trailingContent = {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center
-            ) {
-                Text(
-                    text = item.date,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
-                )
-                Spacer(modifier = Modifier.height(MaterialTheme.spacing.extraSmall))
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { onChatClick(item.id, item.chatTitle) }
+    ) {
+        ListItem(
+            modifier = Modifier.fillMaxWidth(),
+            leadingContent = {
                 Icon(
-                    imageVector = if (item.isFavorite) Icons.Default.Star else Icons.Default.PlayArrow,
-                    contentDescription = null,
-                    modifier = Modifier.clickable { onFavoriteClick(item.id) }
+                    imageVector = ImageVector.vectorResource(id = item.appIcon),
+                    contentDescription = stringResource(R.string.app_icon_cd),
+                    modifier = Modifier.size(24.dp)
                 )
+            },
+            overlineContent = {
+                Text(
+                    text = item.chatTitle,
+                    style = MaterialTheme.typography.titleMedium,
+                )
+            },
+            headlineContent = {
+                Text(
+                    text = item.topicTitle,
+                    style = MaterialTheme.typography.titleSmall,
+                    modifier = Modifier.padding(top = MaterialTheme.spacing.extraSmall)
+                )
+            },
+            supportingContent = {
+                Text(
+                    text = item.lastMessage,
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+                    maxLines = 1,
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.padding(top = MaterialTheme.spacing.extraSmall)
+                )
+            },
+            trailingContent = {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
+                ) {
+                    Text(
+                        text = item.date.asString(),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+                    )
+                    Spacer(modifier = Modifier.height(MaterialTheme.spacing.extraSmall))
+                    Icon(
+                        imageVector = if (item.isFavorite) Icons.Default.Star else Icons.Default.PlayArrow,
+                        contentDescription = null,
+                        modifier = Modifier.clickable { onFavoriteClick(item.id) }
+                    )
+                }
             }
-        }
-    )
-    HorizontalDivider()
+        )
+        HorizontalDivider()
+    }
 }
 
 @PreviewLightDark
@@ -89,13 +103,13 @@ fun InboxListItem(
 private fun InboxListItemPreview() {
     MedicineAITheme {
         InboxListItem(
-            item = InboxItem(
+            item = InboxUi(
                 id = 1,
                 appIcon = 0,
                 topicTitle = "Topic 1",
                 chatTitle = "Chat 1",
                 lastMessage = "Last message in chat 1",
-                date = "21 April",
+                date = UiText.DynamicString("01.01.2021"),
                 isFavorite = true
             ),
             onFavoriteClick = { },
