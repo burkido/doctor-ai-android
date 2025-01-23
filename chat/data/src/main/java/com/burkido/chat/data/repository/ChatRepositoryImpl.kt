@@ -48,6 +48,10 @@ class ChatRepositoryImpl @Inject constructor(
             .map { it.toDomain() }
     }
 
+    override suspend fun postAddedCredit(credit: Int): EmptyDataResult<DataError.Network> {
+        return remoteChatDataSource.postAddedCredit(credit)
+    }
+
     override suspend fun deleteMessage(id: Long): EmptyDataResult<DataError.Local> {
         return localChatDataSource.deleteMessage(id)
     }

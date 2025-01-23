@@ -103,7 +103,9 @@ class ChatViewModel @Inject constructor(
     }
 
     private fun onRewardEarned(reward: Int) {
-        // TODO: Not yet implemented
+        viewModelScope.launch {
+            chatRepository.postAddedCredit(reward)
+        }
     }
 
     private fun onClearChat(inboxId: Long) {

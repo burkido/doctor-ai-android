@@ -84,12 +84,10 @@ fun ChatScreen(
             adRequest,
             object : RewardedAdLoadCallback() {
                 override fun onAdFailedToLoad(adError: LoadAdError) {
-                    Timber.e("Ad failed to load: ${adError.message}")
                     rewardedAd = null
                 }
 
                 override fun onAdLoaded(ad: RewardedAd) {
-                    Timber.d("Ad loaded successfully Amount is: ${ad.rewardItem.amount}")
                     rewardedAd = ad
                 }
             })
