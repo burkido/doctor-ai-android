@@ -68,8 +68,6 @@ private fun InboxScreen(
     state: InboxState,
     onAction: (InboxAction) -> Unit
 ) {
-    val context = LocalContext.current
-
     Column(
         modifier = Modifier.fillMaxSize()
     ) {

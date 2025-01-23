@@ -124,8 +124,10 @@ class InboxViewModel @Inject constructor(
         _uiState.update { it.copy(navigateToNewChat = false) }
     }
 
+    /* Methods to be called from above */
+
     private fun List<InboxUi>.transformToListWithAds(): List<InboxListItem> {
-        return chunked(6).flatMap { chunk ->
+        return chunked(3).flatMap { chunk ->
             buildList {
                 addAll(chunk.map { InboxListItem.Content(it) })
                 if (chunk.size == 3) {
@@ -200,7 +202,6 @@ class InboxViewModel @Inject constructor(
             adLoader.loadAd(AdRequest.Builder().build())
 
             continuation.invokeOnCancellation {
-                Timber.d("AD-TEST Load ad job cancelled")
                 // Clean up if needed
             }
         }
