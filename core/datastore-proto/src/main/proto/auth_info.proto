@@ -2,9 +2,9 @@ syntax = "proto3";
 
 option java_package = "com.medicineai.core.datastoreproto";
 
-// TODO: Think about userId
 message AuthInfo {
   string accessToken = 1;
   string refreshToken = 2;
   string userId = 3;
+  bool isPremium = 4;
 }

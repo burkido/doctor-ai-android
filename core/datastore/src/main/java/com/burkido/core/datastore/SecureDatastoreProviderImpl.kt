@@ -17,6 +17,8 @@ class SecureDatastoreProviderImpl @Inject constructor(
             authInfo.toBuilder()
                 .setAccessToken(value.accessToken)
                 .setRefreshToken(value.refreshToken)
+                .setUserId(value.userId)
+                .setIsPremium(value.isPremium)
                 .build()
         }
     }
@@ -27,6 +29,7 @@ class SecureDatastoreProviderImpl @Inject constructor(
                 accessToken = it.accessToken,
                 refreshToken = it.refreshToken,
                 userId = it.userId,
+                isPremium = it.isPremium
             )
         }
     }
@@ -37,6 +40,7 @@ class SecureDatastoreProviderImpl @Inject constructor(
                 accessToken = it.accessToken,
                 refreshToken = it.refreshToken,
                 userId = it.userId,
+                isPremium = it.isPremium
             )
         }
     }

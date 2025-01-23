@@ -11,9 +11,7 @@ class DatastoreSessionStorage @Inject constructor(
 
     override suspend fun getAuthInfo(): AuthInfo = secureDatastoreProvider.readValue()
 
-    override suspend fun setAuthInfo(
-        authInfo: AuthInfo
-    ) = secureDatastoreProvider.setValue(authInfo)
+    override suspend fun setAuthInfo(authInfo: AuthInfo) = secureDatastoreProvider.setValue(authInfo)
 
     override suspend fun isUserLoggedIn(): Boolean = try {
         getAuthInfo().accessToken.isNotEmpty()
@@ -21,6 +19,9 @@ class DatastoreSessionStorage @Inject constructor(
         false
     }
 
+    override suspend fun isPremium(): Boolean = try {
+        getAuthInfo().isPremium
+    } catch (e: Exception) {
+        false
+    }
 }
-
-
