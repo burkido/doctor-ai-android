@@ -85,7 +85,7 @@ private fun HomeScreen(
         item(span = { GridItemSpan(maxLineSpan) }) {
             MessageWriter(
                 onVoiceInputClick = { /* Not yet implemented */},
-                onStartChatClick = { onAction(HomeAction.OnStartChatClick(state.clickedTopicItem, "")) }
+                onStartChatClick = { onAction(HomeAction.OnStartChatClick(state.clickedTopicItem, state.clickedNamespaceItem)) }
             )
         }
         item(span = { GridItemSpan(maxLineSpan) }) {

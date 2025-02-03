@@ -1,15 +1,12 @@
 package com.burkido.home.presentation
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.burkido.core.domain.orFallback
 import com.burkido.core.domain.result.Result
 import com.burkido.core.domain.result.getContentOrFallback
-import com.burkido.core.domain.result.map
 import com.burkido.home.domain.HomeRepository
 import com.burkido.home.presentation.mapper.toUi
-import com.burkido.home.presentation.model.ExploreTopicItemUi
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
