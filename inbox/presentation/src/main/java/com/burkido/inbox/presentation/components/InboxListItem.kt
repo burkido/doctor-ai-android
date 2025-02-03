@@ -3,14 +3,11 @@ package com.burkido.inbox.presentation.components
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Star
@@ -110,7 +107,8 @@ private fun InboxListItemPreview() {
                 chatTitle = "Chat 1",
                 lastMessage = "Last message in chat 1",
                 date = UiText.DynamicString("01.01.2021"),
-                isFavorite = true
+                isFavorite = true,
+                isPremium = false
             ),
             onFavoriteClick = { },
             onChatClick = { _, _ -> }

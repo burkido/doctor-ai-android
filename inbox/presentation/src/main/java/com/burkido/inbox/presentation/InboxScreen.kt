@@ -1,33 +1,19 @@
 package com.burkido.inbox.presentation
 
-import android.content.Context
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.burkido.inbox.presentation.components.AllContent
-import com.burkido.inbox.presentation.components.CallNativeAd
 import com.burkido.inbox.presentation.components.FavoritesContent
 import com.burkido.inbox.presentation.components.ScrollableChatTabRow
 import com.burkido.inbox.presentation.components.TopBar
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.ui.HandleOneTimeEvent
-import com.google.android.gms.ads.AdListener
-import com.google.android.gms.ads.AdLoader
-import com.google.android.gms.ads.AdRequest
-import com.google.android.gms.ads.LoadAdError
-import com.google.android.gms.ads.nativead.NativeAd
-import com.google.android.gms.ads.nativead.NativeAdOptions
-import timber.log.Timber
 
 @Composable
 fun InboxRoute(

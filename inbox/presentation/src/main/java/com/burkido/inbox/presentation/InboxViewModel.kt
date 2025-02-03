@@ -1,8 +1,11 @@
 package com.burkido.inbox.presentation
 
 import android.content.Context
+import android.util.Log
+import android.widget.CompoundButton
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.burkido.core.datastore.SecureDatastoreProvider
 import com.burkido.inbox.domain.InboxRepository
 import com.burkido.inbox.presentation.mapper.toUi
 import com.burkido.inbox.presentation.model.InboxUi
@@ -17,6 +20,8 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -29,7 +34,8 @@ import kotlin.coroutines.resume
 @HiltViewModel
 class InboxViewModel @Inject constructor(
     @ApplicationContext private val application: Context,
-    private val inboxRepository: InboxRepository
+    private val inboxRepository: InboxRepository,
+    private val secureDataStoreProvider: SecureDatastoreProvider
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(InboxState())
@@ -52,27 +58,6 @@ class InboxViewModel @Inject constructor(
             InboxAction.OnClearInbox -> onClearInbox()
             InboxAction.OnConsumeNavigateToChat -> onConsumeNavigateToChat()
             InboxAction.OnConsumeNavigateToNewChat -> onConsumeNavigateToNewChat()
-        }
-    }
-
-    private fun collectInbox() {
-        viewModelScope.launch {
-            inboxRepository.getInboxStream().collect { inboxItems ->
-                val transformedItems = inboxItems
-                    .map { it.toUi() }
-                    .transformToListWithAds()
-
-                _uiState.update { state ->
-                    state.copy(items = transformedItems)
-                }
-
-                // Load ads for new ad items
-                transformedItems.forEachIndexed { index, item ->
-                    if (item is InboxListItem.NativeAd && item.nativeAd == null && !item.isLoading) {
-                        loadAdForPosition(index)
-                    }
-                }
-            }
         }
     }
 
@@ -126,25 +111,51 @@ class InboxViewModel @Inject constructor(
 
     /* Methods to be called from above */
 
+    private fun collectInbox() {
+        viewModelScope.launch {
+            combine(
+                inboxRepository.getInboxStream(),
+                secureDataStoreProvider.readValueStream().map { it.isPremium }
+            ) { inboxItems, isPremium ->
+                val transformedItems = inboxItems
+                    .map { it.toUi(isPremium) }
+                    .transformToListWithAds()
+                InboxState(items = transformedItems)
+            }.collect { newState ->
+                _uiState.update { newState }
+
+                newState.items.forEachIndexed { index, item ->
+                    if (item is InboxListItem.NativeAd && item.nativeAd == null && !item.isLoading) {
+                        loadAdForPosition(index)
+                    }
+                }
+            }
+        }
+    }
+
     private fun List<InboxUi>.transformToListWithAds(): List<InboxListItem> {
-        return chunked(3).flatMap { chunk ->
+        return chunked(3).flatMapIndexed { groupIndex, chunk ->
             buildList {
                 addAll(chunk.map { InboxListItem.Content(it) })
                 if (chunk.size == 3) {
-                    add(InboxListItem.NativeAd())
+                    // Create NativeAd with a deterministic ID based on group index
+                    add(InboxListItem.NativeAd(adId = "ad-position-$groupIndex"))
                 }
             }
         }
     }
 
     private fun loadAdForPosition(position: Int) {
-        // Cancel existing job if any
+        if (_uiState.value.isPremium) {
+            updateAdStateAtPosition(position) {
+                InboxListItem.NativeAd(null, isLoading = false, error = false)
+            }
+            return
+        }
+
         adLoadJobs[position]?.cancel()
 
-        // Update state to show loading
-        updateAdStateAtPosition(position) {
-            InboxListItem.NativeAd(null, isLoading = true)
-        }
+        updateAdStateAtPosition(position) { InboxListItem.NativeAd(null, isLoading = true) }
 
         adLoadJobs[position] = viewModelScope.launch {
             try {

@@ -9,7 +9,7 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
-fun Inbox.toUi(): InboxUi {
+fun Inbox.toUi(isPremium: Boolean): InboxUi {
     return InboxUi(
         id = id,
         appIcon = R.drawable.medicine_ai_logo,
@@ -17,7 +17,8 @@ fun Inbox.toUi(): InboxUi {
         chatTitle = chatTitle,
         lastMessage = lastMessage,
         date = timestamp.toHumanReadableDate(),
-        isFavorite = isFavorite
+        isFavorite = isFavorite,
+        isPremium = isPremium
     )
 }
 
@@ -30,14 +31,4 @@ fun Long.toHumanReadableDate(): UiText {
         date.isEqual(currentDate.minusDays(1)) -> UiText.StringResource(R.string.yesterday)
         else -> UiText.DynamicString(date.format(DateTimeFormatter.ofPattern("dd.MM.yyyy")))
     }
-}
-
-fun main() {
-    val timestampDate = 1619000000000
-    val timestampYesterday = 1737286267000
-    val timestampToday = 1737286267000
-    println("Timestamp date: ${timestampDate.toHumanReadableDate()}")
-    println("Timestamp yesterday: ${timestampYesterday.toHumanReadableDate()}")
-    println("Timestamp today: ${timestampToday.toHumanReadableDate()}")
-
 }

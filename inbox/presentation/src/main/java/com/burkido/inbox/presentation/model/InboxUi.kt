@@ -11,6 +11,7 @@ data class InboxUi(
     val lastMessage: String,
     val date: UiText,
     val isFavorite: Boolean,
+    val isPremium: Boolean,
     val id: Long
 )
 
@@ -22,6 +23,7 @@ val inboxUis = listOf(
         chatTitle = "Chat 1",
         lastMessage = "Last message in chat 1",
         date = UiText.DynamicString("21 April"),
+        isPremium = true,
         isFavorite = true
     ),
     InboxUi(
@@ -31,6 +33,7 @@ val inboxUis = listOf(
         chatTitle = "Chat 2",
         lastMessage = "Last message in chat 2",
         date = UiText.DynamicString("20 April"),
+        isPremium = true,
         isFavorite = false
     ),
 )
