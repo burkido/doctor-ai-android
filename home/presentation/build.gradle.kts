@@ -12,5 +12,6 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
 
     implementation(projects.core.domain)
-    implementation(projects.auth.domain)
+
+    implementation(projects.home.domain)
 }

@@ -14,8 +14,8 @@ dependencies {
     implementation(libs.play.services.ads)
     implementation(libs.timber)
 
+    implementation(projects.core.datastore)
     implementation(projects.core.domain)
-    //implementation(projects.core.model)
 
     implementation(projects.chat.domain)
 }

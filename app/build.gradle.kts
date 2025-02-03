@@ -68,7 +68,7 @@ dependencies {
     implementation(projects.core.common)
     //implementation(projects.core.data)
     //implementation(projects.core.database)
-    //implementation(projects.core.datastore)
+    implementation(projects.core.datastore)
     //implementation(projects.core.datastoreProto)
     implementation(projects.core.domain)
     //implementation(projects.core.model)
@@ -83,6 +83,7 @@ dependencies {
     implementation(projects.auth.data)
 
     implementation(projects.home.presentation)
+    implementation(projects.home.data)
 
     implementation(projects.inbox.presentation)
     implementation(projects.inbox.data)
