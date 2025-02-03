@@ -25,4 +25,11 @@
     <string name="pro">PRO</string>
     <string name="example_email">example@mail.com</string>
     <string name="email">Email</string>
+    <string name="cd_remaining_credit">Remaining Credit</string>
+    <string name="cd_invite_friend">Invite Friend</string>
+    <string name="cd_profile">Profile</string>
+    <string name="premium">Premium</string>
+    <string name="free_account_type">FREE</string>
+    <string name="enter_code">Enter redeem code</string>
+    <string name="use_code">Use Code</string>
 </resources>
