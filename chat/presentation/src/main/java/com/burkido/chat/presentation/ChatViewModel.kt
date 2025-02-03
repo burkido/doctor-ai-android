@@ -8,11 +8,15 @@ import com.burkido.chat.domain.ChatRepository
 import com.burkido.chat.domain.Message
 import com.burkido.chat.domain.toHistoryItem
 import com.burkido.chat.presentation.navigation.ChatRoute
+import com.burkido.core.datastore.SecureDatastoreProvider
 import com.burkido.core.domain.result.Result
 import com.burkido.presentation.ui.asUiText
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -22,6 +26,7 @@ import javax.inject.Inject
 @HiltViewModel
 class ChatViewModel @Inject constructor(
     private val chatRepository: ChatRepository,
+    private val secureDataStoreProvider: SecureDatastoreProvider,
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
@@ -50,7 +55,6 @@ class ChatViewModel @Inject constructor(
             is ChatAction.OnClearChat -> onClearChat(action.inboxId)
             is ChatAction.OnDeleteMessage -> onDeleteMessage(action.messageId)
             is ChatAction.OnDeleteSelectedMessages -> onDeleteSelectedMessages(action.selectedMessageIds)
-            ChatAction.OnClickWatchAd -> onClickWatchAd()
             ChatAction.OnClickUpgrade -> onClickUpgrade()
             ChatAction.OnConsumeBackClick -> onConsumeBackClick()
             ChatAction.OnConsumeNavigateToInboxScreen -> onConsumeNavigateToInboxScreen()
@@ -63,6 +67,8 @@ class ChatViewModel @Inject constructor(
 
     private fun onSendMessage(content: String) {
         viewModelScope.launch {
+            if (content.isBlank()) return@launch
+
             val timestamp = System.currentTimeMillis()
             val userMessage = Message(content = content, timestamp = timestamp, role = "user")
 
@@ -98,7 +104,7 @@ class ChatViewModel @Inject constructor(
 
     private fun onAssistantMessageAnimationIsOver(messageId: Long) {
         viewModelScope.launch {
-            chatRepository. updateMessageRead(messageId, true)
+            chatRepository.updateMessageRead(messageId, true)
         }
     }
 
@@ -127,10 +133,6 @@ class ChatViewModel @Inject constructor(
         }
     }
 
-    private fun onClickWatchAd() {
-        TODO("Not yet implemented")
-    }
-
     private fun onClickUpgrade() {
         TODO("Not yet implemented")
     }
@@ -149,9 +151,16 @@ class ChatViewModel @Inject constructor(
 
     private fun getChatHistory() {
         viewModelScope.launch {
-            chatRepository.getMessages().collect { messages ->
-                _uiState.update { it.copy(messages = messages) }
-            }
+            chatRepository.getMessages().combine(
+                secureDataStoreProvider.readValueStream().map { it.isPremium }
+            ) { messages, isPremium ->
+                _uiState.update {
+                    it.copy(
+                        messages = messages,
+                        isPremium = isPremium
+                    )
+                }
+            }.collectLatest {  }
         }
     }
 }

@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -15,10 +16,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.burkido.chat.domain.Message
@@ -26,6 +30,7 @@ import com.burkido.chat.presentation.components.AnimatedBlurryText
 import com.burkido.chat.presentation.components.ChatMessages
 import com.burkido.chat.presentation.components.ChatTopBar
 import com.burkido.chat.presentation.components.CreditOverBottomSheet
+import com.burkido.chat.presentation.components.UserInput
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.burkido.presentation.ui.HandleOneTimeEvent
@@ -34,7 +39,6 @@ import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.rewarded.RewardedAd
 import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
 import com.medicineai.chat.presentation.R
-import timber.log.Timber
 
 @Composable
 fun ChatScreen(
@@ -75,22 +79,24 @@ fun ChatScreen(
     var watchAdClicked by remember { mutableStateOf(false) }
     var rewardedAd by remember { mutableStateOf<RewardedAd?>(null) }
 
-    LaunchedEffect(true) {
-        val adRequest = AdRequest.Builder().build()
+    if (!state.isPremium) {
+        LaunchedEffect(true) {
+            val adRequest = AdRequest.Builder().build()
 
-        RewardedAd.load(
-            context,
-            "ca-app-pub-3940256099942544/5224354917",
-            adRequest,
-            object : RewardedAdLoadCallback() {
-                override fun onAdFailedToLoad(adError: LoadAdError) {
-                    rewardedAd = null
-                }
+            RewardedAd.load(
+                context,
+                "ca-app-pub-3940256099942544/5224354917",
+                adRequest,
+                object : RewardedAdLoadCallback() {
+                    override fun onAdFailedToLoad(adError: LoadAdError) {
+                        rewardedAd = null
+                    }
 
-                override fun onAdLoaded(ad: RewardedAd) {
-                    rewardedAd = ad
-                }
-            })
+                    override fun onAdLoaded(ad: RewardedAd) {
+                        rewardedAd = ad
+                    }
+                })
+        }
     }
 
     LaunchedEffect(state.isCreditOver) {
@@ -104,6 +110,8 @@ fun ChatScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.surfaceContainer)
+                // Add padding at bottom to account for UserInput height
+                .padding(bottom = 80.dp) // Adjust this value based on your UserInput height
         ) {
             ChatTopBar(
                 topicTitle = state.topicTitle,
@@ -111,11 +119,10 @@ fun ChatScreen(
             )
             Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
 
-            // Add a weight to allow ChatMessages to use available space
             Box(
                 modifier = Modifier
                     .weight(1f)
-                    .padding(bottom = MaterialTheme.spacing.large) // Reserve space for UserInput
+                    .padding(bottom = MaterialTheme.spacing.large)
             ) {
                 if (state.messages.isNotEmpty()) {
                     ChatMessages(
@@ -138,18 +145,14 @@ fun ChatScreen(
             }
         }
 
-//        UserInput(
-//            modifier = Modifier
-//                .align(Alignment.BottomCenter)
-//                .fillMaxWidth(),
-//            userInputState = TextFieldState(),
-//            onClickSendMessage = {
-//                val messageText = state.messageState.text.toString()
-//                if (messageText.isNotBlank()) {
-//                    onAction(ChatAction.OnSendMessage(messageText))
-//                }
-//            }
-//        )
+        UserInput(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
+                .zIndex(1f),
+            userInputState = state.messageState,
+            onClickSendMessage = { onAction(ChatAction.OnSendMessage(state.messageState.text.toString())) }
+        )
 
         CreditOverBottomSheet(
             isExpanded = isCreditBottomSheetExpanded,
@@ -166,7 +169,6 @@ fun ChatScreen(
         }
     }
 }
-
 
 @PreviewLightDark
 @Composable

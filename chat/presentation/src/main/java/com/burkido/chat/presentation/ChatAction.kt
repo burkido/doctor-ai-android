@@ -8,7 +8,6 @@ sealed interface ChatAction {
     data class OnDeleteMessage(val messageId: Long) : ChatAction
     data class OnDeleteSelectedMessages(val selectedMessageIds: List<Long>) : ChatAction
     data class OnClearChat(val inboxId: Long) : ChatAction
-    data object OnClickWatchAd : ChatAction
     data object OnClickUpgrade : ChatAction
     // Consume Events
     data object OnConsumeBackClick : ChatAction

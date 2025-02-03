@@ -11,6 +11,7 @@ data class ChatState(
     val isCreditOver: Boolean = false,
     val messages: List<Message> = emptyList(),
     val listFirstVisibleItem: Int = messages.size - 1,
+    val isPremium: Boolean = false,
     // Events
     val userMessage: UiText = UiText.Empty,
     val navigateToBack: Boolean = false,
