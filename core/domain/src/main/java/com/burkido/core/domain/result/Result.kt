@@ -10,6 +10,16 @@ inline fun <T, E : Error, R> Result<T, E>.map(transform: (T) -> R): Result<R, E>
     is Result.Failure -> Result.Failure(error)
 }
 
+fun <T, E : Error> Result<T, E>.getContentOrFallback(fallback: T): T = when (this) {
+    is Result.Success -> data
+    is Result.Failure -> fallback
+}
+
+fun <T, E : Error> Result<T, E>.getContentOrNull(): T? = when (this) {
+    is Result.Success -> data
+    is Result.Failure -> null
+}
+
 fun <T, E: Error> Result<T, E>.asEmptyDataResult(): EmptyDataResult<E> = map {  }
 
 typealias EmptyDataResult<E> = Result<Unit, E>
