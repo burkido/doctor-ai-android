@@ -1,10 +1,13 @@
 package com.burkido.auth.domain
 
+import com.burkido.auth.domain.model.SocialLoginResult
 import com.burkido.core.domain.result.DataError
 import com.burkido.core.domain.result.EmptyDataResult
 import com.burkido.core.domain.result.Result
 
 interface AuthRepository {
+
+    suspend fun fetchMe(): Result<Boolean, DataError.Network>
 
     suspend fun login(
         email: String,

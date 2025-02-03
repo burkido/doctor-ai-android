@@ -1,4 +1,4 @@
-package com.burkido.auth.domain
+package com.burkido.auth.domain.model
 
 data class SocialLoginResult(
     val id: String,
