@@ -20,6 +20,7 @@ import com.medicineai.home.presentation.R
 
 @Composable
 fun RemainingCreditsBottomSheet(
+    isPremium: Boolean,
     isExpanded: Boolean,
     onDismiss: () -> Unit,
     onUpgradeClick: () -> Unit
@@ -27,7 +28,7 @@ fun RemainingCreditsBottomSheet(
     if (isExpanded) {
         MedicineAIBottomModalSheet(onDismissRequest = onDismiss) {
             Column(
-                modifier = Modifier.padding(MaterialTheme.spacing.medium),
+                modifier = Modifier.fillMaxWidth().padding(MaterialTheme.spacing.medium),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Image(
@@ -35,26 +36,35 @@ fun RemainingCreditsBottomSheet(
                     contentDescription = stringResource(R.string.app_logo_cd),
                     modifier = Modifier.size(64.dp)
                 )
-                Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
-                Text(
-                    text = stringResource(R.string.remaining_credits_info),
-                    color = MaterialTheme.colorScheme.onSurface,
-                    style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier.padding(horizontal = MaterialTheme.spacing.medium)
-                )
-                Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
-                Text(
-                    text = stringResource(R.string.upgrade_to_pro),
-                    color = MaterialTheme.colorScheme.primary,
-                    style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier.padding(horizontal = MaterialTheme.spacing.medium)
-                )
-                Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
-                MedicineAIActionButton(
-                    text = stringResource(R.string.upgrade),
-                    isLoading = false,
-                    onClick = onUpgradeClick
-                )
+                if (!isPremium) {
+                    Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
+                    Text(
+                        text = stringResource(R.string.remaining_credits_info),
+                        color = MaterialTheme.colorScheme.onSurface,
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.padding(horizontal = MaterialTheme.spacing.medium)
+                    )
+                    Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
+                    Text(
+                        text = stringResource(R.string.upgrade_to_pro),
+                        color = MaterialTheme.colorScheme.primary,
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.padding(horizontal = MaterialTheme.spacing.medium)
+                    )
+                    Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
+                    MedicineAIActionButton(
+                        text = stringResource(R.string.upgrade),
+                        isLoading = false,
+                        onClick = onUpgradeClick
+                    )
+                } else {
+                    Text(
+                        text = "You have a premium membership",
+                        color = MaterialTheme.colorScheme.onSurface,
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.padding(top = MaterialTheme.spacing.medium)
+                    )
+                }
             }
         }
     }
@@ -65,6 +75,7 @@ fun RemainingCreditsBottomSheet(
 fun RemainingCreditsBottomSheetPreview() {
     MedicineAITheme {
         RemainingCreditsBottomSheet(
+            isPremium = true,
             isExpanded = true,
             onDismiss = {},
             onUpgradeClick = {}

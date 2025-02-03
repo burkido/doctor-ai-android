@@ -13,16 +13,23 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat.startActivity
@@ -35,8 +42,9 @@ import java.util.Locale
 
 @Composable
 fun ProfileBottomSheet(
+    id: String,
     isExpanded: Boolean,
-    isProAccount: Boolean,
+    isPremium: Boolean,
     creditCount: Int,
     onDismiss: () -> Unit,
     onFreeCreditClick: () -> Unit,
@@ -47,6 +55,9 @@ fun ProfileBottomSheet(
     onTermsOfServiceClick: () -> Unit,
 ) {
     val context = LocalContext.current
+    val clipboardManager = LocalClipboardManager.current
+    var isRedeemCodeExpanded by remember { mutableStateOf(false) }
+    val redeemCodeState = remember { TextFieldState() }
 
     if (isExpanded) {
         MedicineAIBottomModalSheet(onDismissRequest = onDismiss) {
@@ -63,7 +74,7 @@ fun ProfileBottomSheet(
                     modifier = Modifier.align(Alignment.CenterHorizontally)
                 )
                 Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
-                if (isProAccount) {
+                if (isPremium) {
                     Text(
                         text = stringResource(R.string.pro),
                         style = MaterialTheme.typography.titleMedium,
@@ -85,7 +96,7 @@ fun ProfileBottomSheet(
                             )
                     ) {
                         Text(
-                            text = "FREE", // TODO: Update text after connecting API
+                            text = stringResource(R.string.free_account_type),
                             color = MaterialTheme.colorScheme.onTertiaryContainer.copy(0.6f),
                             style = MaterialTheme.typography.titleMedium,
                             modifier = Modifier.align(Alignment.CenterHorizontally)
@@ -143,13 +154,15 @@ fun ProfileBottomSheet(
                         languageName = stringResource(R.string.redeem_code),
                         icon = BoltIcon,
                         isList = true,
-                        onClick = { onEnterRedeemCodeClick() }
+                        onClick = { isRedeemCodeExpanded = true }
                     )
                     SettingItem(
                         languageName = stringResource(R.string.user_id),
+                        optionalText = id,
                         icon = BoltIcon,
+                        endIcon = BoltIcon,
                         isList = true,
-                        onClick = { /* Do nothing */ }
+                        onClick = { clipboardManager.setText(AnnotatedString(id)) },
                     )
                 }
                 Spacer(modifier = Modifier.height(MaterialTheme.spacing.large))
@@ -182,6 +195,13 @@ fun ProfileBottomSheet(
             }
         }
     }
+
+    RedeemCodeBottomSheet(
+        codeState = redeemCodeState,
+        isExpanded = isRedeemCodeExpanded,
+        onDismiss = { isRedeemCodeExpanded = false },
+        onRedeemClick = { onEnterRedeemCodeClick() }
+    )
 }
 
 
@@ -190,8 +210,9 @@ fun ProfileBottomSheet(
 private fun ProfileBottomSheetPreview() {
     MedicineAITheme {
         ProfileBottomSheet(
+            id = "123234234",
             isExpanded = true,
-            isProAccount = false,
+            isPremium = false,
             creditCount = 10,
             onDismiss = {},
             onFreeCreditClick = {},
