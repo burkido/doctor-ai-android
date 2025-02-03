@@ -2,8 +2,12 @@ package com.burkido.medicineai
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.burkido.auth.domain.AuthRepository
+import com.burkido.core.datastore.SecureDatastoreProvider
 import com.burkido.core.domain.UserPreferences
+import com.burkido.core.domain.result.Result
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.onStart
@@ -14,7 +18,9 @@ import javax.inject.Inject
 
 @HiltViewModel
 class MainViewModel @Inject constructor(
-    private val userPreferences: UserPreferences
+    private val userPreferences: UserPreferences,
+    private val authRepository: AuthRepository,
+    private val secureDataStore: SecureDatastoreProvider
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(MainState())
@@ -30,11 +36,17 @@ class MainViewModel @Inject constructor(
         viewModelScope.launch {
             _uiState.update { it.copy(isCheckingAuth = true) }
 
-            val startDestination = userPreferences.getStartDestination()
+            val startDestinationDeferred = async { userPreferences.getStartDestination() }
+            val meDeferred = async { authRepository.fetchMe() }
+
+            when (val me = meDeferred.await()) {
+                is Result.Failure -> Unit
+                is Result.Success -> { secureDataStore.setIsPremium(me.data) }
+            }
 
             _uiState.update {
                 it.copy(
-                    //startDestination = startDestination,
+                    //startDestination = startDestinationDeferred.await(),
                     startDestination = "HOME",
                     isCheckingAuth = false
                 )
