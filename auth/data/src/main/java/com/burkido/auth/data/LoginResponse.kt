@@ -12,5 +12,9 @@ data class LoginResponse(
     @SerialName("token_type")
     val tokenType: String,
     @SerialName("user_id")
-    val userId: String
+    val userId: String,
+    @SerialName("is_premium")
+    val isPremium: Boolean,
+    @SerialName("remaining_credits")
+    val remainingCredits: Int
 )
