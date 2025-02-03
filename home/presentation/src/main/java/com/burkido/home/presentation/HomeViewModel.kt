@@ -1,19 +1,28 @@
 package com.burkido.home.presentation
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.burkido.core.domain.orFallback
+import com.burkido.core.domain.result.Result
+import com.burkido.core.domain.result.getContentOrFallback
+import com.burkido.core.domain.result.map
+import com.burkido.home.domain.HomeRepository
+import com.burkido.home.presentation.mapper.toUi
+import com.burkido.home.presentation.model.ExploreTopicItemUi
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
-
+    private val homeRepository: HomeRepository,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(HomeState())
@@ -45,14 +54,41 @@ class HomeViewModel @Inject constructor(
         }
     }
 
-    private fun getHome() {}
+    private fun getHome() {
+        viewModelScope.launch {
+            val userInfoResultDeferred = async { homeRepository.fetchUserInfo() }
+            val topicsResultDeferred = async { homeRepository.fetchAvailableTopics() }
+
+            val userInfoResult = userInfoResultDeferred.await()
+            val topicsResult = topicsResultDeferred.await()
+
+            val topicItems = topicsResult.getContentOrFallback(emptyList()).map { it.toUi() }
+            _uiState.update { it.copy(topicItems = topicItems) }
+
+            if (userInfoResult is Result.Success) {
+                _uiState.update {
+                    it.copy(
+                        id = userInfoResult.data.id,
+                        isPremium = userInfoResult.data.isPremium,
+                        remainingCreditCount = userInfoResult.data.remainingCredits,
+                    )
+                }
+            }
+        }
+    }
+
 
     private fun onUpgradeClick() {
         _uiState.update { it.copy(navigateToSubscription = true) }
     }
 
     private fun onInviteFriendClick(invitedFriendEmail: String) {
-
+        viewModelScope.launch {
+            when (homeRepository.postInviteFriend(invitedFriendEmail)) {
+                is Result.Failure -> Unit
+                is Result.Success -> _uiState.update { it.copy(isInviteEmailSending = true) }
+            }
+        }
     }
 
     private fun onFreeCreditClick() {

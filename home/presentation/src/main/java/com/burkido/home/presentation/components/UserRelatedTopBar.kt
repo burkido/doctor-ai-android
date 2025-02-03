@@ -30,6 +30,8 @@ import com.medicineai.home.presentation.R
 
 @Composable
 fun UserRelatedTopBar(
+    isPremium: Boolean,
+    remainingCredit: String,
     onRemainingCreditClick: () -> Unit,
     onInviteFriendClick: () -> Unit,
     onProfileClick: () -> Unit
@@ -49,7 +51,7 @@ fun UserRelatedTopBar(
                 .padding(MaterialTheme.spacing.medium)
         ) {
             Row {
-                RemainingCredit("100", onClick = onRemainingCreditClick)
+                RemainingCredit(isPremium, remainingCredit, onClick = onRemainingCreditClick)
                 Spacer(modifier = Modifier.weight(1f))
                 InviteFriend(onClick = onInviteFriendClick)
                 Spacer(modifier = Modifier.width(MaterialTheme.spacing.medium))
@@ -61,6 +63,7 @@ fun UserRelatedTopBar(
 
 @Composable
 private fun RemainingCredit(
+    isPremium: Boolean,
     remainingCredit: String,
     onClick: () -> Unit
 ) {
@@ -72,16 +75,24 @@ private fun RemainingCredit(
             .padding(MaterialTheme.spacing.extraSmall),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(
-            imageVector = BoltIcon,
-            contentDescription = "Remaining Credit",
-            tint = MaterialTheme.colorScheme.onPrimaryContainer
-        )
-        Text(
-            text = remainingCredit,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onPrimaryContainer
-        )
+        if (isPremium) {
+            Text(
+                text = stringResource(R.string.premium),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onPrimaryContainer
+            )
+        } else {
+            Icon(
+                imageVector = BoltIcon,
+                contentDescription = "Remaining Credit",
+                tint = MaterialTheme.colorScheme.onPrimaryContainer
+            )
+            Text(
+                text = remainingCredit,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onPrimaryContainer
+            )
+        }
     }
 }
 
@@ -97,7 +108,7 @@ private fun InviteFriend(onClick: () -> Unit) {
     ) {
         Icon(
             imageVector = BoltIcon,
-            contentDescription = "Invite Friend",
+            contentDescription = stringResource(R.string.cd_invite_friend),
             tint = MaterialTheme.colorScheme.onPrimaryContainer
         )
         Text(
@@ -119,7 +130,7 @@ private fun Profile(onClick: () -> Unit) {
     ) {
         Icon(
             imageVector = Icons.Default.Person,
-            contentDescription = "Profile",
+            contentDescription = stringResource(R.string.cd_profile),
             tint = MaterialTheme.colorScheme.onPrimaryContainer
         )
     }
@@ -130,6 +141,8 @@ private fun Profile(onClick: () -> Unit) {
 private fun UserRelatedTopBarPreview() {
     MedicineAITheme {
         UserRelatedTopBar(
+            isPremium = true,
+            remainingCredit = "10",
             onRemainingCreditClick = {},
             onInviteFriendClick = {},
             onProfileClick = {}

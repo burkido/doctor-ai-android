@@ -30,8 +30,6 @@ import com.burkido.home.presentation.components.MessageWriter
 import com.burkido.home.presentation.components.ProfileBottomSheet
 import com.burkido.home.presentation.components.RemainingCreditsBottomSheet
 import com.burkido.home.presentation.components.UserRelatedTopBar
-import com.burkido.home.presentation.model.ExploreTopicItem
-import com.burkido.presentation.designsystem.theme.BoltIcon
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.burkido.presentation.ui.HandleOneTimeEvent
@@ -62,21 +60,6 @@ private fun HomeScreen(
     state: HomeState,
     onAction: (HomeAction) -> Unit
 ) {
-    val exploreTopicItems = listOf(
-    ExploreTopicItem(BoltIcon, "Title 1", "Description 1", "Namespace 1"),
-    ExploreTopicItem(BoltIcon, "Title 2", "Description 2", "Namespace 2"),
-    ExploreTopicItem(BoltIcon, "Title 3", "Description 3", "Namespace 3"),
-    ExploreTopicItem(BoltIcon, "Title 4", "Description 4", "Namespace 4"),
-    ExploreTopicItem(BoltIcon, "Title 5", "Description 5", "Namespace 5"),
-    ExploreTopicItem(BoltIcon, "Title 6", "Description 6", "Namespace 6"),
-    ExploreTopicItem(BoltIcon, "Title 7", "Description 7", "Namespace 7"),
-    ExploreTopicItem(BoltIcon, "Title 8", "Description 8", "Namespace 8"),
-    ExploreTopicItem(BoltIcon, "Title 9", "Description 9", "Namespace 9"),
-    ExploreTopicItem(BoltIcon, "Title 10", "Description 10", "Namespace 10"),
-    ExploreTopicItem(BoltIcon, "Title 11", "Description 11", "Namespace 11"),
-    ExploreTopicItem(BoltIcon, "Title 12", "Description 12", "Namespace 12"),
-    ExploreTopicItem(BoltIcon, "Title 13", "Description 13", "Namespace 13"),
-)
 
     var isRemainingCreditExpanded by remember { mutableStateOf(false) }
     var isInviteFriendExpanded by remember { mutableStateOf(false) }
@@ -91,6 +74,8 @@ private fun HomeScreen(
     ) {
         item(span = { GridItemSpan(maxLineSpan) }) {
             UserRelatedTopBar(
+                isPremium = state.isPremium,
+                remainingCredit = state.remainingCreditCount.toString(),
                 onRemainingCreditClick = { isRemainingCreditExpanded = true },
                 onInviteFriendClick = { isInviteFriendExpanded = true },
                 onProfileClick = { isProfileExpanded = true }
@@ -112,7 +97,7 @@ private fun HomeScreen(
             )
         }
         items(
-            items = exploreTopicItems,
+            items = state.topicItems,
             key = { item -> item.title },
         ) { item ->
             ExploreTopicItem(
@@ -123,6 +108,7 @@ private fun HomeScreen(
     }
 
     RemainingCreditsBottomSheet(
+        isPremium = state.isPremium,
         isExpanded = isRemainingCreditExpanded,
         onDismiss = { isRemainingCreditExpanded = false },
         onUpgradeClick = { onAction(HomeAction.OnUpgradeClick) }
@@ -134,9 +120,10 @@ private fun HomeScreen(
         onInviteClick = { onAction(HomeAction.OnInviteFriendClick(state.invitedFriendEmailState.text.toString())) }
     )
     ProfileBottomSheet(
+        id = state.id,
         isExpanded = isProfileExpanded,
         onDismiss = { isProfileExpanded = false },
-        isProAccount = state.isPro,
+        isPremium = state.isPremium,
         creditCount = state.remainingCreditCount,
         onFreeCreditClick = { onAction(HomeAction.OnFreeCreditClick) },
         onEnterRedeemCodeClick = { onAction(HomeAction.OnEnterRedeemCodeClick) },

@@ -1,13 +1,13 @@
 package com.burkido.home.presentation
 
 import androidx.compose.foundation.text.input.TextFieldState
-import com.burkido.home.presentation.components.ExploreTopicItem
-import com.burkido.home.presentation.model.ExploreTopicItem
+import com.burkido.home.presentation.model.ExploreTopicItemUi
 
 /**
  * Data class representing the state of the Home screen.
  *
- * @property isPro Indicates if the user has a Pro subscription.
+ * @property id The unique identifier for the user.
+ * @property isPremium Indicates if the user has a Pro subscription.
  * @property remainingCreditCount The number of remaining credits the user has.
  * @property invitedFriendEmailState The state of the text field for inviting a friend via email.
  * @property topicItems A list of topics to be explored on the Home screen.
@@ -22,10 +22,11 @@ import com.burkido.home.presentation.model.ExploreTopicItem
  * @property navigateToTermsOfService Event flag to navigate to the terms of service screen.
  */
 data class HomeState(
-    val isPro: Boolean = false,
+    val id: String = "",
+    val isPremium: Boolean = false,
     val remainingCreditCount: Int = 0,
     val invitedFriendEmailState: TextFieldState = TextFieldState(),
-    val topicItems: List<ExploreTopicItem> = emptyList(),
+    val topicItems: List<ExploreTopicItemUi> = emptyList(),
     val clickedTopicItem: String = "",
     val clickedNamespaceItem: String = "",
     val isInviteEmailSending: Boolean = false,
