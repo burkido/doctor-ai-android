@@ -24,9 +24,11 @@ import com.burkido.presentation.designsystem.theme.spacing
 @Composable
 fun SettingItem(
     languageName: String,
-    icon: ImageVector? = null,
+    icon: ImageVector,
     isList: Boolean = false,
+    optionalText: String? = null,
     onClick: () -> Unit,
+    endIcon: ImageVector = Icons.AutoMirrored.Filled.ArrowForward
 ) {
     Row(
         modifier = Modifier
@@ -39,27 +41,31 @@ fun SettingItem(
             .padding(MaterialTheme.spacing.medium),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        icon?.let {
-            Icon(
-                imageVector = it,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onTertiaryContainer,
-                modifier = Modifier.padding(end = MaterialTheme.spacing.small)
-            )
-        }
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onTertiaryContainer,
+            modifier = Modifier.padding(end = MaterialTheme.spacing.small)
+        )
         Text(
             text = languageName,
             color = MaterialTheme.colorScheme.onTertiaryContainer,
             style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.weight(1f)
         )
-        if (!isList) {
-            Icon(
-                imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                contentDescription = null,
+        optionalText?.let {
+            Text(
+                text = it,
+                color = MaterialTheme.colorScheme.onTertiaryContainer,
+                style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.padding(start = MaterialTheme.spacing.small)
             )
         }
+        Icon(
+            imageVector = endIcon,
+            contentDescription = null,
+            modifier = Modifier.padding(start = MaterialTheme.spacing.small)
+        )
     }
 }
 
