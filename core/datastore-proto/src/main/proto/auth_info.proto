@@ -7,4 +7,5 @@ message AuthInfo {
   string refreshToken = 2;
   string userId = 3;
   bool isPremium = 4;
+  int32 remainingCredits = 5;
 }

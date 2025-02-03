@@ -61,7 +61,9 @@ class HttpClientFactory(
                             val newAuthInfo = AuthInfo(
                                 accessToken = response.data.accessToken,
                                 refreshToken = info?.refreshToken.orEmpty(),
-                                userId = info?.userId.orEmpty()
+                                userId = info?.userId.orEmpty(),
+                                isPremium = info?.isPremium ?: false,
+                                remainingCredits = info?.remainingCredits ?: 0
                             )
                             sessionStorage.setAuthInfo(newAuthInfo)
 
