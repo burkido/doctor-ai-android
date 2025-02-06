@@ -68,9 +68,15 @@ class ChatRepositoryImpl @Inject constructor(
         localChatDataSource.updateMessageRead(messageId, isRead)
     }
 
+    override suspend fun updateChatTitle(
+        inboxId: Long,
+        title: String
+    ): EmptyDataResult<DataError.Local> {
+        return localChatDataSource.updateChatTitle(inboxId, title)
+    }
+
     override suspend fun generateInbox(inbox: Inbox): EmptyDataResult<DataError.Local> {
-        return localChatDataSource
-            .generateInbox(inbox.toEntity())
+        return localChatDataSource.generateInbox(inbox.toEntity())
     }
 
     override suspend fun clearChat(inboxId: Long): EmptyDataResult<DataError.Local> {

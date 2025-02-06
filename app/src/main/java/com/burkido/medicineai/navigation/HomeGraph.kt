@@ -2,6 +2,7 @@ package com.burkido.medicineai.navigation
 
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
+import androidx.navigation.NavOptions
 import androidx.navigation.navigation
 import com.burkido.chat.presentation.navigation.chatScreen
 import com.burkido.chat.presentation.navigation.navigateToChatWithInboxAndTopic
@@ -27,7 +28,13 @@ fun NavGraphBuilder.homeGraph(navController: NavHostController) {
         )
         chatScreen(
             onBackClick = navController::popBackStack,
-            onChatCleared = navController::navigateToInbox
+            onChatCleared = navController::navigateToInbox,
+            onNewChatClick = {
+                val navOptions = NavOptions.Builder()
+                    .setPopUpTo(navController.currentDestination?.id ?: -1, true)
+                    .build()
+                navController.navigateToChatWithEmpty(navOptions)
+            }
         )
         profileScreen()
     }

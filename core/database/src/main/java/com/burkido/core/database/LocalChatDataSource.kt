@@ -21,6 +21,8 @@ interface LocalChatDataSource {
 
     suspend fun updateMessageRead(messageId: Long, isRead: Boolean)
 
+    suspend fun updateChatTitle(inboxId: Long, title: String): EmptyDataResult<DataError.Local>
+
     suspend fun generateInbox(entity: InboxEntity): EmptyDataResult<DataError.Local>
 
     suspend fun clearChat(inboxId: Long): EmptyDataResult<DataError.Local>

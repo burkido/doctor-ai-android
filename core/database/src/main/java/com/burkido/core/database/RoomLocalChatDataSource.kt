@@ -145,6 +145,15 @@ class RoomLocalChatDataSource @Inject constructor(
         messageDao.updateMessageRead(messageId, isRead)
     }
 
+    override suspend fun updateChatTitle(
+        inboxId: Long,
+        title: String
+    ): EmptyDataResult<DataError.Local> {
+        return safeDbCall {
+            inboxDao.updateChatTitle(inboxId, title)
+        }
+    }
+
     override suspend fun generateInbox(entity: InboxEntity): EmptyDataResult<DataError.Local> {
         return safeDbCall {
             val inboxEntity = InboxEntity(

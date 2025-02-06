@@ -2,7 +2,6 @@ package com.burkido.chat.presentation
 
 import android.app.Activity
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,18 +15,16 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.zIndex
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.burkido.chat.domain.Message
 import com.burkido.chat.presentation.components.AnimatedBlurryText
 import com.burkido.chat.presentation.components.ChatMessages
+import com.burkido.chat.presentation.components.ChatRenameBottomSheet
 import com.burkido.chat.presentation.components.ChatTopBar
 import com.burkido.chat.presentation.components.CreditOverBottomSheet
 import com.burkido.chat.presentation.components.UserInput
@@ -44,6 +41,7 @@ import com.medicineai.chat.presentation.R
 fun ChatScreen(
     onBackClick: () -> Unit,
     onChatCleared: () -> Unit,
+    onNewChatClick: () -> Unit,
     viewModel: ChatViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -62,6 +60,13 @@ fun ChatScreen(
         onClear = { viewModel.onAction(ChatAction.OnConsumeNavigateToInboxScreen) }
     )
 
+    HandleOneTimeEvent(
+        state = state.navigateToNewChatScreen,
+        condition = { it },
+        onEvent = onNewChatClick,
+        onClear = { viewModel.onAction(ChatAction.OnConsumeNavigateToNewChatScreen) }
+    )
+
     ChatScreen(
         state = state,
         onAction = viewModel::onAction
@@ -76,8 +81,16 @@ fun ChatScreen(
     val context = LocalContext.current
 
     var isCreditBottomSheetExpanded by remember { mutableStateOf(false) }
+    var isChatRenameBottomSheetExpanded by remember { mutableStateOf(false) }
+
     var watchAdClicked by remember { mutableStateOf(false) }
     var rewardedAd by remember { mutableStateOf<RewardedAd?>(null) }
+
+    LaunchedEffect(state.isCreditOver) {
+        if (state.isCreditOver) {
+            isCreditBottomSheetExpanded = true
+        }
+    }
 
     if (!state.isPremium) {
         LaunchedEffect(true) {
@@ -99,73 +112,70 @@ fun ChatScreen(
         }
     }
 
-    LaunchedEffect(state.isCreditOver) {
-        if (state.isCreditOver) {
-            isCreditBottomSheetExpanded = true
-        }
-    }
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.surfaceContainer)
+    ) {
+        ChatTopBar(
+            topicTitle = state.topicTitle,
+            onBackClick = { onAction(ChatAction.OnBackClick) },
+            onRenameClick = { isChatRenameBottomSheetExpanded = true },
+            onDeleteChatClick = { onAction(ChatAction.OnDeleteChatClick) },
+            onNewChatClick = { onAction(ChatAction.OnNewChatClick) }
+        )
 
-    Box(modifier = Modifier.fillMaxSize()) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(MaterialTheme.colorScheme.surfaceContainer)
-                // Add padding at bottom to account for UserInput height
-                .padding(bottom = 80.dp) // Adjust this value based on your UserInput height
-        ) {
-            ChatTopBar(
-                topicTitle = state.topicTitle,
-                onBackClick = { onAction(ChatAction.OnBackClick) },
-            )
-            Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
+        Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
 
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(bottom = MaterialTheme.spacing.large)
-            ) {
-                if (state.messages.isNotEmpty()) {
-                    ChatMessages(
-                        messages = state.messages,
-                        isCreditOver = state.isCreditOver,
-                        onAssistantMessageAnimationIsOver = { messageId ->
-                            onAction(ChatAction.OnAssistantMessageAnimationIsOver(messageId))
-                        },
-                        onWatchAdsClick = { watchAdClicked = true },
-                        onRefreshClick = { }
+        if (state.messages.isNotEmpty()) {
+            ChatMessages(
+                modifier = Modifier.weight(1f),
+                messages = state.messages,
+                isCreditOver = state.isCreditOver,
+                onAssistantMessageAnimationIsOver = { messageId ->
+                    onAction(
+                        ChatAction.OnAssistantMessageAnimationIsOver(
+                            messageId
+                        )
                     )
-                }
-            }
+                },
+                onWatchAdsClick = { watchAdClicked = true },
+                onRefreshClick = { }
+            )
+        }
 
-            if (state.isLoading) {
-                AnimatedBlurryText(
-                    text = stringResource(R.string.thinking),
-                    modifier = Modifier.padding(MaterialTheme.spacing.medium)
-                )
-            }
+        if (state.isLoading) {
+            AnimatedBlurryText(
+                text = stringResource(R.string.thinking),
+                modifier = Modifier.padding(MaterialTheme.spacing.medium)
+            )
         }
 
         UserInput(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .zIndex(1f),
+            modifier = Modifier.fillMaxWidth(),
             userInputState = state.messageState,
             onClickSendMessage = { onAction(ChatAction.OnSendMessage(state.messageState.text.toString())) }
         )
+    }
 
-        CreditOverBottomSheet(
-            isExpanded = isCreditBottomSheetExpanded,
-            onDismiss = { isCreditBottomSheetExpanded = false },
-            onWatchAdsClick = { watchAdClicked = true },
-            onUpgradeClick = { onAction(ChatAction.OnClickUpgrade) }
-        )
+    CreditOverBottomSheet(
+        isExpanded = isCreditBottomSheetExpanded,
+        onDismiss = { isCreditBottomSheetExpanded = false },
+        onWatchAdsClick = { watchAdClicked = true },
+        onUpgradeClick = { onAction(ChatAction.OnClickUpgrade) }
+    )
 
-        if (watchAdClicked) {
-            rewardedAd?.show(context as Activity) { rewardItem ->
-                val rewardAmount = rewardItem.amount
-                onAction(ChatAction.OnRewardEarned(rewardAmount))
-            }
+    ChatRenameBottomSheet(
+        isExpanded = isChatRenameBottomSheetExpanded,
+        onDismiss = { isChatRenameBottomSheetExpanded = false },
+        onRenameClick = { onAction(ChatAction.OnChatRenamed) },
+        renameInputState = state.updatableChatTitleState
+    )
+
+    if (watchAdClicked) {
+        rewardedAd?.show(context as Activity) { rewardItem ->
+            val rewardAmount = rewardItem.amount
+            onAction(ChatAction.OnRewardEarned(rewardAmount))
         }
     }
 }

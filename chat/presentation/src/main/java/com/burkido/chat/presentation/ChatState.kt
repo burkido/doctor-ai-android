@@ -7,6 +7,7 @@ import com.burkido.presentation.ui.UiText
 data class ChatState(
     val isLoading : Boolean = false,
     val messageState: TextFieldState = TextFieldState(),
+    val updatableChatTitleState: TextFieldState = TextFieldState(),
     val topicTitle: String = "",
     val isCreditOver: Boolean = false,
     val messages: List<Message> = emptyList(),
@@ -15,5 +16,6 @@ data class ChatState(
     // Events
     val userMessage: UiText = UiText.Empty,
     val navigateToBack: Boolean = false,
-    val navigateToInboxScreen: Boolean = false, // Will be true after clearing the chat
+    val navigateToInboxScreen: Boolean = false,
+    val navigateToNewChatScreen: Boolean = false,
 )

@@ -49,20 +49,43 @@ class ChatViewModel @Inject constructor(
     fun onAction(action: ChatAction) {
         when (action) {
             ChatAction.OnBackClick -> onBackClick()
+            is ChatAction.OnChatRenamed -> onChatRenamed()
+            is ChatAction.OnDeleteChatClick -> onClearChat()
+            ChatAction.OnNewChatClick -> onNewChatClick()
             is ChatAction.OnSendMessage -> onSendMessage(action.message)
             is ChatAction.OnAssistantMessageAnimationIsOver -> onAssistantMessageAnimationIsOver(action.messageId)
             is ChatAction.OnRewardEarned -> onRewardEarned(action.reward)
-            is ChatAction.OnClearChat -> onClearChat(action.inboxId)
             is ChatAction.OnDeleteMessage -> onDeleteMessage(action.messageId)
             is ChatAction.OnDeleteSelectedMessages -> onDeleteSelectedMessages(action.selectedMessageIds)
             ChatAction.OnClickUpgrade -> onClickUpgrade()
             ChatAction.OnConsumeBackClick -> onConsumeBackClick()
             ChatAction.OnConsumeNavigateToInboxScreen -> onConsumeNavigateToInboxScreen()
+            ChatAction.OnConsumeNavigateToNewChatScreen -> onConsumeNavigateToNewChatScreen()
         }
     }
 
     private fun onBackClick() {
         _uiState.update { it.copy(navigateToBack = true) }
+    }
+
+    private fun onChatRenamed() {
+        viewModelScope.launch {
+            chatRepository.updateChatTitle(
+                inboxId = inboxId,
+                title = _uiState.value.updatableChatTitleState.text.toString()
+            )
+        }
+    }
+
+    private fun onClearChat() {
+        viewModelScope.launch {
+            chatRepository.clearChat(inboxId)
+            _uiState.update { it.copy(navigateToBack = true) }
+        }
+    }
+
+    private fun onNewChatClick() {
+        _uiState.update { it.copy(navigateToNewChatScreen = true) }
     }
 
     private fun onSendMessage(content: String) {
@@ -91,7 +114,12 @@ class ChatViewModel @Inject constructor(
             }
 
             val messages = (apiResult as Result.Success).data
-            val assistantMessage = Message(messages.content, System.currentTimeMillis(), role = "assistant", failed = false)
+            val assistantMessage = Message(
+                messages.content,
+                System.currentTimeMillis(),
+                role = "assistant",
+                failed = false
+            )
 
             // Save the assistant message locally
             val insertResult = chatRepository.insertMessage(inboxId, assistantMessage)
@@ -111,13 +139,6 @@ class ChatViewModel @Inject constructor(
     private fun onRewardEarned(reward: Int) {
         viewModelScope.launch {
             chatRepository.postAddedCredit(reward)
-        }
-    }
-
-    private fun onClearChat(inboxId: Long) {
-        viewModelScope.launch {
-            chatRepository.clearChat(inboxId)
-            _uiState.update { it.copy(navigateToInboxScreen = true) }
         }
     }
 
@@ -145,6 +166,10 @@ class ChatViewModel @Inject constructor(
         _uiState.update { it.copy(navigateToInboxScreen = false) }
     }
 
+    private fun onConsumeNavigateToNewChatScreen() {
+        _uiState.update { it.copy(navigateToNewChatScreen = false) }
+    }
+
     private fun handleParameters() {
         _uiState.update { it.copy(topicTitle = topicTitle) }
     }
@@ -160,7 +185,7 @@ class ChatViewModel @Inject constructor(
                         isPremium = isPremium
                     )
                 }
-            }.collectLatest {  }
+            }.collectLatest { }
         }
     }
 }

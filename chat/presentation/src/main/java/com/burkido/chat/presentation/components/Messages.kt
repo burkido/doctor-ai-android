@@ -47,6 +47,7 @@ import java.time.ZoneId
 
 @Composable
 fun ChatMessages(
+    modifier: Modifier = Modifier,
     isCreditOver: Boolean,
     messages: List<Message>,
     onAssistantMessageAnimationIsOver: (Long) -> Unit,
@@ -59,7 +60,7 @@ fun ChatMessages(
     )
     val scope = rememberCoroutineScope()
 
-    Box(modifier = Modifier.fillMaxSize()) {
+    Box(modifier = modifier.fillMaxSize()) {
         LazyColumn(
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium),
@@ -157,20 +158,6 @@ private fun MessageItem(
             }
             Spacer(modifier = Modifier.width(MaterialTheme.spacing.small))
             if (!isCreditOver && isLastAndSystemMessage && !message.isRead) {
-//                TypewriterTextEffect2(text = message.content) { displayedText ->
-//                    AnimatedLetter(
-//                        char = displayedText,
-//                        isVisible = true,
-//                        style = MaterialTheme.typography.bodyMedium,
-//                        color = MaterialTheme.colorScheme.primary
-//                    )
-//                }
-//                Text(
-//                    text = message.content,
-//                    style = MaterialTheme.typography.bodyMedium,
-//                    color = MaterialTheme.colorScheme.primary,
-//                    modifier = textModifier.weight(1f)
-//                )
                 TypewriterText(
                     text = message.content,
                     style = MaterialTheme.typography.bodyMedium,
