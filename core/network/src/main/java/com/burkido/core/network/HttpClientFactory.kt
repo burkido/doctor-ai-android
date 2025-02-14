@@ -18,9 +18,11 @@ import io.ktor.http.contentType
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
 import timber.log.Timber
+import com.burkido.core.domain.AuthenticationManager
 
 class HttpClientFactory(
-    private val sessionStorage: SessionStorage
+    private val sessionStorage: SessionStorage,
+    private val authenticationManager: AuthenticationManager
 ) {
     fun build(): HttpClient {
         return HttpClient(CIO) {
@@ -72,6 +74,7 @@ class HttpClientFactory(
                                 refreshToken = newAuthInfo.refreshToken
                             )
                         } else {
+                            authenticationManager.onUnauthorized()
                             BearerTokens(
                                 accessToken = "",
                                 refreshToken = ""

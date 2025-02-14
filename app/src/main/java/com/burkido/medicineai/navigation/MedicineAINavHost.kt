@@ -19,6 +19,10 @@ fun MedicineAINavHost(
 
     val navController = appState.navController
 
+    // Handle authentication events
+    // TODO: move to data store preferences
+    appState.HandleAuthenticationEvents()
+
     NavHost(
         navController = navController,
         startDestination = startDestination.toKClassRoute(),
