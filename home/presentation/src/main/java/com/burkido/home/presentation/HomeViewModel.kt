@@ -1,0 +1,154 @@
+package com.burkido.home.presentation
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.burkido.core.domain.orFallback
+import com.burkido.core.domain.result.Result
+import com.burkido.core.domain.result.getContentOrFallback
+import com.burkido.home.domain.HomeRepository
+import com.burkido.home.presentation.mapper.toUi
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.async
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+@HiltViewModel
+class HomeViewModel @Inject constructor(
+    private val homeRepository: HomeRepository,
+) : ViewModel() {
+
+    private val _uiState = MutableStateFlow(HomeState())
+    val uiState = _uiState
+        .onStart { getHome() }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(stopTimeoutMillis = 5_000),
+            initialValue = HomeState()
+        )
+
+    fun onAction(action: HomeAction) {
+        when (action) {
+            HomeAction.OnUpgradeClick -> onUpgradeClick()
+            is HomeAction.OnInviteFriendClick -> onInviteFriendClick(action.invitedFriendEmail)
+            HomeAction.OnFreeCreditClick -> onFreeCreditClick()
+            HomeAction.OnEnterRedeemCodeClick -> onEnterRedeemCodeClick()
+            HomeAction.OnHelpClick -> onHelpClick()
+            HomeAction.OnRateUsClick -> onRateUsClick()
+            HomeAction.OnPrivacyPolicyClick -> onPrivacyPolicyClick()
+            HomeAction.OnTermsOfServiceClick -> onTermsOfServiceClick()
+            is HomeAction.OnStartChatClick -> onStartChatClick(action.topicTitle, action.namespace)
+            HomeAction.OnConsumeSubscription -> onConsumeSubscription()
+            HomeAction.OnConsumeChat -> onConsumeChat()
+            HomeAction.OnConsumeHelp -> onConsumeHelp()
+            HomeAction.OnConsumeRateUs -> onConsumeRateUs()
+            HomeAction.OnConsumePrivacyPolicy -> onConsumePrivacyPolicy()
+            HomeAction.OnConsumeTermsOfService -> onConsumeTermsOfService()
+        }
+    }
+
+    private fun getHome() {
+        viewModelScope.launch {
+            val userInfoResultDeferred = async { homeRepository.fetchUserInfo() }
+            val topicsResultDeferred = async { homeRepository.fetchAvailableTopics() }
+
+            val userInfoResult = userInfoResultDeferred.await()
+            val topicsResult = topicsResultDeferred.await()
+
+            val topicItems = topicsResult.getContentOrFallback(emptyList()).map { it.toUi() }
+            _uiState.update { it.copy(topicItems = topicItems) }
+
+            if (userInfoResult is Result.Success) {
+                _uiState.update {
+                    it.copy(
+                        id = userInfoResult.data.id,
+                        isPremium = userInfoResult.data.isPremium,
+                        remainingCreditCount = userInfoResult.data.remainingCredits,
+                    )
+                }
+            }
+        }
+    }
+
+
+    private fun onUpgradeClick() {
+        _uiState.update { it.copy(navigateToSubscription = true) }
+    }
+
+    private fun onInviteFriendClick(invitedFriendEmail: String) {
+        viewModelScope.launch {
+            when (homeRepository.postInviteFriend(invitedFriendEmail)) {
+                is Result.Failure -> Unit
+                is Result.Success -> _uiState.update { it.copy(isInviteEmailSending = true) }
+            }
+        }
+    }
+
+    private fun onFreeCreditClick() {
+        TODO("Not yet implemented")
+    }
+
+    private fun onEnterRedeemCodeClick() {
+        // Simulate redeem code action
+    }
+
+    private fun onHelpClick() {
+        _uiState.update { it.copy(navigateToHelp = true) }
+    }
+
+    private fun onRateUsClick() {
+        _uiState.update { it.copy(navigateToRateUs = true) }
+    }
+
+    private fun onPrivacyPolicyClick() {
+        _uiState.update { it.copy(navigateToPrivacyPolicy = true) }
+    }
+
+    private fun onTermsOfServiceClick() {
+        _uiState.update { it.copy(navigateToTermsOfService = true) }
+    }
+
+    private fun onStartChatClick(topicTitle: String?, namespace: String) {
+        _uiState.update {
+            it.copy(
+                clickedTopicItem = topicTitle.orFallback("DoctorAI"),
+                clickedNamespaceItem = namespace,
+                navigateToChat = true
+            )
+        }
+    }
+
+    private fun onConsumeSubscription() {
+        _uiState.update { it.copy(navigateToSubscription = false) }
+    }
+
+    private fun onConsumeChat() {
+        _uiState.update {
+            it.copy(
+                navigateToChat = false,
+                clickedTopicItem = "",
+                clickedNamespaceItem = ""
+            )
+        }
+    }
+
+    private fun onConsumeHelp() {
+        _uiState.update { it.copy(navigateToHelp = false) }
+    }
+
+    private fun onConsumeRateUs() {
+        _uiState.update { it.copy(navigateToRateUs = false) }
+    }
+
+    private fun onConsumePrivacyPolicy() {
+        _uiState.update { it.copy(navigateToPrivacyPolicy = false) }
+    }
+
+    private fun onConsumeTermsOfService() {
+        _uiState.update { it.copy(navigateToTermsOfService = false) }
+    }
+}

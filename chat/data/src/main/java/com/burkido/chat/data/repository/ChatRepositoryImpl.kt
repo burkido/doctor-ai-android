@@ -1,0 +1,85 @@
+package com.burkido.chat.data.repository
+
+import com.burkido.chat.data.toDomain
+import com.burkido.chat.data.toEntity
+import com.burkido.chat.data.toRequest
+import com.burkido.chat.domain.AssistantAnswer
+import com.burkido.chat.domain.ChatRepository
+import com.burkido.chat.domain.HistoryItem
+import com.burkido.chat.domain.Inbox
+import com.burkido.chat.domain.Message
+import com.burkido.chat.remote.ChatRequest
+import com.burkido.chat.remote.RemoteChatDataSource
+import com.burkido.core.database.LocalChatDataSource
+import com.burkido.core.domain.result.DataError
+import com.burkido.core.domain.result.EmptyDataResult
+import com.burkido.core.domain.result.Result
+import com.burkido.core.domain.result.map
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+import javax.inject.Inject
+
+class ChatRepositoryImpl @Inject constructor(
+    private val localChatDataSource: LocalChatDataSource,
+    private val remoteChatDataSource: RemoteChatDataSource
+) : ChatRepository {
+
+    override fun getMessages(): Flow<List<Message>> {
+        return localChatDataSource
+            .getMessages()
+            .map { messages -> messages.map { it.toDomain() } }
+    }
+
+    override suspend fun insertMessage(
+        inboxId: Long,
+        message: Message
+    ): Result<Long, DataError.Local> {
+        return localChatDataSource.sendMessage(inboxId, message.toEntity(inboxId))
+    }
+
+    override suspend fun postMessage(
+        history: List<HistoryItem>,
+        message: String,
+        namespace: String
+    ): Result<AssistantAnswer, DataError.Network> {
+        val request = ChatRequest(history.toRequest(), message, namespace)
+        return remoteChatDataSource
+            .postMessage(request)
+            .map { it.toDomain() }
+    }
+
+    override suspend fun postAddedCredit(credit: Int): EmptyDataResult<DataError.Network> {
+        return remoteChatDataSource.postAddedCredit(credit)
+    }
+
+    override suspend fun deleteMessage(id: Long): EmptyDataResult<DataError.Local> {
+        return localChatDataSource.deleteMessage(id)
+    }
+
+    override suspend fun deleteSelectedMessages(messageIds: List<Long>): EmptyDataResult<DataError.Local> {
+        return localChatDataSource.deleteSelectedMessages(messageIds)
+    }
+
+    override suspend fun updateMessageFailure(messageId: Long, failed: Boolean) {
+        localChatDataSource.updateFailure(messageId, failed)
+    }
+
+    override suspend fun updateMessageRead(messageId: Long, isRead: Boolean) {
+        localChatDataSource.updateMessageRead(messageId, isRead)
+    }
+
+    override suspend fun updateChatTitle(
+        inboxId: Long,
+        title: String
+    ): EmptyDataResult<DataError.Local> {
+        return localChatDataSource.updateChatTitle(inboxId, title)
+    }
+
+    override suspend fun generateInbox(inbox: Inbox): EmptyDataResult<DataError.Local> {
+        return localChatDataSource.generateInbox(inbox.toEntity())
+    }
+
+    override suspend fun clearChat(inboxId: Long): EmptyDataResult<DataError.Local> {
+        return localChatDataSource.clearChat(inboxId)
+    }
+}

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="example_invite_code">123456</string>
+    <string name="invited_title">You\'ve been invited to the Doctor Assistant AI app! Enter your code to sign up and kickstart with 50 bonus credits.</string>
+</resources>

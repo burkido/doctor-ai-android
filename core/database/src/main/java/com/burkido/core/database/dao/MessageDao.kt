@@ -1,0 +1,30 @@
+package com.burkido.core.database.dao
+
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
+import com.burkido.core.database.entity.MessageEntity
+import kotlinx.coroutines.flow.Flow
+
+@Dao
+interface MessageDao {
+
+    @Query("SELECT * FROM messages ORDER BY timestamp ASC")
+    fun getAllMessages(): Flow<List<MessageEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertMessage(messageEntity: MessageEntity): Long
+
+    @Query("UPDATE messages SET failed = :failed WHERE id = :messageId")
+    suspend fun updateMessageFailure(messageId: Long, failed: Boolean)
+
+    @Query("UPDATE messages SET isRead = :isRead WHERE id = :messageId")
+    suspend fun updateMessageRead(messageId: Long, isRead: Boolean)
+
+    @Query("DELETE FROM messages WHERE id = :id")
+    suspend fun deleteMessage(id: Long)
+
+    @Query("DELETE FROM messages WHERE id IN (:messageIds)")
+    suspend fun deleteSelectedMessages(messageIds: List<Long>)
+}

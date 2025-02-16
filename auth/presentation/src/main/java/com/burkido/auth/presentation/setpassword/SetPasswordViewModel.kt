@@ -1,0 +1,116 @@
+@file:OptIn(FlowPreview::class)
+
+package com.burkido.auth.presentation.setpassword
+
+import androidx.compose.runtime.snapshotFlow
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.burkido.auth.domain.AuthRepository
+import com.burkido.auth.domain.UserDataValidator
+import com.burkido.core.domain.result.Result
+import com.burkido.presentation.ui.UiText
+import com.burkido.presentation.ui.asUiText
+import com.medicineai.auth.presentation.R
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+@HiltViewModel
+class SetPasswordViewModel @Inject constructor(
+    private val authRepository: AuthRepository,
+    private val userDataValidator: UserDataValidator,
+) : ViewModel() {
+
+    private val _uiState = MutableStateFlow(SetPasswordState())
+    val uiState: StateFlow<SetPasswordState> = _uiState.asStateFlow()
+
+    fun onAction(action: SetPasswordAction) {
+        when (action) {
+            SetPasswordAction.StartInputCollect -> startInputCollect()
+            SetPasswordAction.OnTogglePasswordVisibilityClick -> onTogglePasswordVisibilityClick()
+            SetPasswordAction.OnToggleConfirmPasswordVisibilityClick -> onToggleConfirmPasswordVisibilityClick()
+            SetPasswordAction.OnSetPasswordClick -> onSetPasswordClick()
+            SetPasswordAction.OnConsumeUserErrorMessageEvent -> onConsumeUserErrorMessageEvent()
+            SetPasswordAction.OnConsumeUserSuccessMessageEvent -> onConsumeUserSuccessMessageEvent()
+            SetPasswordAction.OnConsumeLoginNavigationEvent -> onConsumeLoginNavigationEvent()
+        }
+    }
+
+    private fun startInputCollect() {
+        viewModelScope.launch {
+            combine(
+                snapshotFlow { _uiState.value.passwordState.text },
+                snapshotFlow { _uiState.value.passwordConfirmationState.text }
+            ) { password, confirmPassword ->
+                (password to confirmPassword)
+            }
+                .debounce(300)
+                .collectLatest { (password, confirmPassword) ->
+                    val passwordValidation = userDataValidator.validatePassword(password.toString())
+                    val passwordsMatch = userDataValidator.passwordsMatch(
+                        password.toString(),
+                        confirmPassword.toString()
+                    )
+                    _uiState.update {
+                        it.copy(
+                            passwordValidationState = passwordValidation,
+                            passwordMatch = passwordsMatch
+                        )
+                    }
+                }
+        }
+    }
+
+    private fun onTogglePasswordVisibilityClick() {
+        _uiState.update { it.copy(isPasswordVisible = !it.isPasswordVisible) }
+    }
+
+    private fun onToggleConfirmPasswordVisibilityClick() {
+        _uiState.update { it.copy(isConfirmPasswordVisible = !it.isConfirmPasswordVisible) }
+    }
+
+    private fun onSetPasswordClick() {
+        _uiState.update { it.copy(isSettingPassword = true) }
+        viewModelScope.launch {
+            val password = _uiState.value.passwordState.text.toString()
+            when (val result = authRepository.resetPassword("UPDATE_WITH_TOKEN", password)) {
+                is Result.Success -> {
+                    _uiState.update { it.copy(
+                        navigateToLogin = true,
+                        isSettingPassword = false,
+                        userErrorMessage = UiText.StringResource(R.string.password_successfully_updated)
+                    ) }
+                }
+
+                is Result.Failure -> {
+                    _uiState.update {
+                        it.copy(
+                            userErrorMessage = result.error.asUiText(),
+                            isSettingPassword = false
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    private fun onConsumeUserErrorMessageEvent() {
+        _uiState.update { it.copy(userErrorMessage = UiText.Empty) }
+    }
+
+    private fun onConsumeUserSuccessMessageEvent() {
+        _uiState.update { it.copy(userSuccessMessage = UiText.Empty) }
+    }
+
+    private fun onConsumeLoginNavigationEvent() {
+        _uiState.update { it.copy(navigateToLogin = false) }
+    }
+}

@@ -1,0 +1,59 @@
+package com.burkido.chat.data
+
+import com.burkido.chat.domain.AssistantAnswer
+import com.burkido.chat.domain.HistoryItem
+import com.burkido.chat.domain.Inbox
+import com.burkido.chat.domain.Message
+import com.burkido.chat.remote.AssistantAnswerResponse
+import com.burkido.chat.remote.HistoryItemRequest
+import com.burkido.core.database.entity.InboxEntity
+import com.burkido.core.database.entity.MessageEntity
+
+fun MessageEntity.toDomain() = Message(
+    content = content,
+    timestamp = timestamp,
+    role = role,
+    failed = failed,
+    isRead = isRead
+)
+
+fun Message.toEntity(inboxId: Long) = MessageEntity(
+    inboxId = inboxId,
+    content = content,
+    timestamp = timestamp,
+    role = role,
+    failed = failed,
+    isRead = isRead
+)
+
+fun InboxEntity.toDomain() = Inbox(
+    topicTitle = topicTitle,
+    chatTitle = chatTitle,
+    namespace = namespace,
+    lastMessage = lastMessage,
+    timestamp = timestamp,
+    isFavorite = isFavorite,
+    icon = icon
+)
+
+fun Inbox.toEntity() = InboxEntity(
+    topicTitle = topicTitle,
+    chatTitle = chatTitle,
+    namespace = namespace,
+    lastMessage = lastMessage,
+    timestamp = timestamp,
+    isFavorite = isFavorite,
+    icon = icon
+)
+
+fun AssistantAnswerResponse.toDomain() = AssistantAnswer(
+    content = content,
+    title = title
+)
+
+fun HistoryItem.toRequest() = HistoryItemRequest(
+    role = role,
+    content = content
+)
+
+fun List<HistoryItem>.toRequest() = map { it.toRequest() }

@@ -1,0 +1,41 @@
+package com.burkido.medicineai.navigation
+
+import androidx.navigation.NavGraphBuilder
+import androidx.navigation.NavHostController
+import androidx.navigation.NavOptions
+import androidx.navigation.navigation
+import com.burkido.chat.presentation.navigation.chatScreen
+import com.burkido.chat.presentation.navigation.navigateToChatWithInboxAndTopic
+import com.burkido.chat.presentation.navigation.navigateToChatWithEmpty
+import com.burkido.chat.presentation.navigation.navigateToChatWithoutInbox
+import com.burkido.home.presentation.navigation.HomeRoute
+import com.burkido.home.presentation.navigation.homeScreen
+import com.burkido.inbox.presentation.navigation.inboxScreen
+import com.burkido.inbox.presentation.navigation.navigateToInbox
+import com.burkido.profile.presentation.navigation.profileScreen
+import kotlinx.serialization.Serializable
+
+@Serializable data object HomeGraph
+
+fun NavGraphBuilder.homeGraph(navController: NavHostController) {
+    navigation<HomeGraph>(startDestination = HomeRoute) {
+        homeScreen(
+            onStartChatClick = navController::navigateToChatWithoutInbox
+        )
+        inboxScreen(
+            onNewChatClick = navController::navigateToChatWithEmpty,
+            onChatClick = navController::navigateToChatWithInboxAndTopic
+        )
+        chatScreen(
+            onBackClick = navController::popBackStack,
+            onChatCleared = navController::navigateToInbox,
+            onNewChatClick = {
+                val navOptions = NavOptions.Builder()
+                    .setPopUpTo(navController.currentDestination?.id ?: -1, true)
+                    .build()
+                navController.navigateToChatWithEmpty(navOptions)
+            }
+        )
+        profileScreen()
+    }
+}

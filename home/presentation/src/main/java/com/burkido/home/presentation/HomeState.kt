@@ -1,0 +1,40 @@
+package com.burkido.home.presentation
+
+import androidx.compose.foundation.text.input.TextFieldState
+import com.burkido.home.presentation.model.ExploreTopicItemUi
+
+/**
+ * Data class representing the state of the Home screen.
+ *
+ * @property id The unique identifier for the user.
+ * @property isPremium Indicates if the user has a Pro subscription.
+ * @property remainingCreditCount The number of remaining credits the user has.
+ * @property invitedFriendEmailState The state of the text field for inviting a friend via email.
+ * @property topicItems A list of topics to be explored on the Home screen.
+ * @property clickedTopicItem The title of the topic item that was clicked.
+ * @property clickedNamespaceItem The namespace of the topic item that was clicked.
+ * @property isInviteEmailSending Indicates if an invite email is currently being sent.
+ * @property navigateToSubscription Event flag to navigate to the subscription screen.
+ * @property navigateToChat Event flag to navigate to the chat screen.
+ * @property navigateToHelp Event flag to navigate to the help screen.
+ * @property navigateToRateUs Event flag to navigate to the rate us screen.
+ * @property navigateToPrivacyPolicy Event flag to navigate to the privacy policy screen.
+ * @property navigateToTermsOfService Event flag to navigate to the terms of service screen.
+ */
+data class HomeState(
+    val id: String = "",
+    val isPremium: Boolean = false,
+    val remainingCreditCount: Int = 0,
+    val invitedFriendEmailState: TextFieldState = TextFieldState(),
+    val topicItems: List<ExploreTopicItemUi> = emptyList(),
+    val clickedTopicItem: String = "",
+    val clickedNamespaceItem: String = "",
+    val isInviteEmailSending: Boolean = false,
+    // Events
+    val navigateToSubscription: Boolean = false,
+    val navigateToChat: Boolean = false,
+    val navigateToHelp: Boolean = false,
+    val navigateToRateUs: Boolean = false,
+    val navigateToPrivacyPolicy: Boolean = false,
+    val navigateToTermsOfService: Boolean = false,
+)

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="password">Password</string>
+    <string name="login">Login</string>
+    <string name="dont_have_an_account">Don\'t have an account?</string>
+    <string name="sign_up">Sign Up</string>
+    <string name="register">Register</string>
+    <string name="at_least_x_characters">At least %d characters</string>
+    <string name="at_least_one_number">At least one number</string>
+    <string name="contains_lowercase_char">Contains lowercase char</string>
+    <string name="contains_uppercase_char">Contains uppercase char</string>
+    <string name="new_account">New account</string>
+    <string name="already_have_an_account">Already have an account?</string>
+    <string name="example_email">example@mail.com</string>
+    <string name="email">Email</string>
+    <string name="must_be_a_valid_email">Must be a valid email</string>
+    <string name="enter_your_password">Enter your password</string>
+    <string name="user_greeting">Hi There!</string>
+    <string name="welcome_to_app">Welcome To DoctorAI</string>
+    <string name="forgot_password">Forgot Password</string>
+    <string name="send">Send</string>
+    <string name="confirm">Confirm</string>
+    <string name="email_sent">Please check the email address for reset your password.</string>
+    <string name="password_confirm">Password Confirm</string>
+    <string name="passwords_match">Passwords match</string>
+    <string name="invalid_credentials">Invalid Credentials</string>
+    <string name="email_already_regisered">Email already registered.</string>
+    <string name="error">Error</string>
+    <string name="valid_email">Valid email</string>
+    <string name="password_successfully_updated">Password successfully updated</string>
+    <string name="success">Success</string>
+    <string name="email_not_found">Email not found</string>
+    <string name="check_your_email">Check Your Email</string>
+    <string name="resend_email">Resend email</string>
+    <string name="resend_email_with_time">Resend in</string>
+    <string name="sign_up_with_google">Google Register</string>
+    <string name="google_login_failure">An error occured while logging in with Google</string>
+    <string name="invite_code">Invite Code</string>
+    <string name="example_invite_code">123456</string>
+    <string name="invited_title">You\'ve been invited to the Doctor Assistant AI app! Enter your code to sign up and kickstart with 50 bonus credits.</string>
+</resources>

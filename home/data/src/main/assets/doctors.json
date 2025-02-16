@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Anatomy",
+    "description": "Detailed study of body structure",
+    "namespace": "Namespace 1"
+  },
+  {
+    "title": "Title 2",
+    "description": "Description 2",
+    "namespace": "Namespace 2"
+  },
+  {
+    "title": "Title 3",
+    "description": "Description 3",
+    "namespace": "Namespace 3"
+  },
+  {
+    "title": "Title 4",
+    "description": "Description 4",
+    "namespace": "Namespace 4"
+  },
+  {
+    "title": "Title 5",
+    "description": "Description 5",
+    "namespace": "Namespace 5"
+  },
+  {
+    "title": "Title 6",
+    "description": "Description 6",
+    "namespace": "Namespace 6"
+  }
+]
