@@ -152,7 +152,7 @@ private fun LoginScreen(
             Spacer(modifier = Modifier.height(MaterialTheme.spacing.xlarge))
             MedicineAIActionButton(
                 text = stringResource(id = R.string.login),
-                isLoading = false,
+                isLoading = state.isLoggingIn,
                 enabled = state.isLoginEnabled,
                 onClick = { onAction(LoginAction.OnLoginClick) },
             )

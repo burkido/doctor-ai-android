@@ -15,8 +15,11 @@ object ApiModule {
 
     @Singleton
     @Provides
-    fun provideHttpClientFactory(sessionStorage: SessionStorage): HttpClientFactory {
-        return HttpClientFactory(sessionStorage)
+    fun provideHttpClientFactory(
+        sessionStorage: SessionStorage,
+        //authenticationManager: AuthenticationManager
+    ): HttpClientFactory {
+        return HttpClientFactory(sessionStorage/*authenticationManager*/)
     }
 
     @Singleton

@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 import com.burkido.core.domain.AuthInfo as AuthInfoDomain
 
+// TODO: Think about making this a DataSource
 class SecureDatastoreProviderImpl @Inject constructor(
     private val dataStoreAuthInfo: DataStore<AuthInfo>,
 ) : SecureDatastoreProvider {

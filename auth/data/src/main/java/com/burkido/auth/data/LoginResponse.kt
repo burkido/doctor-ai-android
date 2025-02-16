@@ -16,5 +16,5 @@ data class LoginResponse(
     @SerialName("is_premium")
     val isPremium: Boolean,
     @SerialName("remaining_credits")
-    val remainingCredits: Int
+    val remainingCredits: Int = 10
 )

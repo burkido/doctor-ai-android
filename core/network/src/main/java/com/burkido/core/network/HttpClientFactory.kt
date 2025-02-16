@@ -22,7 +22,7 @@ import com.burkido.core.domain.AuthenticationManager
 
 class HttpClientFactory(
     private val sessionStorage: SessionStorage,
-    private val authenticationManager: AuthenticationManager
+    //private val authenticationManager: AuthenticationManager
 ) {
     fun build(): HttpClient {
         return HttpClient(CIO) {
@@ -74,7 +74,7 @@ class HttpClientFactory(
                                 refreshToken = newAuthInfo.refreshToken
                             )
                         } else {
-                            authenticationManager.onUnauthorized()
+                            //authenticationManager.onUnauthorized()
                             BearerTokens(
                                 accessToken = "",
                                 refreshToken = ""

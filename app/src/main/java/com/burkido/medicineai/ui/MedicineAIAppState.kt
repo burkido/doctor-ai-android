@@ -1,10 +1,8 @@
 package com.burkido.medicineai.ui
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.remember
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -12,27 +10,27 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navOptions
-import com.burkido.inbox.presentation.navigation.navigateToInbox
+import com.burkido.core.domain.UserPreferences
 import com.burkido.home.presentation.navigation.navigateToHome
+import com.burkido.inbox.presentation.navigation.navigateToInbox
 import com.burkido.medicineai.navigation.TopLevelDestination
-import com.burkido.core.domain.AuthenticationManager
-import com.burkido.core.domain.AuthState
+import javax.inject.Inject
 
 @Composable
 fun rememberMedicineAIAppState(
     navController: NavHostController = rememberNavController(),
-    authenticationManager: AuthenticationManager
 ): MedicineAIAppState {
-    return remember(navController, authenticationManager) {
-        MedicineAIAppState(navController, authenticationManager)
+    return remember(navController) {
+        MedicineAIAppState(navController)
     }
 }
 
 @Stable
-class MedicineAIAppState(
-    val navController: NavHostController,
-    private val authenticationManager: AuthenticationManager
-) {
+class MedicineAIAppState(val navController: NavHostController) {
+
+    // Inject user preferences
+    @Inject
+    lateinit var userPreferences: UserPreferences
 
     val currentDestination: NavDestination?
         @Composable get() = navController.currentBackStackEntryAsState().value?.destination
@@ -69,20 +67,19 @@ class MedicineAIAppState(
 
     @Composable
     fun HandleAuthenticationEvents() {
-        val authState = authenticationManager.authState.collectAsStateWithLifecycle()
-        
-        LaunchedEffect(authState.value) {
-            when (authState.value) {
-                is AuthState.Invalid -> {
-                    navController.navigate("login") {
-                        popUpTo(navController.graph.id) {
-                            inclusive = true
-                        }
-                    }
-                    authenticationManager.resetState()
-                }
-                else -> Unit
-            }
-        }
+
+//        LaunchedEffect(userPreferences.isLoggedInStream()) {
+//            when (authState.value) {
+//                is AuthState.Invalid -> {
+//                    navController.navigate("login") {
+//                        popUpTo(navController.graph.id) {
+//                            inclusive = true
+//                        }
+//                    }
+//                    authenticationManager.resetState()
+//                }
+//                else -> Unit
+//            }
+//        }
     }
 }
