@@ -26,7 +26,7 @@ class ChatRepositoryImpl @Inject constructor(
 
     override fun getMessages(): Flow<List<Message>> {
         return localChatDataSource
-            .getMessages()
+            .getAllMessagesStream()
             .map { messages -> messages.map { it.toDomain() } }
     }
 
