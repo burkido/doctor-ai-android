@@ -140,7 +140,7 @@ class RegisterViewModel @Inject constructor(
                 return@launch
             }
 
-            userPreferences.setStartDestination("home")
+            userPreferences.setStartDestination("HOME")
             _uiState.update { it.copy(isRegistering = false, navigateToHome = true) }
         }
     }
