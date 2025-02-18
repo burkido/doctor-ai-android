@@ -32,7 +32,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.util.trace
 import androidx.core.content.ContextCompat.startActivity
+import com.burkido.presentation.designsystem.components.MedicineAIActionButton
 import com.burkido.presentation.designsystem.components.MedicineAIBottomModalSheet
 import com.burkido.presentation.designsystem.theme.BoltIcon
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
@@ -53,6 +55,7 @@ fun ProfileBottomSheet(
     onRateUsClick: () -> Unit,
     onPrivacyPolicyClick: () -> Unit,
     onTermsOfServiceClick: () -> Unit,
+    onSignOutClick: () -> Unit
 ) {
     val context = LocalContext.current
     val clipboardManager = LocalClipboardManager.current
@@ -192,6 +195,13 @@ fun ProfileBottomSheet(
                         onClick = { onTermsOfServiceClick() }
                     )
                 }
+                Spacer(Modifier.height(MaterialTheme.spacing.medium))
+                MedicineAIActionButton(
+                    text = stringResource(R.string.sign_out),
+                    isLoading = false,
+                    enabled = true,
+                    onClick = onSignOutClick
+                )
             }
         }
     }
@@ -220,7 +230,8 @@ private fun ProfileBottomSheetPreview() {
             onHelpClick = {},
             onRateUsClick = {},
             onPrivacyPolicyClick = {},
-            onTermsOfServiceClick = {}
+            onTermsOfServiceClick = {},
+            onSignOutClick = {}
         )
     }
 }

@@ -20,6 +20,7 @@ import com.burkido.home.presentation.model.ExploreTopicItemUi
  * @property navigateToRateUs Event flag to navigate to the rate us screen.
  * @property navigateToPrivacyPolicy Event flag to navigate to the privacy policy screen.
  * @property navigateToTermsOfService Event flag to navigate to the terms of service screen.
+ * @property navigateToLogin Event flag to navigate to the login screen.
  */
 data class HomeState(
     val id: String = "",
@@ -37,4 +38,5 @@ data class HomeState(
     val navigateToRateUs: Boolean = false,
     val navigateToPrivacyPolicy: Boolean = false,
     val navigateToTermsOfService: Boolean = false,
+    val navigateToLogin: Boolean = false
 )

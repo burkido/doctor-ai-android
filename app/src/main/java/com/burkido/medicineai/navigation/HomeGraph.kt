@@ -4,6 +4,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.NavOptions
 import androidx.navigation.navigation
+import com.burkido.auth.presentation.login.navigation.navigateToLogin
 import com.burkido.chat.presentation.navigation.chatScreen
 import com.burkido.chat.presentation.navigation.navigateToChatWithInboxAndTopic
 import com.burkido.chat.presentation.navigation.navigateToChatWithEmpty
@@ -20,7 +21,8 @@ import kotlinx.serialization.Serializable
 fun NavGraphBuilder.homeGraph(navController: NavHostController) {
     navigation<HomeGraph>(startDestination = HomeRoute) {
         homeScreen(
-            onStartChatClick = navController::navigateToChatWithoutInbox
+            onStartChatClick = navController::navigateToChatWithoutInbox,
+            onSignOutClick = navController::navigateToLogin
         )
         inboxScreen(
             onNewChatClick = navController::navigateToChatWithEmpty,

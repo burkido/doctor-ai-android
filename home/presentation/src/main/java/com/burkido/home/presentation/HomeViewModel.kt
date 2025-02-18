@@ -2,6 +2,7 @@ package com.burkido.home.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.burkido.core.domain.UserPreferences
 import com.burkido.core.domain.orFallback
 import com.burkido.core.domain.result.Result
 import com.burkido.core.domain.result.getContentOrFallback
@@ -20,6 +21,7 @@ import javax.inject.Inject
 @HiltViewModel
 class HomeViewModel @Inject constructor(
     private val homeRepository: HomeRepository,
+    private val userPreferences: UserPreferences
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(HomeState())
@@ -41,6 +43,7 @@ class HomeViewModel @Inject constructor(
             HomeAction.OnRateUsClick -> onRateUsClick()
             HomeAction.OnPrivacyPolicyClick -> onPrivacyPolicyClick()
             HomeAction.OnTermsOfServiceClick -> onTermsOfServiceClick()
+            HomeAction.OnSignOutClick -> onSignOutClick()
             is HomeAction.OnStartChatClick -> onStartChatClick(action.topicTitle, action.namespace)
             HomeAction.OnConsumeSubscription -> onConsumeSubscription()
             HomeAction.OnConsumeChat -> onConsumeChat()
@@ -48,6 +51,7 @@ class HomeViewModel @Inject constructor(
             HomeAction.OnConsumeRateUs -> onConsumeRateUs()
             HomeAction.OnConsumePrivacyPolicy -> onConsumePrivacyPolicy()
             HomeAction.OnConsumeTermsOfService -> onConsumeTermsOfService()
+            HomeAction.OnConsumeLogin -> onConsumeLogin()
         }
     }
 
@@ -112,6 +116,13 @@ class HomeViewModel @Inject constructor(
         _uiState.update { it.copy(navigateToTermsOfService = true) }
     }
 
+    private fun onSignOutClick() {
+        _uiState.update { it.copy(navigateToLogin = true) }
+        viewModelScope.launch {
+            userPreferences.setStartDestination("LOGIN")
+        }
+    }
+
     private fun onStartChatClick(topicTitle: String?, namespace: String) {
         _uiState.update {
             it.copy(
@@ -150,5 +161,9 @@ class HomeViewModel @Inject constructor(
 
     private fun onConsumeTermsOfService() {
         _uiState.update { it.copy(navigateToTermsOfService = false) }
+    }
+
+    private fun onConsumeLogin() {
+        _uiState.update { it.copy(navigateToLogin = false) }
     }
 }

@@ -38,6 +38,7 @@ import com.medicineai.home.presentation.R
 @Composable
 fun HomeRoute(
     onStartChatClick: (String, String) -> Unit,
+    onSignOutClick: () -> Unit,
     viewModel: HomeViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -47,6 +48,13 @@ fun HomeRoute(
         condition = { it },
         onEvent = { onStartChatClick(state.clickedTopicItem, state.clickedNamespaceItem) },
         onClear = { viewModel.onAction(HomeAction.OnConsumeChat) }
+    )
+    
+    HandleOneTimeEvent(
+        state = state.navigateToLogin,
+        condition = { it },
+        onEvent = onSignOutClick,
+        onClear = { viewModel.onAction(HomeAction.OnConsumeLogin) }
     )
 
     HomeScreen(
@@ -130,7 +138,8 @@ private fun HomeScreen(
         onHelpClick = { onAction(HomeAction.OnHelpClick) },
         onRateUsClick = { onAction(HomeAction.OnRateUsClick) },
         onPrivacyPolicyClick = { onAction(HomeAction.OnPrivacyPolicyClick) },
-        onTermsOfServiceClick = { onAction(HomeAction.OnTermsOfServiceClick) }
+        onTermsOfServiceClick = { onAction(HomeAction.OnTermsOfServiceClick) },
+        onSignOutClick = { onAction(HomeAction.OnSignOutClick) }
     )
 }
 

@@ -77,7 +77,7 @@ class LoginViewModel @Inject constructor(
 
             when (val result = authRepository.login(email, password)) {
                 is Result.Success -> {
-                    userPreferences.setStartDestination("home")
+                    userPreferences.setStartDestination("HOME")
                     _uiState.update { it.copy(isLoggingIn = false, navigateToHome = true) }
                 }
                 is Result.Failure -> _uiState.update {
@@ -112,7 +112,7 @@ class LoginViewModel @Inject constructor(
             val loginResult = authRepository.loginOverGoogle(email)
 
             if (loginResult is Result.Success) {
-                userPreferences.setStartDestination("home")
+                userPreferences.setStartDestination("HOME")
                 _uiState.update { it.copy(isLoggingIn = false, navigateToHome = true) }
                 return@launch
             }
@@ -144,7 +144,7 @@ class LoginViewModel @Inject constructor(
                     )
                 }
             } else {
-                userPreferences.setStartDestination("home")
+                userPreferences.setStartDestination("HOME")
                 _uiState.update { it.copy(isLoggingIn = false, navigateToHome = true) }
             }
         }
