@@ -43,8 +43,6 @@ class MainViewModel @Inject constructor(
             val startDestination = startDestinationDeferred.await()
             val me = meDeferred.await()
 
-            Timber.d("ALOOOO Start destination: $startDestination")
-
             when (me) {
                 is Result.Failure -> Unit
                 is Result.Success -> { secureDataStore.setIsPremium(me.data) }
