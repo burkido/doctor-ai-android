@@ -32,4 +32,5 @@
     <string name="free_account_type">FREE</string>
     <string name="enter_code">Enter redeem code</string>
     <string name="use_code">Use Code</string>
+    <string name="sign_out">Sign Out</string>
 </resources>
