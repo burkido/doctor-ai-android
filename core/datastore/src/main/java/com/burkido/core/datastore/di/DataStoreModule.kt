@@ -12,9 +12,9 @@ import androidx.datastore.preferences.preferencesDataStoreFile
 import com.burkido.core.common.dispatchers.Dispatcher
 import com.burkido.core.common.dispatchers.MedicineAIDispatchers
 import com.burkido.core.common.dispatchers.di.ApplicationScope
+import com.burkido.core.datastore.AuthInfo
 import com.burkido.core.datastore.security.Crypto
 import com.burkido.core.datastore.serializer.SecureSimpleDataSerializer
-import com.medicineai.core.datastoreproto.AuthInfoOuterClass.AuthInfo
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn

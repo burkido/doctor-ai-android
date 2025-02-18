@@ -5,8 +5,8 @@ import com.burkido.auth.domain.AuthRepository
 import com.burkido.auth.domain.SocialAuthentication
 import com.burkido.auth.domain.model.SocialLoginResult
 import com.burkido.auth.domain.model.User
-import com.burkido.core.domain.AuthInfo
-import com.burkido.core.domain.SessionStorage
+import com.burkido.core.datastore.AuthInfo
+import com.burkido.core.datastore.SecureDatastoreProvider
 import com.burkido.core.domain.result.DataError
 import com.burkido.core.domain.result.EmptyDataResult
 import com.burkido.core.domain.result.Result
@@ -16,13 +16,12 @@ import com.burkido.core.network.get
 import com.burkido.core.network.post
 import com.burkido.core.network.postFormUrlEncoded
 import io.ktor.client.HttpClient
-import timber.log.Timber
 import javax.inject.Inject
 
 class AuthRepositoryImpl @Inject constructor(
     private val httpClient: HttpClient,
     @GoogleAuthentication private val googleAuthClient: SocialAuthentication,
-    private val sessionStorage: SessionStorage
+    private val secureDataStoreProvider: SecureDatastoreProvider
 ) : AuthRepository {
 
     override suspend fun fetchMe(): Result<Boolean, DataError.Network> {
@@ -51,10 +50,8 @@ class AuthRepositoryImpl @Inject constructor(
             formParameters = formParameters
         )
 
-        Timber.d("login result: $result")
-
         if (result is Result.Success) {
-            sessionStorage.setAuthInfo(
+            secureDataStoreProvider.setValue(
                 AuthInfo(
                     accessToken = result.data.accessToken,
                     refreshToken = result.data.refreshToken,
@@ -74,7 +71,7 @@ class AuthRepositoryImpl @Inject constructor(
             body = LoginOverGoogleRequest(email = email)
         )
         if (result is Result.Success) {
-            sessionStorage.setAuthInfo(
+            secureDataStoreProvider.setValue(
                 AuthInfo(
                     accessToken = result.data.accessToken,
                     refreshToken = result.data.refreshToken,

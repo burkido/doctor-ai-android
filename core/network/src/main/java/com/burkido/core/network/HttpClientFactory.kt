@@ -1,7 +1,7 @@
 package com.burkido.core.network
 
-import com.burkido.core.domain.AuthInfo
-import com.burkido.core.domain.SessionStorage
+import com.burkido.core.datastore.AuthInfo
+import com.burkido.core.datastore.SecureDatastoreProvider
 import com.burkido.core.domain.result.Result
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.cio.CIO
@@ -18,10 +18,9 @@ import io.ktor.http.contentType
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
 import timber.log.Timber
-import com.burkido.core.domain.AuthenticationManager
 
 class HttpClientFactory(
-    private val sessionStorage: SessionStorage,
+    private val secureDatastoreProvider: SecureDatastoreProvider,
     //private val authenticationManager: AuthenticationManager
 ) {
     fun build(): HttpClient {
@@ -45,29 +44,29 @@ class HttpClientFactory(
             install(Auth) {
                 bearer {
                     loadTokens {
-                        val authInfo = sessionStorage.getAuthInfo()
+                        val authInfo = secureDatastoreProvider.readValue()
                         BearerTokens(
-                            accessToken = authInfo?.accessToken.orEmpty(),
-                            refreshToken = authInfo?.refreshToken.orEmpty()
+                            accessToken = authInfo.accessToken,
+                            refreshToken = authInfo.refreshToken
                         )
                     }
                     refreshTokens {
-                        val info = sessionStorage.getAuthInfo()
+                        val info = secureDatastoreProvider.readValue()
                         val response = client.post<RefreshTokenRequest, RefreshTokenResponse>(
                             route = "login/refresh-token",
                             body = RefreshTokenRequest(
-                                refreshToken = info?.refreshToken.orEmpty(),
+                                refreshToken = info.refreshToken,
                             )
                         )
                         if (response is Result.Success) {
                             val newAuthInfo = AuthInfo(
                                 accessToken = response.data.accessToken,
-                                refreshToken = info?.refreshToken.orEmpty(),
-                                userId = info?.userId.orEmpty(),
-                                isPremium = info?.isPremium ?: false,
-                                remainingCredits = info?.remainingCredits ?: 0
+                                refreshToken = info.refreshToken,
+                                userId = info.userId,
+                                isPremium = info.isPremium,
+                                remainingCredits = info.remainingCredits
                             )
-                            sessionStorage.setAuthInfo(newAuthInfo)
+                            secureDatastoreProvider.setValue(newAuthInfo)
 
                             BearerTokens(
                                 accessToken = newAuthInfo.accessToken,
