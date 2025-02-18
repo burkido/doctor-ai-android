@@ -4,7 +4,6 @@ import com.burkido.auth.di.GoogleAuthentication
 import com.burkido.auth.domain.AuthRepository
 import com.burkido.auth.domain.SocialAuthentication
 import com.burkido.auth.domain.model.SocialLoginResult
-import com.burkido.auth.domain.model.User
 import com.burkido.core.datastore.AuthInfo
 import com.burkido.core.datastore.SecureDatastoreProvider
 import com.burkido.core.domain.result.DataError
@@ -26,7 +25,7 @@ class AuthRepositoryImpl @Inject constructor(
 
     override suspend fun fetchMe(): Result<Boolean, DataError.Network> {
         return httpClient
-            .get<User>("users/me")
+            .get<UserNetwork>("users/me")
             .map { it.isPremium }
     }
 
