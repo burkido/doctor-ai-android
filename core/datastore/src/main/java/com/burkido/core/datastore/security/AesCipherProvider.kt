@@ -6,7 +6,6 @@ import java.security.KeyStore
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
-import javax.crypto.spec.IvParameterSpec
 import javax.inject.Inject
 import javax.inject.Named
 
@@ -16,19 +15,13 @@ class AesCipherProvider @Inject constructor(
     @Named(SecurityModule.KEY_STORE_NAME) private val keyStoreName: String
 ) : CipherProvider {
 
-    override val encryptCipher: Cipher
-        get() = Cipher.getInstance(TRANSFORMATION).apply {
-            init(Cipher.ENCRYPT_MODE, getOrCreateKey())
-        }
+    override fun getCipher(): Cipher = Cipher.getInstance(TRANSFORMATION)
 
-    override fun decryptCipher(cipher: ByteArray): Cipher =
-        Cipher.getInstance(TRANSFORMATION).apply {
-            init(Cipher.DECRYPT_MODE, getOrCreateKey(), IvParameterSpec(cipher))
-        }
-
-    private fun getOrCreateKey(): SecretKey =
-        (keyStore.getEntry(keyName, null) as? KeyStore.SecretKeyEntry)?.secretKey
-            ?: generateKey()
+    override fun getOrCreateKey(): SecretKey {
+        val existingKey = keyStore
+            .getEntry(keyName, null) as? KeyStore.SecretKeyEntry
+        return existingKey?.secretKey ?: generateKey()
+    }
 
     private fun generateKey(): SecretKey =
         KeyGenerator.getInstance(ALGORITHM, keyStoreName)
@@ -39,12 +32,12 @@ class AesCipherProvider @Inject constructor(
         KeyGenParameterSpec.Builder(
             keyName,
             KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT
-        ).apply {
-            setBlockModes(BLOCK_MODE)
-            setEncryptionPaddings(PADDING)
-            setUserAuthenticationRequired(false)
-            setRandomizedEncryptionRequired(true)
-        }.build()
+        )
+            .setBlockModes(BLOCK_MODE)
+            .setEncryptionPaddings(PADDING)
+            .setRandomizedEncryptionRequired(true)
+            .setUserAuthenticationRequired(false)
+            .build()
 
     companion object {
         const val ALGORITHM = KeyProperties.KEY_ALGORITHM_AES

@@ -1,32 +1,26 @@
 package com.burkido.core.datastore.security
 
-import java.io.InputStream
-import java.io.OutputStream
+import javax.crypto.Cipher
+import javax.crypto.spec.IvParameterSpec
 import javax.inject.Inject
 
 class CryptoImpl @Inject constructor(
     private val cipherProvider: CipherProvider
 ) : Crypto {
 
-    override fun encrypt(rawBytes: ByteArray, outputStream: OutputStream) {
-        val cipher = cipherProvider.encryptCipher
-        val encryptedBytes = cipher.doFinal(rawBytes)
-        outputStream.apply {
-            write(cipher.iv.size)
-            write(cipher.iv)
-            write(encryptedBytes.size)
-            write(encryptedBytes)
-        }
+    override fun encrypt(bytes: ByteArray): ByteArray {
+        val cipher = cipherProvider.getCipher()
+        cipher.init(Cipher.ENCRYPT_MODE, cipherProvider.getOrCreateKey())
+        val iv = cipher.iv
+        val encrypted = cipher.doFinal(bytes)
+        return iv + encrypted
     }
 
-    override fun decrypt(inputStream: InputStream): ByteArray {
-        val ivSize = inputStream.read()
-        val iv = ByteArray(ivSize)
-        inputStream.read(iv)
-        val encryptedDataSize = inputStream.read()
-        val encryptedData = ByteArray(encryptedDataSize)
-        inputStream.read(encryptedData)
-        val cipher = cipherProvider.decryptCipher(iv)
-        return cipher.doFinal(encryptedData)
+    override fun decrypt(bytes: ByteArray): ByteArray {
+        val cipher = cipherProvider.getCipher()
+        val iv = bytes.copyOfRange(0, cipher.blockSize)
+        val data = bytes.copyOfRange(cipher.blockSize, bytes.size)
+        cipher.init(Cipher.DECRYPT_MODE, cipherProvider.getOrCreateKey(), IvParameterSpec(iv))
+        return cipher.doFinal(data)
     }
 }
