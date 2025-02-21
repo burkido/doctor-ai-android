@@ -9,6 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import com.burkido.medicineai.toKClassRoute
 import com.burkido.medicineai.ui.MedicineAIAppState
+import timber.log.Timber
 
 @Composable
 fun MedicineAINavHost(
@@ -21,7 +22,11 @@ fun MedicineAINavHost(
 
     // Handle authentication events
     // TODO: move to data store preferences
-    appState.HandleAuthenticationEvents()
+    //appState.HandleAuthenticationEvents()
+
+    val startDestinationns = startDestination.toKClassRoute()
+
+    Timber.d("startDestinationns: $startDestinationns")
 
     NavHost(
         navController = navController,

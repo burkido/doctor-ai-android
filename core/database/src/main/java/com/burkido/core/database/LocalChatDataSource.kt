@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.Flow
 
 interface LocalChatDataSource {
 
-    fun getAllMessagesStream(): Flow<List<MessageEntity>>
+    fun getAllMessagesStream(inboxId: Long): Flow<List<MessageEntity>>
 
     suspend fun sendMessage(inboxId: Long, message: MessageEntity): Result<Long, DataError.Local>
 
@@ -23,7 +23,7 @@ interface LocalChatDataSource {
 
     suspend fun updateChatTitle(inboxId: Long, title: String): EmptyDataResult<DataError.Local>
 
-    suspend fun generateInbox(entity: InboxEntity): EmptyDataResult<DataError.Local>
+    suspend fun generateInbox(entity: InboxEntity): Result<Long, DataError.Local>
 
     suspend fun clearChat(inboxId: Long): EmptyDataResult<DataError.Local>
 }

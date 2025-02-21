@@ -5,11 +5,13 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import com.burkido.chat.domain.ChatRepository
+import com.burkido.chat.domain.Inbox
 import com.burkido.chat.domain.Message
 import com.burkido.chat.domain.toHistoryItem
 import com.burkido.chat.presentation.navigation.ChatRoute
 import com.burkido.core.datastore.SecureDatastoreProvider
 import com.burkido.core.domain.result.Result
+import com.burkido.core.domain.result.getContentOrFallback
 import com.burkido.presentation.ui.asUiText
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -21,6 +23,7 @@ import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import timber.log.Timber
 import javax.inject.Inject
 
 @HiltViewModel
@@ -30,7 +33,7 @@ class ChatViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
-    private val inboxId: Long = savedStateHandle.toRoute<ChatRoute>().inboxId
+    private var inboxId: Long = savedStateHandle.toRoute<ChatRoute>().inboxId
     private val topicTitle: String = savedStateHandle.toRoute<ChatRoute>().title
     private val namespace: String = savedStateHandle.toRoute<ChatRoute>().namespace
 
@@ -38,7 +41,7 @@ class ChatViewModel @Inject constructor(
     val uiState = _uiState
         .onStart {
             handleParameters()
-            getChatHistory()
+            //getChatHistory()
         }
         .stateIn(
             scope = viewModelScope,
@@ -97,7 +100,9 @@ class ChatViewModel @Inject constructor(
 
             // Save the message locally
             val localResult = chatRepository.insertMessage(inboxId, userMessage)
+            Timber.d("testke localResult: $localResult InboxId: $inboxId")
             if (localResult is Result.Failure) {
+                Timber.e("testke Failed to save message locally: ${localResult.error}")
                 _uiState.update { it.copy(userMessage = localResult.error.asUiText()) }
                 return@launch
             }
@@ -171,12 +176,37 @@ class ChatViewModel @Inject constructor(
     }
 
     private fun handleParameters() {
-        _uiState.update { it.copy(topicTitle = topicTitle) }
+        viewModelScope.launch {
+            _uiState.update { it.copy(topicTitle = topicTitle) }
+            if (inboxId == -1L) {
+                Timber.d("testke generateInbox")
+                chatRepository.generateInbox(
+                    Inbox(
+                        topicTitle = topicTitle,
+                        chatTitle = "",
+                        namespace = namespace,
+                        lastMessage = "",
+                        timestamp = System.currentTimeMillis(),
+                        isFavorite = false,
+                        icon = 1
+                    )
+                ).getContentOrFallback(-1).let {
+                    inboxId = it
+                    Timber.d("testke calling getChatHistory() from if inboxId: $inboxId")
+                    getChatHistory()
+                }
+
+            } else {
+                Timber.d("testke calling getChatHistory() from else inboxId: $inboxId")
+                getChatHistory()
+            }
+        }
     }
 
     private fun getChatHistory() {
         viewModelScope.launch {
-            chatRepository.getMessages().combine(
+            Timber.d("testke getChatHistory from inbox: $inboxId")
+            chatRepository.getMessagesStream(inboxId).combine(
                 secureDataStoreProvider.readValueStream().map { it.isPremium }
             ) { messages, isPremium ->
                 _uiState.update {

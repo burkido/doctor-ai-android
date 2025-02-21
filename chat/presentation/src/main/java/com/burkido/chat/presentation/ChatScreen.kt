@@ -15,6 +15,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -152,7 +153,7 @@ fun ChatScreen(
         }
 
         UserInput(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().align(alignment = Alignment.End),
             userInputState = state.messageState,
             onClickSendMessage = { onAction(ChatAction.OnSendMessage(state.messageState.text.toString())) }
         )

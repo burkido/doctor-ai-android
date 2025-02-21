@@ -15,7 +15,8 @@ class RoomLocalChatDataSource @Inject constructor(
     private val inboxDao: InboxDao
 ) : LocalChatDataSource {
 
-    override fun getAllMessagesStream(): Flow<List<MessageEntity>> = messageDao.getAllMessages()
+    override fun getAllMessagesStream(inboxId: Long): Flow<List<MessageEntity>> =
+        messageDao.getAllMessagesByInboxIdStream(inboxId)
 
     override suspend fun sendMessage(
         inboxId: Long,
@@ -63,8 +64,8 @@ class RoomLocalChatDataSource @Inject constructor(
         }
     }
 
-    override suspend fun generateInbox(entity: InboxEntity): EmptyDataResult<DataError.Local> {
-        return safeDbCall {
+    override suspend fun generateInbox(entity: InboxEntity): Result<Long, DataError.Local> {
+        return safeDbCallData {
             val inboxEntity = InboxEntity(
                 chatTitle = entity.chatTitle,
                 topicTitle = entity.topicTitle,

@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.Flow
 interface InboxDao {
 
     @Query("SELECT * FROM inbox ORDER BY timestamp DESC")
-    fun getAllInboxItems(): Flow<List<InboxEntity>>
+    fun getAllInboxItemsStream(): Flow<List<InboxEntity>>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertInbox(inboxEntity: InboxEntity): Long

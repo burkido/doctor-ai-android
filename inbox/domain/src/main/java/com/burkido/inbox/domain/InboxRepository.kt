@@ -6,7 +6,7 @@ interface InboxRepository {
 
     fun getInboxStream(): Flow<List<Inbox>>
 
-    suspend fun insertInboxItem(inbox: Inbox)
+    suspend fun insertInboxItem(inbox: Inbox): Long
 
     suspend fun updateChatTitle(inboxId: Long, chatTitle: String)
 

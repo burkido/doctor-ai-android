@@ -24,9 +24,9 @@ class ChatRepositoryImpl @Inject constructor(
     private val remoteChatDataSource: RemoteChatDataSource
 ) : ChatRepository {
 
-    override fun getMessages(): Flow<List<Message>> {
+    override fun getMessagesStream(inboxId: Long): Flow<List<Message>> {
         return localChatDataSource
-            .getAllMessagesStream()
+            .getAllMessagesStream(inboxId)
             .map { messages -> messages.map { it.toDomain() } }
     }
 
@@ -75,7 +75,7 @@ class ChatRepositoryImpl @Inject constructor(
         return localChatDataSource.updateChatTitle(inboxId, title)
     }
 
-    override suspend fun generateInbox(inbox: Inbox): EmptyDataResult<DataError.Local> {
+    override suspend fun generateInbox(inbox: Inbox): Result<Long, DataError.Local> {
         return localChatDataSource.generateInbox(inbox.toEntity())
     }
 

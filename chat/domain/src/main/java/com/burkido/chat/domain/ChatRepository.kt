@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.Flow
 
 interface ChatRepository {
 
-    fun getMessages(): Flow<List<Message>>
+    fun getMessagesStream(inboxId: Long): Flow<List<Message>>
 
     suspend fun insertMessage(
         inboxId: Long,
@@ -34,7 +34,7 @@ interface ChatRepository {
 
     suspend fun updateChatTitle(inboxId: Long, title: String): EmptyDataResult<DataError.Local>
 
-    suspend fun generateInbox(inbox: Inbox): EmptyDataResult<DataError.Local>
+    suspend fun generateInbox(inbox: Inbox): Result<Long, DataError.Local>
 
     suspend fun clearChat(inboxId: Long): EmptyDataResult<DataError.Local>
 
