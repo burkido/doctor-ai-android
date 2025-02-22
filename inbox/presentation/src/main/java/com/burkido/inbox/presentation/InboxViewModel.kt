@@ -117,6 +117,7 @@ class InboxViewModel @Inject constructor(
                 inboxRepository.getInboxStream(),
                 secureDataStoreProvider.readValueStream().map { it.isPremium }
             ) { inboxItems, isPremium ->
+                Timber.d("test-inbox Collecting inbox items $inboxItems")
                 val transformedItems = inboxItems
                     .map { it.toUi(isPremium) }
                     .transformToListWithAds()

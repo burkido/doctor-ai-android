@@ -1,5 +1,6 @@
 package com.burkido.inbox.presentation
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -54,9 +55,7 @@ private fun InboxScreen(
     state: InboxState,
     onAction: (InboxAction) -> Unit
 ) {
-    Column(
-        modifier = Modifier.fillMaxSize()
-    ) {
+    Column {
         TopBar(onNewChatClick = { onAction(InboxAction.OnNewChatClick) })
         ScrollableChatTabRow(
             allContent = {

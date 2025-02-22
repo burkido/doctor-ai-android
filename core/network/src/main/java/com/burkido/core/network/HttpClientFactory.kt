@@ -53,7 +53,7 @@ class HttpClientFactory(
                     refreshTokens {
                         val info = secureDatastoreProvider.readValue()
                         val response = client.post<RefreshTokenRequest, RefreshTokenResponse>(
-                            route = "login/refresh-token",
+                            route = "auth/refresh-token",
                             body = RefreshTokenRequest(
                                 refreshToken = info.refreshToken,
                             )

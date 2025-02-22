@@ -1,5 +1,7 @@
 package com.burkido.inbox.presentation.components
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentWidth
@@ -22,7 +24,10 @@ fun AllContent(
     onFavoriteClick: (Long) -> Unit,
     onChatClick: (Long, String) -> Unit
 ) {
-    LazyColumn {
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        verticalArrangement = Arrangement.Top
+    ) {
         items(
             items = items,
             key = { item ->

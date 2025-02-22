@@ -56,7 +56,10 @@ class ChatViewModel @Inject constructor(
             is ChatAction.OnDeleteChatClick -> onClearChat()
             ChatAction.OnNewChatClick -> onNewChatClick()
             is ChatAction.OnSendMessage -> onSendMessage(action.message)
-            is ChatAction.OnAssistantMessageAnimationIsOver -> onAssistantMessageAnimationIsOver(action.messageId)
+            is ChatAction.OnAssistantMessageAnimationIsOver -> onAssistantMessageAnimationIsOver(
+                action.messageId
+            )
+
             is ChatAction.OnRewardEarned -> onRewardEarned(action.reward)
             is ChatAction.OnDeleteMessage -> onDeleteMessage(action.messageId)
             is ChatAction.OnDeleteSelectedMessages -> onDeleteSelectedMessages(action.selectedMessageIds)
@@ -100,7 +103,6 @@ class ChatViewModel @Inject constructor(
 
             // Save the message locally
             val localResult = chatRepository.insertMessage(inboxId, userMessage)
-            Timber.d("testke localResult: $localResult InboxId: $inboxId")
             if (localResult is Result.Failure) {
                 Timber.e("testke Failed to save message locally: ${localResult.error}")
                 _uiState.update { it.copy(userMessage = localResult.error.asUiText()) }
@@ -111,7 +113,7 @@ class ChatViewModel @Inject constructor(
             val history = _uiState.value.messages.map { it.toHistoryItem() }
 
             // Send the message to the server
-            val apiResult = chatRepository.postMessage(history, content, namespace)
+            val apiResult = chatRepository.postMessage(history, content, topicTitle, "doctor-ai")
             if (apiResult is Result.Failure) {
                 _uiState.update { it.copy(userMessage = apiResult.error.asUiText()) }
                 chatRepository.updateMessageFailure(localMessageId, failed = true)
@@ -125,6 +127,9 @@ class ChatViewModel @Inject constructor(
                 role = "assistant",
                 failed = false
             )
+
+            // Update the chat title if the assistant message contains a title
+            messages.title?.let { chatTitle -> chatRepository.updateChatTitle(inboxId, chatTitle) }
 
             // Save the assistant message locally
             val insertResult = chatRepository.insertMessage(inboxId, assistantMessage)

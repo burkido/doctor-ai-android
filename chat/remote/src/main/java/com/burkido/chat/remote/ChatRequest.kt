@@ -6,5 +6,6 @@ import kotlinx.serialization.Serializable
 data class ChatRequest(
     val history: List<HistoryItemRequest>,
     val message: String,
+    val title: String,
     val namespace: String
 )

@@ -17,6 +17,7 @@ interface ChatRepository {
     suspend fun postMessage(
         history: List<HistoryItem>,
         message: String,
+        title: String,
         namespace: String
     ): Result<AssistantAnswer, DataError.Network>
 

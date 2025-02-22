@@ -17,14 +17,14 @@ class KtorRemoteChatDataSource @Inject constructor(
         request: ChatRequest
     ): Result<AssistantAnswerResponse, DataError.Network> {
         return httpClient.post<ChatRequest, AssistantAnswerResponse>(
-            route = "chat",
+            route = "chat/",
             body = request
         )
     }
 
     override suspend fun postAddedCredit(amount: Int): EmptyDataResult<DataError.Network> {
         return httpClient.post<Int, Unit>(
-            route = "credit",
+            route = "credit/",
             body = amount
         ).asEmptyDataResult()
     }
