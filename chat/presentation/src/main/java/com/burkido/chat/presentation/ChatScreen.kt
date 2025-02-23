@@ -2,20 +2,28 @@ package com.burkido.chat.presentation
 
 import android.app.Activity
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.exclude
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -37,6 +45,7 @@ import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.rewarded.RewardedAd
 import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
 import com.medicineai.chat.presentation.R
+
 
 @Composable
 fun ChatScreen(
@@ -81,6 +90,7 @@ fun ChatScreen(
 ) {
     val context = LocalContext.current
 
+
     var isCreditBottomSheetExpanded by remember { mutableStateOf(false) }
     var isChatRenameBottomSheetExpanded by remember { mutableStateOf(false) }
 
@@ -113,70 +123,85 @@ fun ChatScreen(
         }
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.surfaceContainer)
-    ) {
-        ChatTopBar(
-            topicTitle = state.topicTitle,
-            onBackClick = { onAction(ChatAction.OnBackClick) },
-            onRenameClick = { isChatRenameBottomSheetExpanded = true },
-            onDeleteChatClick = { onAction(ChatAction.OnDeleteChatClick) },
-            onNewChatClick = { onAction(ChatAction.OnNewChatClick) }
-        )
-
-        Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
-
-        if (state.messages.isNotEmpty()) {
-            ChatMessages(
-                modifier = Modifier.weight(1f),
-                messages = state.messages,
-                isCreditOver = state.isCreditOver,
-                onAssistantMessageAnimationIsOver = { messageId ->
-                    onAction(
-                        ChatAction.OnAssistantMessageAnimationIsOver(
-                            messageId
-                        )
+    Scaffold(
+        topBar = {
+            ChatTopBar(
+                topicTitle = state.topicTitle,
+                onBackClick = { onAction(ChatAction.OnBackClick) },
+                onRenameClick = { isChatRenameBottomSheetExpanded = true },
+                onDeleteChatClick = { onAction(ChatAction.OnDeleteChatClick) },
+                onNewChatClick = { onAction(ChatAction.OnNewChatClick) }
+            )
+        },
+        contentWindowInsets = ScaffoldDefaults
+            .contentWindowInsets
+            .exclude(WindowInsets.navigationBars)
+            .exclude(WindowInsets.ime),
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.surfaceContainer)
+                .padding(innerPadding)
+        ) {
+            Box(modifier = Modifier.weight(1f)) {
+                if (state.messages.isNotEmpty()) {
+                    ChatMessages(
+                        modifier = Modifier.fillMaxSize(),
+                        messages = state.messages,
+                        isCreditOver = state.isCreditOver,
+                        onAssistantMessageAnimationIsOver = { messageId ->
+                            onAction(
+                                ChatAction.OnAssistantMessageAnimationIsOver(
+                                    messageId
+                                )
+                            )
+                        },
+                        onWatchAdsClick = { watchAdClicked = true },
+                        onRefreshClick = { }
                     )
-                },
+                }
+
+                if (state.isLoading) {
+                    AnimatedBlurryText(
+                        text = stringResource(R.string.thinking),
+                        modifier = Modifier.padding(MaterialTheme.spacing.medium)
+                    )
+                }
+            }
+
+            UserInput(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .navigationBarsPadding()
+                    .imePadding(),
+                userInputState = state.messageState,
+                onClickSendMessage = {
+                    onAction(ChatAction.OnSendMessage(state.messageState.text.toString()))
+
+                }
+            )
+
+            CreditOverBottomSheet(
+                isExpanded = isCreditBottomSheetExpanded,
+                onDismiss = { isCreditBottomSheetExpanded = false },
                 onWatchAdsClick = { watchAdClicked = true },
-                onRefreshClick = { }
+                onUpgradeClick = { onAction(ChatAction.OnClickUpgrade) }
+            )
+
+            ChatRenameBottomSheet(
+                isExpanded = isChatRenameBottomSheetExpanded,
+                onDismiss = { isChatRenameBottomSheetExpanded = false },
+                onRenameClick = { onAction(ChatAction.OnChatRenamed) },
+                renameInputState = state.updatableChatTitleState
             )
         }
 
-        if (state.isLoading) {
-            AnimatedBlurryText(
-                text = stringResource(R.string.thinking),
-                modifier = Modifier.padding(MaterialTheme.spacing.medium)
-            )
-        }
-
-        UserInput(
-            modifier = Modifier.fillMaxWidth().align(alignment = Alignment.End),
-            userInputState = state.messageState,
-            onClickSendMessage = { onAction(ChatAction.OnSendMessage(state.messageState.text.toString())) }
-        )
-    }
-
-    CreditOverBottomSheet(
-        isExpanded = isCreditBottomSheetExpanded,
-        onDismiss = { isCreditBottomSheetExpanded = false },
-        onWatchAdsClick = { watchAdClicked = true },
-        onUpgradeClick = { onAction(ChatAction.OnClickUpgrade) }
-    )
-
-    ChatRenameBottomSheet(
-        isExpanded = isChatRenameBottomSheetExpanded,
-        onDismiss = { isChatRenameBottomSheetExpanded = false },
-        onRenameClick = { onAction(ChatAction.OnChatRenamed) },
-        renameInputState = state.updatableChatTitleState
-    )
-
-    if (watchAdClicked) {
-        rewardedAd?.show(context as Activity) { rewardItem ->
-            val rewardAmount = rewardItem.amount
-            onAction(ChatAction.OnRewardEarned(rewardAmount))
+        if (watchAdClicked) {
+            rewardedAd?.show(context as Activity) { rewardItem ->
+                val rewardAmount = rewardItem.amount
+                onAction(ChatAction.OnRewardEarned(rewardAmount))
+            }
         }
     }
 }
@@ -257,6 +282,7 @@ fun ChatScreenPreview() {
                 isRead = false
             )
         )
+        val sampleEmptyMessages = emptyList<Message>()
 
         ChatScreen(
             state = ChatState(
