@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface MessageDao {
 
-    @Query("SELECT * FROM messages WHERE inboxId = :inboxId ORDER BY timestamp ASC")
+    @Query("SELECT * FROM messages WHERE inboxId = :inboxId ORDER BY timestamp DESC")
     fun getAllMessagesByInboxIdStream(inboxId: Long): Flow<List<MessageEntity>>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
