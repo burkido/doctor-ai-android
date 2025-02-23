@@ -47,11 +47,9 @@ import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
 import com.medicineai.chat.presentation.R
 import kotlinx.coroutines.launch
 
-
 @Composable
 fun ChatScreen(
     onBackClick: () -> Unit,
-    onChatCleared: () -> Unit,
     onNewChatClick: () -> Unit,
     viewModel: ChatViewModel = hiltViewModel()
 ) {
@@ -64,23 +62,15 @@ fun ChatScreen(
         onClear = { viewModel.onAction(ChatAction.OnConsumeBackClick) }
     )
 
-    HandleOneTimeEvent(
-        state = state.navigateToInboxScreen,
-        condition = { it },
-        onEvent = onChatCleared,
-        onClear = { viewModel.onAction(ChatAction.OnConsumeNavigateToInboxScreen) }
-    )
-
-    HandleOneTimeEvent(
-        state = state.navigateToNewChatScreen,
-        condition = { it },
-        onEvent = onNewChatClick,
-        onClear = { viewModel.onAction(ChatAction.OnConsumeNavigateToNewChatScreen) }
-    )
-
     ChatScreen(
         state = state,
-        onAction = viewModel::onAction
+        onAction = { action ->
+            when(action) {
+                is ChatAction.OnBackClick -> onBackClick()
+                is ChatAction.OnNewChatClick -> onNewChatClick()
+                else -> viewModel.onAction(action)
+            }
+        }
     )
 }
 

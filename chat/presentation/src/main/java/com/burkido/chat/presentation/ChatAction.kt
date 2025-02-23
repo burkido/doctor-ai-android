@@ -13,6 +13,4 @@ sealed interface ChatAction {
     data object OnClickUpgrade : ChatAction
     // Consume Events
     data object OnConsumeBackClick : ChatAction
-    data object OnConsumeNavigateToInboxScreen : ChatAction
-    data object OnConsumeNavigateToNewChatScreen : ChatAction
 }

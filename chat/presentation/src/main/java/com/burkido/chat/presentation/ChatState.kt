@@ -16,6 +16,4 @@ data class ChatState(
     // Events
     val userMessage: UiText = UiText.Empty,
     val navigateToBack: Boolean = false,
-    val navigateToInboxScreen: Boolean = false,
-    val navigateToNewChatScreen: Boolean = false,
 )

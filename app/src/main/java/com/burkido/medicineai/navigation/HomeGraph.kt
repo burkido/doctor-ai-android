@@ -30,7 +30,6 @@ fun NavGraphBuilder.homeGraph(navController: NavHostController) {
         )
         chatScreen(
             onBackClick = navController::popBackStack,
-            onChatCleared = navController::navigateToInbox,
             onNewChatClick = {
                 val navOptions = NavOptions.Builder()
                     .setPopUpTo(navController.currentDestination?.id ?: -1, true)

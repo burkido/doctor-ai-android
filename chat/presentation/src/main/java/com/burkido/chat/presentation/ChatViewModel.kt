@@ -39,10 +39,7 @@ class ChatViewModel @Inject constructor(
 
     private val _uiState = MutableStateFlow(ChatState())
     val uiState = _uiState
-        .onStart {
-            handleParameters()
-            //getChatHistory()
-        }
+        .onStart { handleParameters() }
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.Lazily,
@@ -51,27 +48,17 @@ class ChatViewModel @Inject constructor(
 
     fun onAction(action: ChatAction) {
         when (action) {
-            ChatAction.OnBackClick -> onBackClick()
             is ChatAction.OnChatRenamed -> onChatRenamed()
             is ChatAction.OnDeleteChatClick -> onClearChat()
-            ChatAction.OnNewChatClick -> onNewChatClick()
             is ChatAction.OnSendMessage -> onSendMessage(action.message)
-            is ChatAction.OnAssistantMessageAnimationIsOver -> onAssistantMessageAnimationIsOver(
-                action.messageId
-            )
-
+            is ChatAction.OnAssistantMessageAnimationIsOver -> onAssistantMessageAnimationIsOver(action.messageId)
             is ChatAction.OnRewardEarned -> onRewardEarned(action.reward)
             is ChatAction.OnDeleteMessage -> onDeleteMessage(action.messageId)
             is ChatAction.OnDeleteSelectedMessages -> onDeleteSelectedMessages(action.selectedMessageIds)
             ChatAction.OnClickUpgrade -> onClickUpgrade()
             ChatAction.OnConsumeBackClick -> onConsumeBackClick()
-            ChatAction.OnConsumeNavigateToInboxScreen -> onConsumeNavigateToInboxScreen()
-            ChatAction.OnConsumeNavigateToNewChatScreen -> onConsumeNavigateToNewChatScreen()
+            else -> Unit
         }
-    }
-
-    private fun onBackClick() {
-        _uiState.update { it.copy(navigateToBack = true) }
     }
 
     private fun onChatRenamed() {
@@ -88,10 +75,6 @@ class ChatViewModel @Inject constructor(
             chatRepository.clearChat(inboxId)
             _uiState.update { it.copy(navigateToBack = true) }
         }
-    }
-
-    private fun onNewChatClick() {
-        _uiState.update { it.copy(navigateToNewChatScreen = true) }
     }
 
     private fun onSendMessage(content: String) {
@@ -180,14 +163,6 @@ class ChatViewModel @Inject constructor(
 
     private fun onConsumeBackClick() {
         _uiState.update { it.copy(navigateToBack = false) }
-    }
-
-    private fun onConsumeNavigateToInboxScreen() {
-        _uiState.update { it.copy(navigateToInboxScreen = false) }
-    }
-
-    private fun onConsumeNavigateToNewChatScreen() {
-        _uiState.update { it.copy(navigateToNewChatScreen = false) }
     }
 
     private fun handleParameters() {
