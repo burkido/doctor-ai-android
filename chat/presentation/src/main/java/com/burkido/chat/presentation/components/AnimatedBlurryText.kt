@@ -25,6 +25,8 @@ import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.tooling.preview.Preview
+import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import kotlin.math.roundToInt
 
 @Composable
@@ -33,14 +35,15 @@ fun AnimatedBlurryText(
     modifier: Modifier = Modifier
 ) {
     val blurList = text.mapIndexed { index, character ->
-        if(character == ' ') {
+        if (character == ' ') {
             remember {
                 mutableFloatStateOf(0f)
             }
         } else {
-            val infiniteTransition = rememberInfiniteTransition(label = "infinite transition $index")
+            val infiniteTransition =
+                rememberInfiniteTransition(label = "infinite transition $index")
             infiniteTransition.animateFloat(
-                initialValue = 10f,
+                initialValue = 8f,
                 targetValue = 1f,
                 animationSpec = infiniteRepeatable(
                     animation = tween(
@@ -67,7 +70,7 @@ fun AnimatedBlurryText(
                 color = Color.White,
                 modifier = Modifier
                     .graphicsLayer {
-                        if(character != ' ') {
+                        if (character != ' ') {
                             val blurAmount = blurList[index].value
                             renderEffect = BlurEffect(
                                 radiusX = blurAmount,
@@ -76,7 +79,7 @@ fun AnimatedBlurryText(
                         }
                     }
                     .then(
-                        if(Build.VERSION.SDK_INT <= Build.VERSION_CODES.S_V2) {
+                        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.S_V2) {
                             Modifier.fullContentBlur(
                                 blurRadius = { blurList[index].value.roundToInt() }
                             )
@@ -99,7 +102,7 @@ private fun Modifier.fullContentBlur(
             isAntiAlias = true
             this.color = color.toArgb()
 
-            if(radius > 0) {
+            if (radius > 0) {
                 maskFilter = BlurMaskFilter(
                     radius.toFloat(),
                     BlurMaskFilter.Blur.NORMAL
@@ -122,4 +125,12 @@ private fun Modifier.fullContentBlur(
     }
 }
 
-private const val ANIMATION_DURATION = 1000
+@Preview
+@Composable
+private fun AnimatedBlurryTextPreview() {
+    MedicineAITheme {
+        AnimatedBlurryText("Hello World!")
+    }
+}
+
+private const val ANIMATION_DURATION = 1500
