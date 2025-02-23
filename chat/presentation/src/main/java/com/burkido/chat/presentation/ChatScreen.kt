@@ -4,17 +4,16 @@ import android.app.Activity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.exclude
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.ScaffoldDefaults
@@ -23,6 +22,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -45,6 +45,7 @@ import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.rewarded.RewardedAd
 import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
 import com.medicineai.chat.presentation.R
+import kotlinx.coroutines.launch
 
 
 @Composable
@@ -90,6 +91,8 @@ fun ChatScreen(
 ) {
     val context = LocalContext.current
 
+    val listState = rememberLazyListState()
+    val scope = rememberCoroutineScope()
 
     var isCreditBottomSheetExpanded by remember { mutableStateOf(false) }
     var isChatRenameBottomSheetExpanded by remember { mutableStateOf(false) }
@@ -148,26 +151,23 @@ fun ChatScreen(
                 if (state.messages.isNotEmpty()) {
                     ChatMessages(
                         modifier = Modifier.fillMaxSize(),
-                        messages = state.messages,
                         isCreditOver = state.isCreditOver,
+                        messages = state.messages,
+                        listState = listState,
                         onAssistantMessageAnimationIsOver = { messageId ->
-                            onAction(
-                                ChatAction.OnAssistantMessageAnimationIsOver(
-                                    messageId
-                                )
-                            )
+                            onAction(ChatAction.OnAssistantMessageAnimationIsOver(messageId))
                         },
                         onWatchAdsClick = { watchAdClicked = true },
                         onRefreshClick = { }
                     )
                 }
+            }
 
-                if (state.isLoading) {
-                    AnimatedBlurryText(
-                        text = stringResource(R.string.thinking),
-                        modifier = Modifier.padding(MaterialTheme.spacing.medium)
-                    )
-                }
+            if (state.isLoading) {
+                AnimatedBlurryText(
+                    text = stringResource(R.string.thinking),
+                    modifier = Modifier.padding(MaterialTheme.spacing.medium)
+                )
             }
 
             UserInput(
@@ -178,7 +178,9 @@ fun ChatScreen(
                 userInputState = state.messageState,
                 onClickSendMessage = {
                     onAction(ChatAction.OnSendMessage(state.messageState.text.toString()))
-
+                    scope.launch {
+                        listState.animateScrollToItem(0)
+                    }
                 }
             )
 

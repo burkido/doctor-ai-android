@@ -19,8 +19,13 @@ import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.burkido.chat.domain.Message
@@ -28,6 +33,7 @@ import com.burkido.presentation.designsystem.components.MedicineAILogo
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.skydoves.cloudy.cloudy
+import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.ZoneId
 
@@ -36,11 +42,12 @@ fun ChatMessages(
     modifier: Modifier = Modifier,
     isCreditOver: Boolean,
     messages: List<Message>,
+    listState: LazyListState,
     onAssistantMessageAnimationIsOver: (Long) -> Unit,
     onWatchAdsClick: () -> Unit,
     onRefreshClick: () -> Unit
 ) {
-    val listState = rememberLazyListState()
+    val scope = rememberCoroutineScope()
 
     Box(modifier = modifier.fillMaxSize()) {
         LazyColumn(
@@ -68,6 +75,26 @@ fun ChatMessages(
                 if (showDateHeader) { DateHeader(timestamp = message.timestamp) }
             }
         }
+        val jumpThreshold = with(LocalDensity.current) {
+            JumpToBottomThreshold.toPx()
+        }
+
+        val jumpToBottomButtonEnabled by remember {
+            derivedStateOf {
+                listState.firstVisibleItemIndex != 0 || listState.firstVisibleItemScrollOffset > jumpThreshold
+            }
+        }
+
+        JumpToBottom(
+            // Only show if the scroller is not at the bottom
+            enabled = jumpToBottomButtonEnabled,
+            onClicked = {
+                scope.launch {
+                    listState.animateScrollToItem(0)
+                }
+            },
+            modifier = Modifier.align(Alignment.BottomCenter)
+        )
     }
 }
 
@@ -179,9 +206,12 @@ fun ChatMessagesPreview() {
         ChatMessages(
             isCreditOver = false,
             messages = messages.reversed(),
+            listState = rememberLazyListState(),
             onAssistantMessageAnimationIsOver = {},
             onWatchAdsClick = {},
             onRefreshClick = {}
         )
     }
 }
+
+private val JumpToBottomThreshold = 56.dp
