@@ -18,4 +18,5 @@
     <string name="new_title">New Title</string>
     <string name="cd_delete_chat">Delete Chat</string>
     <string name="cd_new_chat">Start a new chat</string>
+    <string name="jumpBottom">Jump to bottom</string>
 </resources>
