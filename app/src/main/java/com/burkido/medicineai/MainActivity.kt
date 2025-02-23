@@ -24,6 +24,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import timber.log.Timber
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -44,11 +45,19 @@ class MainActivity : ComponentActivity() {
             Configuration.UI_MODE_NIGHT_YES -> SystemBarStyle.dark(surfaceContainerDark.toArgb())
             else -> SystemBarStyle.auto(lightScrim = surfaceContainerLight.toArgb(), darkScrim = surfaceContainerDark.toArgb())
         }
+
+        when (currentNightMode) {
+            Configuration.UI_MODE_NIGHT_NO -> { Timber.d("TESTALO Light mode") }
+            Configuration.UI_MODE_NIGHT_YES -> { Timber.d("TESTALO Dark mode") }
+            else -> { Timber.d("TESTALO Auto mode") }
+        }
+
         enableEdgeToEdge(
             navigationBarStyle = systemBarStyle,
         )
 
         val backgroundScope = CoroutineScope(Dispatchers.IO)
+
         backgroundScope.launch {
             // Initialize the Google Mobile Ads SDK on a background thread.
             MobileAds.initialize(this@MainActivity) {}
@@ -60,7 +69,7 @@ class MainActivity : ComponentActivity() {
 
                 Surface(
                     modifier = Modifier.fillMaxSize(),
-                    color = MaterialTheme.colorScheme.background
+                    color = MaterialTheme.colorScheme.surfaceContainer
                 ) {
                     if (uiState.startDestination.isNotEmpty()) {
                         val appState = rememberMedicineAIAppState()
