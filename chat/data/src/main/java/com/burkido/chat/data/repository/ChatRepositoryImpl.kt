@@ -53,10 +53,6 @@ class ChatRepositoryImpl @Inject constructor(
         return remoteChatDataSource.postAddedCredit(credit)
     }
 
-    override suspend fun deleteMessage(id: Long): EmptyDataResult<DataError.Local> {
-        return localChatDataSource.deleteMessage(id)
-    }
-
     override suspend fun deleteSelectedMessages(messageIds: List<Long>): EmptyDataResult<DataError.Local> {
         return localChatDataSource.deleteSelectedMessages(messageIds)
     }

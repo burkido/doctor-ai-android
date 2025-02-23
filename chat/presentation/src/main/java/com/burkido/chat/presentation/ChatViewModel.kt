@@ -48,13 +48,17 @@ class ChatViewModel @Inject constructor(
 
     fun onAction(action: ChatAction) {
         when (action) {
-            is ChatAction.OnChatRenamed -> onChatRenamed()
-            is ChatAction.OnDeleteChatClick -> onClearChat()
+            ChatAction.OnChatRenamed -> onChatRenamed()
+            ChatAction.OnDeleteChatClick -> onClearChat()
             is ChatAction.OnSendMessage -> onSendMessage(action.message)
-            is ChatAction.OnAssistantMessageAnimationIsOver -> onAssistantMessageAnimationIsOver(action.messageId)
+            is ChatAction.OnAssistantMessageAnimationIsOver -> onAssistantMessageAnimationIsOver(
+                action.messageId
+            )
+
             is ChatAction.OnRewardEarned -> onRewardEarned(action.reward)
-            is ChatAction.OnDeleteMessage -> onDeleteMessage(action.messageId)
+            is ChatAction.OnToggleMessageSelection -> onToggleMessageSelection(action.messageId)
             is ChatAction.OnDeleteSelectedMessages -> onDeleteSelectedMessages(action.selectedMessageIds)
+            ChatAction.OnClearSelections -> onClearSelections()
             ChatAction.OnClickUpgrade -> onClickUpgrade()
             ChatAction.OnConsumeBackClick -> onConsumeBackClick()
             else -> Unit
@@ -63,9 +67,11 @@ class ChatViewModel @Inject constructor(
 
     private fun onChatRenamed() {
         viewModelScope.launch {
+            val updatedTitle = _uiState.value.updatableChatTitleState.text.toString()
+            _uiState.update { it.copy(chatTitle = updatedTitle) }
             chatRepository.updateChatTitle(
                 inboxId = inboxId,
-                title = _uiState.value.updatableChatTitleState.text.toString()
+                title = updatedTitle
             )
         }
     }
@@ -94,7 +100,12 @@ class ChatViewModel @Inject constructor(
             val localResult = chatRepository.insertMessage(inboxId, userMessage)
             if (localResult is Result.Failure) {
                 Timber.e("Failed to save message locally: ${localResult.error}")
-                _uiState.update { it.copy(userMessage = localResult.error.asUiText(), isLoading = false) }
+                _uiState.update {
+                    it.copy(
+                        userMessage = localResult.error.asUiText(),
+                        isLoading = false
+                    )
+                }
                 return@launch
             }
 
@@ -104,7 +115,12 @@ class ChatViewModel @Inject constructor(
             // Send the message to the server
             val apiResult = chatRepository.postMessage(history, content, topicTitle, "doctor-ai")
             if (apiResult is Result.Failure) {
-                _uiState.update { it.copy(userMessage = apiResult.error.asUiText(), isLoading = false) }
+                _uiState.update {
+                    it.copy(
+                        userMessage = apiResult.error.asUiText(),
+                        isLoading = false
+                    )
+                }
                 chatRepository.updateMessageFailure(localMessageId, failed = true)
                 return@launch
             }
@@ -123,7 +139,12 @@ class ChatViewModel @Inject constructor(
             // Save the assistant message locally
             val insertResult = chatRepository.insertMessage(inboxId, assistantMessage)
             if (insertResult is Result.Failure) {
-                _uiState.update { it.copy(userMessage = insertResult.error.asUiText(), isLoading = false) }
+                _uiState.update {
+                    it.copy(
+                        userMessage = insertResult.error.asUiText(),
+                        isLoading = false
+                    )
+                }
                 return@launch
             }
 
@@ -131,7 +152,6 @@ class ChatViewModel @Inject constructor(
             _uiState.update { it.copy(isLoading = false) }
         }
     }
-
 
     private fun onAssistantMessageAnimationIsOver(messageId: Long) {
         viewModelScope.launch {
@@ -145,16 +165,26 @@ class ChatViewModel @Inject constructor(
         }
     }
 
-    private fun onDeleteMessage(messageId: Long) {
-        viewModelScope.launch {
-            chatRepository.deleteMessage(messageId)
+    private fun onToggleMessageSelection(messageId: Long) {
+        _uiState.update {
+            it.copy(
+                selectedMessageIds = if (it.selectedMessageIds.contains(messageId)) {
+                    it.selectedMessageIds - messageId
+                } else {
+                    it.selectedMessageIds + messageId
+                }
+            )
         }
     }
 
-    private fun onDeleteSelectedMessages(selectedMessageIds: List<Long>) {
+    private fun onDeleteSelectedMessages(selectedMessageIds: Set<Long>) {
         viewModelScope.launch {
-            chatRepository.deleteSelectedMessages(selectedMessageIds)
+            chatRepository.deleteSelectedMessages(selectedMessageIds.toList())
         }
+    }
+
+    private fun onClearSelections() {
+        _uiState.update { it.copy(selectedMessageIds = emptySet()) }
     }
 
     private fun onClickUpgrade() {
@@ -167,9 +197,8 @@ class ChatViewModel @Inject constructor(
 
     private fun handleParameters() {
         viewModelScope.launch {
-            _uiState.update { it.copy(topicTitle = topicTitle) }
+            _uiState.update { it.copy(chatTitle = topicTitle) }
             if (inboxId == -1L) {
-                Timber.d("testke generateInbox")
                 chatRepository.generateInbox(
                     Inbox(
                         topicTitle = topicTitle,

@@ -22,9 +22,6 @@ interface MessageDao {
     @Query("UPDATE messages SET isRead = :isRead WHERE id = :messageId")
     suspend fun updateMessageRead(messageId: Long, isRead: Boolean)
 
-    @Query("DELETE FROM messages WHERE id = :id")
-    suspend fun deleteMessage(id: Long)
-
     @Query("DELETE FROM messages WHERE id IN (:messageIds)")
     suspend fun deleteSelectedMessages(messageIds: List<Long>)
 }

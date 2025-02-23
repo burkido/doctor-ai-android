@@ -65,7 +65,7 @@ fun ChatScreen(
     ChatScreen(
         state = state,
         onAction = { action ->
-            when(action) {
+            when (action) {
                 is ChatAction.OnBackClick -> onBackClick()
                 is ChatAction.OnNewChatClick -> onNewChatClick()
                 else -> viewModel.onAction(action)
@@ -119,11 +119,14 @@ fun ChatScreen(
     Scaffold(
         topBar = {
             ChatTopBar(
-                topicTitle = state.topicTitle,
+                topicTitle = state.chatTitle,
+                selectedCount = state.selectedMessageIds.size,
                 onBackClick = { onAction(ChatAction.OnBackClick) },
                 onRenameClick = { isChatRenameBottomSheetExpanded = true },
                 onDeleteChatClick = { onAction(ChatAction.OnDeleteChatClick) },
-                onNewChatClick = { onAction(ChatAction.OnNewChatClick) }
+                onNewChatClick = { onAction(ChatAction.OnNewChatClick) },
+                onDeleteSelectedMessages = { onAction(ChatAction.OnDeleteSelectedMessages(state.selectedMessageIds)) },
+                onClearSelection = { onAction(ChatAction.OnClearSelections) }
             )
         },
         contentWindowInsets = ScaffoldDefaults
@@ -143,7 +146,11 @@ fun ChatScreen(
                         modifier = Modifier.fillMaxSize(),
                         isCreditOver = state.isCreditOver,
                         messages = state.messages,
+                        selectedMessageIds = state.selectedMessageIds,
                         listState = listState,
+                        onToggleSelection = { messageId ->
+                            onAction(ChatAction.OnToggleMessageSelection(messageId))
+                        },
                         onAssistantMessageAnimationIsOver = { messageId ->
                             onAction(ChatAction.OnAssistantMessageAnimationIsOver(messageId))
                         },

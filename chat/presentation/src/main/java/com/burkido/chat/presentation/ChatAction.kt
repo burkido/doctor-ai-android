@@ -7,10 +7,10 @@ sealed interface ChatAction {
     data object OnNewChatClick : ChatAction
     data class OnSendMessage(val message: String) : ChatAction
     data class OnAssistantMessageAnimationIsOver(val messageId: Long) : ChatAction
-    data class OnRewardEarned(val reward: Int) : ChatAction
-    data class OnDeleteMessage(val messageId: Long) : ChatAction
-    data class OnDeleteSelectedMessages(val selectedMessageIds: List<Long>) : ChatAction
+    data class OnToggleMessageSelection(val messageId: Long) : ChatAction
+    data class OnDeleteSelectedMessages(val selectedMessageIds: Set<Long>) : ChatAction
+    data object OnClearSelections : ChatAction
     data object OnClickUpgrade : ChatAction
-    // Consume Events
+    data class OnRewardEarned(val reward: Int) : ChatAction
     data object OnConsumeBackClick : ChatAction
 }

@@ -1,5 +1,8 @@
 package com.burkido.chat.presentation.components
 
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,6 +17,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material3.Icon
@@ -25,6 +29,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -42,7 +47,9 @@ fun ChatMessages(
     modifier: Modifier = Modifier,
     isCreditOver: Boolean,
     messages: List<Message>,
+    selectedMessageIds: Set<Long>,
     listState: LazyListState,
+    onToggleSelection: (Long) -> Unit,
     onAssistantMessageAnimationIsOver: (Long) -> Unit,
     onWatchAdsClick: () -> Unit,
     onRefreshClick: () -> Unit
@@ -69,9 +76,16 @@ fun ChatMessages(
 
                 MessageItem(
                     message = message,
+                    isSelected = selectedMessageIds.contains(message.timestamp),
                     isCreditOver = isCreditOver,
                     isLastAndSystemMessage = message.role == "assistant" && message.timestamp == messages.last().timestamp,
                     listState = listState,
+                    onLongClick = { onToggleSelection(message.timestamp) },
+                    onClick = {
+                        if (selectedMessageIds.isNotEmpty()) {  // just runs if switched to selection mode
+                            onToggleSelection(message.timestamp)
+                        }
+                    },
                     onAssistantMessageAnimationIsOver = onAssistantMessageAnimationIsOver,
                     onWatchAdsClick = onWatchAdsClick,
                     onRefreshClick = onRefreshClick,
@@ -80,7 +94,6 @@ fun ChatMessages(
                 if (showDateHeader) DateHeader(timestamp = message.timestamp)
             }
         }
-
         JumpToBottom(
             enabled = jumpToBottomButtonEnabled,
             onClicked = { scope.launch { listState.animateScrollToItem(0) } },
@@ -89,12 +102,16 @@ fun ChatMessages(
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun MessageItem(
     message: Message,
+    isSelected: Boolean,
     isCreditOver: Boolean,
     isLastAndSystemMessage: Boolean,
     listState: LazyListState,
+    onLongClick: () -> Unit,
+    onClick: () -> Unit,
     onAssistantMessageAnimationIsOver: (Long) -> Unit,
     onWatchAdsClick: () -> Unit,
     onRefreshClick: () -> Unit,
@@ -104,6 +121,16 @@ private fun MessageItem(
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            .combinedClickable(
+                onClick = { onClick() },
+                onLongClick = { onLongClick() }
+            )
+            .background(
+                color = if (isSelected)
+                    MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.2f)
+                else Color.Transparent,
+                shape = RoundedCornerShape(8.dp)
+            )
             .padding(horizontal = MaterialTheme.spacing.medium, vertical = MaterialTheme.spacing.small)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -187,8 +214,10 @@ fun ChatMessagesPreview() {
 
         ChatMessages(
             isCreditOver = false,
-            messages = messages.reversed(),
+            messages = messages,
+            selectedMessageIds = emptySet(),
             listState = rememberLazyListState(),
+            onToggleSelection = {},
             onAssistantMessageAnimationIsOver = {},
             onWatchAdsClick = {},
             onRefreshClick = {}

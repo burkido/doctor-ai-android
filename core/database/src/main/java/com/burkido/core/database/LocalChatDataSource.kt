@@ -13,8 +13,6 @@ interface LocalChatDataSource {
 
     suspend fun sendMessage(inboxId: Long, message: MessageEntity): Result<Long, DataError.Local>
 
-    suspend fun deleteMessage(id: Long): EmptyDataResult<DataError.Local>
-
     suspend fun deleteSelectedMessages(messageIds: List<Long>): EmptyDataResult<DataError.Local>
 
     suspend fun updateFailure(messageId: Long, failed: Boolean)

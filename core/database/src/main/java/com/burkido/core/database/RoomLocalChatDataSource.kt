@@ -35,12 +35,6 @@ class RoomLocalChatDataSource @Inject constructor(
         }
     }
 
-    override suspend fun deleteMessage(id: Long): EmptyDataResult<DataError.Local> {
-        return safeDbCall {
-            messageDao.deleteMessage(id)
-        }
-    }
-
     override suspend fun deleteSelectedMessages(messageIds: List<Long>): EmptyDataResult<DataError.Local> {
         return safeDbCall {
             messageDao.deleteSelectedMessages(messageIds)
