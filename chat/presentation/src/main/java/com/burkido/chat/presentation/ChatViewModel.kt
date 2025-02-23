@@ -96,7 +96,13 @@ class ChatViewModel @Inject constructor(
 
     private fun onSendMessage(content: String) {
         viewModelScope.launch {
-            if (content.isBlank()) return@launch
+            // Set loading to true when sending a message
+            _uiState.update { it.copy(isLoading = true) }
+
+            if (content.isBlank()) {
+                _uiState.update { it.copy(isLoading = false) } // Set loading to false if content is blank
+                return@launch
+            }
 
             val timestamp = System.currentTimeMillis()
             val userMessage = Message(content = content, timestamp = timestamp, role = "user")
@@ -104,8 +110,8 @@ class ChatViewModel @Inject constructor(
             // Save the message locally
             val localResult = chatRepository.insertMessage(inboxId, userMessage)
             if (localResult is Result.Failure) {
-                Timber.e("testke Failed to save message locally: ${localResult.error}")
-                _uiState.update { it.copy(userMessage = localResult.error.asUiText()) }
+                Timber.e("Failed to save message locally: ${localResult.error}")
+                _uiState.update { it.copy(userMessage = localResult.error.asUiText(), isLoading = false) }
                 return@launch
             }
 
@@ -115,7 +121,7 @@ class ChatViewModel @Inject constructor(
             // Send the message to the server
             val apiResult = chatRepository.postMessage(history, content, topicTitle, "doctor-ai")
             if (apiResult is Result.Failure) {
-                _uiState.update { it.copy(userMessage = apiResult.error.asUiText()) }
+                _uiState.update { it.copy(userMessage = apiResult.error.asUiText(), isLoading = false) }
                 chatRepository.updateMessageFailure(localMessageId, failed = true)
                 return@launch
             }
@@ -134,11 +140,15 @@ class ChatViewModel @Inject constructor(
             // Save the assistant message locally
             val insertResult = chatRepository.insertMessage(inboxId, assistantMessage)
             if (insertResult is Result.Failure) {
-                _uiState.update { it.copy(userMessage = insertResult.error.asUiText()) }
+                _uiState.update { it.copy(userMessage = insertResult.error.asUiText(), isLoading = false) }
                 return@launch
             }
+
+            // If everything was successful, set isLoading to false
+            _uiState.update { it.copy(isLoading = false) }
         }
     }
+
 
     private fun onAssistantMessageAnimationIsOver(messageId: Long) {
         viewModelScope.launch {
