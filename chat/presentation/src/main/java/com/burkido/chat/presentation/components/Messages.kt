@@ -48,6 +48,11 @@ fun ChatMessages(
     onRefreshClick: () -> Unit
 ) {
     val scope = rememberCoroutineScope()
+    val jumpThreshold = with(LocalDensity.current) { JumpToBottomThreshold.toPx() }
+
+    val jumpToBottomButtonEnabled by remember {
+        derivedStateOf { listState.firstVisibleItemIndex != 0 || listState.firstVisibleItemScrollOffset > jumpThreshold }
+    }
 
     Box(modifier = modifier.fillMaxSize()) {
         LazyColumn(
@@ -72,27 +77,13 @@ fun ChatMessages(
                     onRefreshClick = onRefreshClick,
                 )
 
-                if (showDateHeader) { DateHeader(timestamp = message.timestamp) }
-            }
-        }
-        val jumpThreshold = with(LocalDensity.current) {
-            JumpToBottomThreshold.toPx()
-        }
-
-        val jumpToBottomButtonEnabled by remember {
-            derivedStateOf {
-                listState.firstVisibleItemIndex != 0 || listState.firstVisibleItemScrollOffset > jumpThreshold
+                if (showDateHeader) DateHeader(timestamp = message.timestamp)
             }
         }
 
         JumpToBottom(
-            // Only show if the scroller is not at the bottom
             enabled = jumpToBottomButtonEnabled,
-            onClicked = {
-                scope.launch {
-                    listState.animateScrollToItem(0)
-                }
-            },
+            onClicked = { scope.launch { listState.animateScrollToItem(0) } },
             modifier = Modifier.align(Alignment.BottomCenter)
         )
     }
@@ -113,14 +104,9 @@ private fun MessageItem(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(
-                horizontal = MaterialTheme.spacing.medium,
-                vertical = MaterialTheme.spacing.small
-            )
+            .padding(horizontal = MaterialTheme.spacing.medium, vertical = MaterialTheme.spacing.small)
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically
-        ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
             if (message.role == "assistant") {
                 MedicineAILogo(modifier = Modifier.align(Alignment.Top))
             } else {
@@ -128,21 +114,17 @@ private fun MessageItem(
                     imageVector = Icons.Outlined.Person,
                     contentDescription = "User profile",
                     tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                    modifier = Modifier
-                        .size(20.dp)
-                        .align(Alignment.Top)
+                    modifier = Modifier.size(20.dp).align(Alignment.Top)
                 )
             }
             Spacer(modifier = Modifier.width(MaterialTheme.spacing.small))
+
             if (!isCreditOver && isLastAndSystemMessage && !message.isRead) {
                 TypewriterText(
                     text = message.content,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.primary,
-                    onFinished = {
-                        onAssistantMessageAnimationIsOver(message.timestamp)
-
-                    },
+                    onFinished = { onAssistantMessageAnimationIsOver(message.timestamp) },
                     modifier = textModifier.weight(1f),
                     listState = listState
                 )
