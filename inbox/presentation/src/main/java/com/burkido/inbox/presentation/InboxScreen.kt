@@ -68,7 +68,7 @@ private fun InboxScreen(
                     onChatClick = { id, title -> onAction(InboxAction.OnChatClick(id, title)) },
                     isSelectionMode = state.isSelectionMode,
                     selectedItems = state.selectedItems,
-                    onLongClick = { onAction(InboxAction.OnEnterSelectionMode) },
+                    onLongClick = { id -> onAction(InboxAction.OnEnterSelectionMode(id)) },
                     onToggleItemSelection = { id -> onAction(InboxAction.OnToggleItemSelection(id)) }
                 )
             },
@@ -79,7 +79,7 @@ private fun InboxScreen(
                     onChatClick = { id, title -> onAction(InboxAction.OnChatClick(id, title)) },
                     isSelectionMode = state.isSelectionMode,
                     selectedItems = state.selectedItems,
-                    onLongClick = { onAction(InboxAction.OnEnterSelectionMode) },
+                    onLongClick = { id -> onAction(InboxAction.OnEnterSelectionMode(id)) },
                     onToggleItemSelection = { id -> onAction(InboxAction.OnToggleItemSelection(id)) }
                 )
             }

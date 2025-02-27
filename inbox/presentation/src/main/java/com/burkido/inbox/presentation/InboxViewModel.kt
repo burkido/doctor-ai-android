@@ -54,7 +54,7 @@ class InboxViewModel @Inject constructor(
             InboxAction.OnNewChatClick -> onStartNewChat()
             is InboxAction.OnChatClick -> onChatClick(action.id, action.topicTitle)
             is InboxAction.OnFavoriteClick -> onFavoriteClick(action.id)
-            InboxAction.OnEnterSelectionMode -> onEnterSelectionMode()
+            is InboxAction.OnEnterSelectionMode -> onEnterSelectionMode(action.initialSelectedId)
             InboxAction.OnExitSelectionMode -> onExitSelectionMode()
             is InboxAction.OnToggleItemSelection -> onToggleItemSelection(action.id)
             is InboxAction.OnDeleteChats -> onDeleteChats(action.ids)
@@ -88,8 +88,13 @@ class InboxViewModel @Inject constructor(
         }
     }
 
-    private fun onEnterSelectionMode() {
-        _uiState.update { it.copy(isSelectionMode = true) }
+    private fun onEnterSelectionMode(initialSelectedId: Long) {
+        _uiState.update {
+            it.copy(
+                isSelectionMode = true,
+                selectedItems = listOf(initialSelectedId)
+            )
+        }
     }
 
     private fun onExitSelectionMode() {

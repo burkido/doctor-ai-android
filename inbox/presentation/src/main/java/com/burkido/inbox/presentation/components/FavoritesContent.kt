@@ -25,7 +25,7 @@ fun FavoritesContent(
     onChatClick: (Long, String) -> Unit,
     isSelectionMode: Boolean = false,
     selectedItems: List<Long> = emptyList(),
-    onLongClick: () -> Unit = {},
+    onLongClick: (Long) -> Unit = {},
     onToggleItemSelection: (Long) -> Unit = {}
 ) {
     LazyColumn(
@@ -51,8 +51,9 @@ fun FavoritesContent(
                         onChatClick = { id, title -> if (!isSelectionMode) onChatClick(id, title) },
                         isSelectionMode = isSelectionMode,
                         isSelected = selectedItems.contains(item.inboxUi.id),
-                        onLongClick = { onLongClick() },
-                        onToggleSelection = { onToggleItemSelection(item.inboxUi.id) }
+                        onLongClick = { onLongClick(item.inboxUi.id) },
+                        onToggleSelection = { onToggleItemSelection(item.inboxUi.id) },
+                        modifier = Modifier.animateItem()
                     )
                 }
                 is InboxListItem.NativeAd -> {

@@ -38,15 +38,16 @@ import com.medicineai.inbox.presentation.R
 @Composable
 fun InboxListItem(
     item: InboxUi,
+    modifier: Modifier = Modifier,
     onFavoriteClick: (Long) -> Unit,
     onChatClick: (Long, String) -> Unit,
     isSelectionMode: Boolean = false,
     isSelected: Boolean = false,
     onLongClick: () -> Unit = {},
-    onToggleSelection: () -> Unit = {}
+    onToggleSelection: () -> Unit = {},
 ) {
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .combinedClickable(
                 onClick = {

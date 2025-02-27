@@ -4,7 +4,7 @@ sealed interface InboxAction {
     data object OnNewChatClick : InboxAction
     data class OnChatClick(val id: Long, val topicTitle: String) : InboxAction
     data class OnFavoriteClick(val id: Long) : InboxAction
-    data object OnEnterSelectionMode : InboxAction
+    data class OnEnterSelectionMode(val initialSelectedId: Long) : InboxAction
     data object OnExitSelectionMode : InboxAction
     data class OnToggleItemSelection(val id: Long) : InboxAction
     data class OnDeleteChats(val ids: List<Long>) : InboxAction

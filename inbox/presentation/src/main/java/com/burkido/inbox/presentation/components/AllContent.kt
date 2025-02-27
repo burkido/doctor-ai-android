@@ -25,8 +25,8 @@ fun AllContent(
     onChatClick: (Long, String) -> Unit,
     isSelectionMode: Boolean = false,
     selectedItems: List<Long> = emptyList(),
-    onLongClick: () -> Unit = {},
-    onToggleItemSelection: (Long) -> Unit = {}
+    onLongClick: (Long) -> Unit,
+    onToggleItemSelection: (Long) -> Unit
 ) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -49,8 +49,9 @@ fun AllContent(
                         onChatClick = { id, title -> if (!isSelectionMode) onChatClick(id, title) },
                         isSelectionMode = isSelectionMode,
                         isSelected = selectedItems.contains(item.inboxUi.id),
-                        onLongClick = { onLongClick() },
-                        onToggleSelection = { onToggleItemSelection(item.inboxUi.id) }
+                        onLongClick = { onLongClick(item.inboxUi.id) },
+                        onToggleSelection = { onToggleItemSelection(item.inboxUi.id) },
+                        modifier = Modifier.animateItem(),
                     )
                 }
 
@@ -86,7 +87,9 @@ private fun AllContentPreview() {
         AllContent(
             items = inboxUis.map { InboxListItem.Content(it) },
             onFavoriteClick = { },
-            onChatClick = { _, _ -> }
+            onChatClick = { _, _ -> },
+            onLongClick = { },
+            onToggleItemSelection = { }
         )
     }
 }
