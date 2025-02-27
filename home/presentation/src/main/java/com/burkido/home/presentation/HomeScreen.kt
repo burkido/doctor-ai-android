@@ -110,7 +110,7 @@ private fun HomeScreen(
         ) { item ->
             ExploreTopicItem(
                 item = item,
-                onClick = { onAction(HomeAction.OnStartChatClick(item.title, item.namespace)) }
+                onClick = { onAction(HomeAction.OnStartChatClick(item.title, item.topic)) }
             )
         }
     }

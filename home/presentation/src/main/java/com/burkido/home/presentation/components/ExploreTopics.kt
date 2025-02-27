@@ -82,7 +82,7 @@ fun ExploreTopicItem(
                 .align(Alignment.CenterHorizontally)
         )
         Text(
-            text = item.description,
+            text = item.topic,
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f),
             textAlign = TextAlign.Center,
@@ -100,20 +100,17 @@ fun ExploreTopicsPreview() {
         ExploreTopicItemUi(
             icon = DesignSystemR.drawable.ic_outline_bolt_24,
             "Title 1",
-            "Description 1",
-            "namespace"
+            "Description 1"
         ),
         ExploreTopicItemUi(
             icon = DesignSystemR.drawable.ic_outline_bolt_24,
             "Title 2",
-            "Description 2",
-            "namespace"
+            "Description 2"
         ),
         ExploreTopicItemUi(
             icon = DesignSystemR.drawable.ic_outline_bolt_24,
             "Title 3",
-            "Description 3",
-            "namespace"
+            "Description 3"
         ),
     )
     MedicineAITheme {

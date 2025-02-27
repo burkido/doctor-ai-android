@@ -5,6 +5,6 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class ExploreTopicItem(
     val title: String,
-    val description: String,
-    val namespace: String
+    val topic: String,
+    val description: String
 )

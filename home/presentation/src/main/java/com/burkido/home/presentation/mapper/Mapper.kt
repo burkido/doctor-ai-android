@@ -27,7 +27,6 @@ fun ExploreTopicItem.toUi(): ExploreTopicItemUi {
     return ExploreTopicItemUi(
         icon = icon,
         title = title,
-        description = description,
-        namespace = namespace
+        topic = description,
     )
 }

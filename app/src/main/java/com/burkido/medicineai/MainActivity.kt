@@ -46,12 +46,6 @@ class MainActivity : ComponentActivity() {
             else -> SystemBarStyle.auto(lightScrim = surfaceContainerLight.toArgb(), darkScrim = surfaceContainerDark.toArgb())
         }
 
-        when (currentNightMode) {
-            Configuration.UI_MODE_NIGHT_NO -> { Timber.d("TESTALO Light mode") }
-            Configuration.UI_MODE_NIGHT_YES -> { Timber.d("TESTALO Dark mode") }
-            else -> { Timber.d("TESTALO Auto mode") }
-        }
-
         enableEdgeToEdge(
             navigationBarStyle = systemBarStyle,
         )
