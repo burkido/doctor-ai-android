@@ -22,7 +22,11 @@ import com.burkido.presentation.designsystem.theme.spacing
 fun AllContent(
     items: List<InboxListItem>,
     onFavoriteClick: (Long) -> Unit,
-    onChatClick: (Long, String) -> Unit
+    onChatClick: (Long, String) -> Unit,
+    isSelectionMode: Boolean = false,
+    selectedItems: List<Long> = emptyList(),
+    onLongClick: () -> Unit = {},
+    onToggleItemSelection: (Long) -> Unit = {}
 ) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -41,8 +45,12 @@ fun AllContent(
                 is InboxListItem.Content -> {
                     InboxListItem(
                         item = item.inboxUi,
-                        onFavoriteClick = onFavoriteClick,
-                        onChatClick = onChatClick
+                        onFavoriteClick = { if (!isSelectionMode) onFavoriteClick(it) },
+                        onChatClick = { id, title -> if (!isSelectionMode) onChatClick(id, title) },
+                        isSelectionMode = isSelectionMode,
+                        isSelected = selectedItems.contains(item.inboxUi.id),
+                        onLongClick = { onLongClick() },
+                        onToggleSelection = { onToggleItemSelection(item.inboxUi.id) }
                     )
                 }
 

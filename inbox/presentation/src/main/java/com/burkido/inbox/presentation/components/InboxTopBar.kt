@@ -1,0 +1,133 @@
+package com.burkido.inbox.presentation.components
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.PreviewLightDark
+import com.burkido.presentation.designsystem.components.background.solarFlareShaderBackground
+import com.burkido.presentation.designsystem.theme.MedicineAITheme
+import com.burkido.presentation.designsystem.theme.spacing
+import com.medicineai.inbox.presentation.R
+
+@Composable
+fun InboxTopBar(
+    onNewChatClick: () -> Unit,
+    isSelectionMode: Boolean = false,
+    selectedCount: Int = 0,
+    onDeleteClick: () -> Unit = {},
+    onCancelClick: () -> Unit = {}
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .solarFlareShaderBackground(
+                baseColor = MaterialTheme.colorScheme.primaryContainer,
+                backgroundColor = MaterialTheme.colorScheme.surfaceContainer
+            )
+            .statusBarsPadding()
+            .padding(horizontal = MaterialTheme.spacing.medium, vertical = MaterialTheme.spacing.large),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (isSelectionMode) {
+            // Selection mode UI
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = "$selectedCount selected",
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+            }
+
+            Row(horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small)) {
+                Icon(
+                    imageVector = Icons.Outlined.Delete,
+                    contentDescription = stringResource(R.string.cd_delete_selected),
+                    tint = MaterialTheme.colorScheme.error,
+                    modifier = Modifier
+                        .padding(MaterialTheme.spacing.extraSmall)
+                        .clickable(onClick = onDeleteClick)
+                )
+                Icon(
+                    imageVector = Icons.Default.Close,
+                    contentDescription = stringResource(R.string.cd_cancel_selection),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier
+                        .background(
+                            color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f),
+                            shape = MaterialTheme.shapes.small
+                        )
+                        .padding(MaterialTheme.spacing.extraSmall)
+                        .clickable(onClick = onCancelClick)
+                )
+            }
+        } else {
+            Text(
+                text = stringResource(R.string.chats),
+                style = MaterialTheme.typography.titleLarge,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            NewChatIcon { onNewChatClick() }
+        }
+    }
+}
+
+@Composable
+fun NewChatIcon(
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit
+) {
+    Box(
+        modifier = modifier
+            .background(
+                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f),
+                shape = MaterialTheme.shapes.small
+            )
+            .padding(MaterialTheme.spacing.extraSmall)
+            .clickable(onClick = onClick)
+    ) {
+        Icon(
+            imageVector = Icons.Default.PlayArrow,
+            contentDescription = stringResource(R.string.new_chat_icon_cd),
+            tint = MaterialTheme.colorScheme.onPrimaryContainer
+        )
+    }
+}
+
+@PreviewLightDark
+@Composable
+fun TopAppBarPreview() {
+    MedicineAITheme {
+        InboxTopBar(onNewChatClick = {})
+    }
+}
+
+@PreviewLightDark
+@Composable
+fun TopAppBarSelectionModePreview() {
+    MedicineAITheme {
+        InboxTopBar(
+            onNewChatClick = {},
+            isSelectionMode = true,
+            selectedCount = 3,
+            onDeleteClick = {},
+            onCancelClick = {}
+        )
+    }
+}

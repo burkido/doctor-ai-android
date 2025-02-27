@@ -1,6 +1,9 @@
 package com.burkido.inbox.presentation.components
 
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -9,6 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.HorizontalDivider
@@ -30,25 +34,68 @@ import com.burkido.presentation.designsystem.theme.spacing
 import com.burkido.presentation.ui.UiText
 import com.medicineai.inbox.presentation.R
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun InboxListItem(
     item: InboxUi,
     onFavoriteClick: (Long) -> Unit,
-    onChatClick: (Long, String) -> Unit
+    onChatClick: (Long, String) -> Unit,
+    isSelectionMode: Boolean = false,
+    isSelected: Boolean = false,
+    onLongClick: () -> Unit = {},
+    onToggleSelection: () -> Unit = {}
 ) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable { onChatClick(item.id, item.chatTitle) }
+            .combinedClickable(
+                onClick = {
+                    if (isSelectionMode) {
+                        onToggleSelection()
+                    } else {
+                        onChatClick(item.id, item.chatTitle)
+                    }
+                },
+                onLongClick = onLongClick
+            )
     ) {
         ListItem(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .let {
+                    if (isSelected) {
+                        it.background(MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.3f))
+                    } else {
+                        it
+                    }
+                },
             leadingContent = {
-                Icon(
-                    imageVector = ImageVector.vectorResource(id = item.appIcon),
-                    contentDescription = stringResource(R.string.app_icon_cd),
-                    modifier = Modifier.size(24.dp)
-                )
+                if (isSelectionMode) {
+                    Icon(
+                        imageVector = if (isSelected) {
+                            Icons.Default.CheckCircle
+                        } else {
+                            ImageVector.vectorResource(R.drawable.ic_baseline_radio_button_unchecked_24)
+                        },
+                        contentDescription = if (isSelected) {
+                            stringResource(R.string.selected_item_cd)
+                        } else {
+                            stringResource(R.string.unselected_item_cd)
+                        },
+                        tint = if (isSelected) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.outline
+                        },
+                        modifier = Modifier.size(24.dp)
+                    )
+                } else {
+                    Icon(
+                        imageVector = ImageVector.vectorResource(id = item.appIcon),
+                        contentDescription = stringResource(R.string.app_icon_cd),
+                        modifier = Modifier.size(24.dp)
+                    )
+                }
             },
             overlineContent = {
                 Text(
@@ -82,12 +129,14 @@ fun InboxListItem(
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
                     )
-                    Spacer(modifier = Modifier.height(MaterialTheme.spacing.extraSmall))
-                    Icon(
-                        imageVector = if (item.isFavorite) Icons.Default.Star else Icons.Default.PlayArrow,
-                        contentDescription = null,
-                        modifier = Modifier.clickable { onFavoriteClick(item.id) }
-                    )
+                    if (!isSelectionMode) {
+                        Spacer(modifier = Modifier.height(MaterialTheme.spacing.extraSmall))
+                        Icon(
+                            imageVector = if (item.isFavorite) Icons.Default.Star else Icons.Default.PlayArrow,
+                            contentDescription = null,
+                            modifier = Modifier.clickable { onFavoriteClick(item.id) }
+                        )
+                    }
                 }
             }
         )

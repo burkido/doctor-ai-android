@@ -22,18 +22,24 @@ import com.burkido.presentation.designsystem.theme.spacing
 fun FavoritesContent(
     items: List<InboxListItem>,
     onFavoriteClick: (Long) -> Unit,
-    onChatClick: (Long, String) -> Unit
+    onChatClick: (Long, String) -> Unit,
+    isSelectionMode: Boolean = false,
+    selectedItems: List<Long> = emptyList(),
+    onLongClick: () -> Unit = {},
+    onToggleItemSelection: (Long) -> Unit = {}
 ) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.Top
     ) {
         items(
-            items = items,
+            items = items.filter {
+                (it is InboxListItem.Content && it.inboxUi.isFavorite) || it is InboxListItem.NativeAd
+            },
             key = { item ->
                 when (item) {
-                    is InboxListItem.Content -> item.inboxUi.topicTitle
-                    is InboxListItem.NativeAd -> "ad-${items.indexOf(item)}"
+                    is InboxListItem.Content -> item.inboxUi.id
+                    is InboxListItem.NativeAd -> item.adId
                 }
             }
         ) { item ->
@@ -41,8 +47,12 @@ fun FavoritesContent(
                 is InboxListItem.Content -> {
                     InboxListItem(
                         item = item.inboxUi,
-                        onFavoriteClick = onFavoriteClick,
-                        onChatClick = onChatClick
+                        onFavoriteClick = { if (!isSelectionMode) onFavoriteClick(it) },
+                        onChatClick = { id, title -> if (!isSelectionMode) onChatClick(id, title) },
+                        isSelectionMode = isSelectionMode,
+                        isSelected = selectedItems.contains(item.inboxUi.id),
+                        onLongClick = { onLongClick() },
+                        onToggleSelection = { onToggleItemSelection(item.inboxUi.id) }
                     )
                 }
                 is InboxListItem.NativeAd -> {

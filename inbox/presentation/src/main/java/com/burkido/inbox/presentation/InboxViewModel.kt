@@ -54,6 +54,9 @@ class InboxViewModel @Inject constructor(
             InboxAction.OnNewChatClick -> onStartNewChat()
             is InboxAction.OnChatClick -> onChatClick(action.id, action.topicTitle)
             is InboxAction.OnFavoriteClick -> onFavoriteClick(action.id)
+            InboxAction.OnEnterSelectionMode -> onEnterSelectionMode()
+            InboxAction.OnExitSelectionMode -> onExitSelectionMode()
+            is InboxAction.OnToggleItemSelection -> onToggleItemSelection(action.id)
             is InboxAction.OnDeleteChats -> onDeleteChats(action.ids)
             InboxAction.OnClearInbox -> onClearInbox()
             InboxAction.OnConsumeNavigateToChat -> onConsumeNavigateToChat()
@@ -82,6 +85,28 @@ class InboxViewModel @Inject constructor(
                 .firstOrNull { it.inboxUi.id == id }?.inboxUi?.isFavorite ?: false
 
             inboxRepository.updateFavorite(id, !isFavorite)
+        }
+    }
+
+    private fun onEnterSelectionMode() {
+        _uiState.update { it.copy(isSelectionMode = true) }
+    }
+
+    private fun onExitSelectionMode() {
+        _uiState.update { it.copy(isSelectionMode = false, selectedItems = emptyList()) }
+    }
+
+    private fun onToggleItemSelection(id: Long) {
+        _uiState.update { currentState ->
+            val selectedItems = currentState.selectedItems.toMutableList()
+
+            if (selectedItems.contains(id)) selectedItems.remove(id) else selectedItems.add(id)
+
+            // If all items are unselected, exit selection mode
+            if (selectedItems.isEmpty() && currentState.isSelectionMode)
+                currentState.copy(selectedItems = selectedItems, isSelectionMode = false)
+            else
+                currentState.copy(selectedItems = selectedItems)
         }
     }
 

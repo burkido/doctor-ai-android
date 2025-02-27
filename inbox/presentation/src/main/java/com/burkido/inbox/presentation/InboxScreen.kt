@@ -1,18 +1,15 @@
 package com.burkido.inbox.presentation
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.burkido.inbox.presentation.components.AllContent
 import com.burkido.inbox.presentation.components.FavoritesContent
 import com.burkido.inbox.presentation.components.ScrollableChatTabRow
-import com.burkido.inbox.presentation.components.TopBar
+import com.burkido.inbox.presentation.components.InboxTopBar
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.ui.HandleOneTimeEvent
 
@@ -56,20 +53,34 @@ private fun InboxScreen(
     onAction: (InboxAction) -> Unit
 ) {
     Column {
-        TopBar(onNewChatClick = { onAction(InboxAction.OnNewChatClick) })
+        InboxTopBar(
+            onNewChatClick = { onAction(InboxAction.OnNewChatClick) },
+            isSelectionMode = state.isSelectionMode,
+            selectedCount = state.selectedItems.size,
+            onDeleteClick = { onAction(InboxAction.OnDeleteChats(state.selectedItems)) },
+            onCancelClick = { onAction(InboxAction.OnExitSelectionMode) }
+        )
         ScrollableChatTabRow(
             allContent = {
                 AllContent(
                     items = state.items,
                     onFavoriteClick = { id -> onAction(InboxAction.OnFavoriteClick(id)) },
-                    onChatClick = { id, title -> onAction(InboxAction.OnChatClick(id, title)) }
+                    onChatClick = { id, title -> onAction(InboxAction.OnChatClick(id, title)) },
+                    isSelectionMode = state.isSelectionMode,
+                    selectedItems = state.selectedItems,
+                    onLongClick = { onAction(InboxAction.OnEnterSelectionMode) },
+                    onToggleItemSelection = { id -> onAction(InboxAction.OnToggleItemSelection(id)) }
                 )
             },
             favoritesContent = {
                 FavoritesContent(
                     items = state.items,
                     onFavoriteClick = { id -> onAction(InboxAction.OnFavoriteClick(id)) },
-                    onChatClick = { id, title -> onAction(InboxAction.OnChatClick(id, title)) }
+                    onChatClick = { id, title -> onAction(InboxAction.OnChatClick(id, title)) },
+                    isSelectionMode = state.isSelectionMode,
+                    selectedItems = state.selectedItems,
+                    onLongClick = { onAction(InboxAction.OnEnterSelectionMode) },
+                    onToggleItemSelection = { id -> onAction(InboxAction.OnToggleItemSelection(id)) }
                 )
             }
         )

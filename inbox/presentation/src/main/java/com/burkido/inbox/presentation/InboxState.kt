@@ -7,7 +7,8 @@ import com.google.android.gms.ads.nativead.NativeAd as GoogleNativeAd
 data class InboxState(
     val isLoading: Boolean = false,
     val items: List<InboxListItem> = emptyList(),
-    val selectedItems: List<Int> = emptyList(),
+    val selectedItems: List<Long> = emptyList(),
+    val isSelectionMode: Boolean = false,
     val clickedInboxId: Long = -1,
     val clickedInboxTitle: String = "",
     val isPremium: Boolean = false,
