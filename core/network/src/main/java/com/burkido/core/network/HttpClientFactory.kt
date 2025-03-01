@@ -1,6 +1,5 @@
 package com.burkido.core.network
 
-import com.burkido.core.datastore.AuthInfo
 import com.burkido.core.datastore.SecureDatastoreProvider
 import com.burkido.core.domain.result.Result
 import io.ktor.client.HttpClient
@@ -13,6 +12,8 @@ import io.ktor.client.plugins.defaultRequest
 import io.ktor.client.plugins.logging.LogLevel
 import io.ktor.client.plugins.logging.Logger
 import io.ktor.client.plugins.logging.Logging
+import io.ktor.client.request.post
+import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
 import io.ktor.serialization.kotlinx.json.json
@@ -21,7 +22,6 @@ import timber.log.Timber
 
 class HttpClientFactory(
     private val secureDatastoreProvider: SecureDatastoreProvider,
-    //private val authenticationManager: AuthenticationManager
 ) {
     fun build(): HttpClient {
         return HttpClient(CIO) {
@@ -44,42 +44,54 @@ class HttpClientFactory(
             install(Auth) {
                 bearer {
                     loadTokens {
-                        val authInfo = secureDatastoreProvider.readValue()
-                        BearerTokens(
-                            accessToken = authInfo.accessToken,
-                            refreshToken = authInfo.refreshToken
-                        )
-                    }
-                    refreshTokens {
-                        val info = secureDatastoreProvider.readValue()
-                        val response = client.post<RefreshTokenRequest, RefreshTokenResponse>(
-                            route = "auth/refresh-token",
-                            body = RefreshTokenRequest(
-                                refreshToken = info.refreshToken,
-                            )
-                        )
-                        if (response is Result.Success) {
-                            val newAuthInfo = AuthInfo(
-                                accessToken = response.data.accessToken,
-                                refreshToken = info.refreshToken,
-                                userId = info.userId,
-                                isPremium = info.isPremium,
-                                remainingCredits = info.remainingCredits
-                            )
-                            secureDatastoreProvider.setValue(newAuthInfo)
-
-                            BearerTokens(
-                                accessToken = newAuthInfo.accessToken,
-                                refreshToken = newAuthInfo.refreshToken
-                            )
-                        } else {
-                            //authenticationManager.onUnauthorized()
-                            BearerTokens(
-                                accessToken = "",
-                                refreshToken = ""
-                            )
+                        with(secureDatastoreProvider.readValue()) {
+                            BearerTokens(accessToken, refreshToken)
                         }
                     }
+
+                    refreshTokens {
+                        try {
+                            val currentAuth = secureDatastoreProvider.readValue()
+
+                            if (currentAuth.refreshToken.isBlank()) {
+                                Timber.w("Refresh token is empty, skipping refresh")
+                                return@refreshTokens BearerTokens("", "")
+                            }
+
+                            val response = safeApiCall<RefreshTokenResponse> {
+                                client.post(constructRoute("auth/refresh-token")) {
+                                    markAsRefreshTokenRequest()
+                                    contentType(ContentType.Application.Json)
+                                    setBody(RefreshTokenRequest(refreshToken = currentAuth.refreshToken))
+                                }
+                            }
+
+                            when (response) {
+                                is Result.Success -> {
+                                    val newAuth = currentAuth.copy(
+                                        accessToken = response.data.accessToken,
+                                        refreshToken = response.data.refreshToken
+                                    )
+                                    secureDatastoreProvider.setValue(newAuth)
+                                    Timber.d("Token refreshed successfully")
+                                    BearerTokens(newAuth.accessToken, newAuth.refreshToken)
+                                }
+
+                                is Result.Failure -> {
+                                    Timber.e("Failed to refresh token: ${response.error}")
+                                    // Handle specific error cases if needed
+                                    BearerTokens("", "")
+                                }
+                            }
+                        } catch (e: Exception) {
+                            Timber.e(e, "Exception during token refresh")
+                            // Return empty tokens on error
+                            BearerTokens("", "")
+                        }
+                    }
+
+                    // Configure auth validation and handling
+                    sendWithoutRequest { request -> !request.url.toString().contains("auth/login") }
                 }
             }
         }
