@@ -14,7 +14,6 @@ import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import timber.log.Timber
 import javax.inject.Inject
 
 @HiltViewModel
@@ -41,18 +40,17 @@ class MainViewModel @Inject constructor(
             val meDeferred = async { authRepository.fetchMe() }
 
             val startDestination = startDestinationDeferred.await()
-            val me = meDeferred.await()
-
-            when (me) {
-                is Result.Failure -> Unit
-                is Result.Success -> { secureDataStore.setIsPremium(me.data) }
-            }
 
             _uiState.update {
                 it.copy(
                     startDestination = startDestination,
                     isCheckingAuth = false
                 )
+            }
+
+            when (val me = meDeferred.await()) {
+                is Result.Failure -> Unit
+                is Result.Success -> { secureDataStore.setIsPremium(me.data) }
             }
         }
     }
