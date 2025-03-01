@@ -15,6 +15,7 @@ import com.burkido.core.network.get
 import com.burkido.core.network.post
 import com.burkido.core.network.postFormUrlEncoded
 import io.ktor.client.HttpClient
+import timber.log.Timber
 import javax.inject.Inject
 
 class AuthRepositoryImpl @Inject constructor(
@@ -35,9 +36,9 @@ class AuthRepositoryImpl @Inject constructor(
     ): EmptyDataResult<DataError.Network> {
         // Prepare form parameters
         val formParameters = mapOf(
+            "grant_type" to "password",
             "username" to email, // Match "username" field expected by OAuth2PasswordRequestForm
             "password" to password,
-            "grant_type" to "", // Optional field
             "scope" to "", // Optional field
             "client_id" to "", // Optional field
             "client_secret" to "" // Optional field
