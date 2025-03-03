@@ -3,8 +3,14 @@ package com.burkido.core.network
 import com.burkido.core.datastore.SecureDatastoreProvider
 import com.burkido.core.domain.result.Result
 import io.ktor.client.HttpClient
+import io.ktor.client.HttpClientConfig
 import io.ktor.client.engine.cio.CIO
+import io.ktor.client.engine.cio.CIOEngineConfig
+import io.ktor.client.plugins.HttpCallValidator
+import io.ktor.client.plugins.HttpRequestRetry
 import io.ktor.client.plugins.auth.Auth
+import io.ktor.client.plugins.auth.authProvider
+import io.ktor.client.plugins.auth.providers.BearerAuthProvider
 import io.ktor.client.plugins.auth.providers.BearerTokens
 import io.ktor.client.plugins.auth.providers.bearer
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
@@ -14,8 +20,10 @@ import io.ktor.client.plugins.logging.Logger
 import io.ktor.client.plugins.logging.Logging
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
+import io.ktor.client.statement.request
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
+import io.ktor.http.isSuccess
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
 import timber.log.Timber
@@ -23,75 +31,110 @@ import timber.log.Timber
 class HttpClientFactory(
     private val secureDatastoreProvider: SecureDatastoreProvider,
 ) {
+
     fun build(): HttpClient {
         return HttpClient(CIO) {
-            install(ContentNegotiation) {
-                json(
-                    json = Json { ignoreUnknownKeys = true }
-                )
+            installContentNegotiation()
+            installLogging()
+            setupDefaultRequest()
+            installAuth()
+            installHttpRequestRetry()
+            installHttpCallValidator()
+        }
+    }
+
+    private fun HttpClientConfig<CIOEngineConfig>.installContentNegotiation() {
+        install(ContentNegotiation) {
+            json(
+                json = Json { ignoreUnknownKeys = true }
+            )
+        }
+    }
+
+    private fun HttpClientConfig<CIOEngineConfig>.installLogging() {
+        install(Logging) {
+            logger = object : Logger {
+                override fun log(message: String) {
+                    Timber.d(message)
+                }
             }
-            install(Logging) {
-                logger = object : Logger {
-                    override fun log(message: String) {
-                        Timber.d(message)
+            level = LogLevel.ALL
+        }
+    }
+
+    private fun HttpClientConfig<CIOEngineConfig>.setupDefaultRequest() {
+        defaultRequest {
+            contentType(ContentType.Application.Json)
+        }
+    }
+
+    private fun HttpClientConfig<CIOEngineConfig>.installAuth() {
+        install(Auth) {
+            bearer {
+                loadTokens {
+                    with(secureDatastoreProvider.readValue()) {
+                        BearerTokens(accessToken, refreshToken)
                     }
                 }
-                level = LogLevel.ALL
-            }
-            defaultRequest {
-                contentType(ContentType.Application.Json)
-            }
-            install(Auth) {
-                bearer {
-                    loadTokens {
-                        with(secureDatastoreProvider.readValue()) {
-                            BearerTokens(accessToken, refreshToken)
+
+                refreshTokens {
+                    try {
+                        val currentAuth = secureDatastoreProvider.readValue()
+
+                        if (currentAuth.refreshToken.isBlank()) {
+                            return@refreshTokens BearerTokens("", "")
                         }
-                    }
 
-                    refreshTokens {
-                        try {
-                            val currentAuth = secureDatastoreProvider.readValue()
-
-                            if (currentAuth.refreshToken.isBlank()) {
-                                Timber.w("Refresh token is empty, skipping refresh")
-                                return@refreshTokens BearerTokens("", "")
+                        val response = safeApiCall<RefreshTokenResponse> {
+                            client.post(constructRoute("auth/refresh-token")) {
+                                markAsRefreshTokenRequest()
+                                contentType(ContentType.Application.Json)
+                                setBody(RefreshTokenRequest(refreshToken = currentAuth.refreshToken))
                             }
-
-                            val response = safeApiCall<RefreshTokenResponse> {
-                                client.post(constructRoute("auth/refresh-token")) {
-                                    markAsRefreshTokenRequest()
-                                    contentType(ContentType.Application.Json)
-                                    setBody(RefreshTokenRequest(refreshToken = currentAuth.refreshToken))
-                                }
-                            }
-
-                            when (response) {
-                                is Result.Success -> {
-                                    val newAuth = currentAuth.copy(
-                                        accessToken = response.data.accessToken,
-                                        refreshToken = response.data.refreshToken
-                                    )
-                                    secureDatastoreProvider.setValue(newAuth)
-                                    Timber.d("Token refreshed successfully")
-                                    BearerTokens(newAuth.accessToken, newAuth.refreshToken)
-                                }
-
-                                is Result.Failure -> {
-                                    Timber.e("Failed to refresh token: ${response.error}")
-                                    // Handle specific error cases if needed
-                                    BearerTokens("", "")
-                                }
-                            }
-                        } catch (e: Exception) {
-                            Timber.e(e, "Exception during token refresh")
-                            // Return empty tokens on error
-                            BearerTokens("", "")
                         }
-                    }
 
-                    // Configure auth validation and handling
-                    sendWithoutRequest { request -> !request.url.toString().contains("auth/login") }
+                        when (response) {
+                            is Result.Success -> {
+                                val newAuth = currentAuth.copy(
+                                    accessToken = response.data.accessToken,
+                                    refreshToken = response.data.refreshToken
+                                )
+                                secureDatastoreProvider.setValue(newAuth)
+                                BearerTokens(newAuth.accessToken, newAuth.refreshToken)
+                            }
+
+                            is Result.Failure -> {
+                                BearerTokens("", "")
+                            }
+                        }
+                    } catch (e: Exception) {
+                        // Return empty tokens on error
+                        BearerTokens("", "")
+                    }
+                }
+
+                sendWithoutRequest { request -> !request.url.toString().contains("auth/login") }
+            }
+        }
+    }
+
+    private fun HttpClientConfig<CIOEngineConfig>.installHttpRequestRetry() {
+        install(HttpRequestRetry) {
+            retryOnServerErrors(maxRetries = 3)
+            exponentialDelay()
+        }
+    }
+
+    private fun HttpClientConfig<CIOEngineConfig>.installHttpCallValidator() {
+        install(HttpCallValidator) {
+            validateResponse { response ->
+                val url = response.request.url.toString()
+                val isAuthRoute = url.contains("auth/")
+                val isRefreshRoute = url.contains("auth/refresh-token")
+
+                // If it's a successful auth request (excluding refresh), clear the token
+                if (isAuthRoute && !isRefreshRoute && response.status.isSuccess()) {
+                    response.call.client.authProvider<BearerAuthProvider>()?.clearToken()
                 }
             }
         }
