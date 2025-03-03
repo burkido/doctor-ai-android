@@ -1,5 +1,6 @@
 package com.burkido.chat.presentation
 
+import androidx.compose.foundation.text.input.clearText
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -87,6 +88,7 @@ class ChatViewModel @Inject constructor(
         viewModelScope.launch {
             // Set loading to true when sending a message
             _uiState.update { it.copy(isLoading = true) }
+            _uiState.value.messageState.clearText()
 
             if (content.isBlank()) {
                 _uiState.update { it.copy(isLoading = false) } // Set loading to false if content is blank
@@ -134,7 +136,10 @@ class ChatViewModel @Inject constructor(
             )
 
             // Update the chat title if the assistant message contains a title
-            messages.title?.let { chatTitle -> chatRepository.updateChatTitle(inboxId, chatTitle) }
+            messages.title?.let { chatTitle ->
+                _uiState.update { it.copy(chatTitle = chatTitle) }
+                chatRepository.updateChatTitle(inboxId, chatTitle) }
+
 
             // Save the assistant message locally
             val insertResult = chatRepository.insertMessage(inboxId, assistantMessage)
