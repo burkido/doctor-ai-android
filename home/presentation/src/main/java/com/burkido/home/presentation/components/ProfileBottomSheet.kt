@@ -32,7 +32,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.util.trace
 import androidx.core.content.ContextCompat.startActivity
 import com.burkido.presentation.designsystem.components.MedicineAIActionButton
 import com.burkido.presentation.designsystem.components.MedicineAIBottomModalSheet
@@ -135,7 +134,7 @@ fun ProfileBottomSheet(
                     Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
                     val currentLanguage = Locale.getDefault().displayLanguage
                     SettingItem(
-                        languageName = currentLanguage,
+                        itemName = currentLanguage,
                         icon = BoltIcon, // TODO: Replace with a language icon
                         onClick = {
                             val intent = Intent(Settings.ACTION_APP_LOCALE_SETTINGS)
@@ -154,13 +153,13 @@ fun ProfileBottomSheet(
                 Spacer(modifier = Modifier.height(MaterialTheme.spacing.smedium))
                 SettingsList {
                     SettingItem(
-                        languageName = stringResource(R.string.redeem_code),
+                        itemName = stringResource(R.string.redeem_code),
                         icon = BoltIcon,
                         isList = true,
                         onClick = { isRedeemCodeExpanded = true }
                     )
                     SettingItem(
-                        languageName = stringResource(R.string.user_id),
+                        itemName = stringResource(R.string.user_id),
                         optionalText = id,
                         icon = BoltIcon,
                         endIcon = BoltIcon,
@@ -171,25 +170,25 @@ fun ProfileBottomSheet(
                 Spacer(modifier = Modifier.height(MaterialTheme.spacing.large))
                 SettingsList {
                     SettingItem(
-                        languageName = stringResource(R.string.help),
+                        itemName = stringResource(R.string.help),
                         icon = BoltIcon,
                         isList = true,
                         onClick = { onHelpClick() }
                     )
                     SettingItem(
-                        languageName = stringResource(R.string.rate_us),
+                        itemName = stringResource(R.string.rate_us),
                         icon = BoltIcon,
                         isList = true,
                         onClick = { onRateUsClick() }
                     )
                     SettingItem(
-                        languageName = stringResource(R.string.privacy_policy),
+                        itemName = stringResource(R.string.privacy_policy),
                         icon = BoltIcon,
                         isList = true,
                         onClick = { onPrivacyPolicyClick() }
                     )
                     SettingItem(
-                        languageName = stringResource(R.string.terms_of_service),
+                        itemName = stringResource(R.string.terms_of_service),
                         icon = BoltIcon,
                         isList = true,
                         onClick = { onTermsOfServiceClick() }
