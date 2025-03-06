@@ -1,6 +1,7 @@
 package com.burkido.inbox.data.repository
 
 import com.burkido.core.database.dao.InboxDao
+import com.burkido.core.database.dao.InboxMessageDao
 import com.burkido.inbox.data.toEntity
 import com.burkido.inbox.data.toInbox
 import com.burkido.inbox.domain.Inbox
@@ -10,15 +11,14 @@ import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 
 class InboxRepositoryImpl @Inject constructor(
-    private val inboxDao: InboxDao
+    private val inboxDao: InboxDao,
+    private val inboxMessageDao: InboxMessageDao
 ) : InboxRepository {
 
     override fun getInboxStream(): Flow<List<Inbox>> {
-        return inboxDao
-            .getAllInboxItemsStream()
-            .map { inboxEntities ->
-                inboxEntities.map { it.toInbox() }
-            }
+        return inboxMessageDao
+            .getInboxItemsWithLatestMessage()
+            .map { it.map { inboxResource -> inboxResource.toInbox() } }
     }
 
     override suspend fun insertInboxItem(inbox: Inbox): Long {

@@ -153,6 +153,7 @@ class InboxViewModel @Inject constructor(
                     .transformToListWithAds()
                 InboxState(items = transformedItems)
             }.collect { newState ->
+                Timber.d("test-inbox Collecting inbox state ${newState.items}")
                 _uiState.update { newState }
 
                 newState.items.forEachIndexed { index, item ->

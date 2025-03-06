@@ -12,7 +12,7 @@ import com.burkido.chat.domain.toHistoryItem
 import com.burkido.chat.presentation.navigation.ChatRoute
 import com.burkido.core.datastore.SecureDatastoreProvider
 import com.burkido.core.domain.result.Result
-import com.burkido.core.domain.result.getContentOrFallback
+import com.burkido.core.domain.result.getContentOrNull
 import com.burkido.presentation.ui.asUiText
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -52,10 +52,7 @@ class ChatViewModel @Inject constructor(
             ChatAction.OnChatRenamed -> onChatRenamed()
             ChatAction.OnDeleteChatClick -> onClearChat()
             is ChatAction.OnSendMessage -> onSendMessage(action.message)
-            is ChatAction.OnAssistantMessageAnimationIsOver -> onAssistantMessageAnimationIsOver(
-                action.messageId
-            )
-
+            is ChatAction.OnAssistantMessageAnimationIsOver -> onAssistantMessageAnimationIsOver(action.messageId)
             is ChatAction.OnRewardEarned -> onRewardEarned(action.reward)
             is ChatAction.OnToggleMessageSelection -> onToggleMessageSelection(action.messageId)
             is ChatAction.OnDeleteSelectedMessages -> onDeleteSelectedMessages(action.selectedMessageIds)
@@ -91,12 +88,39 @@ class ChatViewModel @Inject constructor(
             _uiState.value.messageState.clearText()
 
             if (content.isBlank()) {
-                _uiState.update { it.copy(isLoading = false) } // Set loading to false if content is blank
+                _uiState.update { it.copy(isLoading = false) }
                 return@launch
             }
 
             val timestamp = System.currentTimeMillis()
             val userMessage = Message(content = content, timestamp = timestamp, role = "user")
+
+            // Check if we need to create a new inbox first
+            if (inboxId == -1L) {
+                val inboxResult = chatRepository.generateInbox(
+                    Inbox(
+                        topicTitle = topicTitle,
+                        chatTitle = topicTitle,     // Use the topic title as initial chat title
+                        namespace = namespace,
+                        lastMessage = content,      // Use the first message as initial last message
+                        timestamp = timestamp,
+                        isFavorite = false,
+                        icon = 1
+                    )
+                )
+
+                if (inboxResult is Result.Failure) {
+                    _uiState.update {
+                        it.copy(
+                            userMessage = inboxResult.error.asUiText(),
+                            isLoading = false
+                        )
+                    }
+                    return@launch
+                }
+
+                getChatHistory()
+            }
 
             // Save the message locally
             val localResult = chatRepository.insertMessage(inboxId, userMessage)
@@ -111,6 +135,7 @@ class ChatViewModel @Inject constructor(
                 return@launch
             }
 
+            // Continue with the rest of your existing message sending logic
             val localMessageId = (localResult as Result.Success).data
             val history = _uiState.value.messages.map { it.toHistoryItem() }
 
@@ -138,8 +163,8 @@ class ChatViewModel @Inject constructor(
             // Update the chat title if the assistant message contains a title
             messages.title?.let { chatTitle ->
                 _uiState.update { it.copy(chatTitle = chatTitle) }
-                chatRepository.updateChatTitle(inboxId, chatTitle) }
-
+                chatRepository.updateChatTitle(inboxId, chatTitle)
+            }
 
             // Save the assistant message locally
             val insertResult = chatRepository.insertMessage(inboxId, assistantMessage)
@@ -203,27 +228,11 @@ class ChatViewModel @Inject constructor(
     private fun handleParameters() {
         viewModelScope.launch {
             _uiState.update { it.copy(chatTitle = topicTitle) }
-            if (inboxId == -1L) {
-                chatRepository.generateInbox(
-                    Inbox(
-                        topicTitle = topicTitle,
-                        chatTitle = "",
-                        namespace = namespace,
-                        lastMessage = "",
-                        timestamp = System.currentTimeMillis(),
-                        isFavorite = false,
-                        icon = 1
-                    )
-                ).getContentOrFallback(-1).let {
-                    inboxId = it
-                    Timber.d("testke calling getChatHistory() from if inboxId: $inboxId")
-                    getChatHistory()
-                }
-
-            } else {
-                Timber.d("testke calling getChatHistory() from else inboxId: $inboxId")
+            if (inboxId != -1L) {
+                // Only load existing chat history if we have a valid inbox ID
                 getChatHistory()
             }
+            // Don't create a new inbox here - it will be created when sending the first message
         }
     }
 
