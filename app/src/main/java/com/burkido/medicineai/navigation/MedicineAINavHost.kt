@@ -17,26 +17,14 @@ fun MedicineAINavHost(
     startDestination: String,
     padding: PaddingValues
 ) {
-
-    val navController = appState.navController
-
-    // Handle authentication events
-    // TODO: move to data store preferences
-    //appState.HandleAuthenticationEvents()
-
-    val startDestinationns = startDestination.toKClassRoute()
-
-    Timber.d("startDestinationns: $startDestinationns")
-
     NavHost(
-        navController = navController,
+        navController = appState.navController,
         startDestination = startDestination.toKClassRoute(),
         enterTransition = { EnterTransition.None },
         exitTransition = { ExitTransition.None },
     ) {
-        onboardingGraph(navController)
-        authGraph(navController)
-        homeGraph(navController)
-        //inboxGraph(navController)
+        onboardingGraph(appState.navController)
+        authGraph(appState.navController)
+        homeGraph(appState.navController)
     }
 }
