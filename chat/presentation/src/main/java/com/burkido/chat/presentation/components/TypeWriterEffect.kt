@@ -12,7 +12,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -23,7 +22,6 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import timber.log.Timber
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -34,7 +32,7 @@ fun TypewriterText(
     style: TextStyle = MaterialTheme.typography.bodyMedium,
     color: Color = MaterialTheme.colorScheme.onPrimaryContainer,
     onFinished: () -> Unit,
-    listState: LazyListState // Add this parameter
+    listState: LazyListState
 ) {
     var visibleLetters by remember { mutableIntStateOf(0) }
     val scope = rememberCoroutineScope()
@@ -47,7 +45,7 @@ fun TypewriterText(
                 lastHeight = size.height
                 // Scroll to bottom when height changes
                 scope.launch {
-                    listState.scrollToItem(listState.layoutInfo.totalItemsCount - 1)
+                    listState.animateScrollToItem(0)
                 }
             }
         }
@@ -77,27 +75,8 @@ fun TypewriterText(
 
 
 @Composable
-fun AnimatedLetter(
+private fun AnimatedLetter(
     char: Char,
-    isVisible: Boolean,
-    style: TextStyle,
-    color: Color,
-) {
-    AnimatedVisibility(
-        visible = isVisible,
-        enter = fadeIn() + scaleIn(),
-    ) {
-        Text(
-            text = char.toString(),
-            style = style,
-            color = color,
-        )
-    }
-}
-
-@Composable
-fun AnimatedLetter(
-    char: String,
     isVisible: Boolean,
     style: TextStyle,
     color: Color,
@@ -116,11 +95,10 @@ fun AnimatedLetter(
 
 @PreviewLightDark
 @Composable
-fun TypewriterTextPreview() {
+private fun TypewriterTextPreview() {
     TypewriterText(
         text = "Hello, World!",
         listState = LazyListState(),
         onFinished = {},
-        //onVisibleLettersChange = { }
     )
 }
