@@ -211,6 +211,7 @@ fun ChatScreenPreview() {
     MedicineAITheme {
         val sampleMessages = listOf(
             Message(
+                id = 1,
                 content = "Hello!",
                 timestamp = 1633036800000,
                 role = "user",
@@ -218,6 +219,7 @@ fun ChatScreenPreview() {
                 isRead = true
             ),
             Message(
+                id = 2,
                 content = "Hi there! How can I help you today?",
                 timestamp = 1633036860001,
                 role = "assistant",
@@ -225,6 +227,7 @@ fun ChatScreenPreview() {
                 isRead = true
             ),
             Message(
+                id = 3,
                 content = "I need some information about your services.",
                 timestamp = 1633036920002,
                 role = "user",
@@ -232,6 +235,7 @@ fun ChatScreenPreview() {
                 isRead = true
             ),
             Message(
+                id = 4,
                 content = "Sure, we offer a variety of services including consultations, prescriptions, and more. How can I assist you further?",
                 timestamp = 1633036980003,
                 role = "assistant",
@@ -239,6 +243,7 @@ fun ChatScreenPreview() {
                 isRead = false
             ),
             Message(
+                id = 5,
                 content = "I need some information about your services.",
                 timestamp = System.currentTimeMillis() - 5,
                 role = "user",
@@ -246,6 +251,7 @@ fun ChatScreenPreview() {
                 isRead = true
             ),
             Message(
+                id = 6,
                 content = "Sure, we offer a variety of services including consultations, prescriptions, and more. How can I assist you further?",
                 timestamp = System.currentTimeMillis() - 4,
                 role = "assistant",
@@ -253,6 +259,7 @@ fun ChatScreenPreview() {
                 isRead = false
             ),
             Message(
+                id = 7,
                 content = "Thanks",
                 timestamp = System.currentTimeMillis() - 3,
                 role = "user",
@@ -260,6 +267,7 @@ fun ChatScreenPreview() {
                 isRead = true
             ),
             Message(
+                id = 8,
                 content = "You're welcome! If you have any other questions, feel free to ask.",
                 timestamp = System.currentTimeMillis() - 2,
                 role = "assistant",
@@ -267,6 +275,7 @@ fun ChatScreenPreview() {
                 isRead = true
             ),
             Message(
+                id = 9,
                 content = "What should I do if I have an emergency? The story is that I have a severe headache and I don't know what to do. It's been going on for a few hours now.",
                 timestamp = System.currentTimeMillis() - 1,
                 role = "user",
@@ -274,6 +283,7 @@ fun ChatScreenPreview() {
                 isRead = true
             ),
             Message(
+                id = 10,
                 content = "I'm sorry to hear that. If you're experiencing a severe headache that's been going on for a few hours, it's important to seek medical attention immediately. You can call emergency services or go to the nearest hospital for help. It's better to be safe than sorry. I hope you feel better soon.",
                 timestamp = System.currentTimeMillis(),
                 role = "assistant",

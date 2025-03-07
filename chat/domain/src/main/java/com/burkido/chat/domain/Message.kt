@@ -1,6 +1,7 @@
 package com.burkido.chat.domain
 
 data class Message(
+    val id: Long = 0L,
     val content: String,
     val timestamp: Long,
     val role: String,
