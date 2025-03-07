@@ -1,5 +1,6 @@
 package com.burkido.home.presentation.navigation
 
+import android.util.Log
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavOptions
@@ -10,10 +11,16 @@ import kotlinx.serialization.Serializable
 @Serializable
 data object HomeRoute
 
-fun NavController.navigateToHome(navOptions: NavOptions? = null) = navigate(
+fun NavController.navigateToHome(navOptions: NavOptions) = navigate(
     route = HomeRoute,
     navOptions = navOptions
 )
+
+fun NavController.navigateToHomeAndClearBackStack() = navigate(route = HomeRoute) {
+    popUpTo(graph.id) {
+        inclusive = true
+    }
+}
 
 fun NavGraphBuilder.homeScreen(
     onStartChatClick: (String, String) -> Unit,

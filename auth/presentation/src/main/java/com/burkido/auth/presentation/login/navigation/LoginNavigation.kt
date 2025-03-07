@@ -15,7 +15,7 @@ fun NavController.navigateToLogin(navOptions: NavOptions? = null) {
 
 fun NavController.navigateToLoginAndClearBackStack() {
     navigate(route = LoginRoute) {
-        popUpTo(graph.startDestinationId) {
+        popUpTo(graph.id) {
             inclusive = true
         }
     }

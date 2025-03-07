@@ -11,7 +11,7 @@ import com.burkido.auth.presentation.login.navigation.navigateToLogin
 import com.burkido.auth.presentation.register.navigation.navigateToRegister
 import com.burkido.auth.presentation.register.navigation.registerScreen
 import com.burkido.auth.presentation.setpassword.navigation.setPasswordScreen
-import com.burkido.home.presentation.navigation.navigateToHome
+import com.burkido.home.presentation.navigation.navigateToHomeAndClearBackStack
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -23,11 +23,11 @@ fun NavGraphBuilder.authGraph(navHostController: NavHostController) {
         loginScreen(
             onForgotPasswordClick = navHostController::navigateToForgotPassword,
             onSignUpClick = navHostController::navigateToRegister,
-            onSuccessfullyLoggedIn = { navHostController.navigate(route = HomeGraph) }
+            onSuccessfullyLoggedIn = navHostController::navigateToHomeAndClearBackStack /*{ navHostController.navigate(route = HomeGraph) }*/
         )
         registerScreen(
             onNavigateToLogin = navHostController::navigateToLogin,
-            onNavigateToHome = navHostController::navigateToHome
+            onNavigateToHome = navHostController::navigateToHomeAndClearBackStack
         )
         forgotPasswordScreen(onBackClick = navHostController::navigateUp)
         setPasswordScreen(onSetPasswordSuccessfully = navHostController::navigateToLogin)
