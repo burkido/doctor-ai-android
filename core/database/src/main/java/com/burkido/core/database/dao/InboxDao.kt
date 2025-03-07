@@ -10,14 +10,8 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface InboxDao {
 
-    @Query("SELECT * FROM inbox ORDER BY timestamp DESC")
-    fun getAllInboxItemsStream(): Flow<List<InboxEntity>>
-
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertInbox(inboxEntity: InboxEntity): Long
-
-    @Query("UPDATE inbox SET lastMessage = :content, timestamp = :timestamp WHERE id = :inboxId")
-    suspend fun updateLastMessage(inboxId: Long, content: String, timestamp: Long)
 
     @Query("UPDATE inbox SET chatTitle = :chatTitle WHERE id = :inboxId")
     suspend fun updateChatTitle(inboxId: Long, chatTitle: String)

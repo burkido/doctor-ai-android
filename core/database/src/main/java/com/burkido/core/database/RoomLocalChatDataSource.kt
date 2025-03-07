@@ -1,5 +1,6 @@
 package com.burkido.core.database
 
+import android.util.Log
 import com.burkido.core.database.dao.InboxDao
 import com.burkido.core.database.dao.MessageDao
 import com.burkido.core.database.entity.InboxEntity
@@ -63,11 +64,9 @@ class RoomLocalChatDataSource @Inject constructor(
             val inboxEntity = InboxEntity(
                 chatTitle = entity.chatTitle,
                 topicTitle = entity.topicTitle,
-                namespace = entity.namespace,
-                icon = 1,
-                timestamp = entity.timestamp,
-                lastMessage = entity.lastMessage,
+                icon = 1
             )
+            Log.d("RoomLocalChatDataSource", "[lastMessage bug] generateInbox: $inboxEntity")
             inboxDao.insertInbox(inboxEntity)
         }
     }

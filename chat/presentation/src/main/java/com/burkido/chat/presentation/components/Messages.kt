@@ -39,6 +39,7 @@ import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.skydoves.cloudy.cloudy
 import kotlinx.coroutines.launch
+import timber.log.Timber
 import java.time.Instant
 import java.time.ZoneId
 
@@ -78,7 +79,7 @@ fun ChatMessages(
                     message = message,
                     isSelected = selectedMessageIds.contains(message.timestamp),
                     isCreditOver = isCreditOver,
-                    isLastAndSystemMessage = message.role == "assistant" && message.timestamp == messages.last().timestamp,
+                    isLastAndAssistantMessage = message.role == "assistant" && message.timestamp == messages.reversed().last().timestamp,
                     listState = listState,
                     onLongClick = { onToggleSelection(message.timestamp) },
                     onClick = {
@@ -108,7 +109,7 @@ private fun MessageItem(
     message: Message,
     isSelected: Boolean,
     isCreditOver: Boolean,
-    isLastAndSystemMessage: Boolean,
+    isLastAndAssistantMessage: Boolean,
     listState: LazyListState,
     onLongClick: () -> Unit,
     onClick: () -> Unit,
@@ -131,7 +132,10 @@ private fun MessageItem(
                 else Color.Transparent,
                 shape = RoundedCornerShape(8.dp)
             )
-            .padding(horizontal = MaterialTheme.spacing.medium, vertical = MaterialTheme.spacing.small)
+            .padding(
+                horizontal = MaterialTheme.spacing.medium,
+                vertical = MaterialTheme.spacing.small
+            )
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (message.role == "assistant") {
@@ -141,17 +145,21 @@ private fun MessageItem(
                     imageVector = Icons.Outlined.Person,
                     contentDescription = "User profile",
                     tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                    modifier = Modifier.size(20.dp).align(Alignment.Top)
+                    modifier = Modifier
+                        .size(20.dp)
+                        .align(Alignment.Top)
                 )
             }
             Spacer(modifier = Modifier.width(MaterialTheme.spacing.small))
 
-            if (!isCreditOver && isLastAndSystemMessage && !message.isRead) {
+            Timber.d("TESTT should run typewriter: ${!isCreditOver && isLastAndAssistantMessage && !message.isRead}")
+            Timber.d("TESTT !isCreditOver: ${!isCreditOver} isLastAndAssistantMessage: $isLastAndAssistantMessage !message.isRead: ${!message.isRead}")
+            if (!isCreditOver && isLastAndAssistantMessage && !message.isRead) {
                 TypewriterText(
                     text = message.content,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.primary,
-                    onFinished = { onAssistantMessageAnimationIsOver(message.timestamp) },
+                    onFinished = { onAssistantMessageAnimationIsOver(message.id) },
                     modifier = textModifier.weight(1f),
                     listState = listState
                 )
@@ -161,7 +169,7 @@ private fun MessageItem(
                     timestamp = message.timestamp,
                     failed = message.failed,
                     isCreditOver = isCreditOver,
-                    isLastAndSystemMessage = isLastAndSystemMessage,
+                    isLastAndSystemMessage = isLastAndAssistantMessage,
                     onRefreshClick = onRefreshClick,
                     onWatchAdsClick = onWatchAdsClick
                 )

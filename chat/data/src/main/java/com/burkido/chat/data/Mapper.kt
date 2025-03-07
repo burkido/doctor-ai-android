@@ -10,6 +10,7 @@ import com.burkido.core.database.entity.InboxEntity
 import com.burkido.core.database.entity.MessageEntity
 
 fun MessageEntity.toDomain() = Message(
+    id = id,
     content = content,
     timestamp = timestamp,
     role = role,
@@ -29,9 +30,6 @@ fun Message.toEntity(inboxId: Long) = MessageEntity(
 fun InboxEntity.toDomain() = Inbox(
     topicTitle = topicTitle,
     chatTitle = chatTitle,
-    namespace = namespace,
-    lastMessage = lastMessage,
-    timestamp = timestamp,
     isFavorite = isFavorite,
     icon = icon
 )
@@ -39,9 +37,6 @@ fun InboxEntity.toDomain() = Inbox(
 fun Inbox.toEntity() = InboxEntity(
     topicTitle = topicTitle,
     chatTitle = chatTitle,
-    namespace = namespace,
-    lastMessage = lastMessage,
-    timestamp = timestamp,
     isFavorite = isFavorite,
     icon = icon
 )

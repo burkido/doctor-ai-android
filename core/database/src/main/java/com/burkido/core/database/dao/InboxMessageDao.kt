@@ -14,7 +14,6 @@ interface InboxMessageDao {
         inbox.id AS id,
         inbox.topicTitle AS topicTitle,
         inbox.chatTitle AS chatTitle,
-        inbox.namespace AS namespace,
         messages.content AS lastMessage,
         MAX(messages.timestamp) AS timestamp,
         inbox.isFavorite AS isFavorite,
@@ -22,7 +21,7 @@ interface InboxMessageDao {
     FROM inbox
     LEFT JOIN messages ON inbox.id = messages.inboxId
     GROUP BY inbox.id
-    ORDER BY inbox.timestamp DESC
+    ORDER BY MAX(messages.timestamp) DESC
 """
     )
     fun getInboxItemsWithLatestMessage(): Flow<List<InboxResource>>

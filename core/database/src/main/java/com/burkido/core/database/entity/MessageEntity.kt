@@ -1,6 +1,7 @@
 package com.burkido.core.database.entity
 
 import androidx.room.Entity
+import androidx.room.ForeignKey
 import androidx.room.PrimaryKey
 
 /**
@@ -14,7 +15,17 @@ import androidx.room.PrimaryKey
  * @property failed Indicates whether the message failed to send.
  * @property isRead Indicates whether the message has been read. Animate the message if it is not read.
  */
-@Entity(tableName = "messages")
+@Entity(
+    tableName = "messages",
+    foreignKeys = [
+        ForeignKey(
+            entity = InboxEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["inboxId"],
+            onDelete = ForeignKey.CASCADE
+        )
+    ]
+)
 data class MessageEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val inboxId: Long,

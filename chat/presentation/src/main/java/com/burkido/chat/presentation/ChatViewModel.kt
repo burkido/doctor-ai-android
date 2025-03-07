@@ -85,7 +85,6 @@ class ChatViewModel @Inject constructor(
         viewModelScope.launch {
             // Set loading to true when sending a message
             _uiState.update { it.copy(isLoading = true) }
-            _uiState.value.messageState.clearText()
 
             if (content.isBlank()) {
                 _uiState.update { it.copy(isLoading = false) }
@@ -93,7 +92,7 @@ class ChatViewModel @Inject constructor(
             }
 
             val timestamp = System.currentTimeMillis()
-            val userMessage = Message(content = content, timestamp = timestamp, role = "user")
+            val userMessage = Message(content = content, timestamp = timestamp, role = "user", isRead = true)
 
             // Check if we need to create a new inbox first
             if (inboxId == -1L) {
@@ -101,9 +100,6 @@ class ChatViewModel @Inject constructor(
                     Inbox(
                         topicTitle = topicTitle,
                         chatTitle = topicTitle,     // Use the topic title as initial chat title
-                        namespace = namespace,
-                        lastMessage = content,      // Use the first message as initial last message
-                        timestamp = timestamp,
                         isFavorite = false,
                         icon = 1
                     )
@@ -119,11 +115,14 @@ class ChatViewModel @Inject constructor(
                     return@launch
                 }
 
+                inboxId = (inboxResult as Result.Success).data
+
                 getChatHistory()
             }
 
             // Save the message locally
             val localResult = chatRepository.insertMessage(inboxId, userMessage)
+            _uiState.value.messageState.clearText()
             if (localResult is Result.Failure) {
                 Timber.e("Failed to save message locally: ${localResult.error}")
                 _uiState.update {
@@ -154,10 +153,9 @@ class ChatViewModel @Inject constructor(
 
             val messages = (apiResult as Result.Success).data
             val assistantMessage = Message(
-                messages.content,
-                System.currentTimeMillis(),
+                content = messages.content,
+                timestamp = System.currentTimeMillis(),
                 role = "assistant",
-                failed = false
             )
 
             // Update the chat title if the assistant message contains a title
@@ -238,7 +236,6 @@ class ChatViewModel @Inject constructor(
 
     private fun getChatHistory() {
         viewModelScope.launch {
-            Timber.d("testke getChatHistory from inbox: $inboxId")
             chatRepository.getMessagesStream(inboxId).combine(
                 secureDataStoreProvider.readValueStream().map { it.isPremium }
             ) { messages, isPremium ->

@@ -24,4 +24,7 @@ interface MessageDao {
 
     @Query("DELETE FROM messages WHERE id IN (:messageIds)")
     suspend fun deleteSelectedMessages(messageIds: List<Long>)
+
+    @Query("DELETE FROM messages WHERE inboxId = :inboxId")
+    suspend fun deleteMessagesByInboxId(inboxId: Long)
 }
