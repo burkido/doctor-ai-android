@@ -60,13 +60,13 @@ class MainActivity : ComponentActivity() {
         setContent {
             MedicineAITheme {
                 val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+                val appState = rememberMedicineAIAppState()
 
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.surfaceContainer
                 ) {
                     if (uiState.startDestination.isNotEmpty()) {
-                        val appState = rememberMedicineAIAppState()
                         MedicineAIApp(
                             appState = appState,
                             startDestination = uiState.startDestination
