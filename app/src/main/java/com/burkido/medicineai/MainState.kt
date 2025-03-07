@@ -7,7 +7,7 @@ import kotlin.reflect.KClass
 
 data class MainState(
     val startDestination: String = "",
-    val isCheckingAuth: Boolean = false
+    val isCheckingAuth: Boolean = true
 )
 
 fun String.toKClassRoute(): KClass<*> {

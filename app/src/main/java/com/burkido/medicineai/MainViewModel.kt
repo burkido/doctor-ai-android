@@ -34,7 +34,6 @@ class MainViewModel @Inject constructor(
 
     private fun fetchInitialData() {
         viewModelScope.launch {
-            _uiState.update { it.copy(isCheckingAuth = true) }
 
             val startDestinationDeferred = async { userPreferences.getStartDestination() }
             val meDeferred = async { authRepository.fetchMe() }
