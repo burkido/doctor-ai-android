@@ -25,7 +25,7 @@ fun NavGraphBuilder.registerScreen(
 ) {
     composable<RegisterRoute>(
         deepLinks = listOf(navDeepLink {
-            uriPattern = "assistant://doctor/register/{inviterId}/{inviteCode}"
+            uriPattern = "https://assistlyai.space/doctor/register/{inviterId}/{token}"
         })
     ) {
         RegisterRoute(

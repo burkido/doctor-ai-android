@@ -1,4 +1,5 @@
 plugins {
+    alias(libs.plugins.medicineai.android.application)
     alias(libs.plugins.medicineai.android.application.compose)
     alias(libs.plugins.medicineai.jvm.ktor)
     alias(libs.plugins.medicineai.hilt)
