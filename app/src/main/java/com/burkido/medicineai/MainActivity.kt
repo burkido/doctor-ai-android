@@ -51,12 +51,15 @@ class MainActivity : ComponentActivity() {
             setKeepOnScreenCondition { viewModel.uiState.value.isCheckingAuth }
         }
 
-        val action: String? = intent?.action
         val data: Uri? = intent?.data
-        val id_link = data?.getQueryParameter("id")
+
+        // Instead, the path segment is what you need
+        val pathId = data?.lastPathSegment
+        Timber.d("AppLink: data: $data")
+        Timber.d("AppLink: pathId: $pathId")
 
         Timber.d("AppLink: data: $data")
-        Timber.d("AppLink: id: $id_link")
+        Timber.d("AppLink: id: $pathId")
 
         val surfaceContainerLight = Color(0xFFC8EADC)
         val surfaceContainerDark = Color(0xFF1B2122)
@@ -120,7 +123,7 @@ class MainActivity : ComponentActivity() {
                                 horizontalAlignment = Alignment.CenterHorizontally
                             ) {
                                 Text(text = "The ID is $id")
-                                Text(text = "The ID link is $id_link")
+                                Text(text = "The ID pathId is $pathId")
                             }
                         }
                     }
