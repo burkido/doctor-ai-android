@@ -25,6 +25,18 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import android.content.Intent
+import android.net.Uri
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.navDeepLink
+import androidx.navigation.toRoute
+import kotlinx.serialization.Serializable
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -36,14 +48,29 @@ class MainActivity : ComponentActivity() {
         installSplashScreen().apply {
             setKeepOnScreenCondition { viewModel.uiState.value.isCheckingAuth }
         }
+
+        val action: String? = intent?.action
+        val data: Uri? = intent?.data
+        val id = data?.getQueryParameter("id")
+
+        Timber.d("AppLink: data: $data")
+        Timber.d("AppLink: id: $id")
+
         val surfaceContainerLight = Color(0xFFC8EADC)
         val surfaceContainerDark = Color(0xFF1B2122)
 
         val currentNightMode = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
         val systemBarStyle = when (currentNightMode) {
-            Configuration.UI_MODE_NIGHT_NO -> SystemBarStyle.light(surfaceContainerLight.toArgb(), surfaceContainerDark.toArgb())
+            Configuration.UI_MODE_NIGHT_NO -> SystemBarStyle.light(
+                surfaceContainerLight.toArgb(),
+                surfaceContainerDark.toArgb()
+            )
+
             Configuration.UI_MODE_NIGHT_YES -> SystemBarStyle.dark(surfaceContainerDark.toArgb())
-            else -> SystemBarStyle.auto(lightScrim = surfaceContainerLight.toArgb(), darkScrim = surfaceContainerDark.toArgb())
+            else -> SystemBarStyle.auto(
+                lightScrim = surfaceContainerLight.toArgb(),
+                darkScrim = surfaceContainerDark.toArgb()
+            )
         }
 
         enableEdgeToEdge(
@@ -66,14 +93,60 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.surfaceContainer
                 ) {
-                    if (uiState.startDestination.isNotEmpty()) {
-                        MedicineAIApp(
-                            appState = appState,
-                            startDestination = uiState.startDestination
-                        )
+                    NavHost(
+                        navController = appState.navController,
+                        startDestination = HomeScreen,
+                        modifier = Modifier
+                    ) {
+                        composable<HomeScreen> {
+                            HomeScreen()
+                        }
+                        composable<DeepLinkScreen>(
+                            deepLinks = listOf(
+                                navDeepLink<DeepLinkScreen>(
+                                    basePath = "https://assistlyai.space"
+                                )
+
+
+                            )
+                        ) { backStackEntry ->
+                            val id = backStackEntry.arguments?.getString("id")?.toIntOrNull() ?: 0
+
+                            Box(
+                                modifier = Modifier.fillMaxSize(),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(text = "The ID is $id")
+                            }
+                        }
                     }
+
+//                    if (uiState.startDestination.isNotEmpty()) {
+//                        MedicineAIApp(
+//                            appState = appState,
+//                            startDestination = uiState.startDestination
+//                        )
+//                    }
                 }
             }
         }
     }
 }
+
+@Serializable
+data object HomeScreen
+
+@Serializable
+data class DeepLinkScreen(val id: Int)
+
+@Composable
+fun HomeScreen(modifier: Modifier = Modifier) {
+    Box(
+        modifier = modifier
+            .fillMaxSize(),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(text = "Home screen")
+    }
+}
+

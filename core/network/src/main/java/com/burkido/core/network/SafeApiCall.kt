@@ -37,4 +37,4 @@ suspend inline fun <reified T> responseToResult(response: HttpResponse): Result<
     }
 }
 
-fun constructRoute(route: String): String = BuildConfig.BASE_URL + route
+fun constructRoute(route: String): String = "https://***REMOVED***/api/v1/$route"

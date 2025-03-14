@@ -10,6 +10,33 @@ plugins {
 android {
     namespace = "com.burkido.medicineai"
 
+    signingConfigs {
+        create("release") {
+            // For testing purposes - hardcoded values
+            // In production, use environment variables or a more secure approach
+            storeFile = file("/path/to/keystore.jks")
+            storePassword = "YOUR_KEYSTORE_PASSWORD"
+            keyAlias = "key0"
+            keyPassword = "YOUR_KEY_PASSWORD"
+        }
+    }
+
+    buildTypes {
+        debug {
+            //applicationIdSuffix = ".debug"
+            signingConfig = signingConfigs.getByName("release")
+        }
+        release {
+            signingConfig = signingConfigs.getByName("release")
+            isMinifyEnabled = false
+            isShrinkResources = false
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
+    }
+
     defaultConfig {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -29,6 +56,31 @@ android {
 }
 
 dependencies {
+
+    implementation(projects.core.common)
+    implementation(projects.core.data)
+    implementation(projects.core.database)
+    implementation(projects.core.datastore)
+    implementation(projects.core.domain)
+    implementation(projects.core.network)
+    implementation(projects.core.presentation.designsystem)
+    implementation(projects.core.presentation.ui)
+
+    implementation(projects.onboarding.presentation)
+
+    implementation(projects.auth.presentation)
+    implementation(projects.auth.domain)
+    implementation(projects.auth.data)
+
+    implementation(projects.home.presentation)
+    implementation(projects.home.data)
+
+    implementation(projects.inbox.presentation)
+    implementation(projects.inbox.data)
+
+    implementation(projects.chat.presentation)
+    implementation(projects.chat.data)
+    implementation(projects.chat.remote)
 
     // Core
     implementation(libs.androidx.core.ktx)
@@ -57,6 +109,8 @@ dependencies {
     // Timber
     implementation(libs.timber)
 
+    // Dagger Hilt
+    implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
 
     testImplementation(libs.junit)
@@ -65,33 +119,4 @@ dependencies {
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
-
-    implementation(projects.core.common)
-    //implementation(projects.core.data)
-    //implementation(projects.core.database)
-    implementation(projects.core.datastore)
-    //implementation(projects.core.datastoreProto)
-    implementation(projects.core.domain)
-    //implementation(projects.core.model)
-    //implementation(projects.core.network)
-    implementation(projects.core.presentation.designsystem)
-    implementation(projects.core.presentation.ui)
-
-    implementation(projects.onboarding.presentation)
-
-    implementation(projects.auth.presentation)
-    implementation(projects.auth.domain)
-    implementation(projects.auth.data)
-
-    implementation(projects.home.presentation)
-    implementation(projects.home.data)
-
-    implementation(projects.inbox.presentation)
-    implementation(projects.inbox.data)
-
-    implementation(projects.chat.presentation)
-    implementation(projects.chat.data)
-
-
-    implementation(projects.profile.presentation)
 }

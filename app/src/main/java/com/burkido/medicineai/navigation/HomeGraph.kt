@@ -12,8 +12,6 @@ import com.burkido.chat.presentation.navigation.navigateToChatWithoutInbox
 import com.burkido.home.presentation.navigation.HomeRoute
 import com.burkido.home.presentation.navigation.homeScreen
 import com.burkido.inbox.presentation.navigation.inboxScreen
-import com.burkido.inbox.presentation.navigation.navigateToInbox
-import com.burkido.profile.presentation.navigation.profileScreen
 import kotlinx.serialization.Serializable
 
 @Serializable data object HomeGraph
@@ -37,6 +35,6 @@ fun NavGraphBuilder.homeGraph(navController: NavHostController) {
                 navController.navigateToChatWithEmpty(navOptions)
             }
         )
-        profileScreen()
+        //profileScreen()
     }
 }

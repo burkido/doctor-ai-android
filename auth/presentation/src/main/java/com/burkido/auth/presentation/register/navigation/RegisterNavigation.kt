@@ -24,9 +24,11 @@ fun NavGraphBuilder.registerScreen(
     onNavigateToHome: () -> Unit
 ) {
     composable<RegisterRoute>(
-        deepLinks = listOf(navDeepLink {
-            uriPattern = "https://assistlyai.space/doctor/register/{inviterId}/{token}"
-        })
+        deepLinks = listOf(
+            navDeepLink<RegisterRoute>(
+                basePath = "https://assistlyai.space"
+            )
+        )
     ) {
         RegisterRoute(
             onNavigateToLogin = onNavigateToLogin,
@@ -36,4 +38,4 @@ fun NavGraphBuilder.registerScreen(
 }
 
 
-private const val DEEPLINK_DOMAIN = "assistant.ai"
+private const val DEEPLINK_DOMAIN = "assistlyai.space"
