@@ -27,7 +27,9 @@ import kotlinx.coroutines.launch
 import timber.log.Timber
 import android.content.Intent
 import android.net.Uri
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -51,10 +53,10 @@ class MainActivity : ComponentActivity() {
 
         val action: String? = intent?.action
         val data: Uri? = intent?.data
-        val id = data?.getQueryParameter("id")
+        val id_link = data?.getQueryParameter("id")
 
         Timber.d("AppLink: data: $data")
-        Timber.d("AppLink: id: $id")
+        Timber.d("AppLink: id: $id_link")
 
         val surfaceContainerLight = Color(0xFFC8EADC)
         val surfaceContainerDark = Color(0xFF1B2122)
@@ -112,11 +114,13 @@ class MainActivity : ComponentActivity() {
                         ) { backStackEntry ->
                             val id = backStackEntry.arguments?.getString("id")?.toIntOrNull() ?: 0
 
-                            Box(
+                            Column(
                                 modifier = Modifier.fillMaxSize(),
-                                contentAlignment = Alignment.Center
+                                verticalArrangement = Arrangement.Center,
+                                horizontalAlignment = Alignment.CenterHorizontally
                             ) {
                                 Text(text = "The ID is $id")
+                                Text(text = "The ID link is $id_link")
                             }
                         }
                     }
