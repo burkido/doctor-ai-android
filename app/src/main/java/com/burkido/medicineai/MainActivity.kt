@@ -107,47 +107,12 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.surfaceContainer
                 ) {
-                    NavHost(
-                        navController = appState.navController,
-                        startDestination = HomeScreen,
-                        modifier = Modifier
-                    ) {
-                        composable<HomeScreen> {
-                            HomeScreen()
-                        }
-                        composable<DeepLinkScreen>(
-                            deepLinks = listOf(
-                                navDeepLink<DeepLinkScreen>(
-                                    basePath = "https://assistlyai.space/doctor/register/{userId}/{inviteCode}"
-                                )
-
-
-                            )
-                        ) { backStackEntry ->
-                            val userId = backStackEntry.arguments?.getString("userId") ?: "0"
-                            val inviteCode = backStackEntry.arguments?.getString("inviteCode") ?: "0"
-
-                            Column(
-                                modifier = Modifier.fillMaxSize(),
-                                verticalArrangement = Arrangement.Center,
-                                horizontalAlignment = Alignment.CenterHorizontally
-                            ) {
-                                Text(text = "From NavHost - userId: $userId")
-                                Text(text = "From NavHost - inviteCode: $inviteCode")
-                                Text(text = "From Intent - userId: $extractedUserId")
-                                Text(text = "From Intent - inviteCode: $extractedInviteCode")
-                                Text(text = "Raw URI: ${data?.toString() ?: "null"}")
-                                Text(text = "Path segments: ${data?.pathSegments ?: "null"}")
-                            }
-                        }
+                    if (uiState.startDestination.isNotEmpty()) {
+                        MedicineAIApp(
+                            appState = appState,
+                            startDestination = uiState.startDestination
+                        )
                     }
-
-//                    if (uiState.startDestination.isNotEmpty()) {
-//                        MedicineAIApp(
-//                            appState = appState,
-//                            startDestination = uiState.startDestination
-//                        )
-//                    }
                 }
             }
         }

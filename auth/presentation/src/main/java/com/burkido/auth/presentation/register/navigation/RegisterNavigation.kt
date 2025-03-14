@@ -5,7 +5,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavOptions
 import androidx.navigation.compose.composable
 import androidx.navigation.navDeepLink
-import com.burkido.auth.presentation.register.RegisterRoute
+import com.burkido.auth.presentation.register.RegisterRoute as RegisterScreen
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -25,17 +25,16 @@ fun NavGraphBuilder.registerScreen(
 ) {
     composable<RegisterRoute>(
         deepLinks = listOf(
-            navDeepLink<RegisterRoute>(
-                basePath = "https://assistlyai.space"
-            )
+            navDeepLink {
+                uriPattern = "https://$DEEPLINK_DOMAIN/doctor/register/{inviterId}/{inviteCode}"
+            }
         )
-    ) {
-        RegisterRoute(
+    ) { _ ->
+        RegisterScreen(
             onNavigateToLogin = onNavigateToLogin,
             onNavigateToHome = onNavigateToHome
         )
     }
 }
-
 
 private const val DEEPLINK_DOMAIN = "assistlyai.space"
