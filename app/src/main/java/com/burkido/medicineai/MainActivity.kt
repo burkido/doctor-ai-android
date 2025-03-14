@@ -53,13 +53,22 @@ class MainActivity : ComponentActivity() {
 
         val data: Uri? = intent?.data
 
-        // Instead, the path segment is what you need
-        val pathId = data?.lastPathSegment
-        Timber.d("AppLink: data: $data")
-        Timber.d("AppLink: pathId: $pathId")
+        // Extract path segments for debugging
+        var extractedUserId: String? = null
+        var extractedInviteCode: String? = null
 
-        Timber.d("AppLink: data: $data")
-        Timber.d("AppLink: id: $pathId")
+        if (data != null) {
+            val pathSegments = data.pathSegments
+            Timber.d("AppLink: pathSegments: $pathSegments")
+
+            if (pathSegments.size >= 4 &&
+                pathSegments[0] == "doctor" &&
+                pathSegments[1] == "register") {
+                extractedUserId = pathSegments[2]
+                extractedInviteCode = pathSegments[3]
+                Timber.d("AppLink: userId: $extractedUserId, inviteCode: $extractedInviteCode")
+            }
+        }
 
         val surfaceContainerLight = Color(0xFFC8EADC)
         val surfaceContainerDark = Color(0xFF1B2122)
@@ -109,21 +118,26 @@ class MainActivity : ComponentActivity() {
                         composable<DeepLinkScreen>(
                             deepLinks = listOf(
                                 navDeepLink<DeepLinkScreen>(
-                                    basePath = "https://assistlyai.space"
+                                    basePath = "https://assistlyai.space/doctor/register/{userId}/{inviteCode}"
                                 )
 
 
                             )
                         ) { backStackEntry ->
-                            val id = backStackEntry.arguments?.getString("id")?.toIntOrNull() ?: 0
+                            val userId = backStackEntry.arguments?.getString("userId") ?: "0"
+                            val inviteCode = backStackEntry.arguments?.getString("inviteCode") ?: "0"
 
                             Column(
                                 modifier = Modifier.fillMaxSize(),
                                 verticalArrangement = Arrangement.Center,
                                 horizontalAlignment = Alignment.CenterHorizontally
                             ) {
-                                Text(text = "The ID is $id")
-                                Text(text = "The ID pathId is $pathId")
+                                Text(text = "From NavHost - userId: $userId")
+                                Text(text = "From NavHost - inviteCode: $inviteCode")
+                                Text(text = "From Intent - userId: $extractedUserId")
+                                Text(text = "From Intent - inviteCode: $extractedInviteCode")
+                                Text(text = "Raw URI: ${data?.toString() ?: "null"}")
+                                Text(text = "Path segments: ${data?.pathSegments ?: "null"}")
                             }
                         }
                     }
@@ -144,7 +158,7 @@ class MainActivity : ComponentActivity() {
 data object HomeScreen
 
 @Serializable
-data class DeepLinkScreen(val id: Int)
+data class DeepLinkScreen(val userId: String = "0", val inviteCode: String = "0")
 
 @Composable
 fun HomeScreen(modifier: Modifier = Modifier) {
