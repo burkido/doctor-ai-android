@@ -1,5 +1,6 @@
 package com.burkido.presentation.designsystem.components
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -31,6 +32,7 @@ fun MedicineAIDialog(
     primaryButton: @Composable RowScope.() -> Unit = {},
     secondaryButton: @Composable RowScope.() -> Unit = {}
 ) {
+    Log.d("AA", "Hi")
     Dialog(onDismissRequest = onDismiss) {
         Column(
             modifier = modifier

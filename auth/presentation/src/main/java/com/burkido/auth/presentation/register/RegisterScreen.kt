@@ -16,15 +16,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.PreviewLightDark
-import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.burkido.auth.domain.UserDataValidator
@@ -92,6 +92,13 @@ private fun RegisterScreen(
     state: RegisterState,
     onAction: (RegisterAction) -> Unit,
 ) {
+    val keyboardController = LocalSoftwareKeyboardController.current
+
+    val onRegisterExplicitlyTriggered = {
+        keyboardController?.hide()
+        onAction(RegisterAction.OnRegisterClick)
+    }
+
     GradientBackground {
         Column(
             modifier = Modifier
@@ -157,7 +164,8 @@ private fun RegisterScreen(
                     hint = stringResource(id = R.string.example_invite_code),
                     title = stringResource(id = R.string.invite_code),
                     modifier = Modifier.fillMaxWidth(),
-                    keyboardType = KeyboardType.Text
+                    keyboardType = KeyboardType.Text,
+                    imeAction = ImeAction.Next,
                 )
             }
             MedicineAITextField(
@@ -167,7 +175,8 @@ private fun RegisterScreen(
                 keyboardType = KeyboardType.Email,
                 hint = stringResource(R.string.example_email),
                 title = stringResource(R.string.email),
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                imeAction = ImeAction.Next,
             )
             Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
             MedicineAIPasswordTextField(
@@ -176,7 +185,7 @@ private fun RegisterScreen(
                 onTogglePasswordVisibility = { onAction(RegisterAction.OnTogglePasswordVisibilityClick) },
                 hint = stringResource(id = R.string.password),
                 title = stringResource(id = R.string.password),
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             )
             Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
             MedicineAIPasswordTextField(
@@ -185,7 +194,12 @@ private fun RegisterScreen(
                 onTogglePasswordVisibility = { onAction(RegisterAction.OnToggleConfirmPasswordVisibilityClick) },
                 hint = stringResource(id = R.string.password_confirm),
                 title = stringResource(id = R.string.password_confirm),
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                onKeyboardAction = {
+                    if (state.isRegisterEnabled) {
+                        onRegisterExplicitlyTriggered()
+                    }
+                }
             )
             Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
             PasswordRequirement(
@@ -226,10 +240,11 @@ private fun RegisterScreen(
                 isLoading = state.isRegistering,
                 enabled = state.isRegisterEnabled,
                 modifier = Modifier.fillMaxWidth(),
-                onClick = { onAction(RegisterAction.OnRegisterClick) },
+                onClick = { onRegisterExplicitlyTriggered() },
             )
             GoogleAuthenticationButton(
                 text = stringResource(id = R.string.sign_up_with_google),
+                enabled = !state.isRegistering,
                 onClick = { onAction(RegisterAction.OnGoogleClick) },
                 modifier = Modifier
                     .padding(top = MaterialTheme.spacing.medium)

@@ -1,4 +1,3 @@
-// GoogleAuthenticationButton.kt
 package com.burkido.auth.presentation.register.components
 
 import androidx.compose.foundation.Image
@@ -30,6 +29,7 @@ import com.medicineai.auth.presentation.R
 fun GoogleAuthenticationButton(
     text: String,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
     onClick: () -> Unit,
 ) {
     Button(
@@ -39,6 +39,7 @@ fun GoogleAuthenticationButton(
             contentColor = Color.Black
         ),
         shape = RoundedCornerShape(16.dp),
+        enabled = enabled,
         modifier = modifier
             .clip(RoundedCornerShape(16.dp))
             .fillMaxWidth()

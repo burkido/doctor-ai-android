@@ -16,12 +16,16 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.PreviewLightDark
@@ -98,6 +102,13 @@ private fun LoginScreen(
     state: LoginState,
     onAction: (action: LoginAction) -> Unit
 ) {
+    val keyboardController = LocalSoftwareKeyboardController.current
+
+    val onLoginExplicitlyTriggered = {
+        keyboardController?.hide()
+        onAction(LoginAction.OnLoginClick)
+    }
+
     GradientBackground {
         Column(
             modifier = Modifier
@@ -126,6 +137,7 @@ private fun LoginScreen(
                 startIcon = BoltIcon,
                 endIcon = null,
                 keyboardType = KeyboardType.Email,
+                imeAction = ImeAction.Next,
                 hint = stringResource(R.string.example_email),
                 title = stringResource(R.string.email),
                 modifier = Modifier.fillMaxWidth()
@@ -137,7 +149,12 @@ private fun LoginScreen(
                 onTogglePasswordVisibility = { onAction(LoginAction.OnTogglePasswordVisibilityClick) },
                 hint = stringResource(id = R.string.enter_your_password),
                 title = stringResource(id = R.string.password),
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                onKeyboardAction = {
+                    if (state.isLoginEnabled) {
+                        onLoginExplicitlyTriggered()
+                    }
+                }
             )
             Spacer(modifier = Modifier.height(MaterialTheme.spacing.xlarge))
             Text(
@@ -154,11 +171,12 @@ private fun LoginScreen(
                 text = stringResource(id = R.string.login),
                 isLoading = state.isLoggingIn,
                 enabled = state.isLoginEnabled,
-                onClick = { onAction(LoginAction.OnLoginClick) },
+                onClick = { onLoginExplicitlyTriggered() },
             )
             Spacer(modifier = Modifier.height(MaterialTheme.spacing.xlarge))
             GoogleAuthenticationButton(
                 text = stringResource(id = R.string.sign_up_with_google),
+                enabled = !state.isLoggingIn,
                 onClick = { onAction(LoginAction.OnGoogleClick) },
                 modifier = Modifier
                     .padding(top = MaterialTheme.spacing.medium)
@@ -194,6 +212,7 @@ private fun LoginScreen(
             ) {
                 ClickableText(
                     text = annotatedString,
+                    style = MaterialTheme.typography.bodyMedium,
                     onClick = { offset ->
                         annotatedString.getStringAnnotations(
                             tag = "clickable_text",
