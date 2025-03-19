@@ -38,4 +38,9 @@
     <string name="invite_code">Invite Code</string>
     <string name="example_invite_code">123456</string>
     <string name="invited_title">You\'ve been invited to the Doctor Assistant AI app! Enter your code to sign up and kickstart with 50 bonus credits.</string>
+    <string name="invalid_otp_digit">OTP must be 6 digit</string>
+    <string name="error_generic">Cannot validate verification code</string>
+    <string name="verify">Verify</string>
+    <string name="resend_verification_code">Resend verification code</string>
+    <string name="resend">Resend</string>
 </resources>
