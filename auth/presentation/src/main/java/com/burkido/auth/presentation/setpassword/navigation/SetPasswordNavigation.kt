@@ -10,17 +10,17 @@ import kotlinx.serialization.Serializable
 import timber.log.Timber
 
 @Serializable
-data object SetPasswordRoute
+data object ResetPasswordRoute
 
-fun NavController.navigateToSetPassword(navOptions: NavOptions) = navigate(
-    route = SetPasswordRoute,
+fun NavController.navigateToResetPassword(navOptions: NavOptions) = navigate(
+    route = ResetPasswordRoute,
     navOptions = navOptions
 )
 
-fun NavGraphBuilder.setPasswordScreen(onSetPasswordSuccessfully: () -> Unit) {
-    composable<SetPasswordRoute>(
+fun NavGraphBuilder.resetPasswordScreen(onSetPasswordSuccessfully: () -> Unit) {
+    composable<ResetPasswordRoute>(
         deepLinks = listOf(navDeepLink {
-            uriPattern = "https://assistlyai.space/doctor/reset-password?token={token}"
+            uriPattern = "https://assistlyai.space/doctor/reset-password/{token}"
         })
     ) { backStackEntry ->
         val token = backStackEntry.arguments?.getString("token") ?: ""

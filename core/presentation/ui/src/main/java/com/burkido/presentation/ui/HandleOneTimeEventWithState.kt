@@ -42,7 +42,7 @@ fun <T> HandleOneTimeEventContent(
 fun <T> HandleOneTimeEventContentWithTimedDialog(
     state: T,
     shouldRender: (T) -> Boolean,
-    durationMillis: Long,
+    durationMillis: Long = 2000L,
     content: @Composable () -> Unit,
 ) {
     var showDialog by remember { mutableStateOf(false) }

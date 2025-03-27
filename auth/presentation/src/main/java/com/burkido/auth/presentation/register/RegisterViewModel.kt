@@ -93,7 +93,7 @@ class RegisterViewModel @Inject constructor(
     }
 
     private fun onLoginClick() {
-        _uiState.update { it.copy(navigateToLogin = true) }
+        _uiState.update { it.copy(navigateToVerification = true) }
     }
 
     private fun onGoogleClick() {
@@ -164,7 +164,7 @@ class RegisterViewModel @Inject constructor(
             when (val result =
                 authRepository.register(email, password, invitationCode, inviterId)) {
                 is Result.Success -> _uiState.update {
-                    it.copy(navigateToLogin = true, isRegistering = false)
+                    it.copy(navigateToVerification = true, isRegistering = false)
                 }
 
                 is Result.Failure -> _uiState.update {
@@ -184,7 +184,7 @@ class RegisterViewModel @Inject constructor(
     }
 
     private fun onConsumeLoginNavigationEvent() {
-        _uiState.update { it.copy(navigateToLogin = false) }
+        _uiState.update { it.copy(navigateToVerification = false) }
     }
 
     private fun onConsumeHomeNavigationEvent() {
