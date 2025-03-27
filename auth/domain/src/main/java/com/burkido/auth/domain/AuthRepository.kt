@@ -39,4 +39,8 @@ interface AuthRepository {
         token: String,
         newPassword: String
     ): EmptyDataResult<DataError.Network>
+
+    suspend fun verifyAccount(code: String): EmptyDataResult<DataError.Network>
+
+    suspend fun resendVerificationCode(): EmptyDataResult<DataError.Network>
 }

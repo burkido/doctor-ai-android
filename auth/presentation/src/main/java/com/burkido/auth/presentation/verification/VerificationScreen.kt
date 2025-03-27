@@ -10,13 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableLongStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -25,7 +19,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.burkido.auth.presentation.verification.components.CountDownTimerWrapper
+import com.burkido.auth.presentation.verification.components.CodeResendDialog
 import com.burkido.auth.presentation.verification.components.OtpTextField
 import com.burkido.presentation.designsystem.components.MedicineAIActionButton
 import com.burkido.presentation.designsystem.components.MedicineAIDialog
@@ -35,6 +29,7 @@ import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.burkido.presentation.ui.HandleOneTimeEvent
 import com.burkido.presentation.ui.HandleOneTimeEventContent
+import com.burkido.presentation.ui.HandleOneTimeEventContentWithTimedDialog
 import com.burkido.presentation.ui.UiText
 import com.medicineai.auth.presentation.R
 
@@ -45,18 +40,24 @@ fun VerificationScreen(
 ) {
 
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-
-    LaunchedEffect(state.verificationSuccess) {
-        if (state.verificationSuccess) {
-            onVerificationSuccess()
-        }
-    }
+    val countdownSeconds by viewModel.countdownSeconds.collectAsStateWithLifecycle()
 
     HandleOneTimeEvent(
         state = state,
-        condition = { it.resendSuccess },
-        onEvent = { },
-        onClear = { }
+        condition = { it.verificationSuccess },
+        onEvent = { onVerificationSuccess() },
+        onClear = { viewModel.onAction(VerificationAction.OnConsumeSuccessVerification) }
+    )
+
+    HandleOneTimeEventContentWithTimedDialog(
+        state = state,
+        shouldRender = { it.resendSuccess },
+        content = {
+            CodeResendDialog(
+                isLoading = state.isLoading,
+                onDismiss = { viewModel.onAction(VerificationAction.OnConsumeSuccessResendCode) }
+            )
+        },
     )
 
     HandleOneTimeEventContent(
@@ -73,6 +74,7 @@ fun VerificationScreen(
 
     VerificationContent(
         state = state,
+        countdownSeconds = countdownSeconds,
         onAction = { viewModel.onAction(it) }
     )
 }
@@ -80,14 +82,9 @@ fun VerificationScreen(
 @Composable
 private fun VerificationContent(
     state: VerificationState,
+    countdownSeconds: Long,
     onAction: (VerificationAction) -> Unit
 ) {
-    val countdown = remember {
-        CountDownTimerWrapper(
-            onFinish = { }
-        )
-    }
-
     GradientBackground {
         Box(
             modifier = Modifier
@@ -141,11 +138,8 @@ private fun VerificationContent(
 
                 ResendButton(
                     isResendingOtp = state.isResendingOtp,
-                    isLoading = state.isLoading,
-                    onResendClick = {
-                        onAction(VerificationAction.ResendOtp)
-                        countdown.reset()
-                    }
+                    countdownSeconds = countdownSeconds,
+                    onResendClick = { onAction(VerificationAction.Resend) }
                 )
             }
         }
@@ -155,52 +149,17 @@ private fun VerificationContent(
 @Composable
 fun ResendButton(
     isResendingOtp: Boolean,
-    isLoading: Boolean,
+    countdownSeconds: Long,
     modifier: Modifier = Modifier,
-    initialCountdownSeconds: Long = 60L,
     onResendClick: () -> Unit
 ) {
-    var countdownState by remember { mutableLongStateOf(initialCountdownSeconds) }
-    var isTimerActive by remember { mutableStateOf(true) }
-    var timerWrapper by remember { mutableStateOf<CountDownTimerWrapper?>(null) }
-
-    LaunchedEffect(Unit) {
-        val wrapper = CountDownTimerWrapper(
-            totalTimeMillis = initialCountdownSeconds * 1000,
-            onFinish = {
-                countdownState = 0L
-                isTimerActive = false
-            }
-        )
-
-        timerWrapper = wrapper
-
-        wrapper.timer.collect { millisUntilFinished ->
-            countdownState = millisUntilFinished / 1000
-        }
-    }
-
-    LaunchedEffect(isResendingOtp) {
-        if (!isResendingOtp && !isTimerActive) {
-            timerWrapper?.reset()
-            isTimerActive = true
-        }
-    }
-
-    DisposableEffect(Unit) {
-        onDispose {
-            timerWrapper?.cancel()
-            timerWrapper = null
-        }
-    }
-
     MedicineAIOutlinedActionButton(
-        text = if (countdownState > 0)
-            stringResource(R.string.resend) + " (${countdownState}s)"
+        text = if (countdownSeconds > 0)
+            stringResource(R.string.resend) + " (${countdownSeconds}s)"
         else stringResource(R.string.resend),
-        onClick = { onResendClick() },
+        onClick = onResendClick,
         isLoading = isResendingOtp,
-        enabled = countdownState == 0L && !isLoading,
+        enabled = countdownSeconds == 0L && !isResendingOtp,
         modifier = modifier
     )
 }

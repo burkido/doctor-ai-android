@@ -9,10 +9,14 @@ import com.burkido.auth.presentation.verification.VerificationScreen
 import kotlinx.serialization.Serializable
 import timber.log.Timber
 
-@Serializable data class VerificationRoute(val token: String? = null)
+@Serializable
+data class VerificationRoute(val token: String? = null)
 
-fun NavController.navigateToVerification(navOptions: NavOptions? = null) {
-    navigate(route = VerificationRoute(), navOptions = navOptions)
+fun NavController.navigateToVerification(
+    token: String? = null,
+    navOptions: NavOptions? = null
+) {
+    navigate(route = VerificationRoute(token), navOptions = navOptions)
 }
 
 fun NavGraphBuilder.verificationScreen(
@@ -21,7 +25,7 @@ fun NavGraphBuilder.verificationScreen(
     composable<VerificationRoute>(
         deepLinks = listOf(
             navDeepLink {
-                uriPattern = "https://assistlyai.space/doctor/verify?otp={otp}"
+                uriPattern = "https://assistlyai.space/doctor/verify/{otp}"
             }
         )
     ) { backStackEntry ->

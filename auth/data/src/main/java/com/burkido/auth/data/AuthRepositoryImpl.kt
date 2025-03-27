@@ -15,7 +15,6 @@ import com.burkido.core.network.get
 import com.burkido.core.network.post
 import com.burkido.core.network.postFormUrlEncoded
 import io.ktor.client.HttpClient
-import timber.log.Timber
 import javax.inject.Inject
 
 class AuthRepositoryImpl @Inject constructor(
@@ -100,7 +99,7 @@ class AuthRepositoryImpl @Inject constructor(
         inviteCode: String?,
         inviterId: String?
     ): EmptyDataResult<DataError.Network> {
-        val result = httpClient.post<RegisterRequest, Unit>(
+        val result = httpClient.post<RegisterRequest, RegisterResponse>(
             route = "auth/register",
             body = RegisterRequest(
                 email = email,
@@ -109,6 +108,17 @@ class AuthRepositoryImpl @Inject constructor(
                 inviterId = inviterId
             )
         )
+        if (result is Result.Success) {
+            secureDataStoreProvider.setValue(
+                AuthInfo(
+                    accessToken = "",
+                    refreshToken = "",
+                    userId = result.data.userId,
+                    isPremium = false,
+                    remainingCredits = 0
+                )
+            )
+        }
         return result.asEmptyDataResult()
     }
 
@@ -119,7 +129,7 @@ class AuthRepositoryImpl @Inject constructor(
         inviteCode: String?,
         inviterId: String?
     ): EmptyDataResult<DataError.Network> {
-        val result = httpClient.post<RegisterOverGoogleRequest, Unit>(
+        val result = httpClient.post<RegisterOverGoogleRequest, RegisterResponse>(
             route = "auth/register-google",
             body = RegisterOverGoogleRequest(
                 googleId = googleId,
@@ -129,6 +139,17 @@ class AuthRepositoryImpl @Inject constructor(
                 inviterId = inviterId
             )
         )
+        if (result is Result.Success) {
+            secureDataStoreProvider.setValue(
+                AuthInfo(
+                    accessToken = "",
+                    refreshToken = "",
+                    userId = result.data.userId,
+                    isPremium = false,
+                    remainingCredits = 0
+                )
+            )
+        }
         return result.asEmptyDataResult()
     }
 
@@ -152,6 +173,29 @@ class AuthRepositoryImpl @Inject constructor(
                 token = token,
                 newPassword = newPassword
             )
+        )
+        return result.asEmptyDataResult()
+    }
+
+    override suspend fun verifyAccount(code: String): EmptyDataResult<DataError.Network> {
+        val userId = secureDataStoreProvider.readValue().userId
+
+        val result = httpClient.post<VerifyAccountRequest, Unit>(
+            route = "auth/verify-email",
+            body = VerifyAccountRequest(
+                userId = userId,
+                code = code
+            )
+        )
+        return result.asEmptyDataResult()
+    }
+
+    override suspend fun resendVerificationCode(): EmptyDataResult<DataError.Network> {
+        val userId = secureDataStoreProvider.readValue().userId
+
+        val result = httpClient.post<ResendVerificationCodeRequest, Unit>(
+            route = "auth/verify-email-resend",
+            body = ResendVerificationCodeRequest(userId = userId)
         )
         return result.asEmptyDataResult()
     }
