@@ -57,7 +57,7 @@ fun RegisterRoute(
 
     HandleOneTimeEvent(
         state = state,
-        condition = { it.navigateToLogin },
+        condition = { it.navigateToVerification },
         onEvent = onNavigateToLogin, // successful registration or login click
         onClear = { viewModel.onAction(RegisterAction.OnConsumeLoginNavigationEvent) }
     )

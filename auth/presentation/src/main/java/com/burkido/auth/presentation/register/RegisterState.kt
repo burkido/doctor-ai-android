@@ -20,7 +20,7 @@ import com.burkido.presentation.ui.UiText
  * @property isRegistering Flag indicating if the registration process is ongoing.
  * @property isRegisterEnabled Flag indicating if the register button is enabled.
  * @property userMessage The message to be displayed to the user.
- * @property navigateToLogin Flag indicating if navigation to the login screen should occur.
+ * @property navigateToVerification Flag indicating if navigation to the login screen should occur.
  * @property navigateToHome Flag indicating if navigation to the home screen should occur.
  */
 data class RegisterState(
@@ -38,6 +38,6 @@ data class RegisterState(
     val isRegisterEnabled: Boolean = false,
     // Events
     val userMessage: UiText = UiText.Empty,
-    val navigateToLogin: Boolean = false,
+    val navigateToVerification: Boolean = false,
     val navigateToHome: Boolean = false
 )
