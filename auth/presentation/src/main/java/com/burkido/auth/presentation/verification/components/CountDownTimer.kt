@@ -26,7 +26,7 @@ class CountDownTimerWrapper(
 
             override fun onFinish() {
                 _timerFlow.value = 0L
-                onFinish()
+                onFinish
             }
         }
         countDownTimer?.start()
