@@ -7,11 +7,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.burkido.auth.domain.AuthRepository
 import com.burkido.auth.domain.UserDataValidator
-import com.burkido.core.domain.result.DataError
 import com.burkido.core.domain.result.Result
+import com.burkido.core.domain.result.getServerErrorAsStringOrEmpty
 import com.burkido.presentation.ui.UiText
-import com.burkido.presentation.ui.asUiText
-import com.medicineai.auth.presentation.R
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -67,17 +65,13 @@ class ForgotPasswordViewModel @Inject constructor(
                 is Result.Success -> {
                     viewModelState.update { it.copy(isSending = false, isEmailSent = true) }
                 }
+
                 is Result.Failure -> {
-                    if (result.error == DataError.Network.NOT_FOUND) {
-                        viewModelState.update { it.copy(
+                    viewModelState.update {
+                        it.copy(
                             isSending = false,
-                            userMessage = UiText.StringResource(R.string.email_not_found)
-                        ) }
-                    } else {
-                        viewModelState.update { it.copy(
-                            isSending = false,
-                            userMessage = result.error.asUiText()
-                        ) }
+                            userMessage = UiText.DynamicString(result.getServerErrorAsStringOrEmpty())
+                        )
                     }
                 }
             }

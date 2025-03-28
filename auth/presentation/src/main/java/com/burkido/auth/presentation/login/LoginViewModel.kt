@@ -8,10 +8,9 @@ import androidx.lifecycle.viewModelScope
 import com.burkido.auth.domain.AuthRepository
 import com.burkido.auth.domain.UserDataValidator
 import com.burkido.core.domain.UserPreferences
-import com.burkido.core.domain.result.DataError
 import com.burkido.core.domain.result.Result
+import com.burkido.core.domain.result.getServerErrorAsStringOrEmpty
 import com.burkido.presentation.ui.UiText
-import com.burkido.presentation.ui.asUiText
 import com.medicineai.auth.presentation.R
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.FlowPreview
@@ -80,30 +79,20 @@ class LoginViewModel @Inject constructor(
                     userPreferences.setStartDestination("HOME")
                     _uiState.update { it.copy(isLoggingIn = false, navigateToHome = true) }
                 }
-                is Result.Failure -> _uiState.update {
-                    if (result.error == DataError.Network.UNAUTHORIZED) {
-                        it.copy(
-                            isLoggingIn = false,
-                            userMessage = UiText.StringResource(R.string.invalid_credentials)
-                        )
-                    } else {
-                        it.copy(
-                            isLoggingIn = false,
-                            userMessage = result.error.asUiText()
-                        )
-                    }
-                }
-            }
 
+                is Result.Failure ->
+                    _uiState.update { it.copy(isLoggingIn = false, userMessage = UiText.DynamicString(result.getServerErrorAsStringOrEmpty())) }
+            }
         }
     }
+
 
     private fun onGoogleClick() {
         viewModelScope.launch {
             val googleLoginResult = authRepository.googleSignIn()
 
             if (googleLoginResult is Result.Failure) {
-                _uiState.update { it.copy(userMessage = googleLoginResult.error.asUiText()) }
+                _uiState.update { it.copy(userMessage = UiText.DynamicString(googleLoginResult.getServerErrorAsStringOrEmpty())) }
                 return@launch
             }
             _uiState.update { it.copy(isLoggingIn = true) }
@@ -125,11 +114,11 @@ class LoginViewModel @Inject constructor(
                 inviterId = null
             )
 
-            if (registerResult is Result.Failure && registerResult.error != DataError.Network.CONFLICT) {
+            if (registerResult is Result.Failure) {
                 _uiState.update {
                     it.copy(
                         isLoggingIn = false,
-                        userMessage = registerResult.error.asUiText()
+                        userMessage = UiText.DynamicString(registerResult.getServerErrorAsStringOrEmpty())
                     )
                 }
                 return@launch

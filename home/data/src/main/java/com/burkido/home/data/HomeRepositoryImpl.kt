@@ -58,7 +58,7 @@ class HomeRepositoryImpl @Inject constructor(
                 val topics = Json.decodeFromString<List<ExploreTopicItem>>(jsonString)
                 Result.Success(topics)
             } catch (e: Exception) {
-                Result.Failure(DataError.Local.UNKNOWN)
+                Result.Failure(DataError.Local.Unknown)
             }
         }
     }

@@ -12,8 +12,7 @@ import com.burkido.chat.domain.toHistoryItem
 import com.burkido.chat.presentation.navigation.ChatRoute
 import com.burkido.core.datastore.SecureDatastoreProvider
 import com.burkido.core.domain.result.Result
-import com.burkido.core.domain.result.getContentOrNull
-import com.burkido.presentation.ui.asUiText
+import com.burkido.presentation.ui.UiText
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -36,7 +35,6 @@ class ChatViewModel @Inject constructor(
 
     private var inboxId: Long = savedStateHandle.toRoute<ChatRoute>().inboxId
     private val topicTitle: String = savedStateHandle.toRoute<ChatRoute>().title
-    private val namespace: String = savedStateHandle.toRoute<ChatRoute>().namespace
 
     private val _uiState = MutableStateFlow(ChatState())
     val uiState = _uiState
@@ -108,7 +106,7 @@ class ChatViewModel @Inject constructor(
                 if (inboxResult is Result.Failure) {
                     _uiState.update {
                         it.copy(
-                            userMessage = inboxResult.error.asUiText(),
+                            userMessage = UiText.DynamicString(inboxResult.error.toString()),
                             isLoading = false
                         )
                     }
@@ -127,7 +125,7 @@ class ChatViewModel @Inject constructor(
                 Timber.e("Failed to save message locally: ${localResult.error}")
                 _uiState.update {
                     it.copy(
-                        userMessage = localResult.error.asUiText(),
+                        userMessage = UiText.DynamicString(localResult.error.toString()),
                         isLoading = false
                     )
                 }
@@ -143,7 +141,7 @@ class ChatViewModel @Inject constructor(
             if (apiResult is Result.Failure) {
                 _uiState.update {
                     it.copy(
-                        userMessage = apiResult.error.asUiText(),
+                        userMessage = UiText.DynamicString(apiResult.error.toString()),
                         isLoading = false
                     )
                 }
@@ -169,7 +167,7 @@ class ChatViewModel @Inject constructor(
             if (insertResult is Result.Failure) {
                 _uiState.update {
                     it.copy(
-                        userMessage = insertResult.error.asUiText(),
+                        userMessage = UiText.DynamicString(insertResult.error.toString()),
                         isLoading = false
                     )
                 }

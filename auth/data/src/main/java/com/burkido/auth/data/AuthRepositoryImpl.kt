@@ -87,9 +87,9 @@ class AuthRepositoryImpl @Inject constructor(
         return try {
             googleAuthClient.connectSocialAccount()?.let { socialLoginResult ->
                 Result.Success(socialLoginResult)
-            } ?: Result.Failure(DataError.Network.UNKNOWN)
+            } ?: Result.Failure(DataError.Network.Unknown)
         } catch (e: Exception) {
-            Result.Failure(DataError.Network.UNKNOWN)
+            Result.Failure(DataError.Network.Unknown)
         }
     }
 

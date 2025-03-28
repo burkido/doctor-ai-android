@@ -8,8 +8,8 @@ import androidx.lifecycle.viewModelScope
 import com.burkido.auth.domain.AuthRepository
 import com.burkido.auth.domain.UserDataValidator
 import com.burkido.core.domain.result.Result
+import com.burkido.core.domain.result.getServerErrorAsStringOrEmpty
 import com.burkido.presentation.ui.UiText
-import com.burkido.presentation.ui.asUiText
 import com.medicineai.auth.presentation.R
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.FlowPreview
@@ -93,7 +93,7 @@ class SetPasswordViewModel @Inject constructor(
                 is Result.Failure -> {
                     _uiState.update {
                         it.copy(
-                            userErrorMessage = result.error.asUiText(),
+                            userErrorMessage = UiText.DynamicString(result.getServerErrorAsStringOrEmpty()),
                             isSettingPassword = false
                         )
                     }

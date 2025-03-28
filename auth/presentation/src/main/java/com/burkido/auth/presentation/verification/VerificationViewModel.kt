@@ -74,57 +74,38 @@ class VerificationViewModel @Inject constructor(
 
             _uiState.update { it.copy(isLoading = true) }
 
-            val result = authRepository.verifyAccount(code = currentOtp)
-
-            if (result is Result.Failure) {
-                when (result.error) {
-                    DataError.Network.NOT_FOUND -> _uiState.update {
-                        it.copy(
-                            userMessage = UiText.StringResource(
-                                R.string.error_user_not_found
-                            )
-                        )
-                    }
-
-                    DataError.Network.CONFLICT -> _uiState.update {
-                        it.copy(
-                            userMessage = UiText.StringResource(
-                                R.string.error_account_already_verified
-                            )
-                        )
-                    }
-
-                    DataError.Network.GONE -> _uiState.update {
-                        it.copy(
-                            userMessage = UiText.StringResource(
-                                R.string.error_wrong_verification_code
-                            )
-                        )
-                    }
-
-                    else -> _uiState.update { it.copy(userMessage = UiText.StringResource(R.string.error_unknown)) }
+            when (val result = authRepository.verifyAccount(code = currentOtp)) {
+                is Result.Failure -> _uiState.update {
+                    it.copy(
+                        isLoading = false,
+                        userMessage = UiText.DynamicString(result.error.toString())
+                    )
                 }
-                return@launch
-            }
 
-            _uiState.update { it.copy(isLoading = false, verificationSuccess = true) }
+                is Result.Success -> {
+                    _uiState.update { it.copy(isLoading = false, verificationSuccess = true) }
+                    resetTimer()
+                }
+            }
         }
     }
 
     private fun resendVerificationCode() {
         viewModelScope.launch {
             _uiState.update { it.copy(isResendingOtp = true) }
-            val result = authRepository.resendVerificationCode()
 
-            if (result is Result.Failure) {
-                when (result.error) {
-                    DataError.Network.NOT_FOUND -> _uiState.update { it.copy(userMessage = UiText.StringResource(R.string.error_user_not_found)) }
-                    else -> _uiState.update { it.copy(userMessage = UiText.StringResource(R.string.error_unknown)) }
+            when (val result = authRepository.resendVerificationCode()) {
+                is Result.Failure -> {
+                    _uiState.update { it.copy(userMessage = UiText.DynamicString(result.error.toString())) }
                 }
-                return@launch
-            }
 
-            _uiState.update { it.copy(isResendingOtp = false, resendSuccess = true) }
+                is Result.Success -> _uiState.update {
+                    it.copy(
+                        isResendingOtp = false,
+                        resendSuccess = true
+                    )
+                }
+            }
         }
     }
 

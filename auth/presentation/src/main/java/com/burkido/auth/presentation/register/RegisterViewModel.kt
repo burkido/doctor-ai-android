@@ -12,10 +12,9 @@ import com.burkido.auth.domain.AuthRepository
 import com.burkido.auth.domain.UserDataValidator
 import com.burkido.auth.presentation.register.navigation.RegisterRoute
 import com.burkido.core.domain.UserPreferences
-import com.burkido.core.domain.result.DataError
 import com.burkido.core.domain.result.Result
+import com.burkido.core.domain.result.getServerErrorAsStringOrEmpty
 import com.burkido.presentation.ui.UiText
-import com.burkido.presentation.ui.asUiText
 import com.medicineai.auth.presentation.R
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.FlowPreview
@@ -102,7 +101,7 @@ class RegisterViewModel @Inject constructor(
 
             // when can't get the account from google
             if (googleRegisterResult is Result.Failure) {
-                _uiState.update { it.copy(userMessage = googleRegisterResult.error.asUiText()) }
+                _uiState.update { it.copy(userMessage = UiText.DynamicString(googleRegisterResult.getServerErrorAsStringOrEmpty())) }
                 return@launch
             }
 
@@ -117,11 +116,11 @@ class RegisterViewModel @Inject constructor(
             )
 
             // when register failed somehow and user hasn't an account
-            if (registerOverGoogleResult is Result.Failure && registerOverGoogleResult.error != DataError.Network.CONFLICT) {
+            if (registerOverGoogleResult is Result.Failure) {
                 _uiState.update {
                     it.copy(
                         isRegistering = false,
-                        userMessage = registerOverGoogleResult.error.asUiText()
+                        userMessage = UiText.DynamicString(registerOverGoogleResult.getServerErrorAsStringOrEmpty())
                     )
                 }
                 return@launch
@@ -168,12 +167,10 @@ class RegisterViewModel @Inject constructor(
                 }
 
                 is Result.Failure -> _uiState.update {
-                    val message = if (result.error == DataError.Network.CONFLICT) {
-                        UiText.StringResource(R.string.email_already_regisered)
-                    } else {
-                        result.error.asUiText()
-                    }
-                    it.copy(userMessage = message, isRegistering = false)
+                    it.copy(
+                        isRegistering = false,
+                        userMessage = UiText.DynamicString(result.getServerErrorAsStringOrEmpty())
+                    )
                 }
             }
         }
