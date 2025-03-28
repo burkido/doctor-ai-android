@@ -10,9 +10,9 @@ suspend fun <T> safeDbCall(action: suspend () -> T): EmptyDataResult<DataError.L
         action()
         Result.Success(Unit)
     } catch (e: SQLiteFullException) {
-        Result.Failure(DataError.Local.DISK_FULL)
+        Result.Failure(DataError.Local.DiskFull)
     } catch (e: Exception) {
-        Result.Failure(DataError.Local.UNKNOWN)
+        Result.Failure(DataError.Local.Unknown)
     }
 
 }
@@ -21,8 +21,8 @@ suspend fun <T> safeDbCallData(action: suspend () -> T): Result<T, DataError.Loc
     return try {
         Result.Success(action())
     } catch (e: SQLiteFullException) {
-        Result.Failure(DataError.Local.DISK_FULL)
+        Result.Failure(DataError.Local.DiskFull)
     } catch (e: Exception) {
-        Result.Failure(DataError.Local.UNKNOWN)
+        Result.Failure(DataError.Local.Unknown)
     }
 }
