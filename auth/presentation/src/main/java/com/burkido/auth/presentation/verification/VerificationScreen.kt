@@ -16,7 +16,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.burkido.auth.presentation.verification.components.CodeResendDialog
@@ -35,17 +34,16 @@ import com.medicineai.auth.presentation.R
 
 @Composable
 fun VerificationScreen(
+    onVerificationSuccess: () -> Unit,
     viewModel: VerificationViewModel = hiltViewModel(),
-    onVerificationSuccess: () -> Unit
 ) {
-
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    val countdownSeconds by viewModel.countdownSeconds.collectAsStateWithLifecycle()
+    val countdownState by viewModel.countdownSeconds.collectAsStateWithLifecycle()
 
     HandleOneTimeEvent(
         state = state,
         condition = { it.verificationSuccess },
-        onEvent = { onVerificationSuccess() },
+        onEvent = onVerificationSuccess,
         onClear = { viewModel.onAction(VerificationAction.OnConsumeSuccessVerification) }
     )
 
@@ -72,19 +70,20 @@ fun VerificationScreen(
         },
     )
 
-    VerificationContent(
+    VerificationScreen(
         state = state,
-        countdownSeconds = countdownSeconds,
+        countdownState = countdownState,
         onAction = { viewModel.onAction(it) }
     )
 }
 
 @Composable
-private fun VerificationContent(
+fun VerificationScreen(
     state: VerificationState,
-    countdownSeconds: Long,
+    countdownState: Long,
     onAction: (VerificationAction) -> Unit
 ) {
+
     GradientBackground {
         Box(
             modifier = Modifier
@@ -93,12 +92,12 @@ private fun VerificationContent(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(16.dp),
+                    .padding(MaterialTheme.spacing.medium),
                 verticalArrangement = Arrangement.Center,
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
-                    text = "Verification",
+                    text = stringResource(R.string.verification),
                     style = MaterialTheme.typography.headlineMedium,
                     color = MaterialTheme.colorScheme.onBackground
                 )
@@ -106,7 +105,7 @@ private fun VerificationContent(
                 Spacer(modifier = Modifier.height(MaterialTheme.spacing.small))
 
                 Text(
-                    text = "Please check your email for the OTP code and enter it below",
+                    text = stringResource(R.string.verification_info),
                     style = MaterialTheme.typography.bodyMedium,
                     textAlign = TextAlign.Center,
                     color = MaterialTheme.colorScheme.onBackground
@@ -138,7 +137,7 @@ private fun VerificationContent(
 
                 ResendButton(
                     isResendingOtp = state.isResendingOtp,
-                    countdownSeconds = countdownSeconds,
+                    countdownSeconds = countdownState,
                     onResendClick = { onAction(VerificationAction.Resend) }
                 )
             }
@@ -147,7 +146,7 @@ private fun VerificationContent(
 }
 
 @Composable
-fun ResendButton(
+private fun ResendButton(
     isResendingOtp: Boolean,
     countdownSeconds: Long,
     modifier: Modifier = Modifier,
@@ -168,6 +167,10 @@ fun ResendButton(
 @Composable
 private fun VerificationScreenPreview() {
     MedicineAITheme {
-        VerificationScreen(onVerificationSuccess = {})
+        VerificationScreen(
+            state = VerificationState(),
+            countdownState = 0L,
+            onAction = {}
+        )
     }
 }

@@ -47,4 +47,7 @@
     <string name="error_account_already_verified">Account is already verified</string>
     <string name="error_wrong_verification_code">Invalid verification code</string>
     <string name="error_unknown">Unknown erorr occured. Please try again later. Sorry for that :(</string>
+    <string name="cd_password">Password icon. You can enter your password here.</string>
+    <string name="verification">Verification</string>
+    <string name="verification_info">Please check your email for the OTP code and enter it below</string>
 </resources>
