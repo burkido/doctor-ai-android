@@ -28,11 +28,11 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.burkido.auth.domain.UserDataValidator
+import com.burkido.auth.presentation.components.MedicineAIPasswordTextField
 import com.burkido.auth.presentation.register.components.GoogleAuthenticationButton
 import com.burkido.auth.presentation.register.components.PasswordRequirement
 import com.burkido.presentation.designsystem.components.MedicineAIActionButton
 import com.burkido.presentation.designsystem.components.MedicineAIDialog
-import com.burkido.presentation.designsystem.components.MedicineAIPasswordTextField
 import com.burkido.presentation.designsystem.components.MedicineAITextField
 import com.burkido.presentation.designsystem.components.background.GradientBackground
 import com.burkido.presentation.designsystem.theme.BoltIcon

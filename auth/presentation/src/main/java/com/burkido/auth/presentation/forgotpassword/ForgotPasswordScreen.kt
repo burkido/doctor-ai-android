@@ -26,6 +26,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.burkido.auth.presentation.icons.EmailIcon
 import com.burkido.presentation.designsystem.components.MedicineAIActionButton
 import com.burkido.presentation.designsystem.components.MedicineAILogo
 import com.burkido.presentation.designsystem.components.MedicineAITextField
@@ -96,13 +97,13 @@ private fun EmailNotSent(
 ) {
     Text(
         text = stringResource(id = R.string.forgot_password),
-        color = MaterialTheme.colorScheme.onSurface,
-        style = MaterialTheme.typography.titleLarge
+        style = MaterialTheme.typography.titleLarge,
+        color = MaterialTheme.colorScheme.onSurface
     )
-    Spacer(modifier = Modifier.height(48.dp))
+    Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
     MedicineAITextField(
         state = state.emailState,
-        startIcon = BoltIcon,
+        startIcon = EmailIcon,
         endIcon = null,
         hint = stringResource(id = R.string.example_email),
         title = stringResource(id = R.string.email),
@@ -119,7 +120,6 @@ private fun EmailNotSent(
     )
 }
 
-// TODO: Convert page to chat gpt forgot password screen
 @Composable
 private fun EmailSent(
     onAction: (ForgotPasswordAction) -> Unit
@@ -129,9 +129,7 @@ private fun EmailSent(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        MedicineAILogo(
-            iconSize = 80.dp,
-        )
+        MedicineAILogo(iconSize = 100.dp)
         Spacer(modifier = Modifier.height(MaterialTheme.spacing.xlarge))
         Text(
             text = stringResource(id = R.string.check_your_email),

@@ -16,14 +16,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
-import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.burkido.auth.domain.UserDataValidator
+import com.burkido.auth.presentation.components.MedicineAIPasswordTextField
 import com.burkido.auth.presentation.register.components.PasswordRequirement
 import com.burkido.presentation.designsystem.components.MedicineAIActionButton
 import com.burkido.presentation.designsystem.components.MedicineAIDialog
-import com.burkido.presentation.designsystem.components.MedicineAIPasswordTextField
 import com.burkido.presentation.designsystem.components.background.GradientBackground
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
@@ -100,9 +99,10 @@ private fun SetPasswordScreen(
         ) {
             Text(
                 text = stringResource(id = R.string.enter_your_password),
+                color = MaterialTheme.colorScheme.onBackground,
                 style = MaterialTheme.typography.headlineMedium
             )
-            Spacer(modifier = Modifier.height(48.dp))
+            Spacer(modifier = Modifier.height(MaterialTheme.spacing.xlarge))
             MedicineAIPasswordTextField(
                 state = state.passwordState,
                 isPasswordVisible = state.isPasswordVisible,
@@ -147,7 +147,7 @@ private fun SetPasswordScreen(
             MedicineAIActionButton(
                 text = stringResource(id = R.string.confirm),
                 isLoading = state.isSettingPassword,
-                enabled = true,
+                enabled = state.passwordValidationState.isValidPassword,
                 modifier = Modifier.fillMaxWidth(),
                 onClick = { onAction(SetPasswordAction.OnSetPasswordClick) }
             )

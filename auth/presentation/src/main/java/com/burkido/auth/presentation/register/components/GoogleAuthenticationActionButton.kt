@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
@@ -19,11 +18,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import com.burkido.auth.presentation.icons.GoogleIcon
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
-import com.medicineai.auth.presentation.R
+import com.burkido.presentation.designsystem.theme.spacing
 
 @Composable
 fun GoogleAuthenticationButton(
@@ -38,10 +37,10 @@ fun GoogleAuthenticationButton(
             containerColor = Color.White,
             contentColor = Color.Black
         ),
-        shape = RoundedCornerShape(16.dp),
+        shape = MaterialTheme.shapes.large,
         enabled = enabled,
         modifier = modifier
-            .clip(RoundedCornerShape(16.dp))
+            .clip(MaterialTheme.shapes.large)
             .fillMaxWidth()
             .height(48.dp)
             .background(Color.White)
@@ -52,11 +51,11 @@ fun GoogleAuthenticationButton(
             modifier = Modifier.fillMaxWidth()
         ) {
             Image(
-                painter = painterResource(id = R.drawable.medicine_ai_logo),
+                imageVector = GoogleIcon,
                 contentDescription = null,
                 modifier = Modifier.size(24.dp)
             )
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(MaterialTheme.spacing.medium))
             Text(
                 text = text,
                 style = MaterialTheme.typography.bodyMedium
