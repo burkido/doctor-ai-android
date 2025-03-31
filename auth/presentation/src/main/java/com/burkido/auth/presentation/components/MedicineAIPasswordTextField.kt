@@ -1,4 +1,4 @@
-package com.burkido.presentation.designsystem.components
+package com.burkido.auth.presentation.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -34,9 +34,11 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import com.burkido.auth.presentation.icons.PasswordIcon
+import com.burkido.auth.presentation.icons.VisibilityIcon
+import com.burkido.auth.presentation.icons.VisibilityOffIcon
 import com.burkido.presentation.designsystem.theme.BoltIcon
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
@@ -108,8 +110,8 @@ fun MedicineAIPasswordTextField(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
-                        imageVector = BoltIcon,
-                        contentDescription = null,
+                        imageVector = PasswordIcon,
+                        contentDescription = stringResource(com.medicineai.auth.presentation.R.string.cd_password),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Spacer(modifier = Modifier.width(MaterialTheme.spacing.medium))
@@ -130,14 +132,8 @@ fun MedicineAIPasswordTextField(
                     }
                     IconButton(onClick = onTogglePasswordVisibility) {
                         Icon(
-                            imageVector = if (!isPasswordVisible) {
-                                BoltIcon
-                            } else BoltIcon,
-                            contentDescription = if (isPasswordVisible) {
-                                stringResource(id = R.string.show_password)
-                            } else {
-                                stringResource(id = R.string.hide_password)
-                            },
+                            imageVector = if (isPasswordVisible) VisibilityIcon else VisibilityOffIcon,
+                            contentDescription = stringResource(if (isPasswordVisible) R.string.hide_password else R.string.show_password),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
