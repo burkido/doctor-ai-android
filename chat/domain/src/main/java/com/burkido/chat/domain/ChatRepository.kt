@@ -21,8 +21,8 @@ interface ChatRepository {
         namespace: String
     ): Result<AssistantAnswer, DataError.Network>
 
-    suspend fun postAddedCredit(
-        credit: Int
+    suspend fun postAddCredit(
+        amount: Int
     ): EmptyDataResult<DataError.Network>
 
     suspend fun deleteSelectedMessages(messageIds: List<Long>): EmptyDataResult<DataError.Local>

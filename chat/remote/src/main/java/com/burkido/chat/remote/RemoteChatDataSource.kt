@@ -8,5 +8,5 @@ interface RemoteChatDataSource {
 
     suspend fun postMessage(request: ChatRequest) : Result<AssistantAnswerResponse, DataError.Network>
 
-    suspend fun postAddedCredit(amount: Int) : EmptyDataResult<DataError.Network>
+    suspend fun postAddCredit(amount: Int) : EmptyDataResult<DataError.Network>
 }

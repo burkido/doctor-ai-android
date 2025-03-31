@@ -11,6 +11,6 @@ sealed interface ChatAction {
     data class OnDeleteSelectedMessages(val selectedMessageIds: Set<Long>) : ChatAction
     data object OnClearSelections : ChatAction
     data object OnClickUpgrade : ChatAction
-    data class OnRewardEarned(val reward: Int) : ChatAction
+    data class OnRewardEarned(val amount: Int) : ChatAction
     data object OnConsumeBackClick : ChatAction
 }

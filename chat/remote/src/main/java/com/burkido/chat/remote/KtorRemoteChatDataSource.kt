@@ -8,7 +8,6 @@ import com.burkido.core.network.post
 import io.ktor.client.HttpClient
 import javax.inject.Inject
 
-// Interface can't get DTO relation so remote data source is in remote module not in data module
 class KtorRemoteChatDataSource @Inject constructor(
     private val httpClient: HttpClient
 ) : RemoteChatDataSource {
@@ -22,11 +21,10 @@ class KtorRemoteChatDataSource @Inject constructor(
         )
     }
 
-    override suspend fun postAddedCredit(amount: Int): EmptyDataResult<DataError.Network> {
-        return httpClient.post<Int, Unit>(
-            route = "credit/",
-            body = amount
+    override suspend fun postAddCredit(amount: Int): EmptyDataResult<DataError.Network> {
+        return httpClient.post<AddCreditRequest, Unit>(
+            route = "chat/add-credit/ad",
+            body = AddCreditRequest(amount)
         ).asEmptyDataResult()
     }
-
 }

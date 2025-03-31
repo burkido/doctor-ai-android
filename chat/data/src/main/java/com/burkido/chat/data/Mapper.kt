@@ -4,6 +4,7 @@ import com.burkido.chat.domain.AssistantAnswer
 import com.burkido.chat.domain.HistoryItem
 import com.burkido.chat.domain.Inbox
 import com.burkido.chat.domain.Message
+import com.burkido.chat.domain.Source
 import com.burkido.chat.remote.AssistantAnswerResponse
 import com.burkido.chat.remote.HistoryItemRequest
 import com.burkido.core.database.entity.InboxEntity
@@ -43,7 +44,20 @@ fun Inbox.toEntity() = InboxEntity(
 
 fun AssistantAnswerResponse.toDomain() = AssistantAnswer(
     content = content,
-    title = title
+    title = title,
+    sources = sources.distinctBy {
+        "${it.authors}_${it.source}_${it.bookTitle}"    // unique identifier for each source
+    }.map { remoteSource ->
+        Source(
+            authors = remoteSource.authors,
+            bookTitle = remoteSource.bookTitle,
+            source = remoteSource.source,
+            score = remoteSource.score,
+            similarityPercentage = remoteSource.similarityPercentage
+        )
+    },
+    remainingCredit = remainingCredit,
+    isCreditSufficient = isCreditSufficient
 )
 
 fun HistoryItem.toRequest() = HistoryItemRequest(

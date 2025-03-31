@@ -51,7 +51,7 @@ class ChatViewModel @Inject constructor(
             ChatAction.OnDeleteChatClick -> onClearChat()
             is ChatAction.OnSendMessage -> onSendMessage(action.message)
             is ChatAction.OnAssistantMessageAnimationIsOver -> onAssistantMessageAnimationIsOver(action.messageId)
-            is ChatAction.OnRewardEarned -> onRewardEarned(action.reward)
+            is ChatAction.OnRewardEarned -> onRewardEarned(action.amount)
             is ChatAction.OnToggleMessageSelection -> onToggleMessageSelection(action.messageId)
             is ChatAction.OnDeleteSelectedMessages -> onDeleteSelectedMessages(action.selectedMessageIds)
             ChatAction.OnClearSelections -> onClearSelections()
@@ -185,9 +185,9 @@ class ChatViewModel @Inject constructor(
         }
     }
 
-    private fun onRewardEarned(reward: Int) {
+    private fun onRewardEarned(amount: Int) {
         viewModelScope.launch {
-            chatRepository.postAddedCredit(reward)
+            chatRepository.postAddCredit(amount)
         }
     }
 
