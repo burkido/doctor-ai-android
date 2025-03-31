@@ -1,8 +1,6 @@
 package com.burkido.inbox.presentation
 
 import android.content.Context
-import android.util.Log
-import android.widget.CompoundButton
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.burkido.core.datastore.SecureDatastoreProvider
