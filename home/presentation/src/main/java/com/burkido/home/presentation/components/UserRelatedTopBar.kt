@@ -2,6 +2,7 @@ package com.burkido.home.presentation.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -22,8 +23,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import com.burkido.home.presentation.components.icons.DiamondIcon
+import com.burkido.home.presentation.components.icons.BoltIcon
+import com.burkido.home.presentation.components.icons.InviteIcon
+import com.burkido.home.presentation.components.icons.PersonIcon
 import com.burkido.presentation.designsystem.components.background.solarFlareShaderBackground
-import com.burkido.presentation.designsystem.theme.BoltIcon
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.medicineai.home.presentation.R
@@ -78,8 +82,14 @@ private fun RemainingCredit(
         if (isPremium) {
             Text(
                 text = stringResource(R.string.premium),
-                style = MaterialTheme.typography.bodyMedium,
+                style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onPrimaryContainer
+            )
+            Spacer(modifier = Modifier.width(MaterialTheme.spacing.extraSmall))
+            Icon(
+                imageVector = DiamondIcon,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onPrimaryContainer
             )
         } else {
             Icon(
@@ -89,7 +99,7 @@ private fun RemainingCredit(
             )
             Text(
                 text = remainingCredit,
-                style = MaterialTheme.typography.bodyMedium,
+                style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onPrimaryContainer
             )
         }
@@ -107,13 +117,14 @@ private fun InviteFriend(onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
-            imageVector = BoltIcon,
+            imageVector = InviteIcon,
             contentDescription = stringResource(R.string.cd_invite_friend),
             tint = MaterialTheme.colorScheme.onPrimaryContainer
         )
+        Spacer(modifier = Modifier.width(MaterialTheme.spacing.extraSmall))
         Text(
             text = stringResource(R.string.invite),
-            style = MaterialTheme.typography.bodyMedium,
+            style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onPrimaryContainer
         )
     }
@@ -129,7 +140,7 @@ private fun Profile(onClick: () -> Unit) {
             .padding(MaterialTheme.spacing.extraSmall)
     ) {
         Icon(
-            imageVector = Icons.Default.Person,
+            imageVector = PersonIcon,
             contentDescription = stringResource(R.string.cd_profile),
             tint = MaterialTheme.colorScheme.onPrimaryContainer
         )
