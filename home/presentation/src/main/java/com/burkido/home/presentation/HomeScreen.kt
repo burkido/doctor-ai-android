@@ -37,7 +37,7 @@ import com.medicineai.home.presentation.R
 
 @Composable
 fun HomeRoute(
-    onStartChatClick: (String, String) -> Unit,
+    onStartChatClick: (String, String, Int) -> Unit,
     onSignOutClick: () -> Unit,
     viewModel: HomeViewModel = hiltViewModel()
 ) {
@@ -46,10 +46,14 @@ fun HomeRoute(
     HandleOneTimeEvent(
         state = state.navigateToChat,
         condition = { it },
-        onEvent = { onStartChatClick(state.clickedTopicItem, state.clickedNamespaceItem) },
+        onEvent = {
+            state.clickedItem?.let {
+                onStartChatClick(it.title, it.topic, it.iconId)
+            }
+        },
         onClear = { viewModel.onAction(HomeAction.OnConsumeChat) }
     )
-    
+
     HandleOneTimeEvent(
         state = state.navigateToLogin,
         condition = { it },
@@ -92,8 +96,12 @@ private fun HomeScreen(
         item { Spacer(modifier = Modifier.height(100.dp)) }
         item(span = { GridItemSpan(maxLineSpan) }) {
             MessageWriter(
-                onVoiceInputClick = { /* Not yet implemented */},
-                onStartChatClick = { onAction(HomeAction.OnStartChatClick(state.clickedTopicItem, state.clickedNamespaceItem)) }
+                onVoiceInputClick = { /* Not yet implemented */ },
+                onStartChatClick = {
+                    state.clickedItem?.let {
+                        onAction(HomeAction.OnStartChatClick(it.title, it.topic, it.iconId))
+                    }
+                }
             )
         }
         item(span = { GridItemSpan(maxLineSpan) }) {
@@ -110,7 +118,15 @@ private fun HomeScreen(
         ) { item ->
             ExploreTopicItem(
                 item = item,
-                onClick = { onAction(HomeAction.OnStartChatClick(item.title, item.topic)) }
+                onClick = {
+                    onAction(
+                        HomeAction.OnStartChatClick(
+                            item.title,
+                            item.topic,
+                            item.icon
+                        )
+                    )
+                }
             )
         }
     }

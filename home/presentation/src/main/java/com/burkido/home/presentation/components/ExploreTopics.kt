@@ -26,7 +26,6 @@ import com.burkido.home.presentation.model.ExploreTopicItemUi
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.medicineai.home.presentation.R
-import com.medicineai.core.presentation.designsystem.R as DesignSystemR
 
 @Composable
 fun ExploreTopics(
@@ -70,22 +69,23 @@ fun ExploreTopicItem(
             contentDescription = item.title,
             tint = MaterialTheme.colorScheme.onBackground,
             modifier = Modifier
-                .size(48.dp)
+                .size(40.dp)
                 .align(Alignment.CenterHorizontally)
         )
         Text(
             text = item.title,
-            style = MaterialTheme.typography.titleSmall,
             color = MaterialTheme.colorScheme.onBackground,
+            textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.titleSmall,
             modifier = Modifier
                 .padding(top = MaterialTheme.spacing.small)
                 .align(Alignment.CenterHorizontally)
         )
         Text(
-            text = item.topic,
-            style = MaterialTheme.typography.bodySmall,
+            text = item.description,
             color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f),
             textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.bodySmall,
             modifier = Modifier
                 .padding(top = MaterialTheme.spacing.extraSmall)
                 .align(Alignment.CenterHorizontally)
@@ -98,20 +98,23 @@ fun ExploreTopicItem(
 fun ExploreTopicsPreview() {
     val sampleItems = listOf(
         ExploreTopicItemUi(
-            icon = DesignSystemR.drawable.ic_outline_bolt_24,
-            "Title 1",
-            "Description 1"
+            title = "Infectious Diseases",
+            topic = "Infectious Diseases",
+            description = "Learn about infectious diseases.",
+            icon = R.drawable.ic_outline_bolt_24
         ),
         ExploreTopicItemUi(
-            icon = DesignSystemR.drawable.ic_outline_bolt_24,
-            "Title 2",
-            "Description 2"
+            title = "Autoimmune & Chronic Diseases",
+            topic = "Autoimmune & Chronic Diseases",
+            description = "Learn about autoimmune and chronic diseases.",
+            icon = R.drawable.ic_outline_bolt_24
         ),
         ExploreTopicItemUi(
-            icon = DesignSystemR.drawable.ic_outline_bolt_24,
-            "Title 3",
-            "Description 3"
-        ),
+            title = "Public Health & Preventive Medicine",
+            topic = "Public Health & Preventive Medicine",
+            description = "Learn about public health and preventive medicine.",
+            icon = R.drawable.ic_outline_bolt_24
+        )
     )
     MedicineAITheme {
         ExploreTopics(
