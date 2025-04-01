@@ -1,5 +1,6 @@
 package com.burkido.chat.presentation
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.text.input.TextFieldState
 import com.burkido.chat.domain.Message
 import com.burkido.presentation.ui.UiText
@@ -31,4 +32,14 @@ data class ChatState(
     val listFirstVisibleItem: Int = messages.size - 1,
     val userMessage: UiText = UiText.Empty,
     val navigateToBack: Boolean = false
+)
+
+data class MessageUi(
+    val id: Long = 0L,
+    val content: String,
+    val timestamp: Long,
+    @DrawableRes val icon: Int,
+    val role: String,
+    val failed: Boolean = false,
+    val isRead: Boolean = false
 )

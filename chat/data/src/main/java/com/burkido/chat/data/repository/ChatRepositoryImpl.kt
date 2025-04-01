@@ -65,6 +65,14 @@ class ChatRepositoryImpl @Inject constructor(
         localChatDataSource.updateMessageRead(messageId, isRead)
     }
 
+    override suspend fun updateMessage(
+        messageId: Long,
+        content: String,
+        timestamp: Long
+    ): Result<Unit, DataError.Local> {
+        return localChatDataSource.updateMessage(messageId, content, timestamp)
+    }
+
     override suspend fun updateChatTitle(
         inboxId: Long,
         title: String

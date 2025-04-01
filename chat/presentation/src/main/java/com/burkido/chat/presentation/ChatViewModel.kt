@@ -35,6 +35,7 @@ class ChatViewModel @Inject constructor(
 
     private var inboxId: Long = savedStateHandle.toRoute<ChatRoute>().inboxId
     private val topicTitle: String = savedStateHandle.toRoute<ChatRoute>().title
+    private val iconId: Int = savedStateHandle.toRoute<ChatRoute>().iconId
 
     private val _uiState = MutableStateFlow(ChatState())
     val uiState = _uiState
@@ -50,6 +51,7 @@ class ChatViewModel @Inject constructor(
             ChatAction.OnChatRenamed -> onChatRenamed()
             ChatAction.OnDeleteChatClick -> onClearChat()
             is ChatAction.OnSendMessage -> onSendMessage(action.message)
+            is ChatAction.OnRefreshMessage -> onRefreshMessage(action.id, action.message)
             is ChatAction.OnAssistantMessageAnimationIsOver -> onAssistantMessageAnimationIsOver(action.messageId)
             is ChatAction.OnRewardEarned -> onRewardEarned(action.amount)
             is ChatAction.OnToggleMessageSelection -> onToggleMessageSelection(action.messageId)
@@ -60,6 +62,7 @@ class ChatViewModel @Inject constructor(
             else -> Unit
         }
     }
+
 
     private fun onChatRenamed() {
         viewModelScope.launch {
@@ -99,7 +102,7 @@ class ChatViewModel @Inject constructor(
                         topicTitle = topicTitle,
                         chatTitle = topicTitle,     // Use the topic title as initial chat title
                         isFavorite = false,
-                        icon = 1
+                        icon = iconId
                     )
                 )
 
@@ -132,12 +135,11 @@ class ChatViewModel @Inject constructor(
                 return@launch
             }
 
-            // Continue with the rest of your existing message sending logic
             val localMessageId = (localResult as Result.Success).data
             val history = _uiState.value.messages.map { it.toHistoryItem() }
 
             // Send the message to the server
-            val apiResult = chatRepository.postMessage(history, content, topicTitle, "doctor-ai")
+            val apiResult = chatRepository.postMessage(history, content, topicTitle, "doctor-ai-test")
             if (apiResult is Result.Failure) {
                 _uiState.update {
                     it.copy(
@@ -178,6 +180,105 @@ class ChatViewModel @Inject constructor(
             _uiState.update { it.copy(isLoading = false) }
         }
     }
+
+    private fun onRefreshMessage(failedMessageId: Long, message: String) {
+        viewModelScope.launch {
+            var resendMessageId: Long = 0
+
+            // Set loading to true when refreshing a message
+            _uiState.update { it.copy(isLoading = true) }
+
+            if (message.isBlank()) {
+                _uiState.update { it.copy(isLoading = false) }
+                return@launch
+            }
+
+            val currentMessages = _uiState.value.messages
+            Timber.d("Latest current message: ${currentMessages.first()}, id: $failedMessageId, message: $message")
+            val isLatestUserMessage = currentMessages.first().content == message
+//            val isLatestUserMessage = currentMessages.isNotEmpty() &&
+//                    currentMessages.first().id == id &&
+//                    currentMessages.first().role == "user" &&
+//                    currentMessages.first().failed
+
+            val timestamp = System.currentTimeMillis()
+
+            if (isLatestUserMessage) {
+                // Update the existing message
+                val updateResult = chatRepository.updateMessage(failedMessageId, message, timestamp)
+                if (updateResult is Result.Failure) {
+                    _uiState.update {
+                        it.copy(
+                            userMessage = UiText.DynamicString(updateResult.error.toString()),
+                            isLoading = false
+                        )
+                    }
+                    return@launch
+                }
+            } else {
+                // Insert as a new message
+                val userMessage = Message(content = message, timestamp = timestamp, role = "user", isRead = true)
+                val localResult = chatRepository.insertMessage(inboxId, userMessage)
+
+                if (localResult is Result.Failure) {
+                    Timber.e("Failed to save message locally: ${localResult.error}")
+                    _uiState.update {
+                        it.copy(
+                            userMessage = UiText.DynamicString(localResult.error.toString()),
+                            isLoading = false
+                        )
+                    }
+                    return@launch
+                }
+                resendMessageId = (localResult as Result.Success).data
+            }
+
+            // Continue with the server API call
+            val history = _uiState.value.messages.map { it.toHistoryItem() }
+
+            // Send the message to the server
+            val apiResult = chatRepository.postMessage(history, message, topicTitle, "doctor-ai-test")
+            if (apiResult is Result.Failure) {
+                chatRepository.updateMessageFailure(resendMessageId, failed = true)
+                _uiState.update {
+                    it.copy(
+                        userMessage = UiText.DynamicString(apiResult.error.toString()),
+                        isLoading = false
+                    )
+                }
+                return@launch
+            }
+
+            val assistantResponse = (apiResult as Result.Success).data
+            val assistantMessage = Message(
+                content = assistantResponse.content,
+                timestamp = System.currentTimeMillis(),
+                role = "assistant",
+            )
+
+            // Update the chat title if the assistant message contains a title
+            assistantResponse.title?.let { chatTitle ->
+                _uiState.update { it.copy(chatTitle = chatTitle) }
+                chatRepository.updateChatTitle(inboxId, chatTitle)
+            }
+
+            // Save the assistant message locally
+            val insertResult = chatRepository.insertMessage(inboxId, assistantMessage)
+            if (insertResult is Result.Failure) {
+                _uiState.update {
+                    it.copy(
+                        userMessage = UiText.DynamicString(insertResult.error.toString()),
+                        isLoading = false
+                    )
+                }
+                return@launch
+            }
+
+            // If everything was successful, set isLoading to false
+            _uiState.update { it.copy(isLoading = false) }
+        }
+    }
+
 
     private fun onAssistantMessageAnimationIsOver(messageId: Long) {
         viewModelScope.launch {

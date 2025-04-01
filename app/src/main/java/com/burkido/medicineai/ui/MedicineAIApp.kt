@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -16,6 +17,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -52,12 +54,14 @@ fun MedicineAIApp(
                                 Icon(
                                     imageVector = ImageVector.vectorResource(destination.unselectedIcon),
                                     contentDescription = null,
+                                    modifier = Modifier.size(24.dp)
                                 )
                             },
                             selectedIcon = {
                                 Icon(
                                     imageVector = ImageVector.vectorResource(destination.selectedIcon),
                                     contentDescription = null,
+                                    modifier = Modifier.size(24.dp)
                                 )
                             },
                             label = { Text(stringResource(destination.titleTextId)) },

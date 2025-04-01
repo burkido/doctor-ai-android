@@ -32,12 +32,13 @@ import java.util.Locale
 
 @Composable
 fun GeneralMessage(
+    id: Long,
     content: String,
     timestamp: Long,
     failed: Boolean,
     isCreditOver: Boolean,
     isLastAndSystemMessage: Boolean,
-    onRefreshClick: () -> Unit,
+    onRefreshClick: (Long, String) -> Unit,
     onWatchAdsClick: () -> Unit
 ) {
     val timeFormat = SimpleDateFormat("h:mm a", Locale.getDefault())
@@ -76,7 +77,7 @@ fun GeneralMessage(
             Row(
                 modifier = Modifier
                     .align(Alignment.Start)
-                    .clickable { onRefreshClick() },
+                    .clickable { onRefreshClick(id, content) },
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
@@ -86,10 +87,10 @@ fun GeneralMessage(
                     tint = Color.Red
                 )
                 Text(
-                    text = "Message failed to send. Tap to retry.",
+                    text = stringResource(R.string.sending_message_failed),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.error,
-                    modifier = Modifier.padding(start = 4.dp)
+                    modifier = Modifier.padding(start = MaterialTheme.spacing.extraSmall)
                 )
             }
         }

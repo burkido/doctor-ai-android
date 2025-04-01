@@ -8,6 +8,7 @@ import com.burkido.auth.presentation.login.navigation.navigateToLogin
 import com.burkido.chat.presentation.navigation.chatScreen
 import com.burkido.chat.presentation.navigation.navigateToChatWithInboxAndTopic
 import com.burkido.chat.presentation.navigation.navigateToChatWithEmpty
+import com.burkido.chat.presentation.navigation.navigateToChatWithInboxId
 import com.burkido.chat.presentation.navigation.navigateToChatWithoutInbox
 import com.burkido.home.presentation.navigation.HomeRoute
 import com.burkido.home.presentation.navigation.homeScreen
@@ -24,7 +25,7 @@ fun NavGraphBuilder.homeGraph(navController: NavHostController) {
         )
         inboxScreen(
             onNewChatClick = navController::navigateToChatWithEmpty,
-            onChatClick = navController::navigateToChatWithInboxAndTopic
+            onChatClick = navController::navigateToChatWithInboxId
         )
         chatScreen(
             onBackClick = navController::popBackStack,
@@ -35,6 +36,5 @@ fun NavGraphBuilder.homeGraph(navController: NavHostController) {
                 navController.navigateToChatWithEmpty(navOptions)
             }
         )
-        //profileScreen()
     }
 }

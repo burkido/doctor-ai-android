@@ -11,8 +11,7 @@ import com.burkido.home.presentation.model.ExploreTopicItemUi
  * @property remainingCreditCount The number of remaining credits the user has.
  * @property invitedFriendEmailState The state of the text field for inviting a friend via email.
  * @property topicItems A list of topics to be explored on the Home screen.
- * @property clickedTopicItem The title of the topic item that was clicked.
- * @property clickedNamespaceItem The namespace of the topic item that was clicked.
+ * @property clickedItem Information about the currently selected topic including title, namespace and icon.
  * @property isInviteEmailSending Indicates if an invite email is currently being sent.
  * @property navigateToSubscription Event flag to navigate to the subscription screen.
  * @property navigateToChat Event flag to navigate to the chat screen.
@@ -28,8 +27,7 @@ data class HomeState(
     val remainingCreditCount: Int = 0,
     val invitedFriendEmailState: TextFieldState = TextFieldState(),
     val topicItems: List<ExploreTopicItemUi> = emptyList(),
-    val clickedTopicItem: String = "",
-    val clickedNamespaceItem: String = "",
+    val clickedItem: ClickedItem? = null,
     val isInviteEmailSending: Boolean = false,
     // Events
     val navigateToSubscription: Boolean = false,
@@ -39,4 +37,10 @@ data class HomeState(
     val navigateToPrivacyPolicy: Boolean = false,
     val navigateToTermsOfService: Boolean = false,
     val navigateToLogin: Boolean = false
+)
+
+data class ClickedItem(
+    val title: String,
+    val topic: String,
+    val iconId: Int
 )

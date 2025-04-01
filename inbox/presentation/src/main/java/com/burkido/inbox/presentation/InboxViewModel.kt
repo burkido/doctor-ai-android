@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.burkido.core.datastore.SecureDatastoreProvider
+import com.burkido.inbox.domain.Inbox
 import com.burkido.inbox.domain.InboxRepository
 import com.burkido.inbox.presentation.mapper.toUi
 import com.burkido.inbox.presentation.model.InboxUi

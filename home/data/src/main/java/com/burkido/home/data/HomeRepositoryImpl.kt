@@ -11,16 +11,16 @@ import com.burkido.core.network.Dispatcher
 import com.burkido.core.network.MedicineAIDispatchers
 import com.burkido.core.network.get
 import com.burkido.core.network.post
-import com.burkido.home.data.model.InviteFriendRequest
-import com.burkido.home.data.model.RedeemCodeRequest
+import com.burkido.home.data.model.request.InviteFriendRequest
+import com.burkido.home.data.model.request.RedeemCodeRequest
+import com.burkido.home.data.model.response.ExploreTopicItemNetwork
+import com.burkido.home.data.model.response.toDomain
 import com.burkido.home.domain.ExploreTopicItem
 import com.burkido.home.domain.HomeRepository
 import com.burkido.home.domain.UserInfo
 import dagger.hilt.android.qualifiers.ApplicationContext
 import io.ktor.client.HttpClient
 import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.withContext
-import kotlinx.serialization.json.Json
 import javax.inject.Inject
 
 class HomeRepositoryImpl @Inject constructor(
@@ -46,21 +46,10 @@ class HomeRepositoryImpl @Inject constructor(
         return result
     }
 
-    override suspend fun fetchAvailableTopics(): Result<List<ExploreTopicItem>, DataError.Local> {
-        return withContext(ioDispatcher) {
-            try {
-                val jsonString = context
-                    .assets
-                    .open(DOCTORS_ASSET)
-                    .bufferedReader()
-                    .use { it.readText() }
-
-                val topics = Json.decodeFromString<List<ExploreTopicItem>>(jsonString)
-                Result.Success(topics)
-            } catch (e: Exception) {
-                Result.Failure(DataError.Local.Unknown)
-            }
-        }
+    override suspend fun fetchAvailableTopics(): Result<List<ExploreTopicItem>, DataError.Network> {
+        return httpClient
+            .get<List<ExploreTopicItemNetwork>>("assistant/assistants")
+            .map { it.map { topic -> topic.toDomain() } }
     }
 
     override suspend fun postInviteFriend(invitedFriendEmail: String): EmptyDataResult<DataError.Network> {

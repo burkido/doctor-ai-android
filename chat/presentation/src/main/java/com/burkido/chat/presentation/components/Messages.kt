@@ -53,7 +53,7 @@ fun ChatMessages(
     onToggleSelection: (Long) -> Unit,
     onAssistantMessageAnimationIsOver: (Long) -> Unit,
     onWatchAdsClick: () -> Unit,
-    onRefreshClick: () -> Unit
+    onRefreshClick: (Long, String) -> Unit
 ) {
     val scope = rememberCoroutineScope()
     val jumpThreshold = with(LocalDensity.current) { JumpToBottomThreshold.toPx() }
@@ -115,7 +115,7 @@ private fun MessageItem(
     onClick: () -> Unit,
     onAssistantMessageAnimationIsOver: (Long) -> Unit,
     onWatchAdsClick: () -> Unit,
-    onRefreshClick: () -> Unit,
+    onRefreshClick: (Long, String) -> Unit,
 ) {
     val textModifier = if (isCreditOver) Modifier.cloudy() else Modifier
 
@@ -165,6 +165,7 @@ private fun MessageItem(
                 )
             } else {
                 GeneralMessage(
+                    id = message.id,
                     content = message.content,
                     timestamp = message.timestamp,
                     failed = message.failed,
@@ -228,7 +229,7 @@ fun ChatMessagesPreview() {
             onToggleSelection = {},
             onAssistantMessageAnimationIsOver = {},
             onWatchAdsClick = {},
-            onRefreshClick = {}
+            onRefreshClick = { _, _ -> }
         )
     }
 }

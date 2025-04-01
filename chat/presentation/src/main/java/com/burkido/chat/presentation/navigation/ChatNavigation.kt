@@ -8,27 +8,36 @@ import com.burkido.chat.presentation.ChatScreen
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class ChatRoute(val inboxId: Long, val title: String, val namespace: String)
+data class ChatRoute(val inboxId: Long, val title: String, val topic: String, val iconId: Int)
+
+fun NavController.navigateToChatWithInboxId(
+    inboxId: Long,
+    navOptions: NavOptions? = null
+) {
+    navigate(route = ChatRoute(inboxId, "", "", 0), navOptions = navOptions)
+}
 
 fun NavController.navigateToChatWithInboxAndTopic(
     inboxId: Long,
-    topicTitle: String,
-    namespace: String,
+    topic: String,
+    title: String,
+    iconId: Int,
     navOptions: NavOptions? = null
 ) {
-    navigate(route = ChatRoute(inboxId, topicTitle, namespace), navOptions = navOptions)
+    navigate(route = ChatRoute(inboxId, topic, title, iconId), navOptions = navOptions)
 }
 
 fun NavController.navigateToChatWithoutInbox(
-    topicTitle: String,
-    namespace: String,
+    title: String,
+    topic: String,
+    iconId: Int,
     navOptions: NavOptions? = null
 ) {
-    navigate(route = ChatRoute(-1, topicTitle, namespace), navOptions = navOptions)
+    navigate(route = ChatRoute(-1, title, topic, iconId), navOptions = navOptions)
 }
 
 fun NavController.navigateToChatWithEmpty(navOptions: NavOptions? = null) {
-    navigate(route = ChatRoute(-1, "", ""), navOptions = navOptions)
+    navigate(route = ChatRoute(-1, "", "", 0), navOptions = navOptions)
 }
 
 fun NavGraphBuilder.chatScreen(

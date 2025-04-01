@@ -31,6 +31,12 @@ interface ChatRepository {
 
     suspend fun updateMessageRead(messageId: Long, isRead: Boolean)
 
+    suspend fun updateMessage(
+        messageId: Long,
+        content: String,
+        timestamp: Long
+    ): Result<Unit, DataError.Local>
+
     suspend fun updateChatTitle(inboxId: Long, title: String): EmptyDataResult<DataError.Local>
 
     suspend fun generateInbox(inbox: Inbox): Result<Long, DataError.Local>

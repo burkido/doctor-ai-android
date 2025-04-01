@@ -23,7 +23,7 @@ fun NavController.navigateToHomeAndClearBackStack() = navigate(route = HomeRoute
 }
 
 fun NavGraphBuilder.homeScreen(
-    onStartChatClick: (String, String) -> Unit,
+    onStartChatClick: (String, String, Int) -> Unit,
     onSignOutClick: () -> Unit
 ) {
     composable<HomeRoute> {

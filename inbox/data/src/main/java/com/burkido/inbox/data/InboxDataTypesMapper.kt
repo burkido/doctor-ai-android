@@ -8,7 +8,7 @@ fun Inbox.toEntity(): InboxEntity {
     return InboxEntity(
         topicTitle = topicTitle,
         chatTitle = chatTitle,
-        icon = 0, // Assuming a default value for icon
+        icon = 0, // Assuming a default icon
     )
 }
 
@@ -19,6 +19,7 @@ fun InboxResource.toInbox(): Inbox {
         chatTitle = chatTitle,
         lastMessage = lastMessage,
         timestamp = timestamp,
-        isFavorite = isFavorite
+        isFavorite = isFavorite,
+        icon = icon,
     )
 }

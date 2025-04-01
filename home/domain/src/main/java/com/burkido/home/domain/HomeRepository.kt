@@ -8,7 +8,7 @@ interface HomeRepository {
 
     suspend fun fetchUserInfo(): Result<UserInfo, DataError.Network>
 
-    suspend fun fetchAvailableTopics(): Result<List<ExploreTopicItem>, DataError.Local>
+    suspend fun fetchAvailableTopics(): Result<List<ExploreTopicItem>, DataError.Network>
 
     suspend fun postInviteFriend(invitedFriendEmail: String): EmptyDataResult<DataError.Network>
 

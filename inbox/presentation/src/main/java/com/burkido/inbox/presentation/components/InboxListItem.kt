@@ -28,6 +28,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import com.burkido.inbox.presentation.components.icons.BookmarkBorderIcon
+import com.burkido.inbox.presentation.components.icons.BookmarkFilledIcon
 import com.burkido.inbox.presentation.model.InboxUi
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
@@ -43,8 +45,8 @@ fun InboxListItem(
     onChatClick: (Long, String) -> Unit,
     isSelectionMode: Boolean = false,
     isSelected: Boolean = false,
-    onLongClick: () -> Unit = {},
-    onToggleSelection: () -> Unit = {},
+    onLongClick: () -> Unit,
+    onToggleSelection: () -> Unit
 ) {
     Column(
         modifier = modifier
@@ -133,7 +135,7 @@ fun InboxListItem(
                     if (!isSelectionMode) {
                         Spacer(modifier = Modifier.height(MaterialTheme.spacing.extraSmall))
                         Icon(
-                            imageVector = if (item.isFavorite) Icons.Default.Star else Icons.Default.PlayArrow,
+                            imageVector = if (item.isFavorite) BookmarkFilledIcon else BookmarkBorderIcon,
                             contentDescription = null,
                             modifier = Modifier.clickable { onFavoriteClick(item.id) }
                         )
@@ -161,7 +163,9 @@ private fun InboxListItemPreview() {
                 isPremium = false
             ),
             onFavoriteClick = { },
-            onChatClick = { _, _ -> }
+            onChatClick = { _, _ -> },
+            onLongClick = { },
+            onToggleSelection = { },
         )
     }
 }

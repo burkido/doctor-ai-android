@@ -155,7 +155,12 @@ fun ChatScreen(
                             onAction(ChatAction.OnAssistantMessageAnimationIsOver(messageId))
                         },
                         onWatchAdsClick = { watchAdClicked = true },
-                        onRefreshClick = { }
+                        onRefreshClick = { messageId, content ->
+                            onAction(ChatAction.OnRefreshMessage(messageId, content))
+//                            scope.launch {
+//                                listState.animateScrollToItem(0)
+//                            }
+                        }
                     )
                 }
             }

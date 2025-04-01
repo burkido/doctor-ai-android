@@ -6,5 +6,6 @@ data class Inbox(
     val chatTitle: String,
     val lastMessage: String,
     val timestamp: Long,
-    val isFavorite: Boolean
+    val isFavorite: Boolean,
+    val icon: Int
 )

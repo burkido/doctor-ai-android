@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.outlined.Delete
@@ -59,7 +60,7 @@ fun InboxTopBar(
                 Icon(
                     imageVector = Icons.Outlined.Delete,
                     contentDescription = stringResource(R.string.cd_delete_selected),
-                    tint = MaterialTheme.colorScheme.error,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier
                         .padding(MaterialTheme.spacing.extraSmall)
                         .clickable(onClick = onDeleteClick)
@@ -103,7 +104,7 @@ fun NewChatIcon(
             .clickable(onClick = onClick)
     ) {
         Icon(
-            imageVector = Icons.Default.PlayArrow,
+            imageVector = Icons.Default.Add,
             contentDescription = stringResource(R.string.new_chat_icon_cd),
             tint = MaterialTheme.colorScheme.onPrimaryContainer
         )

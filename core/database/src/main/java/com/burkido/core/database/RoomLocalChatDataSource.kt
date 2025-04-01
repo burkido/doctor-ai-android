@@ -50,6 +50,16 @@ class RoomLocalChatDataSource @Inject constructor(
         messageDao.updateMessageRead(messageId, isRead)
     }
 
+    override suspend fun updateMessage(
+        messageId: Long,
+        content: String,
+        timestamp: Long
+    ): Result<Unit, DataError.Local> {
+        return safeDbCallData {
+            messageDao.updateMessage(messageId, content, timestamp)
+        }
+    }
+
     override suspend fun updateChatTitle(
         inboxId: Long,
         title: String

@@ -1,5 +1,6 @@
 package com.burkido.home.presentation
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.burkido.core.domain.UserPreferences
@@ -66,6 +67,8 @@ class HomeViewModel @Inject constructor(
             val topicItems = topicsResult.getContentOrFallback(emptyList()).map { it.toUi() }
             _uiState.update { it.copy(topicItems = topicItems) }
 
+            Log.d("HomeViewModel", "Topic items: $topicItems")
+
             if (userInfoResult is Result.Success) {
                 _uiState.update {
                     it.copy(
@@ -97,7 +100,7 @@ class HomeViewModel @Inject constructor(
     }
 
     private fun onEnterRedeemCodeClick() {
-        // Simulate redeem code action
+        TODO("Not yet implemented")
     }
 
     private fun onHelpClick() {
@@ -123,11 +126,14 @@ class HomeViewModel @Inject constructor(
         }
     }
 
-    private fun onStartChatClick(topicTitle: String?, namespace: String) {
+    private fun onStartChatClick(topicTitle: String?, namespace: String, iconId: Int = 0) {
         _uiState.update {
             it.copy(
-                clickedTopicItem = topicTitle.orFallback("DoctorAI"),
-                clickedNamespaceItem = namespace,
+                clickedItem = ClickedItem(
+                    title = topicTitle.orFallback("DoctorAI"),
+                    topic = namespace,
+                    iconId = iconId
+                ),
                 navigateToChat = true
             )
         }
@@ -141,8 +147,7 @@ class HomeViewModel @Inject constructor(
         _uiState.update {
             it.copy(
                 navigateToChat = false,
-                clickedTopicItem = "",
-                clickedNamespaceItem = ""
+                clickedItem = null
             )
         }
     }

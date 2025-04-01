@@ -12,12 +12,12 @@ enum class TabItem(
 ) {
     ALL(
         title = R.string.all,
-        unselectedIcon = MedicineAIICons.Bolt,
-        selectedIcon = MedicineAIICons.Bolt
+        unselectedIcon = R.drawable.ic_all_inbox_24,
+        selectedIcon = R.drawable.ic_all_inbox_24
     ),
     FAVORITES(
         title = R.string.favorites,
-        unselectedIcon = MedicineAIICons.Bolt,
-        selectedIcon = MedicineAIICons.Bolt
+        unselectedIcon = R.drawable.ic_baseline_bookmark_24,
+        selectedIcon = R.drawable.ic_baseline_bookmark_24
     )
 }
