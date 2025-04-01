@@ -1,4 +1,4 @@
-package com.burkido.home.data.model
+package com.burkido.home.data.model.request
 
 import kotlinx.serialization.SerialName
 
