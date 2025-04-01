@@ -11,7 +11,10 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableFloatStateOf
@@ -26,6 +29,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import kotlin.math.roundToInt
 
@@ -67,7 +71,7 @@ fun AnimatedBlurryText(
         text.forEachIndexed { index, character ->
             Text(
                 text = character.toString(),
-                color = Color.White,
+                color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier
                     .graphicsLayer {
                         if (character != ' ') {
@@ -125,11 +129,15 @@ private fun Modifier.fullContentBlur(
     }
 }
 
-@Preview
+@PreviewLightDark
 @Composable
 private fun AnimatedBlurryTextPreview() {
     MedicineAITheme {
-        AnimatedBlurryText("Hello World!")
+        Box(
+            modifier = Modifier.background(MaterialTheme.colorScheme.surfaceContainer)
+        ) {
+            AnimatedBlurryText("Hello World!")
+        }
     }
 }
 
