@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -19,6 +18,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.burkido.presentation.designsystem.components.background.solarFlareShaderBackground
@@ -31,8 +31,8 @@ fun InboxTopBar(
     onNewChatClick: () -> Unit,
     isSelectionMode: Boolean = false,
     selectedCount: Int = 0,
-    onDeleteClick: () -> Unit = {},
-    onCancelClick: () -> Unit = {}
+    onDeleteClick: () -> Unit,
+    onCancelClick: () -> Unit
 ) {
     Row(
         modifier = Modifier
@@ -47,12 +47,11 @@ fun InboxTopBar(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (isSelectionMode) {
-            // Selection mode UI
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = "$selectedCount selected",
-                    style = MaterialTheme.typography.titleLarge,
-                    color = MaterialTheme.colorScheme.onSurface
+                    color = MaterialTheme.colorScheme.onSurface,
+                    style = MaterialTheme.typography.titleLarge
                 )
             }
 
@@ -62,8 +61,9 @@ fun InboxTopBar(
                     contentDescription = stringResource(R.string.cd_delete_selected),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier
-                        .padding(MaterialTheme.spacing.extraSmall)
+                        .clip(MaterialTheme.shapes.small)
                         .clickable(onClick = onDeleteClick)
+                        .padding(MaterialTheme.spacing.extraSmall)
                 )
                 Icon(
                     imageVector = Icons.Default.Close,
@@ -74,8 +74,9 @@ fun InboxTopBar(
                             color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f),
                             shape = MaterialTheme.shapes.small
                         )
-                        .padding(MaterialTheme.spacing.extraSmall)
+                        .clip(MaterialTheme.shapes.small)
                         .clickable(onClick = onCancelClick)
+                        .padding(MaterialTheme.spacing.extraSmall)
                 )
             }
         } else {
@@ -90,7 +91,7 @@ fun InboxTopBar(
 }
 
 @Composable
-fun NewChatIcon(
+private fun NewChatIcon(
     modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
@@ -100,8 +101,9 @@ fun NewChatIcon(
                 color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f),
                 shape = MaterialTheme.shapes.small
             )
-            .padding(MaterialTheme.spacing.extraSmall)
+            .clip(MaterialTheme.shapes.small)
             .clickable(onClick = onClick)
+            .padding(MaterialTheme.spacing.extraSmall)
     ) {
         Icon(
             imageVector = Icons.Default.Add,
@@ -113,15 +115,19 @@ fun NewChatIcon(
 
 @PreviewLightDark
 @Composable
-fun TopAppBarPreview() {
+private fun TopAppBarPreview() {
     MedicineAITheme {
-        InboxTopBar(onNewChatClick = {})
+        InboxTopBar(
+            onNewChatClick = {},
+            onDeleteClick = {},
+            onCancelClick = {}
+        )
     }
 }
 
 @PreviewLightDark
 @Composable
-fun TopAppBarSelectionModePreview() {
+private fun TopAppBarSelectionModePreview() {
     MedicineAITheme {
         InboxTopBar(
             onNewChatClick = {},

@@ -13,8 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
@@ -23,6 +21,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
@@ -96,7 +95,7 @@ fun InboxListItem(
                     Icon(
                         imageVector = ImageVector.vectorResource(id = item.appIcon),
                         contentDescription = stringResource(R.string.app_icon_cd),
-                        modifier = Modifier.size(24.dp)
+                        modifier = Modifier.size(24.dp),
                     )
                 }
             },
@@ -137,7 +136,9 @@ fun InboxListItem(
                         Icon(
                             imageVector = if (item.isFavorite) BookmarkFilledIcon else BookmarkBorderIcon,
                             contentDescription = null,
-                            modifier = Modifier.clickable { onFavoriteClick(item.id) }
+                            modifier = Modifier
+                                .clip(MaterialTheme.shapes.medium)
+                                .clickable { onFavoriteClick(item.id) }
                         )
                     }
                 }
@@ -154,7 +155,7 @@ private fun InboxListItemPreview() {
         InboxListItem(
             item = InboxUi(
                 id = 1,
-                appIcon = 0,
+                appIcon = com.medicineai.core.presentation.ui.R.drawable.ic_anatomy_24,
                 topicTitle = "Topic 1",
                 chatTitle = "Chat 1",
                 lastMessage = "Last message in chat 1",
