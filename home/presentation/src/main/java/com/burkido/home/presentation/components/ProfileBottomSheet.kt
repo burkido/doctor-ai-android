@@ -33,9 +33,16 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat.startActivity
+import com.burkido.home.presentation.components.icons.CopyIcon
+import com.burkido.home.presentation.components.icons.HelpIcon
+import com.burkido.home.presentation.components.icons.LanguageIcon
+import com.burkido.home.presentation.components.icons.PersonIcon
+import com.burkido.home.presentation.components.icons.PrivacyPolicyIcon
+import com.burkido.home.presentation.components.icons.RateIcon
+import com.burkido.home.presentation.components.icons.RedeemIcon
+import com.burkido.home.presentation.components.icons.TermsOfServiceIcon
 import com.burkido.presentation.designsystem.components.MedicineAIActionButton
 import com.burkido.presentation.designsystem.components.MedicineAIBottomModalSheet
-import com.burkido.presentation.designsystem.theme.BoltIcon
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.medicineai.home.presentation.R
@@ -48,7 +55,7 @@ fun ProfileBottomSheet(
     isPremium: Boolean,
     creditCount: Int,
     onDismiss: () -> Unit,
-    onFreeCreditClick: () -> Unit,
+    onUpgradeClick: () -> Unit,
     onEnterRedeemCodeClick: () -> Unit,
     onHelpClick: () -> Unit,
     onRateUsClick: () -> Unit,
@@ -56,152 +63,30 @@ fun ProfileBottomSheet(
     onTermsOfServiceClick: () -> Unit,
     onSignOutClick: () -> Unit
 ) {
-    val context = LocalContext.current
     val clipboardManager = LocalClipboardManager.current
+
+    // Redeem Code State
     var isRedeemCodeExpanded by remember { mutableStateOf(false) }
     val redeemCodeState = remember { TextFieldState() }
 
+    // Free Membership State
+    var isFreeMembershipExpanded by remember { mutableStateOf(false) }
+
     if (isExpanded) {
         MedicineAIBottomModalSheet(onDismissRequest = onDismiss) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(MaterialTheme.spacing.medium)
-                    .verticalScroll(rememberScrollState())
-            ) {
-                Text(
-                    text = stringResource(R.string.profile),
-                    color = MaterialTheme.colorScheme.onSurface,
-                    style = MaterialTheme.typography.titleLarge,
-                    modifier = Modifier.align(Alignment.CenterHorizontally)
-                )
-                Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
-                if (isPremium) {
-                    Text(
-                        text = stringResource(R.string.pro),
-                        style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier
-                            .align(Alignment.CenterHorizontally)
-                            .background(MaterialTheme.colorScheme.primaryContainer)
-                            .padding(8.dp)
-                    )
-                } else {
-                    Column(
-                        modifier = Modifier
-                            .align(Alignment.CenterHorizontally)
-                            .clip(MaterialTheme.shapes.extraLarge)
-                            .background(MaterialTheme.colorScheme.tertiaryContainer)
-                            .clickable { onFreeCreditClick() }
-                            .padding(
-                                vertical = MaterialTheme.spacing.medium,
-                                horizontal = MaterialTheme.spacing.large
-                            )
-                    ) {
-                        Text(
-                            text = stringResource(R.string.free_account_type),
-                            color = MaterialTheme.colorScheme.onTertiaryContainer.copy(0.6f),
-                            style = MaterialTheme.typography.titleMedium,
-                            modifier = Modifier.align(Alignment.CenterHorizontally)
-                        )
-                        Text(
-                            text = "$creditCount ${stringResource(id = R.string.credits)}",
-                            color = MaterialTheme.colorScheme.onTertiaryContainer,
-                            style = MaterialTheme.typography.bodyMedium,
-                            modifier = Modifier.align(Alignment.CenterHorizontally)
-                        )
-                    }
-                }
-                Icon(
-                    imageVector = BoltIcon, // TODO: Replace with a custom profile icon
-                    contentDescription = stringResource(R.string.profile_icon_cd),
-                    modifier = Modifier
-                        .align(Alignment.CenterHorizontally)
-                        .padding(MaterialTheme.spacing.medium)
-                        .size(48.dp)
-                )
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                    Text(
-                        text = stringResource(R.string.app_language),
-                        color = MaterialTheme.colorScheme.onTertiaryContainer,
-                        style = MaterialTheme.typography.titleMedium
-                    )
-                    Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
-                    Text(
-                        text = stringResource(R.string.language_info_msg),
-                        color = MaterialTheme.colorScheme.onTertiaryContainer,
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-                    Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
-                    val currentLanguage = Locale.getDefault().displayLanguage
-                    SettingItem(
-                        itemName = currentLanguage,
-                        icon = BoltIcon, // TODO: Replace with a language icon
-                        onClick = {
-                            val intent = Intent(Settings.ACTION_APP_LOCALE_SETTINGS)
-                            val uri = Uri.fromParts("package", context.packageName, null)
-                            intent.data = uri
-                            startActivity(context, intent, null)
-                        }
-                    )
-                    Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
-                }
-                Text(
-                    text = stringResource(R.string.settings),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onTertiaryContainer
-                )
-                Spacer(modifier = Modifier.height(MaterialTheme.spacing.smedium))
-                SettingsList {
-                    SettingItem(
-                        itemName = stringResource(R.string.redeem_code),
-                        icon = BoltIcon,
-                        isList = true,
-                        onClick = { isRedeemCodeExpanded = true }
-                    )
-                    SettingItem(
-                        itemName = stringResource(R.string.user_id),
-                        optionalText = id,
-                        icon = BoltIcon,
-                        endIcon = BoltIcon,
-                        isList = true,
-                        onClick = { clipboardManager.setText(AnnotatedString(id)) },
-                    )
-                }
-                Spacer(modifier = Modifier.height(MaterialTheme.spacing.large))
-                SettingsList {
-                    SettingItem(
-                        itemName = stringResource(R.string.help),
-                        icon = BoltIcon,
-                        isList = true,
-                        onClick = { onHelpClick() }
-                    )
-                    SettingItem(
-                        itemName = stringResource(R.string.rate_us),
-                        icon = BoltIcon,
-                        isList = true,
-                        onClick = { onRateUsClick() }
-                    )
-                    SettingItem(
-                        itemName = stringResource(R.string.privacy_policy),
-                        icon = BoltIcon,
-                        isList = true,
-                        onClick = { onPrivacyPolicyClick() }
-                    )
-                    SettingItem(
-                        itemName = stringResource(R.string.terms_of_service),
-                        icon = BoltIcon,
-                        isList = true,
-                        onClick = { onTermsOfServiceClick() }
-                    )
-                }
-                Spacer(Modifier.height(MaterialTheme.spacing.medium))
-                MedicineAIActionButton(
-                    text = stringResource(R.string.sign_out),
-                    isLoading = false,
-                    enabled = true,
-                    onClick = onSignOutClick
-                )
-            }
+            ProfileContent(
+                id = id,
+                isPremium = isPremium,
+                creditCount = creditCount,
+                onFreeCreditClick = { isFreeMembershipExpanded = true },
+                onRedeemCodeClick = { isRedeemCodeExpanded = true },
+                onCopyUserId = { clipboardManager.setText(AnnotatedString(id)) },
+                onHelpClick = onHelpClick,
+                onRateUsClick = onRateUsClick,
+                onPrivacyPolicyClick = onPrivacyPolicyClick,
+                onTermsOfServiceClick = onTermsOfServiceClick,
+                onSignOutClick = onSignOutClick
+            )
         }
     }
 
@@ -211,8 +96,240 @@ fun ProfileBottomSheet(
         onDismiss = { isRedeemCodeExpanded = false },
         onRedeemClick = { onEnterRedeemCodeClick() }
     )
+
+    FreeMembershipBottomSheet(
+        isExpanded = isFreeMembershipExpanded,
+        onDismiss = { isFreeMembershipExpanded = false},
+        onUpgradeClick = onUpgradeClick
+    )
 }
 
+@Composable
+private fun ProfileContent(
+    id: String,
+    isPremium: Boolean,
+    creditCount: Int,
+    onFreeCreditClick: () -> Unit,
+    onRedeemCodeClick: () -> Unit,
+    onCopyUserId: () -> Unit,
+    onHelpClick: () -> Unit,
+    onRateUsClick: () -> Unit,
+    onPrivacyPolicyClick: () -> Unit,
+    onTermsOfServiceClick: () -> Unit,
+    onSignOutClick: () -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(MaterialTheme.spacing.medium)
+            .verticalScroll(rememberScrollState()),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        ProfileHeader()
+        Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
+        AccountStatusSection(
+            isPremium = isPremium,
+            creditCount = creditCount,
+            onFreeCreditClick = onFreeCreditClick
+        )
+        ProfileIcon()
+        Column(modifier = Modifier.fillMaxWidth()) {
+            LanguageSection()
+            SettingsSection(
+                id = id,
+                onRedeemCodeClick = onRedeemCodeClick,
+                onCopyUserId = onCopyUserId,
+                onHelpClick = onHelpClick,
+                onRateUsClick = onRateUsClick,
+                onPrivacyPolicyClick = onPrivacyPolicyClick,
+                onTermsOfServiceClick = onTermsOfServiceClick
+            )
+        }
+        Spacer(Modifier.height(MaterialTheme.spacing.medium))
+        MedicineAIActionButton(
+            text = stringResource(R.string.sign_out),
+            isLoading = false,
+            enabled = true,
+            onClick = onSignOutClick
+        )
+    }
+}
+
+@Composable
+private fun ProfileHeader() {
+    Text(
+        text = stringResource(R.string.profile),
+        color = MaterialTheme.colorScheme.onSurface,
+        style = MaterialTheme.typography.titleLarge
+    )
+}
+
+@Composable
+private fun AccountStatusSection(
+    isPremium: Boolean,
+    creditCount: Int,
+    onFreeCreditClick: () -> Unit
+) {
+    if (isPremium) {
+        Text(
+            text = stringResource(R.string.pro),
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier
+                .clip(MaterialTheme.shapes.large)
+                .background(MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.shapes.large)
+                .padding(MaterialTheme.spacing.medium)
+        )
+    } else {
+        Column(
+            modifier = Modifier
+                .clip(MaterialTheme.shapes.large)
+                .background(MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.shapes.large)
+                .clickable { onFreeCreditClick() }
+                .padding(MaterialTheme.spacing.medium),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                text = stringResource(R.string.free_account_type),
+                color = MaterialTheme.colorScheme.onTertiaryContainer.copy(0.6f),
+                style = MaterialTheme.typography.titleMedium
+            )
+            Text(
+                text = "$creditCount ${stringResource(id = R.string.credits)}",
+                color = MaterialTheme.colorScheme.onTertiaryContainer,
+                style = MaterialTheme.typography.bodySmall
+            )
+        }
+    }
+}
+
+@Composable
+private fun ProfileIcon() {
+    Icon(
+        imageVector = PersonIcon,
+        contentDescription = stringResource(R.string.profile_icon_cd),
+        modifier = Modifier
+            .padding(MaterialTheme.spacing.medium)
+            .size(48.dp)
+    )
+}
+
+@Composable
+private fun LanguageSection() {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        val context = LocalContext.current
+
+        Text(
+            text = stringResource(R.string.app_language),
+            color = MaterialTheme.colorScheme.onTertiaryContainer,
+            style = MaterialTheme.typography.titleMedium
+        )
+        Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
+
+        Text(
+            text = stringResource(R.string.language_info_msg),
+            color = MaterialTheme.colorScheme.onTertiaryContainer,
+            style = MaterialTheme.typography.bodyMedium
+        )
+        Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
+
+        val currentLanguage = Locale.getDefault().displayLanguage
+        SettingItem(
+            itemName = currentLanguage,
+            icon = LanguageIcon,
+            onClick = {
+                val intent = Intent(Settings.ACTION_APP_LOCALE_SETTINGS)
+                val uri = Uri.fromParts("package", context.packageName, null)
+                intent.data = uri
+                startActivity(context, intent, null)
+            }
+        )
+        Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
+    }
+}
+
+@Composable
+private fun SettingsSection(
+    id: String,
+    onRedeemCodeClick: () -> Unit,
+    onCopyUserId: () -> Unit,
+    onHelpClick: () -> Unit,
+    onRateUsClick: () -> Unit,
+    onPrivacyPolicyClick: () -> Unit,
+    onTermsOfServiceClick: () -> Unit
+) {
+    Text(
+        text = stringResource(R.string.settings),
+        style = MaterialTheme.typography.titleMedium,
+        color = MaterialTheme.colorScheme.onTertiaryContainer
+    )
+    Spacer(modifier = Modifier.height(MaterialTheme.spacing.smedium))
+
+    SettingsList {
+        SettingItem(
+            itemName = stringResource(R.string.redeem_code),
+            icon = RedeemIcon,
+            isList = true,
+            onClick = onRedeemCodeClick
+        )
+        SettingItem(
+            itemName = stringResource(R.string.user_id),
+            optionalText = id,
+            icon = PersonIcon,
+            endIcon = CopyIcon,
+            isList = true,
+            onClick = onCopyUserId,
+        )
+    }
+
+    Spacer(modifier = Modifier.height(MaterialTheme.spacing.large))
+
+    SettingsList {
+        SettingItem(
+            itemName = stringResource(R.string.help),
+            icon = HelpIcon,
+            isList = true,
+            onClick = onHelpClick
+        )
+        SettingItem(
+            itemName = stringResource(R.string.rate_us),
+            icon = RateIcon,
+            isList = true,
+            onClick = onRateUsClick
+        )
+        SettingItem(
+            itemName = stringResource(R.string.privacy_policy),
+            icon = PrivacyPolicyIcon,
+            isList = true,
+            onClick = onPrivacyPolicyClick
+        )
+        SettingItem(
+            itemName = stringResource(R.string.terms_of_service),
+            icon = TermsOfServiceIcon,
+            isList = true,
+            onClick = onTermsOfServiceClick
+        )
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun ProfileContentPreview() {
+    MedicineAITheme {
+        ProfileContent(
+            id = "123234234",
+            isPremium = false,
+            creditCount = 10,
+            onFreeCreditClick = {},
+            onRedeemCodeClick = {},
+            onCopyUserId = {},
+            onHelpClick = {},
+            onRateUsClick = {},
+            onPrivacyPolicyClick = {},
+            onTermsOfServiceClick = {},
+            onSignOutClick = {}
+        )
+    }
+}
 
 @PreviewLightDark
 @Composable
@@ -224,7 +341,7 @@ private fun ProfileBottomSheetPreview() {
             isPremium = false,
             creditCount = 10,
             onDismiss = {},
-            onFreeCreditClick = {},
+            onUpgradeClick = {},
             onEnterRedeemCodeClick = {},
             onHelpClick = {},
             onRateUsClick = {},
