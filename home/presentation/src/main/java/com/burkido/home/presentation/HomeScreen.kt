@@ -149,7 +149,7 @@ private fun HomeScreen(
         onDismiss = { isProfileExpanded = false },
         isPremium = state.isPremium,
         creditCount = state.remainingCreditCount,
-        onFreeCreditClick = { onAction(HomeAction.OnFreeCreditClick) },
+        onUpgradeClick = { onAction(HomeAction.OnFreeCreditClick) },
         onEnterRedeemCodeClick = { onAction(HomeAction.OnEnterRedeemCodeClick) },
         onHelpClick = { onAction(HomeAction.OnHelpClick) },
         onRateUsClick = { onAction(HomeAction.OnRateUsClick) },

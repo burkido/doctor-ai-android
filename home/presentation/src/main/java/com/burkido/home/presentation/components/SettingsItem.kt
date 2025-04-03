@@ -38,6 +38,7 @@ fun SettingItem(
                 color = if (isList) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.tertiaryContainer,
                 shape = if (isList) RoundedCornerShape(0.dp) else MaterialTheme.shapes.large
             )
+            .clip(MaterialTheme.shapes.large)
             .clickable(onClick = onClick)
             .padding(MaterialTheme.spacing.medium),
         verticalAlignment = Alignment.CenterVertically
@@ -61,7 +62,7 @@ fun SettingItem(
             )
 
             optionalText?.let {
-                Spacer(modifier = Modifier.width(4.dp))
+                Spacer(modifier = Modifier.width(MaterialTheme.spacing.extraSmall))
                 Text(
                     text = it,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,

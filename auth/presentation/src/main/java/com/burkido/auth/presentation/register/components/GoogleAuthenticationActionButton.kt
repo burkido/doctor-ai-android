@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -35,7 +37,9 @@ fun GoogleAuthenticationButton(
         onClick = onClick,
         colors = ButtonDefaults.buttonColors(
             containerColor = Color.White,
-            contentColor = Color.Black
+            contentColor = Color.Black,
+            disabledContentColor = Color.Gray,
+            disabledContainerColor = Color.White
         ),
         shape = MaterialTheme.shapes.large,
         enabled = enabled,
@@ -50,15 +54,16 @@ fun GoogleAuthenticationButton(
             horizontalArrangement = Arrangement.Center,
             modifier = Modifier.fillMaxWidth()
         ) {
-            Image(
+            Icon(
                 imageVector = GoogleIcon,
                 contentDescription = null,
+                tint = if (enabled) Color.Unspecified else Color.Gray,
                 modifier = Modifier.size(24.dp)
             )
             Spacer(modifier = Modifier.width(MaterialTheme.spacing.medium))
             Text(
                 text = text,
-                style = MaterialTheme.typography.bodyMedium
+                style = MaterialTheme.typography.labelLarge
             )
         }
     }
@@ -71,6 +76,18 @@ fun GoogleAuthenticationButtonPreview() {
         GoogleAuthenticationButton(
             text = "Sign in with Google",
             onClick = {},
+        )
+    }
+}
+
+@PreviewLightDark
+@Composable
+fun GoogleAuthenticationButtonNotEnabledPreview() {
+    MedicineAITheme {
+        GoogleAuthenticationButton(
+            text = "Sign in with Google",
+            onClick = {},
+            enabled = false
         )
     }
 }
