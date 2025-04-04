@@ -5,14 +5,9 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import com.burkido.core.database.entity.MessageEntity
-import com.burkido.core.database.model.ChatResource
-import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface MessageDao {
-
-    @Query("SELECT * FROM messages WHERE inboxId = :inboxId ORDER BY timestamp DESC")
-    fun getChatByInboxIdStream(inboxId: Long): Flow<List<ChatResource>>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertMessage(messageEntity: MessageEntity): Long

@@ -13,6 +13,7 @@ import com.burkido.chat.presentation.navigation.ChatRoute
 import com.burkido.core.datastore.SecureDatastoreProvider
 import com.burkido.core.domain.result.Result
 import com.burkido.presentation.ui.UiText
+import com.burkido.presentation.ui.toIconId
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -34,8 +35,6 @@ class ChatViewModel @Inject constructor(
 ) : ViewModel() {
 
     private var inboxId: Long = savedStateHandle.toRoute<ChatRoute>().inboxId
-    private val topicTitle: String = savedStateHandle.toRoute<ChatRoute>().title
-    private val iconId: Int = savedStateHandle.toRoute<ChatRoute>().iconId
 
     private val _uiState = MutableStateFlow(ChatState())
     val uiState = _uiState
@@ -98,10 +97,10 @@ class ChatViewModel @Inject constructor(
             if (inboxId == -1L) {
                 val inboxResult = chatRepository.generateInbox(
                     Inbox(
-                        topicTitle = topicTitle,
-                        chatTitle = topicTitle,     // Use the topic title as initial chat title
+                        topicTitle = _uiState.value.chat.topic,
+                        chatTitle = _uiState.value.chat.title,
                         isFavorite = false,
-                        icon = iconId
+                        icon = _uiState.value.chat.icon.toIconId(),
                     )
                 )
 
@@ -137,7 +136,7 @@ class ChatViewModel @Inject constructor(
             val localMessageId = (localResult as Result.Success).data
 
             // Convert UI messages back to domain for history
-            val domainMessages = _uiState.value.chat.messages.map { messageUi ->
+            val history = _uiState.value.chat.messages.map { messageUi ->
                 Message(
                     id = messageUi.id,
                     content = messageUi.content,
@@ -146,11 +145,10 @@ class ChatViewModel @Inject constructor(
                     failed = messageUi.failed,
                     isRead = messageUi.read
                 )
-            }
-            val history = domainMessages.map { it.toHistoryItem() }
+            }.map { it.toHistoryItem() }
 
             // Send the message to the server
-            val apiResult = chatRepository.postMessage(history, content, topicTitle, "doctor-ai-test")
+            val apiResult = chatRepository.postMessage(history, content, _uiState.value.chat.topic, "doctor-ai-test")
             if (apiResult is Result.Failure) {
                 _uiState.update {
                     it.copy(
@@ -239,7 +237,7 @@ class ChatViewModel @Inject constructor(
             }
 
             // Convert UI messages back to domain for history
-            val domainMessages = _uiState.value.chat.messages.map { messageUi ->
+            val history = _uiState.value.chat.messages.map { messageUi ->
                 Message(
                     id = messageUi.id,
                     content = messageUi.content,
@@ -248,11 +246,10 @@ class ChatViewModel @Inject constructor(
                     failed = messageUi.failed,
                     isRead = messageUi.read
                 )
-            }
-            val history = domainMessages.map { it.toHistoryItem() }
+            }.map { it.toHistoryItem() }
 
             // Send the message to the server
-            val apiResult = chatRepository.postMessage(history, message, topicTitle, "doctor-ai-test")
+            val apiResult = chatRepository.postMessage(history, message, _uiState.value.chat.topic, "doctor-ai-test")
             if (apiResult is Result.Failure) {
                 chatRepository.updateMessageFailure(resendMessageId, failed = true)
                 _uiState.update {
@@ -338,7 +335,6 @@ class ChatViewModel @Inject constructor(
 
     private fun handleParameters() {
         viewModelScope.launch {
-            _uiState.update { it.copy(chatTitle = topicTitle) }
             if (inboxId != -1L) {
                 // Only load existing chat history if we have a valid inbox ID
                 getChatHistory()

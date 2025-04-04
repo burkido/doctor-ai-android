@@ -33,14 +33,9 @@ interface InboxMessageDao {
     )
     fun getInboxItemsWithLatestMessage(): Flow<List<InboxResource>>
 
-    @Transaction
     @Query("""
-    SELECT 
-        inbox.chatTitle AS chatTitle,
-        inbox.topicTitle AS topicTitle,
-        inbox.icon AS icon
-    FROM inbox
-    WHERE inbox.id = :inboxId
+    SELECT * FROM inbox
+    WHERE id = :inboxId
 """)
     fun getChatResourceStream(inboxId: Long): Flow<ChatResource>
 }

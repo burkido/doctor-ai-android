@@ -13,10 +13,10 @@ import com.burkido.core.database.entity.MessageEntity
 import com.burkido.core.database.model.ChatResource
 
 fun ChatResource.toDomain() = Chat(
-    chatTitle = chatTitle,
-    topicTitle = topicTitle,
-    icon = icon,
-    messages = messages.map { it.toDomain() }
+    chatTitle = inboxEntity.chatTitle,
+    topicTitle = inboxEntity.topicTitle,
+    icon = inboxEntity.icon,
+    messages = messages.asReversed().map { it.toDomain() }
 )
 
 fun MessageEntity.toDomain() = Message(
