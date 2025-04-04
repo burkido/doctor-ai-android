@@ -13,22 +13,28 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.burkido.presentation.designsystem.theme.BoltIcon
 import com.burkido.presentation.designsystem.theme.spacing
 import com.medicineai.chat.presentation.R
 import com.skydoves.cloudy.cloudy
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+
+// Remember the formatter to avoid recreation. Use java.time
+// Consider locale if needed: .withLocale(Locale.getDefault())
+val timeFormatter: DateTimeFormatter = DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT)
 
 @Composable
 fun GeneralMessage(
@@ -37,16 +43,32 @@ fun GeneralMessage(
     timestamp: Long,
     failed: Boolean,
     isCreditOver: Boolean,
-    isLastAndSystemMessage: Boolean,
-    onRefreshClick: (Long, String) -> Unit,
+    isLastAssistantMessage: Boolean, // Renamed for clarity from original 'isLastAndAssistantMessage'
+    modifier: Modifier = Modifier, // Allow passing modifier from parent
+    onRefreshClick: (Long, String) -> Unit, // Use stable lambdas
     onWatchAdsClick: () -> Unit
 ) {
-    val timeFormat = SimpleDateFormat("h:mm a", Locale.getDefault())
-    val formattedTime = timeFormat.format(Date(timestamp))
+    // Format time using the remembered formatter
+    val formattedTime = remember(timestamp) {
+        try {
+            Instant.ofEpochMilli(timestamp).atZone(ZoneId.systemDefault()).format(timeFormatter)
+        } catch (e: Exception) {
+            "" // Handle invalid timestamp gracefully
+        }
+    }
+
+    // Determine text color based on state
+    val textColor = when {
+        failed -> MaterialTheme.colorScheme.error
+        // Use primary color for assistant message *only* if needed, otherwise default
+        // isLastAssistantMessage -> MaterialTheme.colorScheme.primary
+        else -> LocalContentColor.current // Use default content color
+    }
+
 
     Column(
-        verticalArrangement = Arrangement.Top,
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.Top
     ) {
         Row(
             verticalAlignment = Alignment.Top,
@@ -58,12 +80,12 @@ fun GeneralMessage(
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier
                     .weight(1f)
-                    .padding(end = 8.dp)
+                    .padding(end = MaterialTheme.spacing.small)
                     .conditional(
-                        condition = isCreditOver && isLastAndSystemMessage,
+                        condition = isCreditOver && isLastAssistantMessage,
                         ifTrue = { cloudy() },
                     ),
-                color = if (failed) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onBackground
+                color = textColor
             )
             Text(
                 text = formattedTime,
@@ -82,21 +104,21 @@ fun GeneralMessage(
             ) {
                 Icon(
                     imageVector = Icons.Outlined.Refresh,
-                    contentDescription = "Retry",
-                    modifier = Modifier.size(20.dp),
-                    tint = Color.Red
+                    contentDescription = stringResource(R.string.cd_retry), // Use standard retry string if possible
+                    modifier = Modifier.size(20.dp), // Smaller icon
+                    tint = MaterialTheme.colorScheme.error // Use error color
                 )
+                Spacer(modifier = Modifier.width(MaterialTheme.spacing.extraSmall))
                 Text(
                     text = stringResource(R.string.sending_message_failed),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.error,
-                    modifier = Modifier.padding(start = MaterialTheme.spacing.extraSmall)
                 )
             }
         }
 
-        // Add "Watch Ads" content below if credits are over
-        if (isCreditOver && isLastAndSystemMessage) {
+        // Show "Watch Ad" prompt if credits are over for the last assistant message
+        if (isCreditOver && isLastAssistantMessage) {
             Spacer(modifier = Modifier.height(MaterialTheme.spacing.small))
             Row(
                 modifier = Modifier
@@ -106,20 +128,21 @@ fun GeneralMessage(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
-                    imageVector = BoltIcon, // Replace with desired icon
-                    contentDescription = stringResource(R.string.cd_click_to_display_the_message_it_will_show_you_an_ad_and_add_credit),
+                    imageVector = AdIcon,
+                    contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(16.dp)
                 )
+                Spacer(modifier = Modifier.width(4.dp))
                 Text(
                     text = stringResource(R.string.blur_message_ad_title),
                     style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.primary
+                    color = MaterialTheme.colorScheme.primary,
                 )
                 Spacer(modifier = Modifier.width(MaterialTheme.spacing.extraSmall))
                 Icon(
-                    imageVector = BoltIcon, // Replace with desired icon
-                    contentDescription = stringResource(R.string.cd_click_to_display_the_message_it_will_show_you_an_ad_and_add_credit),
+                    imageVector = AdIcon,
+                    contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(16.dp)
                 )

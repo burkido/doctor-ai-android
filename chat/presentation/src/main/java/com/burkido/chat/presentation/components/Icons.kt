@@ -1,0 +1,14 @@
+package com.burkido.chat.presentation.components
+
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.vectorResource
+import com.medicineai.chat.presentation.R
+
+val PersonIcon: ImageVector
+    @Composable
+    get() = ImageVector.vectorResource(R.drawable.ic_baseline_person_24)
+
+val AdIcon: ImageVector
+    @Composable
+    get() = ImageVector.vectorResource(R.drawable.ic_outline_smart_display_24)
