@@ -2,9 +2,11 @@ package com.burkido.core.database
 
 import android.util.Log
 import com.burkido.core.database.dao.InboxDao
+import com.burkido.core.database.dao.InboxMessageDao
 import com.burkido.core.database.dao.MessageDao
 import com.burkido.core.database.entity.InboxEntity
 import com.burkido.core.database.entity.MessageEntity
+import com.burkido.core.database.model.ChatResource
 import com.burkido.core.domain.result.DataError
 import com.burkido.core.domain.result.EmptyDataResult
 import com.burkido.core.domain.result.Result
@@ -13,11 +15,12 @@ import javax.inject.Inject
 
 class RoomLocalChatDataSource @Inject constructor(
     private val messageDao: MessageDao,
-    private val inboxDao: InboxDao
+    private val inboxDao: InboxDao,
+    private val inboxMessageDao: InboxMessageDao
 ) : LocalChatDataSource {
 
-    override fun getAllMessagesStream(inboxId: Long): Flow<List<MessageEntity>> =
-        messageDao.getAllMessagesByInboxIdStream(inboxId)
+    override fun getChatStream(inboxId: Long): Flow<ChatResource> =
+        inboxMessageDao.getChatResourceStream(inboxId)
 
     override suspend fun sendMessage(
         inboxId: Long,

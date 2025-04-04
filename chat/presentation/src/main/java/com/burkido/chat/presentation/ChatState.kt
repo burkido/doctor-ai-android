@@ -2,8 +2,10 @@ package com.burkido.chat.presentation
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.text.input.TextFieldState
+import com.burkido.chat.domain.Chat
 import com.burkido.chat.domain.Message
 import com.burkido.presentation.ui.UiText
+import com.burkido.presentation.ui.toIconUi
 
 /**
  * Data class representing the state of the chat UI.
@@ -16,7 +18,6 @@ import com.burkido.presentation.ui.UiText
  * @property chatTitle The title of the chat topic.
  * @property messages The list of messages in the chat.
  * @property selectedMessageIds The set of selected message IDs.
- * @property listFirstVisibleItem The index of the first visible item in the message list.
  * @property userMessage The message from the user.
  * @property navigateToBack Indicates if the navigation should go back.
  */
@@ -28,18 +29,40 @@ data class ChatState(
     val updatableChatTitleState: TextFieldState = TextFieldState(),
     val chatTitle: String = "",
     val messages: List<Message> = emptyList(),
+    val chat: ChatUi = ChatUi(),
     val selectedMessageIds: Set<Long> = emptySet(),
-    val listFirstVisibleItem: Int = messages.size - 1,
     val userMessage: UiText = UiText.Empty,
     val navigateToBack: Boolean = false
+)
+
+data class ChatUi(
+    val title: String = "",
+    val topic: String = "",
+    @DrawableRes val icon: Int = 0,
+    val messages: List<MessageUi> = emptyList()
 )
 
 data class MessageUi(
     val id: Long = 0L,
     val content: String,
-    val timestamp: Long,
-    @DrawableRes val icon: Int,
-    val role: String,
+    val date: String,
+    val role: MessageType,
     val failed: Boolean = false,
-    val isRead: Boolean = false
+    val read: Boolean = false
+)
+
+fun Chat.toUi() = ChatUi(
+    title = chatTitle,
+    topic = topicTitle,
+    icon = icon.toIconUi(),
+    messages = messages.map { it.toUi() }
+)
+
+fun Message.toUi() = MessageUi(
+    id = id,
+    content = content,
+    date = timestamp.toString(),
+    role = MessageType.from(role),
+    failed = failed,
+    read = isRead
 )

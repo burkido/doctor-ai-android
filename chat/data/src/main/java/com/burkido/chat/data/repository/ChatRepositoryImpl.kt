@@ -4,6 +4,7 @@ import com.burkido.chat.data.toDomain
 import com.burkido.chat.data.toEntity
 import com.burkido.chat.data.toRequest
 import com.burkido.chat.domain.AssistantAnswer
+import com.burkido.chat.domain.Chat
 import com.burkido.chat.domain.ChatRepository
 import com.burkido.chat.domain.HistoryItem
 import com.burkido.chat.domain.Inbox
@@ -11,6 +12,7 @@ import com.burkido.chat.domain.Message
 import com.burkido.chat.remote.ChatRequest
 import com.burkido.chat.remote.RemoteChatDataSource
 import com.burkido.core.database.LocalChatDataSource
+import com.burkido.core.database.model.ChatResource
 import com.burkido.core.domain.result.DataError
 import com.burkido.core.domain.result.EmptyDataResult
 import com.burkido.core.domain.result.Result
@@ -24,10 +26,10 @@ class ChatRepositoryImpl @Inject constructor(
     private val remoteChatDataSource: RemoteChatDataSource
 ) : ChatRepository {
 
-    override fun getMessagesStream(inboxId: Long): Flow<List<Message>> {
+    override fun getChatStream(inboxId: Long): Flow<Chat> {
         return localChatDataSource
-            .getAllMessagesStream(inboxId)
-            .map { messages -> messages.map { it.toDomain() } }
+            .getChatStream(inboxId)
+            .map(ChatResource::toDomain)
     }
 
     override suspend fun insertMessage(

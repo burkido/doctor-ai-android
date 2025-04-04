@@ -30,7 +30,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.burkido.chat.domain.MessageRead
 import com.burkido.chat.presentation.components.AnimatedBlurryText
 import com.burkido.chat.presentation.components.ChatMessages
 import com.burkido.chat.presentation.components.ChatRenameBottomSheet
@@ -120,21 +119,15 @@ fun ChatScreen(
                         ad.fullScreenContentCallback =
                             object : com.google.android.gms.ads.FullScreenContentCallback() {
                                 override fun onAdDismissedFullScreenContent() {
-                                    // Ad dismissed. Reload? Clear instance?
-                                    // Log.d("ChatScreenAd", "Ad dismissed.")
-                                    rewardedAdInstance = null // Crucial: Ad can only be shown once.
-                                    // Consider reloading ad here if needed for next time
+                                    rewardedAdInstance = null
                                 }
 
                                 override fun onAdFailedToShowFullScreenContent(adError: com.google.android.gms.ads.AdError) {
-                                    // Ad failed to show.
-                                    // Log.d("ChatScreenAd", "Ad failed to show: ${adError.message}")
                                     rewardedAdInstance = null
                                 }
 
                                 override fun onAdShowedFullScreenContent() {
-                                    // Ad shown. No action needed here usually, reward handled in show() callback
-                                    // Log.d("ChatScreenAd", "Ad shown.")
+                                    // Ad shown
                                 }
                             }
                     }
@@ -149,16 +142,11 @@ fun ChatScreen(
             rewardedAdInstance?.let { ad ->
                 ad.show(context as Activity) { rewardItem ->
                     val rewardAmount = rewardItem.amount
-                    // Log.d("ChatScreenAd", "User earned the reward: $rewardAmount")
                     onAction(ChatAction.OnRewardEarned(rewardAmount))
                 }
-                // Reset the trigger *after* attempting to show
                 showAdTrigger = false
             } ?: run {
-                // Handle case where ad is not ready (e.g., show a Toast)
-                // Log.d("ChatScreenAd", "Attempted to show ad, but it wasn't ready.")
-                // Optionally try loading again or inform the user
-                showAdTrigger = false // Reset trigger even if ad wasn't ready
+                showAdTrigger = false
             }
         }
     }
@@ -166,7 +154,7 @@ fun ChatScreen(
     Scaffold(
         topBar = {
             ChatTopBar(
-                topicTitle = state.chatTitle,
+                topicTitle = state.chat.title,
                 selectedCount = state.selectedMessageIds.size,
                 onBackClick = { onAction(ChatAction.OnBackClick) },
                 onRenameClick = { isChatRenameBottomSheetExpanded = true },
@@ -188,13 +176,13 @@ fun ChatScreen(
                 .padding(innerPadding)
         ) {
             Box(modifier = Modifier.weight(1f)) {
-                // Only compose ChatMessages if messages exist
-                val messages = state.messages
-                if (messages.isNotEmpty()) {
+                // Use messages from ChatUi instead of the old state.messages
+                val chatMessages = state.chat.messages
+                if (chatMessages.isNotEmpty()) {
                     ChatMessages(
                         modifier = Modifier.fillMaxSize(),
                         isCreditOver = state.isCreditOver,
-                        messages = messages,
+                        messages = chatMessages,
                         selectedMessageIds = state.selectedMessageIds,
                         listState = listState,
                         onToggleSelection = { messageId ->
@@ -268,92 +256,50 @@ fun ChatScreen(
 fun ChatScreenPreview() {
     MedicineAITheme {
         val sampleMessages = listOf(
-            MessageRead(
+            MessageUi(
                 id = 1,
                 content = "Hello!",
-                timestamp = 1633036800000,
-                role = "user",
+                date = "1633036800000",
+                role = MessageType.USER,
                 failed = false,
-                isRead = true
+                read = true
             ),
-            MessageRead(
+            MessageUi(
                 id = 2,
                 content = "Hi there! How can I help you today?",
-                timestamp = 1633036860001,
-                role = "assistant",
+                date = "1633036860001",
+                role = MessageType.ASSISTANT,
                 failed = false,
-                isRead = true
+                read = true
             ),
-            MessageRead(
+            MessageUi(
                 id = 3,
                 content = "I need some information about your services.",
-                timestamp = 1633036920002,
-                role = "user",
+                date = "1633036920002",
+                role = MessageType.USER,
                 failed = false,
-                isRead = true
+                read = true
             ),
-            MessageRead(
+            MessageUi(
                 id = 4,
                 content = "Sure, we offer a variety of services including consultations, prescriptions, and more. How can I assist you further?",
-                timestamp = 1633036980003,
-                role = "assistant",
+                date = "1633036980003",
+                role = MessageType.ASSISTANT,
                 failed = false,
-                isRead = false
-            ),
-            MessageRead(
-                id = 5,
-                content = "I need some information about your services.",
-                timestamp = System.currentTimeMillis() - 5,
-                role = "user",
-                failed = false,
-                isRead = true
-            ),
-            MessageRead(
-                id = 6,
-                content = "Sure, we offer a variety of services including consultations, prescriptions, and more. How can I assist you further?",
-                timestamp = System.currentTimeMillis() - 4,
-                role = "assistant",
-                failed = false,
-                isRead = false
-            ),
-            MessageRead(
-                id = 7,
-                content = "Thanks",
-                timestamp = System.currentTimeMillis() - 3,
-                role = "user",
-                failed = false,
-                isRead = true
-            ),
-            MessageRead(
-                id = 8,
-                content = "You're welcome! If you have any other questions, feel free to ask.",
-                timestamp = System.currentTimeMillis() - 2,
-                role = "assistant",
-                failed = false,
-                isRead = true
-            ),
-            MessageRead(
-                id = 9,
-                content = "What should I do if I have an emergency? The story is that I have a severe headache and I don't know what to do. It's been going on for a few hours now.",
-                timestamp = System.currentTimeMillis() - 1,
-                role = "user",
-                failed = false,
-                isRead = true
-            ),
-            MessageRead(
-                id = 10,
-                content = "I'm sorry to hear that. If you're experiencing a severe headache that's been going on for a few hours, it's important to seek medical attention immediately. You can call emergency services or go to the nearest hospital for help. It's better to be safe than sorry. I hope you feel better soon.",
-                timestamp = System.currentTimeMillis(),
-                role = "assistant",
-                failed = false,
-                isRead = false
+                read = false
             )
         )
-        val sampleEmptyMessages = emptyList<MessageRead>()
+
+        val chatUi = ChatUi(
+            title = "Sample Chat",
+            topic = "Health",
+            icon = com.medicineai.core.presentation.ui.R.drawable.ic_anatomy_24,
+            messages = sampleMessages
+        )
 
         ChatScreen(
             state = ChatState(
-                messages = sampleMessages,
+                chat = chatUi,
                 isCreditOver = true,
             ),
             onAction = {}

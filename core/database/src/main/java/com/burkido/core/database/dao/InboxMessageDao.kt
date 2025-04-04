@@ -7,13 +7,14 @@ import androidx.room.Query
 import androidx.room.Transaction
 import com.burkido.core.database.entity.InboxEntity
 import com.burkido.core.database.entity.MessageEntity
+import com.burkido.core.database.model.ChatResource
 import com.burkido.core.database.model.InboxResource
 import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface InboxMessageDao {
 
-    // TODO: Add a transaction to ensure that the inbox and messages are inserted together
+    @Transaction
     @Query(
         """
     SELECT
@@ -31,4 +32,15 @@ interface InboxMessageDao {
 """
     )
     fun getInboxItemsWithLatestMessage(): Flow<List<InboxResource>>
+
+    @Transaction
+    @Query("""
+    SELECT 
+        inbox.chatTitle AS chatTitle,
+        inbox.topicTitle AS topicTitle,
+        inbox.icon AS icon
+    FROM inbox
+    WHERE inbox.id = :inboxId
+""")
+    fun getChatResourceStream(inboxId: Long): Flow<ChatResource>
 }

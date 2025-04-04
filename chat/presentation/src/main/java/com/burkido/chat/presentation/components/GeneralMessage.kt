@@ -32,8 +32,6 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
-// Remember the formatter to avoid recreation. Use java.time
-// Consider locale if needed: .withLocale(Locale.getDefault())
 val timeFormatter: DateTimeFormatter = DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT)
 
 @Composable
@@ -43,9 +41,9 @@ fun GeneralMessage(
     timestamp: Long,
     failed: Boolean,
     isCreditOver: Boolean,
-    isLastAssistantMessage: Boolean, // Renamed for clarity from original 'isLastAndAssistantMessage'
-    modifier: Modifier = Modifier, // Allow passing modifier from parent
-    onRefreshClick: (Long, String) -> Unit, // Use stable lambdas
+    isLastAssistantMessage: Boolean,
+    modifier: Modifier = Modifier,
+    onRefreshClick: (Long, String) -> Unit,
     onWatchAdsClick: () -> Unit
 ) {
     // Format time using the remembered formatter
@@ -60,14 +58,11 @@ fun GeneralMessage(
     // Determine text color based on state
     val textColor = when {
         failed -> MaterialTheme.colorScheme.error
-        // Use primary color for assistant message *only* if needed, otherwise default
-        // isLastAssistantMessage -> MaterialTheme.colorScheme.primary
         else -> LocalContentColor.current // Use default content color
     }
 
-
     Column(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.Top
     ) {
         Row(
@@ -104,9 +99,9 @@ fun GeneralMessage(
             ) {
                 Icon(
                     imageVector = Icons.Outlined.Refresh,
-                    contentDescription = stringResource(R.string.cd_retry), // Use standard retry string if possible
-                    modifier = Modifier.size(20.dp), // Smaller icon
-                    tint = MaterialTheme.colorScheme.error // Use error color
+                    contentDescription = stringResource(R.string.cd_retry),
+                    modifier = Modifier.size(20.dp),
+                    tint = MaterialTheme.colorScheme.error
                 )
                 Spacer(modifier = Modifier.width(MaterialTheme.spacing.extraSmall))
                 Text(

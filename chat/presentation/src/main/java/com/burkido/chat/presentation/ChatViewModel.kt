@@ -63,7 +63,6 @@ class ChatViewModel @Inject constructor(
         }
     }
 
-
     private fun onChatRenamed() {
         viewModelScope.launch {
             val updatedTitle = _uiState.value.updatableChatTitleState.text.toString()
@@ -136,7 +135,19 @@ class ChatViewModel @Inject constructor(
             }
 
             val localMessageId = (localResult as Result.Success).data
-            val history = _uiState.value.messages.map { it.toHistoryItem() }
+
+            // Convert UI messages back to domain for history
+            val domainMessages = _uiState.value.chat.messages.map { messageUi ->
+                Message(
+                    id = messageUi.id,
+                    content = messageUi.content,
+                    timestamp = messageUi.date.toLong(),
+                    role = messageUi.role.toString().lowercase(),
+                    failed = messageUi.failed,
+                    isRead = messageUi.read
+                )
+            }
+            val history = domainMessages.map { it.toHistoryItem() }
 
             // Send the message to the server
             val apiResult = chatRepository.postMessage(history, content, topicTitle, "doctor-ai-test")
@@ -193,13 +204,8 @@ class ChatViewModel @Inject constructor(
                 return@launch
             }
 
-            val currentMessages = _uiState.value.messages
-            Timber.d("Latest current message: ${currentMessages.first()}, id: $failedMessageId, message: $message")
-            val isLatestUserMessage = currentMessages.first().content == message
-//            val isLatestUserMessage = currentMessages.isNotEmpty() &&
-//                    currentMessages.first().id == id &&
-//                    currentMessages.first().role == "user" &&
-//                    currentMessages.first().failed
+            val currentMessages = _uiState.value.chat.messages
+            val isLatestUserMessage = currentMessages.firstOrNull()?.content == message
 
             val timestamp = System.currentTimeMillis()
 
@@ -221,7 +227,6 @@ class ChatViewModel @Inject constructor(
                 val localResult = chatRepository.insertMessage(inboxId, userMessage)
 
                 if (localResult is Result.Failure) {
-                    Timber.e("Failed to save message locally: ${localResult.error}")
                     _uiState.update {
                         it.copy(
                             userMessage = UiText.DynamicString(localResult.error.toString()),
@@ -233,8 +238,18 @@ class ChatViewModel @Inject constructor(
                 resendMessageId = (localResult as Result.Success).data
             }
 
-            // Continue with the server API call
-            val history = _uiState.value.messages.map { it.toHistoryItem() }
+            // Convert UI messages back to domain for history
+            val domainMessages = _uiState.value.chat.messages.map { messageUi ->
+                Message(
+                    id = messageUi.id,
+                    content = messageUi.content,
+                    timestamp = messageUi.date.toLong(),
+                    role = messageUi.role.toString().lowercase(),
+                    failed = messageUi.failed,
+                    isRead = messageUi.read
+                )
+            }
+            val history = domainMessages.map { it.toHistoryItem() }
 
             // Send the message to the server
             val apiResult = chatRepository.postMessage(history, message, topicTitle, "doctor-ai-test")
@@ -278,7 +293,6 @@ class ChatViewModel @Inject constructor(
             _uiState.update { it.copy(isLoading = false) }
         }
     }
-
 
     private fun onAssistantMessageAnimationIsOver(messageId: Long) {
         viewModelScope.launch {
@@ -335,12 +349,12 @@ class ChatViewModel @Inject constructor(
 
     private fun getChatHistory() {
         viewModelScope.launch {
-            chatRepository.getMessagesStream(inboxId).combine(
+            chatRepository.getChatStream(inboxId).combine(
                 secureDataStoreProvider.readValueStream().map { it.isPremium }
-            ) { messages, isPremium ->
+            ) { chat, isPremium ->
                 _uiState.update {
                     it.copy(
-                        messages = messages,
+                        chat = chat.toUi(),
                         isPremium = isPremium
                     )
                 }

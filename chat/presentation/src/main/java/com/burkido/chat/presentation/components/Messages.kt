@@ -29,7 +29,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.burkido.chat.domain.MessageRead
+import com.burkido.chat.presentation.MessageType
+import com.burkido.chat.presentation.MessageUi
 import com.burkido.presentation.designsystem.components.MedicineAILogo
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
@@ -42,7 +43,7 @@ import java.time.ZoneId
 fun ChatMessages(
     modifier: Modifier = Modifier,
     isCreditOver: Boolean,
-    messages: List<MessageRead>,
+    messages: List<MessageUi>,
     selectedMessageIds: Set<Long>,
     listState: LazyListState,
     onToggleSelection: (Long) -> Unit,
@@ -60,13 +61,10 @@ fun ChatMessages(
         }
     }
 
-    // Pre-calculate the last message timestamp once outside the LazyColumn if needed often
-    // val lastMessageTimestamp = messages.firstOrNull()?.timestamp // Assuming reversed list means first() is newest
-
     Box(modifier = modifier.fillMaxSize()) {
         LazyColumn(
             modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium), // Example spacing
+            verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium),
             reverseLayout = true,
             state = listState,
         ) {
@@ -77,15 +75,14 @@ fun ChatMessages(
             ) { index, message ->
 
                 // Remember the calculation based on adjacent items
-                val showDateHeader = remember(messages.size, index, message.timestamp) {
-                    val nextMessageTimestamp = messages.getOrNull(index + 1)?.timestamp
-                    index == messages.lastIndex || nextMessageTimestamp == null || !isSameDay(message.timestamp, nextMessageTimestamp)
+                val showDateHeader = remember(messages.size, index, message.date) {
+                    val nextMessageTimestamp = messages.getOrNull(index + 1)?.date
+                    index == messages.lastIndex || nextMessageTimestamp == null || !isSameDay(message.date.toLong(), nextMessageTimestamp.toLong())
                 }
 
                 // Determine if it's the visually last assistant message (newest in reversed list)
-                // Check against the first item since list is reversed.
                 val isNewestMessage = index == 0
-                val isAssistantRole = message.role == "assistant"
+                val isAssistantRole = message.role == MessageType.ASSISTANT
                 val isLastAndAssistantMessage = isNewestMessage && isAssistantRole
 
                 MessageItem(
@@ -107,7 +104,7 @@ fun ChatMessages(
                 )
 
                 if (showDateHeader) {
-                    DateHeader(timestamp = message.timestamp)
+                    DateHeader(timestamp = message.date.toLong())
                 }
             }
         }
@@ -123,7 +120,7 @@ fun ChatMessages(
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun MessageItem(
-    message: MessageRead,
+    message: MessageUi,
     isSelected: Boolean,
     isCreditOver: Boolean,
     isLastAndAssistantMessage: Boolean,
@@ -159,10 +156,8 @@ private fun MessageItem(
         modifier = combinedModifier,
         verticalAlignment = Alignment.Top
     ) {
-
-
-        if (message.role == "assistant") {
-            MedicineAILogo(modifier = Modifier.padding(top = 2.dp)) // Adjust padding if needed
+        if (message.role == MessageType.ASSISTANT) {
+            MedicineAILogo(modifier = Modifier.padding(top = 2.dp))
         } else {
             Icon(
                 imageVector = PersonIcon,
@@ -177,7 +172,7 @@ private fun MessageItem(
         Spacer(modifier = Modifier.width(MaterialTheme.spacing.small))
 
         // Condition: Not credit over, is the newest assistant message, and hasn't been 'read' (animation finished)
-        if (!isCreditOver && isLastAndAssistantMessage && !message.isRead) {
+        if (!isCreditOver && isLastAndAssistantMessage && !message.read) {
             TypewriterText(
                 text = message.content,
                 style = MaterialTheme.typography.bodyMedium,
@@ -190,7 +185,7 @@ private fun MessageItem(
             GeneralMessage(
                 id = message.id,
                 content = message.content,
-                timestamp = message.timestamp,
+                timestamp = message.date.toLong(),
                 failed = message.failed,
                 isCreditOver = isCreditOver,
                 isLastAssistantMessage = isLastAndAssistantMessage,
@@ -202,8 +197,6 @@ private fun MessageItem(
     }
 }
 
-
-// Helper function using java.time (preferred)
 private fun isSameDay(timestamp1: Long, timestamp2: Long): Boolean {
     // Handle potential edge case where timestamps are invalid
     if (timestamp1 <= 0 || timestamp2 <= 0) return false
@@ -212,8 +205,7 @@ private fun isSameDay(timestamp1: Long, timestamp2: Long): Boolean {
         val date2 = Instant.ofEpochMilli(timestamp2).atZone(ZoneId.systemDefault()).toLocalDate()
         return date1 == date2
     } catch (e: Exception) {
-        // Log error or handle unexpected timestamp values
-        return false // Or throw, depending on requirements
+        return false
     }
 }
 
@@ -232,24 +224,14 @@ inline fun Modifier.conditional(
 fun ChatMessagesPreview() {
     MedicineAITheme {
         val messages = listOf(
-            MessageRead(content = "Hi", timestamp = System.currentTimeMillis() - 4, role = "user"),
-            MessageRead(
-                content = "Hello! How can I help you today?",
-                timestamp = System.currentTimeMillis() - 3,
-                role = "assistant"
+            MessageUi(
+                id = 1,
+                content = "Hello, how can I help you?",
+                date = System.currentTimeMillis().toString(),
+                role = MessageType.ASSISTANT,
+                failed = false,
+                read = false
             ),
-            MessageRead(
-                content = "I have a back pain. What should I do?",
-                timestamp = System.currentTimeMillis() - 2,
-                role = "user"
-            ),
-            MessageRead(
-                content = "Please take şlsd fmglşdkmlkdfmg lkdfmlk gdfmgbreaks and do some stretching exercises.",
-                timestamp = System.currentTimeMillis() - 1,
-                role = "assistant",
-                isRead = true,
-                failed = true
-            )
         )
 
         ChatMessages(

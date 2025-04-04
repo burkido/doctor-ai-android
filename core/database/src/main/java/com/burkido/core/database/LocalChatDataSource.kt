@@ -2,6 +2,7 @@ package com.burkido.core.database
 
 import com.burkido.core.database.entity.InboxEntity
 import com.burkido.core.database.entity.MessageEntity
+import com.burkido.core.database.model.ChatResource
 import com.burkido.core.domain.result.DataError
 import com.burkido.core.domain.result.EmptyDataResult
 import com.burkido.core.domain.result.Result
@@ -9,7 +10,7 @@ import kotlinx.coroutines.flow.Flow
 
 interface LocalChatDataSource {
 
-    fun getAllMessagesStream(inboxId: Long): Flow<List<MessageEntity>>
+    fun getChatStream(inboxId: Long): Flow<ChatResource>
 
     suspend fun sendMessage(inboxId: Long, message: MessageEntity): Result<Long, DataError.Local>
 

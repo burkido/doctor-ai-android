@@ -1,6 +1,7 @@
 package com.burkido.chat.data
 
 import com.burkido.chat.domain.AssistantAnswer
+import com.burkido.chat.domain.Chat
 import com.burkido.chat.domain.HistoryItem
 import com.burkido.chat.domain.Inbox
 import com.burkido.chat.domain.Message
@@ -9,6 +10,14 @@ import com.burkido.chat.remote.AssistantAnswerResponse
 import com.burkido.chat.remote.HistoryItemRequest
 import com.burkido.core.database.entity.InboxEntity
 import com.burkido.core.database.entity.MessageEntity
+import com.burkido.core.database.model.ChatResource
+
+fun ChatResource.toDomain() = Chat(
+    chatTitle = chatTitle,
+    topicTitle = topicTitle,
+    icon = icon,
+    messages = messages.map { it.toDomain() }
+)
 
 fun MessageEntity.toDomain() = Message(
     id = id,
