@@ -12,18 +12,13 @@ import com.burkido.core.database.entity.InboxEntity
 import com.burkido.core.database.entity.MessageEntity
 import com.burkido.core.database.model.ChatResource
 
-fun ChatResource.toDomain() = Chat(
-    chatTitle = inboxEntity.chatTitle,
-    topicTitle = inboxEntity.topicTitle,
-    icon = inboxEntity.icon,
-    messages = messages.asReversed().map { it.toDomain() }
-)
 
 fun MessageEntity.toDomain() = Message(
     id = id,
     content = content,
     timestamp = timestamp,
     role = role,
+    icon = icon,
     failed = failed,
     isRead = isRead
 )
@@ -33,6 +28,7 @@ fun Message.toEntity(inboxId: Long) = MessageEntity(
     content = content,
     timestamp = timestamp,
     role = role,
+    icon = icon,
     failed = failed,
     isRead = isRead
 )

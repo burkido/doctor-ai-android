@@ -41,7 +41,7 @@ fun InboxListItem(
     item: InboxUi,
     modifier: Modifier = Modifier,
     onFavoriteClick: (Long) -> Unit,
-    onChatClick: (Long, String) -> Unit,
+    onChatClick: (Long, String, String, Int) -> Unit,
     isSelectionMode: Boolean = false,
     isSelected: Boolean = false,
     onLongClick: () -> Unit,
@@ -55,7 +55,7 @@ fun InboxListItem(
                     if (isSelectionMode) {
                         onToggleSelection()
                     } else {
-                        onChatClick(item.id, item.chatTitle)
+                        onChatClick(item.id, item.topicTitle, item.chatTitle, item.appIcon)
                     }
                 },
                 onLongClick = onLongClick
@@ -164,7 +164,7 @@ private fun InboxListItemPreview() {
                 isPremium = false
             ),
             onFavoriteClick = { },
-            onChatClick = { _, _ -> },
+            onChatClick = { _, _, _, _ -> },
             onLongClick = { },
             onToggleSelection = { },
         )

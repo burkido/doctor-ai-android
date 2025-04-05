@@ -154,7 +154,7 @@ fun ChatScreen(
     Scaffold(
         topBar = {
             ChatTopBar(
-                topicTitle = state.chat.title,
+                topicTitle = state.chatTitle,
                 selectedCount = state.selectedMessageIds.size,
                 onBackClick = { onAction(ChatAction.OnBackClick) },
                 onRenameClick = { isChatRenameBottomSheetExpanded = true },
@@ -177,7 +177,7 @@ fun ChatScreen(
         ) {
             Box(modifier = Modifier.weight(1f)) {
                 // Use messages from ChatUi instead of the old state.messages
-                val chatMessages = state.chat.messages
+                val chatMessages = state.messages
                 if (chatMessages.isNotEmpty()) {
                     ChatMessages(
                         modifier = Modifier.fillMaxSize(),
@@ -261,6 +261,7 @@ fun ChatScreenPreview() {
                 content = "Hello!",
                 date = "1633036800000",
                 role = MessageType.USER,
+                icon = R.drawable.ic_baseline_person_24,
                 failed = false,
                 read = true
             ),
@@ -269,6 +270,7 @@ fun ChatScreenPreview() {
                 content = "Hi there! How can I help you today?",
                 date = "1633036860001",
                 role = MessageType.ASSISTANT,
+                icon = com.medicineai.core.presentation.ui.R.drawable.ic_anatomy_24,
                 failed = false,
                 read = true
             ),
@@ -277,6 +279,7 @@ fun ChatScreenPreview() {
                 content = "I need some information about your services.",
                 date = "1633036920002",
                 role = MessageType.USER,
+                icon = R.drawable.ic_baseline_person_24,
                 failed = false,
                 read = true
             ),
@@ -285,21 +288,15 @@ fun ChatScreenPreview() {
                 content = "Sure, we offer a variety of services including consultations, prescriptions, and more. How can I assist you further?",
                 date = "1633036980003",
                 role = MessageType.ASSISTANT,
+                icon = com.medicineai.core.presentation.ui.R.drawable.ic_anatomy_24,
                 failed = false,
                 read = false
             )
         )
 
-        val chatUi = ChatUi(
-            title = "Sample Chat",
-            topic = "Health",
-            icon = com.medicineai.core.presentation.ui.R.drawable.ic_anatomy_24,
-            messages = sampleMessages
-        )
-
         ChatScreen(
             state = ChatState(
-                chat = chatUi,
+                messages = sampleMessages,
                 isCreditOver = true,
             ),
             onAction = {}

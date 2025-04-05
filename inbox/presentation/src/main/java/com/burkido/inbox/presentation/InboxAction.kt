@@ -2,7 +2,7 @@ package com.burkido.inbox.presentation
 
 sealed interface InboxAction {
     data object OnNewChatClick : InboxAction
-    data class OnChatClick(val id: Long, val topicTitle: String) : InboxAction
+    data class OnChatClick(val id: Long, val topicTitle: String, val chatTitle: String, val icon: Int) : InboxAction
     data class OnFavoriteClick(val id: Long) : InboxAction
     data class OnEnterSelectionMode(val initialSelectedId: Long) : InboxAction
     data object OnExitSelectionMode : InboxAction

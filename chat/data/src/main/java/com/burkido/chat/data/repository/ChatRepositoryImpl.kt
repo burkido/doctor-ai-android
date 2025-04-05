@@ -26,10 +26,12 @@ class ChatRepositoryImpl @Inject constructor(
     private val remoteChatDataSource: RemoteChatDataSource
 ) : ChatRepository {
 
-    override fun getChatStream(inboxId: Long): Flow<Chat> {
+    override fun getMessagesStream(inboxId: Long): Flow<List<Message>> {
         return localChatDataSource
             .getChatStream(inboxId)
-            .map(ChatResource::toDomain)
+            .map { messages ->
+                messages.map { it.toDomain() }
+            }
     }
 
     override suspend fun insertMessage(

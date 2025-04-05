@@ -25,7 +25,7 @@ fun NavGraphBuilder.homeGraph(navController: NavHostController) {
         )
         inboxScreen(
             onNewChatClick = navController::navigateToChatWithEmpty,
-            onChatClick = navController::navigateToChatWithInboxId
+            onChatClick = navController::navigateToChatWithInboxAndTopic
         )
         chatScreen(
             onBackClick = navController::popBackStack,

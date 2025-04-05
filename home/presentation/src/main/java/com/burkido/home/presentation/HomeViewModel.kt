@@ -9,6 +9,7 @@ import com.burkido.core.domain.result.Result
 import com.burkido.core.domain.result.getContentOrFallback
 import com.burkido.home.domain.HomeRepository
 import com.burkido.home.presentation.mapper.toUi
+import com.burkido.presentation.ui.toIconId
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -45,7 +46,7 @@ class HomeViewModel @Inject constructor(
             HomeAction.OnPrivacyPolicyClick -> onPrivacyPolicyClick()
             HomeAction.OnTermsOfServiceClick -> onTermsOfServiceClick()
             HomeAction.OnSignOutClick -> onSignOutClick()
-            is HomeAction.OnStartChatClick -> onStartChatClick(action.topicTitle, action.namespace)
+            is HomeAction.OnStartChatClick -> onStartChatClick(action.topicTitle, action.namespace, action.iconId)
             HomeAction.OnConsumeSubscription -> onConsumeSubscription()
             HomeAction.OnConsumeChat -> onConsumeChat()
             HomeAction.OnConsumeHelp -> onConsumeHelp()
@@ -126,13 +127,13 @@ class HomeViewModel @Inject constructor(
         }
     }
 
-    private fun onStartChatClick(topicTitle: String?, namespace: String, iconId: Int = 0) {
+    private fun onStartChatClick(topicTitle: String?, namespace: String, iconId: Int) {
         _uiState.update {
             it.copy(
                 clickedItem = ClickedItem(
                     title = topicTitle.orFallback("DoctorAI"),
                     topic = namespace,
-                    iconId = iconId
+                    iconId = iconId.toIconId()
                 ),
                 navigateToChat = true
             )

@@ -4,7 +4,6 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.burkido.core.datastore.SecureDatastoreProvider
-import com.burkido.inbox.domain.Inbox
 import com.burkido.inbox.domain.InboxRepository
 import com.burkido.inbox.presentation.mapper.toUi
 import com.burkido.inbox.presentation.model.InboxUi
@@ -51,7 +50,7 @@ class InboxViewModel @Inject constructor(
     fun onAction(action: InboxAction) {
         when (action) {
             InboxAction.OnNewChatClick -> onStartNewChat()
-            is InboxAction.OnChatClick -> onChatClick(action.id, action.topicTitle)
+            is InboxAction.OnChatClick -> onChatClick(action.id, action.topicTitle, action.chatTitle, action.icon)
             is InboxAction.OnFavoriteClick -> onFavoriteClick(action.id)
             is InboxAction.OnEnterSelectionMode -> onEnterSelectionMode(action.initialSelectedId)
             InboxAction.OnExitSelectionMode -> onExitSelectionMode()
@@ -67,12 +66,15 @@ class InboxViewModel @Inject constructor(
         _uiState.update { it.copy(navigateToNewChat = true) }
     }
 
-    private fun onChatClick(inboxId: Long, topicTitle: String) {
+    private fun onChatClick(inboxId: Long, topicTitle: String, chatTitle: String, icon: Int) {
         _uiState.update {
             it.copy(
                 navigateToChat = true,
                 clickedInboxId = inboxId,
-                clickedInboxTitle = topicTitle
+                clickedInboxTopic = topicTitle,
+                clickedInboxTitle = chatTitle,
+                clickedInboxIcon = icon
+
             )
         }
     }

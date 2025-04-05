@@ -12,3 +12,11 @@ val BookmarkFilledIcon
 val BookmarkBorderIcon
     @Composable
     get() = ImageVector.vectorResource(id = R.drawable.ic_baseline_bookmark_border_24)
+
+val SelectAllIcon
+    @Composable
+    get() = ImageVector.vectorResource(id = R.drawable.ic_baseline_select_all_24)
+
+val DeselectAllIcon
+    @Composable
+    get() = ImageVector.vectorResource(id = R.drawable.ic_baseline_deselect_24)

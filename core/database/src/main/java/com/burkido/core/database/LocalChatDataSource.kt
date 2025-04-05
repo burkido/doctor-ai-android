@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.Flow
 
 interface LocalChatDataSource {
 
-    fun getChatStream(inboxId: Long): Flow<ChatResource>
+    fun getChatStream(inboxId: Long): Flow<List<MessageEntity>>
 
     suspend fun sendMessage(inboxId: Long, message: MessageEntity): Result<Long, DataError.Local>
 

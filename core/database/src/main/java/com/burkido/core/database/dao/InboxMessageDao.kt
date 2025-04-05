@@ -1,13 +1,8 @@
 package com.burkido.core.database.dao
 
 import androidx.room.Dao
-import androidx.room.Insert
-import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Transaction
-import com.burkido.core.database.entity.InboxEntity
-import com.burkido.core.database.entity.MessageEntity
-import com.burkido.core.database.model.ChatResource
 import com.burkido.core.database.model.InboxResource
 import kotlinx.coroutines.flow.Flow
 
@@ -32,10 +27,4 @@ interface InboxMessageDao {
 """
     )
     fun getInboxItemsWithLatestMessage(): Flow<List<InboxResource>>
-
-    @Query("""
-    SELECT * FROM inbox
-    WHERE id = :inboxId
-""")
-    fun getChatResourceStream(inboxId: Long): Flow<ChatResource>
 }

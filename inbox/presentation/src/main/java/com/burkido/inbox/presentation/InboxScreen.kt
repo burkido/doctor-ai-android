@@ -16,7 +16,7 @@ import com.burkido.presentation.ui.HandleOneTimeEvent
 @Composable
 fun InboxRoute(
     onNewChatClick: () -> Unit,
-    onChatClick: (Long) -> Unit,
+    onChatClick: (Long, String, String, Int) -> Unit,
     viewModel: InboxViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -31,7 +31,7 @@ fun InboxRoute(
     HandleOneTimeEvent(
         state = state.navigateToChat,
         condition = { it },
-        onEvent = { onChatClick(state.clickedInboxId)},
+        onEvent = { onChatClick(state.clickedInboxId, state.clickedInboxTopic, state.clickedInboxTitle, state.clickedInboxIcon) },
         onClear = { viewModel.onAction(InboxAction.OnConsumeNavigateToChat) }
     )
 
@@ -59,7 +59,7 @@ private fun InboxScreen(
                 AllContent(
                     items = state.items,
                     onFavoriteClick = { id -> onAction(InboxAction.OnFavoriteClick(id)) },
-                    onChatClick = { id, title -> onAction(InboxAction.OnChatClick(id, title)) },
+                    onChatClick = { id, topic, title, icon -> onAction(InboxAction.OnChatClick(id, topic, title, icon)) },
                     isSelectionMode = state.isSelectionMode,
                     selectedItems = state.selectedItems,
                     onLongClick = { id -> onAction(InboxAction.OnEnterSelectionMode(id)) },
@@ -70,7 +70,7 @@ private fun InboxScreen(
                 FavoritesContent(
                     items = state.items,
                     onFavoriteClick = { id -> onAction(InboxAction.OnFavoriteClick(id)) },
-                    onChatClick = { id, title -> onAction(InboxAction.OnChatClick(id, title)) },
+                    onChatClick = { id, topic, title, icon -> onAction(InboxAction.OnChatClick(id, topic, title, icon)) },
                     isSelectionMode = state.isSelectionMode,
                     selectedItems = state.selectedItems,
                     onLongClick = { id -> onAction(InboxAction.OnEnterSelectionMode(id)) },

@@ -28,8 +28,7 @@ data class ChatState(
     val messageState: TextFieldState = TextFieldState(),
     val updatableChatTitleState: TextFieldState = TextFieldState(),
     val chatTitle: String = "",
-    val messages: List<Message> = emptyList(),
-    val chat: ChatUi = ChatUi(),
+    val messages: List<MessageUi> = emptyList(),
     val selectedMessageIds: Set<Long> = emptySet(),
     val userMessage: UiText = UiText.Empty,
     val navigateToBack: Boolean = false
@@ -47,8 +46,9 @@ data class MessageUi(
     val content: String,
     val date: String,
     val role: MessageType,
+    @DrawableRes val icon: Int,
     val failed: Boolean = false,
-    val read: Boolean = false
+    val read: Boolean = false,
 )
 
 fun Chat.toUi() = ChatUi(
@@ -63,6 +63,17 @@ fun Message.toUi() = MessageUi(
     content = content,
     date = timestamp.toString(),
     role = MessageType.from(role),
+    icon = icon.toIconUi(),
     failed = failed,
     read = isRead
+)
+
+fun MessageUi.toDomain() = Message(
+    id = id,
+    content = content,
+    timestamp = date.toLong(),
+    role = role.name.lowercase(),
+    icon = 0,
+    failed = failed,
+    isRead = read
 )

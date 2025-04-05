@@ -13,13 +13,11 @@ import com.burkido.chat.presentation.navigation.ChatRoute
 import com.burkido.core.datastore.SecureDatastoreProvider
 import com.burkido.core.domain.result.Result
 import com.burkido.presentation.ui.UiText
-import com.burkido.presentation.ui.toIconId
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -35,6 +33,9 @@ class ChatViewModel @Inject constructor(
 ) : ViewModel() {
 
     private var inboxId: Long = savedStateHandle.toRoute<ChatRoute>().inboxId
+    private val topic: String = savedStateHandle.toRoute<ChatRoute>().topic
+    private val title: String = savedStateHandle.toRoute<ChatRoute>().title
+    private val iconId: Int = savedStateHandle.toRoute<ChatRoute>().iconId
 
     private val _uiState = MutableStateFlow(ChatState())
     val uiState = _uiState
@@ -82,7 +83,6 @@ class ChatViewModel @Inject constructor(
 
     private fun onSendMessage(content: String) {
         viewModelScope.launch {
-            // Set loading to true when sending a message
             _uiState.update { it.copy(isLoading = true) }
 
             if (content.isBlank()) {
@@ -91,16 +91,17 @@ class ChatViewModel @Inject constructor(
             }
 
             val timestamp = System.currentTimeMillis()
-            val userMessage = Message(content = content, timestamp = timestamp, role = "user", isRead = true)
+            val userMessage = Message(content = content, timestamp = timestamp, role = "user", icon = 1, isRead = true)
 
             // Check if we need to create a new inbox first
             if (inboxId == -1L) {
+                Timber.d("[CHAT BUG] Creating new inbox with iconId: $iconId")
                 val inboxResult = chatRepository.generateInbox(
                     Inbox(
-                        topicTitle = _uiState.value.chat.topic,
-                        chatTitle = _uiState.value.chat.title,
+                        topicTitle = topic,
+                        chatTitle = title,
                         isFavorite = false,
-                        icon = _uiState.value.chat.icon.toIconId(),
+                        icon = iconId
                     )
                 )
 
@@ -116,14 +117,17 @@ class ChatViewModel @Inject constructor(
 
                 inboxId = (inboxResult as Result.Success).data
 
+                Timber.d("[CHAT BUG] Collecting chat history for inboxId: $inboxId")
                 getChatHistory()
             }
 
+            Timber.d("[CHAT BUG] After collecting chat history for inboxId: $inboxId")
+            Timber.d("[CHAT BUG] Saving user message with icon id: $iconId")
+
+            _uiState.value.messageState.clearText()
             // Save the message locally
             val localResult = chatRepository.insertMessage(inboxId, userMessage)
-            _uiState.value.messageState.clearText()
             if (localResult is Result.Failure) {
-                Timber.e("Failed to save message locally: ${localResult.error}")
                 _uiState.update {
                     it.copy(
                         userMessage = UiText.DynamicString(localResult.error.toString()),
@@ -134,21 +138,10 @@ class ChatViewModel @Inject constructor(
             }
 
             val localMessageId = (localResult as Result.Success).data
-
-            // Convert UI messages back to domain for history
-            val history = _uiState.value.chat.messages.map { messageUi ->
-                Message(
-                    id = messageUi.id,
-                    content = messageUi.content,
-                    timestamp = messageUi.date.toLong(),
-                    role = messageUi.role.toString().lowercase(),
-                    failed = messageUi.failed,
-                    isRead = messageUi.read
-                )
-            }.map { it.toHistoryItem() }
+            val history = _uiState.value.messages.map { it.toDomain().toHistoryItem() }
 
             // Send the message to the server
-            val apiResult = chatRepository.postMessage(history, content, _uiState.value.chat.topic, "doctor-ai-test")
+            val apiResult = chatRepository.postMessage(history, content, topic, "doctor-ai-test")
             if (apiResult is Result.Failure) {
                 _uiState.update {
                     it.copy(
@@ -161,10 +154,12 @@ class ChatViewModel @Inject constructor(
             }
 
             val messages = (apiResult as Result.Success).data
+            Timber.d("Saving assistant responsess with icon id: $iconId")
             val assistantMessage = Message(
                 content = messages.content,
                 timestamp = System.currentTimeMillis(),
                 role = "assistant",
+                icon = iconId,
             )
 
             // Update the chat title if the assistant message contains a title
@@ -185,7 +180,6 @@ class ChatViewModel @Inject constructor(
                 return@launch
             }
 
-            // If everything was successful, set isLoading to false
             _uiState.update { it.copy(isLoading = false) }
         }
     }
@@ -202,8 +196,9 @@ class ChatViewModel @Inject constructor(
                 return@launch
             }
 
-            val currentMessages = _uiState.value.chat.messages
-            val isLatestUserMessage = currentMessages.firstOrNull()?.content == message
+            val currentMessages = _uiState.value.messages
+            Timber.d("Latest current message: ${currentMessages.first()}, id: $failedMessageId, message: $message")
+            val isLatestUserMessage = currentMessages.first().content == message
 
             val timestamp = System.currentTimeMillis()
 
@@ -221,10 +216,11 @@ class ChatViewModel @Inject constructor(
                 }
             } else {
                 // Insert as a new message
-                val userMessage = Message(content = message, timestamp = timestamp, role = "user", isRead = true)
+                val userMessage = Message(content = message, timestamp = timestamp, role = "user", icon = 1, isRead = true)
                 val localResult = chatRepository.insertMessage(inboxId, userMessage)
 
                 if (localResult is Result.Failure) {
+                    Timber.e("Failed to save message locally: ${localResult.error}")
                     _uiState.update {
                         it.copy(
                             userMessage = UiText.DynamicString(localResult.error.toString()),
@@ -236,20 +232,12 @@ class ChatViewModel @Inject constructor(
                 resendMessageId = (localResult as Result.Success).data
             }
 
-            // Convert UI messages back to domain for history
-            val history = _uiState.value.chat.messages.map { messageUi ->
-                Message(
-                    id = messageUi.id,
-                    content = messageUi.content,
-                    timestamp = messageUi.date.toLong(),
-                    role = messageUi.role.toString().lowercase(),
-                    failed = messageUi.failed,
-                    isRead = messageUi.read
-                )
-            }.map { it.toHistoryItem() }
+            // Continue with the server API call
+            val history = _uiState.value.messages.map { it.toDomain().toHistoryItem() }
 
             // Send the message to the server
-            val apiResult = chatRepository.postMessage(history, message, _uiState.value.chat.topic, "doctor-ai-test")
+            val apiResult =
+                chatRepository.postMessage(history, message, topic, "doctor-ai-test")
             if (apiResult is Result.Failure) {
                 chatRepository.updateMessageFailure(resendMessageId, failed = true)
                 _uiState.update {
@@ -262,10 +250,12 @@ class ChatViewModel @Inject constructor(
             }
 
             val assistantResponse = (apiResult as Result.Success).data
+            Timber.d("Saving assistant response with icon id: $iconId")
             val assistantMessage = Message(
                 content = assistantResponse.content,
                 timestamp = System.currentTimeMillis(),
                 role = "assistant",
+                icon = iconId,
             )
 
             // Update the chat title if the assistant message contains a title
@@ -334,7 +324,10 @@ class ChatViewModel @Inject constructor(
     }
 
     private fun handleParameters() {
+        Timber.d("[CHAT BUG] handleParameters: inboxId: $inboxId, topic: $topic, title: $title, iconId: $iconId")
+
         viewModelScope.launch {
+            _uiState.update { it.copy(chatTitle = title.ifEmpty { topic }) }
             if (inboxId != -1L) {
                 // Only load existing chat history if we have a valid inbox ID
                 getChatHistory()
@@ -345,13 +338,14 @@ class ChatViewModel @Inject constructor(
 
     private fun getChatHistory() {
         viewModelScope.launch {
-            chatRepository.getChatStream(inboxId).combine(
-                secureDataStoreProvider.readValueStream().map { it.isPremium }
-            ) { chat, isPremium ->
-                _uiState.update {
-                    it.copy(
-                        chat = chat.toUi(),
-                        isPremium = isPremium
+            combine(
+                chatRepository.getMessagesStream(inboxId),
+                secureDataStoreProvider.readValueStream()
+            ) { messages, isPremium ->
+                _uiState.update { state ->
+                    state.copy(
+                        messages = messages.map { it.toUi() },
+                        isPremium = isPremium.isPremium
                     )
                 }
             }.collectLatest { }

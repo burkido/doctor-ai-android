@@ -2,11 +2,9 @@ package com.burkido.core.database
 
 import android.util.Log
 import com.burkido.core.database.dao.InboxDao
-import com.burkido.core.database.dao.InboxMessageDao
 import com.burkido.core.database.dao.MessageDao
 import com.burkido.core.database.entity.InboxEntity
 import com.burkido.core.database.entity.MessageEntity
-import com.burkido.core.database.model.ChatResource
 import com.burkido.core.domain.result.DataError
 import com.burkido.core.domain.result.EmptyDataResult
 import com.burkido.core.domain.result.Result
@@ -16,11 +14,10 @@ import javax.inject.Inject
 class RoomLocalChatDataSource @Inject constructor(
     private val messageDao: MessageDao,
     private val inboxDao: InboxDao,
-    private val inboxMessageDao: InboxMessageDao
 ) : LocalChatDataSource {
 
-    override fun getChatStream(inboxId: Long): Flow<ChatResource> =
-        inboxMessageDao.getChatResourceStream(inboxId)
+    override fun getChatStream(inboxId: Long): Flow<List<MessageEntity>> =
+        messageDao.getMessagesByInboxId(inboxId)
 
     override suspend fun sendMessage(
         inboxId: Long,
@@ -32,6 +29,7 @@ class RoomLocalChatDataSource @Inject constructor(
                     content = message.content,
                     timestamp = message.timestamp,
                     role = message.role,
+                    icon = message.icon,
                     inboxId = inboxId,
                     failed = message.failed
                 )
@@ -77,9 +75,8 @@ class RoomLocalChatDataSource @Inject constructor(
             val inboxEntity = InboxEntity(
                 chatTitle = entity.chatTitle,
                 topicTitle = entity.topicTitle,
-                icon = 1
+                icon = entity.icon
             )
-            Log.d("RoomLocalChatDataSource", "[lastMessage bug] generateInbox: $inboxEntity")
             inboxDao.insertInbox(inboxEntity)
         }
     }

@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "7ac832fc680d0fd400f8828da88a80da",
+    "identityHash": "aef08ae7efb712e2fade8979c7c54ccf",
     "entities": [
       {
         "tableName": "inbox",
@@ -50,7 +50,7 @@
       },
       {
         "tableName": "messages",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `inboxId` INTEGER NOT NULL, `content` TEXT NOT NULL, `timestamp` INTEGER NOT NULL, `role` TEXT NOT NULL, `failed` INTEGER NOT NULL, `isRead` INTEGER NOT NULL, FOREIGN KEY(`inboxId`) REFERENCES `inbox`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `inboxId` INTEGER NOT NULL, `content` TEXT NOT NULL, `timestamp` INTEGER NOT NULL, `role` TEXT NOT NULL, `icon` INTEGER NOT NULL, `failed` INTEGER NOT NULL, `isRead` INTEGER NOT NULL, FOREIGN KEY(`inboxId`) REFERENCES `inbox`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "id",
@@ -80,6 +80,12 @@
             "fieldPath": "role",
             "columnName": "role",
             "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "icon",
+            "columnName": "icon",
+            "affinity": "INTEGER",
             "notNull": true
           },
           {
@@ -157,7 +163,7 @@
     "views": [],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '7ac832fc680d0fd400f8828da88a80da')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'aef08ae7efb712e2fade8979c7c54ccf')"
     ]
   }
 }

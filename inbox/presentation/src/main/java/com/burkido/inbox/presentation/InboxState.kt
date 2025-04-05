@@ -11,6 +11,8 @@ data class InboxState(
     val isSelectionMode: Boolean = false,
     val clickedInboxId: Long = -1,
     val clickedInboxTitle: String = "",
+    val clickedInboxTopic: String = "",
+    val clickedInboxIcon: Int = 0,
     val isPremium: Boolean = false,
     // Events
     val navigateToNewChat: Boolean = false,

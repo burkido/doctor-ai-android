@@ -25,8 +25,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.burkido.chat.presentation.MessageType
@@ -156,21 +159,18 @@ private fun MessageItem(
         modifier = combinedModifier,
         verticalAlignment = Alignment.Top
     ) {
-        if (message.role == MessageType.ASSISTANT) {
-            MedicineAILogo(modifier = Modifier.padding(top = 2.dp))
-        } else {
+        Box(
+            modifier = Modifier.size(24.dp),
+            contentAlignment = Alignment.Center
+        ) {
             Icon(
-                imageVector = PersonIcon,
-                contentDescription = stringResource(R.string.cd_user_profile_icon),
-                tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                modifier = Modifier
-                    .size(20.dp)
-                    .align(Alignment.CenterVertically)
+                imageVector = ImageVector.vectorResource(id = message.icon),
+                contentDescription = null,
+                modifier = Modifier.size(20.dp) // Increase size to balance optical weight
             )
         }
 
         Spacer(modifier = Modifier.width(MaterialTheme.spacing.small))
-
         // Condition: Not credit over, is the newest assistant message, and hasn't been 'read' (animation finished)
         if (!isCreditOver && isLastAndAssistantMessage && !message.read) {
             TypewriterText(
@@ -229,6 +229,16 @@ fun ChatMessagesPreview() {
                 content = "Hello, how can I help you?",
                 date = System.currentTimeMillis().toString(),
                 role = MessageType.ASSISTANT,
+                icon = com.medicineai.core.presentation.ui.R.drawable.ic_anatomy_24,
+                failed = false,
+                read = false
+            ),
+            MessageUi(
+                id = 2,
+                content = "I need some information.",
+                date = System.currentTimeMillis().toString(),
+                role = MessageType.USER,
+                icon = com.medicineai.core.presentation.ui.R.drawable.ic_anatomy_24,
                 failed = false,
                 read = false
             ),
@@ -236,7 +246,7 @@ fun ChatMessagesPreview() {
 
         ChatMessages(
             isCreditOver = false,
-            messages = messages,
+            messages = messages.asReversed(),
             selectedMessageIds = emptySet(),
             listState = rememberLazyListState(),
             onToggleSelection = {},

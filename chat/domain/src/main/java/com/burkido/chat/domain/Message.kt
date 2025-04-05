@@ -5,6 +5,7 @@ data class Message(
     val content: String,
     val timestamp: Long,
     val role: String,
+    val icon: Int,
     val failed: Boolean = false,
     val isRead: Boolean = false
 )
