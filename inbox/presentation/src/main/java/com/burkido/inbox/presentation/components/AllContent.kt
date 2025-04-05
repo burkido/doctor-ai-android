@@ -24,9 +24,9 @@ import com.medicineai.inbox.presentation.R
 fun AllContent(
     items: List<InboxListItem>,
     onFavoriteClick: (Long) -> Unit,
-    onChatClick: (Long, String) -> Unit,
+    onChatClick: (Long, String, String, Int) -> Unit,
     isSelectionMode: Boolean = false,
-    selectedItems: List<Long> = emptyList(),
+    selectedItems: Set<Long> = emptySet(),
     onLongClick: (Long) -> Unit,
     onToggleItemSelection: (Long) -> Unit
 ) {
@@ -48,7 +48,7 @@ fun AllContent(
                     InboxListItem(
                         item = item.inboxUi,
                         onFavoriteClick = { if (!isSelectionMode) onFavoriteClick(it) },
-                        onChatClick = { id, title -> if (!isSelectionMode) onChatClick(id, title) },
+                        onChatClick = { id, topic, title, icon -> if (!isSelectionMode) onChatClick(id, topic, title, icon) },
                         isSelectionMode = isSelectionMode,
                         isSelected = selectedItems.contains(item.inboxUi.id),
                         onLongClick = { onLongClick(item.inboxUi.id) },
@@ -104,7 +104,7 @@ private fun AllContentPreview() {
         AllContent(
             items = inboxListItems,
             onFavoriteClick = { },
-            onChatClick = { _, _ -> },
+            onChatClick = { _, _, _, _ -> },
             onLongClick = { },
             onToggleItemSelection = { }
         )

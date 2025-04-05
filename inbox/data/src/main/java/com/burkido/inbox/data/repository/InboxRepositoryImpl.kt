@@ -33,7 +33,7 @@ class InboxRepositoryImpl @Inject constructor(
         inboxDao.updateFavorite(inboxId, isFavorite)
     }
 
-    override suspend fun deleteInboxItems(ids: List<Long>) {
+    override suspend fun deleteInboxItems(ids: Set<Long>) {
         inboxDao.deleteInboxes(ids)
     }
 

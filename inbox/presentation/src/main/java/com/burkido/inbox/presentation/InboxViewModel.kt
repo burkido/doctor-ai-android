@@ -50,6 +50,7 @@ class InboxViewModel @Inject constructor(
     fun onAction(action: InboxAction) {
         when (action) {
             InboxAction.OnNewChatClick -> onStartNewChat()
+            InboxAction.OnSelectAllToggle -> onSelectAllToggle()
             is InboxAction.OnChatClick -> onChatClick(action.id, action.topicTitle, action.chatTitle, action.icon)
             is InboxAction.OnFavoriteClick -> onFavoriteClick(action.id)
             is InboxAction.OnEnterSelectionMode -> onEnterSelectionMode(action.initialSelectedId)
@@ -65,6 +66,22 @@ class InboxViewModel @Inject constructor(
     private fun onStartNewChat() {
         _uiState.update { it.copy(navigateToNewChat = true) }
     }
+
+    private fun onSelectAllToggle() {
+        val currentState = _uiState.value
+
+        val selectableItemIds = currentState.items
+            .filterIsInstance<InboxListItem.Content>()
+            .map { it.inboxUi.id }
+
+        val allSelected = currentState.selectedItems.size == selectableItemIds.size
+
+        _uiState.value = currentState.copy(
+            selectedItems = if (allSelected) emptySet() else selectableItemIds.toSet(),
+            selectedAll = !allSelected
+        )
+    }
+
 
     private fun onChatClick(inboxId: Long, topicTitle: String, chatTitle: String, icon: Int) {
         _uiState.update {
@@ -93,13 +110,13 @@ class InboxViewModel @Inject constructor(
         _uiState.update {
             it.copy(
                 isSelectionMode = true,
-                selectedItems = listOf(initialSelectedId)
+                selectedItems = setOf(initialSelectedId)
             )
         }
     }
 
     private fun onExitSelectionMode() {
-        _uiState.update { it.copy(isSelectionMode = false, selectedItems = emptyList()) }
+        _uiState.update { it.copy(isSelectionMode = false, selectedItems = emptySet()) }
     }
 
     private fun onToggleItemSelection(id: Long) {
@@ -110,13 +127,13 @@ class InboxViewModel @Inject constructor(
 
             // If all items are unselected, exit selection mode
             if (selectedItems.isEmpty() && currentState.isSelectionMode)
-                currentState.copy(selectedItems = selectedItems, isSelectionMode = false)
+                currentState.copy(selectedItems = selectedItems.toSet(), isSelectionMode = false)
             else
-                currentState.copy(selectedItems = selectedItems)
+                currentState.copy(selectedItems = selectedItems.toSet())
         }
     }
 
-    private fun onDeleteChats(ids: List<Long>) {
+    private fun onDeleteChats(ids: Set<Long>) {
         viewModelScope.launch {
             inboxRepository.deleteInboxItems(ids)
         }

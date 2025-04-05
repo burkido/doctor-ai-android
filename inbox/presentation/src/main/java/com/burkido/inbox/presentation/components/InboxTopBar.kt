@@ -21,6 +21,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import com.burkido.inbox.presentation.components.icons.DeselectAllIcon
+import com.burkido.inbox.presentation.components.icons.SelectAllIcon
 import com.burkido.presentation.designsystem.components.background.solarFlareShaderBackground
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
@@ -30,9 +32,11 @@ import com.medicineai.inbox.presentation.R
 fun InboxTopBar(
     onNewChatClick: () -> Unit,
     isSelectionMode: Boolean = false,
+    isAllSelected: Boolean = false,
     selectedCount: Int = 0,
     onDeleteClick: () -> Unit,
-    onCancelClick: () -> Unit
+    onCancelClick: () -> Unit,
+    onSelectAllClick: () -> Unit
 ) {
     Row(
         modifier = Modifier
@@ -56,6 +60,15 @@ fun InboxTopBar(
             }
 
             Row(horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small)) {
+                Icon(
+                    imageVector = if (isAllSelected) DeselectAllIcon else SelectAllIcon,
+                    contentDescription = stringResource(if (isAllSelected) R.string.cd_deselect_all else R.string.cd_select_all),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier
+                        .clip(MaterialTheme.shapes.small)
+                        .clickable(onClick = onSelectAllClick)
+                        .padding(MaterialTheme.spacing.extraSmall)
+                )
                 Icon(
                     imageVector = Icons.Outlined.Delete,
                     contentDescription = stringResource(R.string.cd_delete_selected),
@@ -120,7 +133,8 @@ private fun TopAppBarPreview() {
         InboxTopBar(
             onNewChatClick = {},
             onDeleteClick = {},
-            onCancelClick = {}
+            onCancelClick = {},
+            onSelectAllClick = {},
         )
     }
 }
@@ -134,7 +148,8 @@ private fun TopAppBarSelectionModePreview() {
             isSelectionMode = true,
             selectedCount = 3,
             onDeleteClick = {},
-            onCancelClick = {}
+            onCancelClick = {},
+            onSelectAllClick = {},
         )
     }
 }

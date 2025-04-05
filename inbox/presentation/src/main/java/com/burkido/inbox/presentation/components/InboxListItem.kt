@@ -60,6 +60,7 @@ fun InboxListItem(
                 },
                 onLongClick = onLongClick
             )
+            .background(if (isSelectionMode) MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.3f) else MaterialTheme.colorScheme.background)
     ) {
         ListItem(
             modifier = Modifier

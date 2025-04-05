@@ -52,7 +52,9 @@ private fun InboxScreen(
             isSelectionMode = state.isSelectionMode,
             selectedCount = state.selectedItems.size,
             onDeleteClick = { onAction(InboxAction.OnDeleteChats(state.selectedItems)) },
-            onCancelClick = { onAction(InboxAction.OnExitSelectionMode) }
+            onCancelClick = { onAction(InboxAction.OnExitSelectionMode) },
+            onSelectAllClick = { onAction(InboxAction.OnSelectAllToggle) },
+            isAllSelected = state.selectedItems.size == state.items.size
         )
         ScrollableChatTabRow(
             allContent = {

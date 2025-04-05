@@ -22,7 +22,7 @@ interface InboxDao {
     suspend fun deleteInbox(inboxId: Long)
 
     @Query("DELETE FROM inbox WHERE id IN (:ids)")
-    suspend fun deleteInboxes(ids: List<Long>)
+    suspend fun deleteInboxes(ids: Set<Long>)
 
     @Query("DELETE FROM inbox")
     suspend fun deleteAllInboxItems()

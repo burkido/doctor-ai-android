@@ -12,7 +12,7 @@ interface InboxRepository {
 
     suspend fun updateFavorite(inboxId: Long, isFavorite: Boolean)
 
-    suspend fun deleteInboxItems(ids: List<Long>)
+    suspend fun deleteInboxItems(ids: Set<Long>)
 
     suspend fun deleteAllInboxItems()
 }
