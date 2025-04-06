@@ -1,5 +1,9 @@
 package com.burkido.chat.presentation.components
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
@@ -25,19 +29,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.burkido.chat.presentation.MessageType
 import com.burkido.chat.presentation.MessageUi
-import com.burkido.presentation.designsystem.components.MedicineAILogo
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
-import com.medicineai.chat.presentation.R
 import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.ZoneId
@@ -166,26 +166,35 @@ private fun MessageItem(
             Icon(
                 imageVector = ImageVector.vectorResource(id = message.icon),
                 contentDescription = null,
-                modifier = Modifier.size(20.dp) // Increase size to balance optical weight
+                modifier = Modifier.size(20.dp),
+                tint = MaterialTheme.colorScheme.onPrimaryContainer
             )
         }
-
         Spacer(modifier = Modifier.width(MaterialTheme.spacing.small))
-        // Condition: Not credit over, is the newest assistant message, and hasn't been 'read' (animation finished)
-        if (!isCreditOver && isLastAndAssistantMessage && !message.read) {
-            TypewriterText(
+
+        if (!isCreditOver && isLastAndAssistantMessage && !message.read) {  // The credit is valid, this is the latest assistant message, and it hasn't been read yet. It should either complete the animation or navigate to another screen where it gets marked as read.
+            AnimationTypewriter(
                 text = message.content,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.primary,
-                onFinished = { onAssistantMessageAnimationIsOver(message.id) },
+                onAnimationFinished = { onAssistantMessageAnimationIsOver(message.id) },
                 modifier = Modifier.weight(1f),
-                listState = listState
+                animationType = { visible, content ->
+                    AnimatedVisibility(
+                        visible = visible,
+                        enter = fadeIn(
+                            animationSpec = spring(
+                                dampingRatio = Spring.DampingRatioHighBouncy,
+                                stiffness = Spring.StiffnessLow
+                            )
+                        )
+                    ) { content() }
+                }
             )
         } else {
             GeneralMessage(
                 id = message.id,
                 content = message.content,
                 timestamp = message.date.toLong(),
+                role = message.role,
                 failed = message.failed,
                 isCreditOver = isCreditOver,
                 isLastAssistantMessage = isLastAndAssistantMessage,
@@ -198,7 +207,6 @@ private fun MessageItem(
 }
 
 private fun isSameDay(timestamp1: Long, timestamp2: Long): Boolean {
-    // Handle potential edge case where timestamps are invalid
     if (timestamp1 <= 0 || timestamp2 <= 0) return false
     try {
         val date1 = Instant.ofEpochMilli(timestamp1).atZone(ZoneId.systemDefault()).toLocalDate()
@@ -207,16 +215,6 @@ private fun isSameDay(timestamp1: Long, timestamp2: Long): Boolean {
     } catch (e: Exception) {
         return false
     }
-}
-
-inline fun Modifier.conditional(
-    condition: Boolean,
-    ifTrue: Modifier.() -> Modifier,
-    ifFalse: Modifier.() -> Modifier = { this },
-): Modifier = if (condition) {
-    then(ifTrue(Modifier))
-} else {
-    then(ifFalse(Modifier))
 }
 
 @Preview(showBackground = true)

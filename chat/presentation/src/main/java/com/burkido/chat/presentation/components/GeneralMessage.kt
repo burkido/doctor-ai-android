@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -24,7 +23,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.burkido.chat.presentation.MessageType
 import com.burkido.presentation.designsystem.theme.spacing
+import com.burkido.presentation.ui.conditional
 import com.medicineai.chat.presentation.R
 import com.skydoves.cloudy.cloudy
 import java.time.Instant
@@ -39,26 +40,26 @@ fun GeneralMessage(
     id: Long,
     content: String,
     timestamp: Long,
+    role: MessageType,
     failed: Boolean,
     isCreditOver: Boolean,
     isLastAssistantMessage: Boolean,
     modifier: Modifier = Modifier,
     onRefreshClick: (Long, String) -> Unit,
-    onWatchAdsClick: () -> Unit
+    onWatchAdsClick: () -> Unit,
 ) {
-    // Format time using the remembered formatter
     val formattedTime = remember(timestamp) {
         try {
             Instant.ofEpochMilli(timestamp).atZone(ZoneId.systemDefault()).format(timeFormatter)
         } catch (e: Exception) {
-            "" // Handle invalid timestamp gracefully
+            ""
         }
     }
 
-    // Determine text color based on state
     val textColor = when {
         failed -> MaterialTheme.colorScheme.error
-        else -> LocalContentColor.current // Use default content color
+        role == MessageType.ASSISTANT -> MaterialTheme.colorScheme.onSurface
+        else -> MaterialTheme.colorScheme.onPrimaryContainer
     }
 
     Column(
@@ -126,9 +127,9 @@ fun GeneralMessage(
                     imageVector = AdIcon,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(16.dp)
+                    modifier = Modifier.size(MaterialTheme.spacing.medium)
                 )
-                Spacer(modifier = Modifier.width(4.dp))
+                Spacer(modifier = Modifier.width(MaterialTheme.spacing.extraSmall))
                 Text(
                     text = stringResource(R.string.blur_message_ad_title),
                     style = MaterialTheme.typography.labelSmall,
