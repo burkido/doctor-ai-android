@@ -32,7 +32,6 @@ fun MedicineAIDialog(
     primaryButton: @Composable RowScope.() -> Unit = {},
     secondaryButton: @Composable RowScope.() -> Unit = {}
 ) {
-    Log.d("AA", "Hi")
     Dialog(onDismissRequest = onDismiss) {
         Column(
             modifier = modifier

@@ -15,7 +15,6 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.tasks.await
-import timber.log.Timber
 import javax.inject.Inject
 import kotlin.coroutines.cancellation.CancellationException
 
@@ -42,18 +41,15 @@ class GoogleAuthClient @Inject constructor(
                 val tokenCredential = GoogleIdTokenCredential.createFrom(credential.data)
                 val authCredential = GoogleAuthProvider.getCredential(tokenCredential.idToken, null)
                 val authResult = firebaseAuth.signInWithCredential(authCredential).await()
-                Timber.d("signInWithCredential: ${authResult.user}")
                 SocialLoginResult(
                     id = authResult.user?.uid.orEmpty(),
                     email = authResult.user?.email.orEmpty(),
                     username = authResult.user?.displayName.orEmpty()
                 )
             } catch (e: GoogleIdTokenParsingException) {
-                Timber.e(e, "GoogleIdTokenParsingException: ${e.message}")
                 null
             }
         }
-        Timber.e("credential is not GoogleIdTokenCredential")
         return null
     }
 

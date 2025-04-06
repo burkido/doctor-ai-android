@@ -165,13 +165,11 @@ class InboxViewModel @Inject constructor(
                 inboxRepository.getInboxStream(),
                 secureDataStoreProvider.readValueStream().map { it.isPremium }
             ) { inboxItems, isPremium ->
-                Timber.d("test-inbox Collecting inbox items $inboxItems")
                 val transformedItems = inboxItems
                     .map { it.toUi(isPremium) }
                     .transformToListWithAds()
                 InboxState(items = transformedItems)
             }.collect { newState ->
-                Timber.d("test-inbox Collecting inbox state ${newState.items}")
                 _uiState.update { newState }
 
                 newState.items.forEachIndexed { index, item ->
@@ -240,10 +238,8 @@ class InboxViewModel @Inject constructor(
             val builder = AdLoader.Builder(application, adUnitId)
                 .forNativeAd { nativeAd ->
                     if (continuation.isActive) {
-                        Timber.d("AD-TEST Loaded ad: ${nativeAd.headline}")
                         continuation.resume(nativeAd)
                     } else {
-                        Timber.e("AD-TEST Loaded ad but continuation is not active")
                         nativeAd.destroy()
                     }
                 }

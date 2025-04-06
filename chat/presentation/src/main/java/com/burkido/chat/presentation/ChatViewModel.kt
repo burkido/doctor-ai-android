@@ -22,7 +22,6 @@ import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import timber.log.Timber
 import javax.inject.Inject
 
 @HiltViewModel
@@ -95,7 +94,6 @@ class ChatViewModel @Inject constructor(
 
             // Check if we need to create a new inbox first
             if (inboxId == -1L) {
-                Timber.d("[CHAT BUG] Creating new inbox with iconId: $iconId")
                 val inboxResult = chatRepository.generateInbox(
                     Inbox(
                         topicTitle = topic,
@@ -117,12 +115,8 @@ class ChatViewModel @Inject constructor(
 
                 inboxId = (inboxResult as Result.Success).data
 
-                Timber.d("[CHAT BUG] Collecting chat history for inboxId: $inboxId")
                 getChatHistory()
             }
-
-            Timber.d("[CHAT BUG] After collecting chat history for inboxId: $inboxId")
-            Timber.d("[CHAT BUG] Saving user message with icon id: $iconId")
 
             _uiState.value.messageState.clearText()
             // Save the message locally
@@ -154,7 +148,6 @@ class ChatViewModel @Inject constructor(
             }
 
             val messages = (apiResult as Result.Success).data
-            Timber.d("Saving assistant responsess with icon id: $iconId")
             val assistantMessage = Message(
                 content = messages.content,
                 timestamp = System.currentTimeMillis(),
@@ -197,7 +190,6 @@ class ChatViewModel @Inject constructor(
             }
 
             val currentMessages = _uiState.value.messages
-            Timber.d("Latest current message: ${currentMessages.first()}, id: $failedMessageId, message: $message")
             val isLatestUserMessage = currentMessages.first().content == message
 
             val timestamp = System.currentTimeMillis()
@@ -220,7 +212,6 @@ class ChatViewModel @Inject constructor(
                 val localResult = chatRepository.insertMessage(inboxId, userMessage)
 
                 if (localResult is Result.Failure) {
-                    Timber.e("Failed to save message locally: ${localResult.error}")
                     _uiState.update {
                         it.copy(
                             userMessage = UiText.DynamicString(localResult.error.toString()),
@@ -250,7 +241,6 @@ class ChatViewModel @Inject constructor(
             }
 
             val assistantResponse = (apiResult as Result.Success).data
-            Timber.d("Saving assistant response with icon id: $iconId")
             val assistantMessage = Message(
                 content = assistantResponse.content,
                 timestamp = System.currentTimeMillis(),
@@ -324,7 +314,6 @@ class ChatViewModel @Inject constructor(
     }
 
     private fun handleParameters() {
-        Timber.d("[CHAT BUG] handleParameters: inboxId: $inboxId, topic: $topic, title: $title, iconId: $iconId")
 
         viewModelScope.launch {
             _uiState.update { it.copy(chatTitle = title.ifEmpty { topic }) }

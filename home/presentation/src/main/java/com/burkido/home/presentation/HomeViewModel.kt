@@ -68,12 +68,11 @@ class HomeViewModel @Inject constructor(
             val topicItems = topicsResult.getContentOrFallback(emptyList()).map { it.toUi() }
             _uiState.update { it.copy(topicItems = topicItems) }
 
-            Log.d("HomeViewModel", "Topic items: $topicItems")
-
             if (userInfoResult is Result.Success) {
                 _uiState.update {
                     it.copy(
                         id = userInfoResult.data.id,
+                        isLoading = false,
                         isPremium = userInfoResult.data.isPremium,
                         remainingCreditCount = userInfoResult.data.remainingCredits,
                     )

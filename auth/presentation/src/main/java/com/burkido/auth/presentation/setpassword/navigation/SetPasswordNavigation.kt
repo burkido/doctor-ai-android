@@ -7,7 +7,6 @@ import androidx.navigation.compose.composable
 import androidx.navigation.navDeepLink
 import com.burkido.auth.presentation.setpassword.SetPasswordRoute
 import kotlinx.serialization.Serializable
-import timber.log.Timber
 
 @Serializable
 data object ResetPasswordRoute
@@ -24,7 +23,6 @@ fun NavGraphBuilder.resetPasswordScreen(onSetPasswordSuccessfully: () -> Unit) {
         })
     ) { backStackEntry ->
         val token = backStackEntry.arguments?.getString("token") ?: ""
-        Timber.d("token: $token")
         SetPasswordRoute(onSetPasswordSuccessfully = onSetPasswordSuccessfully)
     }
 }

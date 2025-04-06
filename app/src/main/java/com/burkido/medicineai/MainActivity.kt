@@ -30,7 +30,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
-import timber.log.Timber
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -51,14 +50,12 @@ class MainActivity : ComponentActivity() {
 
         if (data != null) {
             val pathSegments = data.pathSegments
-            Timber.d("AppLink: pathSegments: $pathSegments")
 
             if (pathSegments.size >= 4 &&
                 pathSegments[0] == "doctor" &&
                 pathSegments[1] == "register") {
                 extractedUserId = pathSegments[2]
                 extractedInviteCode = pathSegments[3]
-                Timber.d("AppLink: userId: $extractedUserId, inviteCode: $extractedInviteCode")
             }
         }
 

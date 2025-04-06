@@ -23,6 +23,7 @@ import com.burkido.home.presentation.model.ExploreTopicItemUi
  */
 data class HomeState(
     val id: String = "",
+    val isLoading: Boolean = true,
     val isPremium: Boolean = false,
     val remainingCreditCount: Int = 0,
     val invitedFriendEmailState: TextFieldState = TextFieldState(),
