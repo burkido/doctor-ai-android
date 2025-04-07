@@ -25,12 +25,14 @@ import androidx.compose.ui.unit.dp
 import com.burkido.home.presentation.model.ExploreTopicItemUi
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
+import com.burkido.presentation.ui.LoadingContainer
 import com.medicineai.home.presentation.R
 
 @Composable
 fun ExploreTopics(
     modifier: Modifier = Modifier,
     items: List<ExploreTopicItemUi>,
+    isLoading: Boolean,
     onClick: (String) -> Unit
 ) {
     Column(
@@ -46,7 +48,7 @@ fun ExploreTopics(
             columns = GridCells.Adaptive(minSize = 128.dp),
         ) {
             items(items) { item ->
-                ExploreTopicItem(item, onClick = { onClick(item.title) })
+                ExploreTopicItem(item, isLoading, onClick = { onClick(item.title) })
             }
         }
     }
@@ -55,41 +57,50 @@ fun ExploreTopics(
 @Composable
 fun ExploreTopicItem(
     item: ExploreTopicItemUi,
+    isLoading: Boolean,
     onClick: () -> Unit
 ) {
-    Column(
+    LoadingContainer(
+        isLoading = isLoading,
+        backgroundModifier = Modifier.background(MaterialTheme.colorScheme.surfaceContainerHigh),
+        loadingPrimaryColor = MaterialTheme.colorScheme.surface,
+        loadingContainerColor = MaterialTheme.colorScheme.surfaceContainer,
         modifier = Modifier
             .padding(MaterialTheme.spacing.medium)
             .clip(MaterialTheme.shapes.medium)
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-            .clickable { onClick() }
     ) {
-        Icon(
-            imageVector = ImageVector.vectorResource(id = item.icon),
-            contentDescription = item.title,
-            tint = MaterialTheme.colorScheme.onBackground,
+        Column(
             modifier = Modifier
-                .size(40.dp)
-                .align(Alignment.CenterHorizontally)
-        )
-        Text(
-            text = item.title,
-            color = MaterialTheme.colorScheme.onBackground,
-            textAlign = TextAlign.Center,
-            style = MaterialTheme.typography.titleSmall,
-            modifier = Modifier
-                .padding(top = MaterialTheme.spacing.small)
-                .align(Alignment.CenterHorizontally)
-        )
-        Text(
-            text = item.description,
-            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f),
-            textAlign = TextAlign.Center,
-            style = MaterialTheme.typography.bodySmall,
-            modifier = Modifier
-                .padding(top = MaterialTheme.spacing.extraSmall)
-                .align(Alignment.CenterHorizontally)
-        )
+                .clickable { onClick() }
+                .padding(MaterialTheme.spacing.medium)
+        ) {
+            Icon(
+                imageVector = ImageVector.vectorResource(id = item.icon),
+                contentDescription = item.title,
+                tint = MaterialTheme.colorScheme.onBackground,
+                modifier = Modifier
+                    .size(40.dp)
+                    .align(Alignment.CenterHorizontally)
+            )
+            Text(
+                text = item.title,
+                color = MaterialTheme.colorScheme.onBackground,
+                textAlign = TextAlign.Center,
+                style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier
+                    .padding(top = MaterialTheme.spacing.small)
+                    .align(Alignment.CenterHorizontally)
+            )
+            Text(
+                text = item.description,
+                color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f),
+                textAlign = TextAlign.Center,
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier
+                    .padding(top = MaterialTheme.spacing.extraSmall)
+                    .align(Alignment.CenterHorizontally)
+            )
+        }
     }
 }
 
@@ -119,6 +130,7 @@ fun ExploreTopicsPreview() {
     MedicineAITheme {
         ExploreTopics(
             items = sampleItems,
+            isLoading = false,
             onClick = {}
         )
     }

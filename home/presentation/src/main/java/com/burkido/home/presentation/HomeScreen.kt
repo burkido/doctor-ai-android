@@ -30,9 +30,11 @@ import com.burkido.home.presentation.components.MessageWriter
 import com.burkido.home.presentation.components.ProfileBottomSheet
 import com.burkido.home.presentation.components.RemainingCreditsBottomSheet
 import com.burkido.home.presentation.components.UserRelatedTopBar
+import com.burkido.home.presentation.model.ExploreTopicItemUi
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.burkido.presentation.ui.HandleOneTimeEvent
+import com.burkido.presentation.ui.LoadingContainer
 import com.medicineai.home.presentation.R
 
 @Composable
@@ -86,6 +88,7 @@ private fun HomeScreen(
     ) {
         item(span = { GridItemSpan(maxLineSpan) }) {
             UserRelatedTopBar(
+                isLoading = state.isLoading,
                 isPremium = state.isPremium,
                 remainingCredit = state.remainingCreditCount.toString(),
                 onRemainingCreditClick = { isRemainingCreditExpanded = true },
@@ -105,12 +108,19 @@ private fun HomeScreen(
             )
         }
         item(span = { GridItemSpan(maxLineSpan) }) {
-            Text(
-                text = stringResource(R.string.explore),
-                color = MaterialTheme.colorScheme.onBackground,
-                style = MaterialTheme.typography.titleMedium,
+            LoadingContainer(
+                isLoading = state.isLoading,
+                backgroundModifier = Modifier,
+                loadingPrimaryColor = MaterialTheme.colorScheme.surface,
+                loadingContainerColor = MaterialTheme.colorScheme.surfaceContainer,
                 modifier = Modifier.padding(MaterialTheme.spacing.medium)
-            )
+            ) {
+                Text(
+                    text = stringResource(R.string.explore),
+                    color = MaterialTheme.colorScheme.onBackground,
+                    style = MaterialTheme.typography.titleMedium
+                )
+            }
         }
         items(
             items = state.topicItems,
@@ -118,6 +128,7 @@ private fun HomeScreen(
         ) { item ->
             ExploreTopicItem(
                 item = item,
+                isLoading = state.isLoading,
                 onClick = {
                     onAction(
                         HomeAction.OnStartChatClick(
@@ -162,9 +173,26 @@ private fun HomeScreen(
 @PreviewLightDark
 @Composable
 fun HomePreview() {
+    val topicItems = listOf(
+        ExploreTopicItemUi(
+            title = "Cardiology",
+            topic = "cardiology",
+            description = "Cardiology is the study of the heart and its functions in health and disease.",
+            icon = R.drawable.ic_outline_help_24
+        ),
+        ExploreTopicItemUi(
+            title = "Neurology",
+            topic = "neurology",
+            description = "Neurology is the branch of medicine dealing with disorders of the nervous system.",
+            icon = R.drawable.ic_outline_help_24
+        )
+    )
+
     MedicineAITheme {
         HomeScreen(
-            state = HomeState(),
+            state = HomeState(
+                topicItems = topicItems
+            ),
             onAction = {}
         )
     }

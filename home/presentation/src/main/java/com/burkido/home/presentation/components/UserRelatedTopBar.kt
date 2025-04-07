@@ -2,7 +2,6 @@ package com.burkido.home.presentation.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -11,8 +10,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -23,17 +20,19 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import com.burkido.home.presentation.components.icons.DiamondIcon
 import com.burkido.home.presentation.components.icons.BoltIcon
+import com.burkido.home.presentation.components.icons.DiamondIcon
 import com.burkido.home.presentation.components.icons.InviteIcon
 import com.burkido.home.presentation.components.icons.PersonIcon
 import com.burkido.presentation.designsystem.components.background.solarFlareShaderBackground
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
+import com.burkido.presentation.ui.LoadingContainer
 import com.medicineai.home.presentation.R
 
 @Composable
 fun UserRelatedTopBar(
+    isLoading: Boolean,
     isPremium: Boolean,
     remainingCredit: String,
     onRemainingCreditClick: () -> Unit,
@@ -55,7 +54,12 @@ fun UserRelatedTopBar(
                 .padding(MaterialTheme.spacing.medium)
         ) {
             Row {
-                RemainingCredit(isPremium, remainingCredit, onClick = onRemainingCreditClick)
+                RemainingCredit(
+                    isLoading = isLoading,
+                    isPremium = isPremium,
+                    remainingCredit = remainingCredit,
+                    onClick = onRemainingCreditClick
+                )
                 Spacer(modifier = Modifier.weight(1f))
                 InviteFriend(onClick = onInviteFriendClick)
                 Spacer(modifier = Modifier.width(MaterialTheme.spacing.medium))
@@ -67,41 +71,45 @@ fun UserRelatedTopBar(
 
 @Composable
 private fun RemainingCredit(
+    isLoading: Boolean,
     isPremium: Boolean,
     remainingCredit: String,
     onClick: () -> Unit
 ) {
-    Row(
-        modifier = Modifier
-            .clip(MaterialTheme.shapes.small)
-            .background(color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f))
-            .clickable(onClick = onClick)
-            .padding(MaterialTheme.spacing.extraSmall),
-        verticalAlignment = Alignment.CenterVertically
+    LoadingContainer(
+        isLoading = isLoading,
+        backgroundModifier = Modifier.background(color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f))
     ) {
-        if (isPremium) {
-            Text(
-                text = stringResource(R.string.premium),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onPrimaryContainer
-            )
-            Spacer(modifier = Modifier.width(MaterialTheme.spacing.extraSmall))
-            Icon(
-                imageVector = DiamondIcon,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onPrimaryContainer
-            )
-        } else {
-            Icon(
-                imageVector = BoltIcon,
-                contentDescription = "Remaining Credit",
-                tint = MaterialTheme.colorScheme.onPrimaryContainer
-            )
-            Text(
-                text = remainingCredit,
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onPrimaryContainer
-            )
+        Row(
+            modifier = Modifier
+                .clickable(onClick = onClick)
+                .padding(MaterialTheme.spacing.extraSmall),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            if (isPremium) {
+                Text(
+                    text = stringResource(R.string.premium),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                )
+                Spacer(modifier = Modifier.width(MaterialTheme.spacing.extraSmall))
+                Icon(
+                    imageVector = DiamondIcon,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onPrimaryContainer
+                )
+            } else {
+                Icon(
+                    imageVector = BoltIcon,
+                    contentDescription = "Remaining Credit",
+                    tint = MaterialTheme.colorScheme.onPrimaryContainer
+                )
+                Text(
+                    text = remainingCredit,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                )
+            }
         }
     }
 }
@@ -152,6 +160,22 @@ private fun Profile(onClick: () -> Unit) {
 private fun UserRelatedTopBarPreview() {
     MedicineAITheme {
         UserRelatedTopBar(
+            isLoading = false,
+            isPremium = true,
+            remainingCredit = "10",
+            onRemainingCreditClick = {},
+            onInviteFriendClick = {},
+            onProfileClick = {}
+        )
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun UserRelatedTopBarLoadingPreview() {
+    MedicineAITheme {
+        UserRelatedTopBar(
+            isLoading = true,
             isPremium = true,
             remainingCredit = "10",
             onRemainingCreditClick = {},

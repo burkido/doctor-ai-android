@@ -22,6 +22,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.burkido.home.presentation.components.icons.ChatIcon
 import com.burkido.presentation.designsystem.theme.BoltIcon
+import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.medicineai.home.presentation.R
 
@@ -58,7 +59,7 @@ fun MessageWriter(
                 color = MaterialTheme.colorScheme.onBackground,
                 modifier = Modifier.weight(1f)
             )
-            IconButton(onClick = onVoiceInputClick) {
+            IconButton(onClick = onStartChatClick) {
                 Icon(
                     imageVector = ChatIcon,
                     contentDescription = null,
@@ -72,9 +73,11 @@ fun MessageWriter(
 @PreviewLightDark
 @Composable
 private fun MessageWriterPreview() {
-    MessageWriter(
-        onVoiceInputClick = {},
-        onStartChatClick = {},
-        modifier = Modifier.padding(MaterialTheme.spacing.medium)
-    )
+    MedicineAITheme {
+        MessageWriter(
+            onVoiceInputClick = {},
+            onStartChatClick = {},
+            modifier = Modifier.padding(MaterialTheme.spacing.medium)
+        )
+    }
 }
