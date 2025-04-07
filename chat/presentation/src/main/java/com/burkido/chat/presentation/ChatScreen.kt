@@ -297,7 +297,7 @@ fun ChatScreenPreview() {
         ChatScreen(
             state = ChatState(
                 messages = sampleMessages,
-                isCreditOver = true,
+                isCreditOver = false,
             ),
             onAction = {}
         )
