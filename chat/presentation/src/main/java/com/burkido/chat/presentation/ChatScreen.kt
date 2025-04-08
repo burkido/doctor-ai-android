@@ -151,6 +151,14 @@ fun ChatScreen(
         }
     }
 
+    // Add this LaunchedEffect to watch for new messages to scroll to bottom
+    LaunchedEffect(state.messages.size) {
+        if (state.messages.isNotEmpty()) {
+            // When messages list changes, scroll to the latest message
+            listState.animateScrollToItem(0)
+        }
+    }
+
     Scaffold(
         topBar = {
             ChatTopBar(
@@ -217,12 +225,7 @@ fun ChatScreen(
                     .navigationBarsPadding()
                     .imePadding(),
                 userInputState = state.messageState,
-                onClickSendMessage = {
-                    onAction(ChatAction.OnSendMessage(state.messageState.text.toString()))
-                    scope.launch {
-                        listState.animateScrollToItem(0)
-                    }
-                },
+                onClickSendMessage = { onAction(ChatAction.OnSendMessage(state.messageState.text.toString())) },
             )
 
             CreditOverBottomSheet(
