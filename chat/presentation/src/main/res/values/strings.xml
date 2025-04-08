@@ -22,4 +22,6 @@
     <string name="sending_message_failed">Message failed to send. Tap to retry.</string>
     <string name="cd_user_profile_icon">User profile icon</string>
     <string name="cd_retry">Retry icon to resend the message</string>
+    <string name="sources">Sources</string>
+    <string name="user_input_hint">Ask anything</string>
 </resources>
