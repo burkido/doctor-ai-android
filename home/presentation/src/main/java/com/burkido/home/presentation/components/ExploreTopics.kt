@@ -62,7 +62,6 @@ fun ExploreTopicItem(
 ) {
     LoadingContainer(
         isLoading = isLoading,
-        backgroundModifier = Modifier.background(MaterialTheme.colorScheme.surfaceContainerHigh),
         loadingPrimaryColor = MaterialTheme.colorScheme.surface,
         loadingContainerColor = MaterialTheme.colorScheme.surfaceContainer,
         modifier = Modifier

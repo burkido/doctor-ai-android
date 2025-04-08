@@ -44,7 +44,6 @@ import com.google.android.gms.ads.admanager.AdManagerAdRequest
 import com.google.android.gms.ads.rewarded.RewardedAd
 import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
 import com.medicineai.chat.presentation.R
-import kotlinx.coroutines.launch
 
 @Composable
 fun ChatScreen(
