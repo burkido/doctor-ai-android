@@ -12,3 +12,11 @@ val PersonIcon: ImageVector
 val AdIcon: ImageVector
     @Composable
     get() = ImageVector.vectorResource(R.drawable.ic_outline_smart_display_24)
+
+val SourceIcon: ImageVector
+    @Composable
+    get() = ImageVector.vectorResource(R.drawable.ic_outline_menu_book_24)
+
+val SendIcon: ImageVector
+    @Composable
+    get() = ImageVector.vectorResource(R.drawable.ic_rounded_send_24)
