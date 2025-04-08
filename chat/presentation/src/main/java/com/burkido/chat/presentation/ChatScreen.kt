@@ -255,42 +255,50 @@ fun ChatScreen(
 @Composable
 fun ChatScreenPreview() {
     MedicineAITheme {
-        val sampleMessages = listOf(
-            MessageUi(
+        val sampleSources = listOf(
+            SourceUi(
+                authors = "John Doe",
+                bookTitle = "AI in Medicine",
+                source = "PubMed",
+                score = 0.98,
+                similarityPercentage = 95.0
+            )
+        )
+
+        val sampleMessages: List<MessageUi> = listOf(
+            UserMessageUi(
                 id = 1,
                 content = "Hello!",
                 date = "1633036800000",
-                role = MessageType.USER,
                 icon = R.drawable.ic_baseline_person_24,
                 failed = false,
                 read = true
             ),
-            MessageUi(
+            AssistantMessageUi(
                 id = 2,
                 content = "Hi there! How can I help you today?",
                 date = "1633036860001",
-                role = MessageType.ASSISTANT,
                 icon = com.medicineai.core.presentation.ui.R.drawable.ic_anatomy_24,
                 failed = false,
-                read = true
+                read = true,
+                sources = sampleSources
             ),
-            MessageUi(
+            UserMessageUi(
                 id = 3,
                 content = "I need some information about your services.",
                 date = "1633036920002",
-                role = MessageType.USER,
                 icon = R.drawable.ic_baseline_person_24,
                 failed = false,
                 read = true
             ),
-            MessageUi(
+            AssistantMessageUi(
                 id = 4,
                 content = "Sure, we offer a variety of services including consultations, prescriptions, and more. How can I assist you further?",
                 date = "1633036980003",
-                role = MessageType.ASSISTANT,
                 icon = com.medicineai.core.presentation.ui.R.drawable.ic_anatomy_24,
                 failed = false,
-                read = false
+                read = false,
+                sources = sampleSources
             )
         )
 

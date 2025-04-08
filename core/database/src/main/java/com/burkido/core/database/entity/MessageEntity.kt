@@ -12,8 +12,10 @@ import androidx.room.PrimaryKey
  * @property content The content of the message.
  * @property timestamp The timestamp when the message was sent.
  * @property role The role of the sender (e.g., user, assistant, system).
+ * @property icon The icon associated with the message.
  * @property failed Indicates whether the message failed to send.
  * @property isRead Indicates whether the message has been read. Animate the message if it is not read.
+ * @property sourcesJson Serialized JSON list of sources associated with the message.
  */
 @Entity(
     tableName = "messages",
@@ -34,5 +36,6 @@ data class MessageEntity(
     val role: String,
     val icon: Int,
     val failed: Boolean = false,
-    val isRead: Boolean = false
+    val isRead: Boolean = false,
+    val sourcesJson: String = ""
 )

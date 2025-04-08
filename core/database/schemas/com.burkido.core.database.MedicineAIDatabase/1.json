@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "aef08ae7efb712e2fade8979c7c54ccf",
+    "identityHash": "049f08985b0c029b264897702ccc72f1",
     "entities": [
       {
         "tableName": "inbox",
@@ -50,7 +50,7 @@
       },
       {
         "tableName": "messages",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `inboxId` INTEGER NOT NULL, `content` TEXT NOT NULL, `timestamp` INTEGER NOT NULL, `role` TEXT NOT NULL, `icon` INTEGER NOT NULL, `failed` INTEGER NOT NULL, `isRead` INTEGER NOT NULL, FOREIGN KEY(`inboxId`) REFERENCES `inbox`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `inboxId` INTEGER NOT NULL, `content` TEXT NOT NULL, `timestamp` INTEGER NOT NULL, `role` TEXT NOT NULL, `icon` INTEGER NOT NULL, `failed` INTEGER NOT NULL, `isRead` INTEGER NOT NULL, `sourcesJson` TEXT NOT NULL, FOREIGN KEY(`inboxId`) REFERENCES `inbox`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "id",
@@ -98,6 +98,12 @@
             "fieldPath": "isRead",
             "columnName": "isRead",
             "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourcesJson",
+            "columnName": "sourcesJson",
+            "affinity": "TEXT",
             "notNull": true
           }
         ],
@@ -163,7 +169,7 @@
     "views": [],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'aef08ae7efb712e2fade8979c7c54ccf')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '049f08985b0c029b264897702ccc72f1')"
     ]
   }
 }

@@ -73,7 +73,6 @@ fun GeneralMessage(
             Text(
                 text = content,
                 style = MaterialTheme.typography.bodyMedium,
-                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier
                     .weight(1f)
                     .padding(end = MaterialTheme.spacing.small)

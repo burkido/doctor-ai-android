@@ -1,6 +1,5 @@
 package com.burkido.core.database
 
-import android.util.Log
 import com.burkido.core.database.dao.InboxDao
 import com.burkido.core.database.dao.MessageDao
 import com.burkido.core.database.entity.InboxEntity
@@ -31,7 +30,8 @@ class RoomLocalChatDataSource @Inject constructor(
                     role = message.role,
                     icon = message.icon,
                     inboxId = inboxId,
-                    failed = message.failed
+                    failed = message.failed,
+                    sourcesJson = message.sourcesJson
                 )
             )
         }

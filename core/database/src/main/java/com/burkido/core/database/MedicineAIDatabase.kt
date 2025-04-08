@@ -2,6 +2,8 @@ package com.burkido.core.database
 
 import androidx.room.Database
 import androidx.room.RoomDatabase
+import androidx.room.TypeConverters
+import com.burkido.core.database.converter.SourceConverter
 import com.burkido.core.database.dao.InboxDao
 import com.burkido.core.database.dao.InboxMessageDao
 import com.burkido.core.database.dao.MessageDao
@@ -18,6 +20,7 @@ import com.burkido.core.database.entity.MessageFtsEntity
     ],
     version = 1
 )
+@TypeConverters(SourceConverter::class)
 internal abstract class MedicineAIDatabase : RoomDatabase() {
     abstract fun inboxDao(): InboxDao
     abstract fun inboxMessageDao(): InboxMessageDao

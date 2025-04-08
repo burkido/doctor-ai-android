@@ -147,16 +147,17 @@ class ChatViewModel @Inject constructor(
                 return@launch
             }
 
-            val messages = (apiResult as Result.Success).data
+            val assistantAnswer = (apiResult as Result.Success).data
             val assistantMessage = Message(
-                content = messages.content,
+                content = assistantAnswer.content,
                 timestamp = System.currentTimeMillis(),
                 role = "assistant",
                 icon = iconId,
+                sources = assistantAnswer.sources.orEmpty()
             )
 
             // Update the chat title if the assistant message contains a title
-            messages.title?.let { chatTitle ->
+            assistantAnswer.title?.let { chatTitle ->
                 _uiState.update { it.copy(chatTitle = chatTitle) }
                 chatRepository.updateChatTitle(inboxId, chatTitle)
             }
@@ -314,14 +315,12 @@ class ChatViewModel @Inject constructor(
     }
 
     private fun handleParameters() {
-
         viewModelScope.launch {
             _uiState.update { it.copy(chatTitle = title.ifEmpty { topic }) }
             if (inboxId != -1L) {
                 // Only load existing chat history if we have a valid inbox ID
                 getChatHistory()
             }
-            // Don't create a new inbox here - it will be created when sending the first message
         }
     }
 

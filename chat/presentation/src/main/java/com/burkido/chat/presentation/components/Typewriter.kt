@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -18,47 +19,59 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.LocalPinnableContainer
 import androidx.compose.ui.tooling.preview.Preview
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun AnimationTypewriter(
+fun TypewriterEffect(
     text: String,
-    animationType: @Composable (Boolean, @Composable () -> Unit) -> Unit,
     modifier: Modifier = Modifier,
     wordDelay: Long = 100L,
     onAnimationFinished: () -> Unit
 ) {
+    val pinnableContainer = LocalPinnableContainer.current
+
     val words = text.split(" ")
     val visibleWordCount = remember { mutableIntStateOf(0) }
 
+    DisposableEffect(LocalPinnableContainer.current) {
+        val pinnedHandle = pinnableContainer?.pin()
+        onDispose { pinnedHandle?.release() }
+    }
+
     FlowRow(
-        modifier = modifier,
+        modifier = modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.Start,
         verticalArrangement = Arrangement.Center
     ) {
         words.forEachIndexed { index, word ->
-            animationType(index < visibleWordCount.intValue) {
+            AnimatedVisibility(
+                visible = index < visibleWordCount.intValue,
+                enter = fadeIn(
+                    animationSpec = spring(
+                        dampingRatio = Spring.DampingRatioHighBouncy,
+                        stiffness = Spring.StiffnessLow
+                    )
+                )
+            ) {
                 Text(
                     text = "$word ",
-                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                    color = MaterialTheme.colorScheme.onSurface,
                     style = MaterialTheme.typography.bodyMedium
                 )
             }
         }
     }
 
+
     LaunchedEffect(text) {
         visibleWordCount.intValue = 0
-        words.indices.forEach { index ->
+        words.forEachIndexed { index, _ ->
             delay(wordDelay)
             visibleWordCount.intValue = index + 1
         }
@@ -178,19 +191,8 @@ private fun AnimationTypewriterPreview() {
                 .background(MaterialTheme.colorScheme.background)
                 .padding(MaterialTheme.spacing.medium),
         ) {
-            AnimationTypewriter(
+            TypewriterEffect(
                 text = "Hello, this is a typewriter animation! I hope you like it. And I hope you are having a great day. Goodbye!",
-                animationType = { visible, content ->
-                    AnimatedVisibility(
-                        visible = visible,
-                        enter = fadeIn(
-                            animationSpec = spring(
-                                dampingRatio = Spring.DampingRatioHighBouncy,
-                                stiffness = Spring.StiffnessLow
-                            )
-                        )
-                    ) { content() }
-                },
                 modifier = Modifier,
                 wordDelay = 100L,
                 onAnimationFinished = { }

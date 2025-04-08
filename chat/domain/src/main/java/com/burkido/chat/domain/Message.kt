@@ -7,7 +7,8 @@ data class Message(
     val role: String,
     val icon: Int,
     val failed: Boolean = false,
-    val isRead: Boolean = false
+    val isRead: Boolean = false,
+    val sources: List<Source> = emptyList()
 )
 
 fun Message.toHistoryItem() = HistoryItem(

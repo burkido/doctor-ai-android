@@ -4,6 +4,7 @@ import androidx.annotation.DrawableRes
 import androidx.compose.foundation.text.input.TextFieldState
 import com.burkido.chat.domain.Chat
 import com.burkido.chat.domain.Message
+import com.burkido.chat.domain.Source
 import com.burkido.presentation.ui.UiText
 import com.burkido.presentation.ui.toIconUi
 
@@ -34,46 +35,140 @@ data class ChatState(
     val navigateToBack: Boolean = false
 )
 
-data class ChatUi(
-    val title: String = "",
-    val topic: String = "",
-    @DrawableRes val icon: Int = 0,
-    val messages: List<MessageUi> = emptyList()
+sealed interface MessageUi {
+    val id: Long
+    val content: String
+    val date: String
+    val role: MessageType
+    val failed: Boolean
+    val read: Boolean
+    val icon: Int
+}
+
+data class UserMessageUi(
+    override val id: Long = 0L,
+    override val content: String,
+    override val date: String,
+    override val role: MessageType = MessageType.USER,
+    override val failed: Boolean = false,
+    override val read: Boolean = false,
+    @DrawableRes override val icon: Int
+) : MessageUi
+
+data class AssistantMessageUi(
+    override val id: Long = 0L,
+    override val content: String,
+    override val date: String,
+    override val role: MessageType = MessageType.ASSISTANT,
+    override val failed: Boolean = false,
+    override val read: Boolean = false,
+    @DrawableRes override val icon: Int,
+    val sources: List<SourceUi> = emptyList()
+) : MessageUi
+
+data class SystemMessageUi(
+    override val id: Long = 0L,
+    override val content: String,
+    override val date: String,
+    override val role: MessageType = MessageType.SYSTEM,
+    override val failed: Boolean = false,
+    override val read: Boolean = false,
+    @DrawableRes override val icon: Int
+) : MessageUi
+
+data class SourceUi(
+    val authors: String,
+    val bookTitle: String,
+    val source: String,
+    val score: Double,
+    val similarityPercentage: Double
 )
 
-data class MessageUi(
-    val id: Long = 0L,
-    val content: String,
-    val date: String,
-    val role: MessageType,
-    @DrawableRes val icon: Int,
-    val failed: Boolean = false,
-    val read: Boolean = false,
+fun Message.toUi(): MessageUi {
+    return when (val messageType = MessageType.from(role)) {
+        MessageType.USER -> UserMessageUi(
+            id = id,
+            content = content,
+            date = timestamp.toString(),
+            role = messageType,
+            icon = icon.toIconUi(),
+            failed = failed,
+            read = isRead
+        )
+
+        MessageType.ASSISTANT -> AssistantMessageUi(
+            id = id,
+            content = content,
+            date = timestamp.toString(),
+            role = messageType,
+            icon = icon.toIconUi(),
+            failed = failed,
+            read = isRead,
+            sources = sources.map { it.toUi() }
+        )
+        else -> SystemMessageUi(
+            id = id,
+            content = content,
+            date = timestamp.toString(),
+            role = messageType,
+            icon = icon.toIconUi(),
+            failed = failed,
+            read = isRead
+        )
+    }
+}
+
+fun MessageUi.toDomain(): Message {
+    return when (this) {
+        is UserMessageUi -> Message(
+            id = id,
+            content = content,
+            timestamp = date.toLong(),
+            role = role.name.lowercase(),
+            icon = 0,
+            failed = failed,
+            isRead = read,
+            sources = emptyList()
+        )
+
+        is AssistantMessageUi -> Message(
+            id = id,
+            content = content,
+            timestamp = date.toLong(),
+            role = role.name.lowercase(),
+            icon = 0,
+            failed = failed,
+            isRead = read,
+            sources = sources.map { it.toDomain() }
+        )
+
+        is SystemMessageUi -> Message(
+            id = id,
+            content = content,
+            timestamp = date.toLong(),
+            role = role.name.lowercase(),
+            icon = 0,
+            failed = failed,
+            isRead = read,
+            sources = emptyList()
+        )
+    }
+}
+
+
+fun Source.toUi(): SourceUi = SourceUi(
+    authors = authors,
+    bookTitle = bookTitle,
+    source = source,
+    score = score,
+    similarityPercentage = similarityPercentage
 )
 
-fun Chat.toUi() = ChatUi(
-    title = chatTitle,
-    topic = topicTitle,
-    icon = icon.toIconUi(),
-    messages = messages.map { it.toUi() }
+fun SourceUi.toDomain(): Source = Source(
+    authors = authors,
+    bookTitle = bookTitle,
+    source = source,
+    score = score,
+    similarityPercentage = similarityPercentage
 )
 
-fun Message.toUi() = MessageUi(
-    id = id,
-    content = content,
-    date = timestamp.toString(),
-    role = MessageType.from(role),
-    icon = icon.toIconUi(),
-    failed = failed,
-    read = isRead
-)
-
-fun MessageUi.toDomain() = Message(
-    id = id,
-    content = content,
-    timestamp = date.toLong(),
-    role = role.name.lowercase(),
-    icon = 0,
-    failed = failed,
-    isRead = read
-)
