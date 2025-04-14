@@ -15,7 +15,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
@@ -93,6 +96,7 @@ private fun RegisterScreen(
     onAction: (RegisterAction) -> Unit,
 ) {
     val keyboardController = LocalSoftwareKeyboardController.current
+    val focusRequester = remember { FocusRequester() }
 
     val onRegisterExplicitlyTriggered = {
         keyboardController?.hide()
@@ -173,10 +177,10 @@ private fun RegisterScreen(
                 startIcon = BoltIcon,
                 endIcon = null,
                 keyboardType = KeyboardType.Email,
+                imeAction = ImeAction.Next,
                 hint = stringResource(R.string.example_email),
                 title = stringResource(R.string.email),
                 modifier = Modifier.fillMaxWidth(),
-                imeAction = ImeAction.Next,
             )
             Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
             MedicineAIPasswordTextField(
@@ -186,6 +190,7 @@ private fun RegisterScreen(
                 hint = stringResource(id = R.string.password),
                 title = stringResource(id = R.string.password),
                 modifier = Modifier.fillMaxWidth(),
+                onKeyboardAction = { focusRequester.requestFocus() }
             )
             Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
             MedicineAIPasswordTextField(
@@ -194,7 +199,9 @@ private fun RegisterScreen(
                 onTogglePasswordVisibility = { onAction(RegisterAction.OnToggleConfirmPasswordVisibilityClick) },
                 hint = stringResource(id = R.string.password_confirm),
                 title = stringResource(id = R.string.password_confirm),
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .focusRequester(focusRequester),
                 onKeyboardAction = {
                     if (state.isRegisterEnabled) {
                         onRegisterExplicitlyTriggered()
