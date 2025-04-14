@@ -1,5 +1,6 @@
 package com.burkido.auth.data
 
-data class ForgotPasswordRequest(
-    val email: String
-)
+import kotlinx.serialization.Serializable
+
+@Serializable
+data class ForgotPasswordRequest(val email: String)
