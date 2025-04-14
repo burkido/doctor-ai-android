@@ -15,6 +15,7 @@ import com.burkido.core.network.get
 import com.burkido.core.network.post
 import com.burkido.core.network.postFormUrlEncoded
 import io.ktor.client.HttpClient
+import timber.log.Timber
 import javax.inject.Inject
 
 class AuthRepositoryImpl @Inject constructor(
@@ -113,7 +114,7 @@ class AuthRepositoryImpl @Inject constructor(
                 AuthInfo(
                     accessToken = "",
                     refreshToken = "",
-                    userId = result.data.userId,
+                    userId = result.data.id,
                     isPremium = false,
                     remainingCredits = 0
                 )
@@ -144,7 +145,7 @@ class AuthRepositoryImpl @Inject constructor(
                 AuthInfo(
                     accessToken = "",
                     refreshToken = "",
-                    userId = result.data.userId,
+                    userId = result.data.id,
                     isPremium = false,
                     remainingCredits = 0
                 )
@@ -154,12 +155,12 @@ class AuthRepositoryImpl @Inject constructor(
     }
 
     override suspend fun forgotPassword(email: String): EmptyDataResult<DataError.Network> {
+        Timber.d("[forgotPassword] request for email: $email")
         val result = httpClient.post<ForgotPasswordRequest, Unit>(
-            route = "auth/forgot-password",
-            body = ForgotPasswordRequest(
-                email = email
-            )
+            route = "auth/password-recovery",
+            body = ForgotPasswordRequest(email = email)
         )
+        Timber.d("[forgotPassword] result: $result")
         return result.asEmptyDataResult()
     }
 
