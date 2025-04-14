@@ -1,10 +1,12 @@
 package com.burkido.auth.presentation.verification
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.toRoute
 import com.burkido.auth.domain.AuthRepository
 import com.burkido.auth.presentation.verification.components.CountDownTimerWrapper
-import com.burkido.core.domain.result.DataError
+import com.burkido.auth.presentation.verification.navigation.VerificationRoute
 import com.burkido.core.domain.result.Result
 import com.burkido.presentation.ui.UiText
 import com.medicineai.auth.presentation.R
@@ -14,14 +16,22 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import timber.log.Timber
 import javax.inject.Inject
 
 @HiltViewModel
 class VerificationViewModel @Inject constructor(
-    private val authRepository: AuthRepository
+    private val authRepository: AuthRepository,
+    savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(VerificationState())
+    private val verificationCode = savedStateHandle.toRoute<VerificationRoute>().token
+
+    init {
+        Timber.d("Verification code: $verificationCode")
+    }
+
+    private val _uiState = MutableStateFlow(VerificationState(otpValue = verificationCode.orEmpty()))
     val uiState: StateFlow<VerificationState> = _uiState.asStateFlow()
 
     private val _countdownSeconds = MutableStateFlow(60L)
