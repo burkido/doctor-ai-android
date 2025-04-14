@@ -68,6 +68,7 @@ class HttpClientFactory(
         defaultRequest {
             headers {
                 append("Accept-Language", Locale.getDefault().toLanguageTag())
+                append("X-Application-Key", "com.burkido.medicineai")   // TODO: Replaceable with BuildConfig.APPLICATION_KEY
             }
             contentType(ContentType.Application.Json)
         }
