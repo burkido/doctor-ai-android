@@ -70,6 +70,7 @@ fun ExploreTopicItem(
     ) {
         Column(
             modifier = Modifier
+                .background(MaterialTheme.colorScheme.surfaceContainer)
                 .clickable { onClick() }
                 .padding(MaterialTheme.spacing.medium)
         ) {
