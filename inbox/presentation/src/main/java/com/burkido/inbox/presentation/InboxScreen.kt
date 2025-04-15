@@ -1,5 +1,6 @@
 package com.burkido.inbox.presentation
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -8,8 +9,8 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.burkido.inbox.presentation.components.AllContent
 import com.burkido.inbox.presentation.components.FavoritesContent
-import com.burkido.inbox.presentation.components.ScrollableChatTabRow
 import com.burkido.inbox.presentation.components.InboxTopBar
+import com.burkido.inbox.presentation.components.ScrollableChatTabRow
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.ui.HandleOneTimeEvent
 
@@ -80,6 +81,10 @@ private fun InboxScreen(
                 )
             }
         )
+    }
+
+    BackHandler(state.isSelectionMode) {
+        onAction(InboxAction.OnBackTriggered)
     }
 }
 

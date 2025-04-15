@@ -48,6 +48,7 @@ class InboxViewModel @Inject constructor(
 
     fun onAction(action: InboxAction) {
         when (action) {
+            InboxAction.OnBackTriggered -> onBackTriggered()
             InboxAction.OnNewChatClick -> onStartNewChat()
             InboxAction.OnSelectAllToggle -> onSelectAllToggle()
             is InboxAction.OnChatClick -> onChatClick(action.id, action.topicTitle, action.chatTitle, action.icon)
@@ -59,6 +60,13 @@ class InboxViewModel @Inject constructor(
             InboxAction.OnClearInbox -> onClearInbox()
             InboxAction.OnConsumeNavigateToChat -> onConsumeNavigateToChat()
             InboxAction.OnConsumeNavigateToNewChat -> onConsumeNavigateToNewChat()
+        }
+    }
+
+    private fun onBackTriggered() {
+        val hasSelectedItems = _uiState.value.selectedItems.isNotEmpty()
+        if (hasSelectedItems) {
+            onExitSelectionMode()
         }
     }
 
