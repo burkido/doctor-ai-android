@@ -16,6 +16,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.window.DialogProperties
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.burkido.auth.domain.UserDataValidator
@@ -71,6 +72,7 @@ fun SetPasswordRoute(
                 title = stringResource(id = R.string.error),
                 onDismiss = { viewModel.onAction(SetPasswordAction.OnConsumeUserErrorMessageEvent) },
                 description = state.userErrorMessage.asString(),
+                properties = DialogProperties(dismissOnClickOutside = false)
             )
         }
     )

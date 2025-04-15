@@ -44,18 +44,23 @@ fun <T> HandleOneTimeEventContentWithTimedDialog(
     shouldRender: (T) -> Boolean,
     durationMillis: Long = 2000L,
     content: @Composable () -> Unit,
+    onTimerComplete: (() -> Unit)? = null
 ) {
-    var showDialog by remember { mutableStateOf(false) }
+    var shouldShow by remember { mutableStateOf(false) }
 
     LaunchedEffect(state) {
-        if (shouldRender(state)) {
-            showDialog = true
+        shouldShow = shouldRender(state)
+    }
+
+    LaunchedEffect(key1 = state) {
+        if (shouldShow) {
             delay(durationMillis)
-            showDialog = false
+            shouldShow = false
+            onTimerComplete?.invoke()
         }
     }
 
-    if (showDialog) {
+    if (shouldShow) {
         content()
     }
 }
