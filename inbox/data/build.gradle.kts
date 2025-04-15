@@ -12,6 +12,5 @@ dependencies {
     implementation(libs.timber)
 
     implementation(projects.core.database)
-    //implementation(projects.core.model)
     implementation(projects.inbox.domain)
 }

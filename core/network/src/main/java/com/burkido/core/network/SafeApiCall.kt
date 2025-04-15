@@ -8,6 +8,7 @@ import io.ktor.client.statement.bodyAsText
 import io.ktor.util.network.UnresolvedAddressException
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import timber.log.Timber
 import kotlin.coroutines.cancellation.CancellationException
 
 suspend inline fun <reified T> safeApiCall(execute: () -> HttpResponse): Result<T, DataError.Network> {
@@ -18,6 +19,7 @@ suspend inline fun <reified T> safeApiCall(execute: () -> HttpResponse): Result<
     } catch (e: CancellationException) {
         throw e
     } catch (e: Exception) {
+        Timber.e(e, "HttpClient Network error: ${e.message}")
         Result.Failure(DataError.Network.Unknown)
     }
 }

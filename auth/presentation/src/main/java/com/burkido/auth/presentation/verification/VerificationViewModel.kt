@@ -16,7 +16,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import timber.log.Timber
 import javax.inject.Inject
 
 @HiltViewModel
@@ -27,11 +26,7 @@ class VerificationViewModel @Inject constructor(
 
     private val verificationCode = savedStateHandle.toRoute<VerificationRoute>().token
 
-    init {
-        Timber.d("Verification code: $verificationCode")
-    }
-
-    private val _uiState = MutableStateFlow(VerificationState(otpValue = verificationCode.orEmpty()))
+    private val _uiState = MutableStateFlow(VerificationState(verificationCodeValue = verificationCode.orEmpty()))
     val uiState: StateFlow<VerificationState> = _uiState.asStateFlow()
 
     private val _countdownSeconds = MutableStateFlow(60L)
@@ -63,20 +58,20 @@ class VerificationViewModel @Inject constructor(
     private fun otpTextChanged(updatedText: String) {
         _uiState.update {
             it.copy(
-                otpValue = updatedText,
-                otpError = UiText.Empty
+                verificationCodeValue = updatedText,
+                verificationCodeError = UiText.Empty
             )
         }
     }
 
     private fun verifyAccount() {
         viewModelScope.launch {
-            val currentOtp = uiState.value.otpValue
+            val currentOtp = uiState.value.verificationCodeValue
 
             if (currentOtp.length != 6) {
                 _uiState.update {
                     it.copy(
-                        otpError = UiText.StringResource(R.string.invalid_otp_digit),
+                        verificationCodeError = UiText.StringResource(R.string.invalid_otp_digit),
                     )
                 }
                 return@launch

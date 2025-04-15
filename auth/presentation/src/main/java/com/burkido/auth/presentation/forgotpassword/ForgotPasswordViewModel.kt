@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -31,6 +32,7 @@ class ForgotPasswordViewModel @Inject constructor(
     private val viewModelState = MutableStateFlow(ForgotPasswordViewModelState())
     val uiState = viewModelState
         .map { it.toUiState() }
+        .onStart { startInputCollect() }
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.Lazily,

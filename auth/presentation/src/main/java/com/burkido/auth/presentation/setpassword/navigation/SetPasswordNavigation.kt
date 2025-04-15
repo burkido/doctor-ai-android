@@ -9,10 +9,13 @@ import com.burkido.auth.presentation.setpassword.SetPasswordRoute
 import kotlinx.serialization.Serializable
 
 @Serializable
-data object ResetPasswordRoute
+data class ResetPasswordRoute(val token: String? = null)
 
-fun NavController.navigateToResetPassword(navOptions: NavOptions) = navigate(
-    route = ResetPasswordRoute,
+fun NavController.navigateToResetPassword(
+    token: String? = null,
+    navOptions: NavOptions? = null
+) = navigate(
+    route = ResetPasswordRoute(token),
     navOptions = navOptions
 )
 

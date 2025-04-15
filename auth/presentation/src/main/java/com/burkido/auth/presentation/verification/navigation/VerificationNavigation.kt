@@ -24,11 +24,10 @@ fun NavGraphBuilder.verificationScreen(
     composable<VerificationRoute>(
         deepLinks = listOf(
             navDeepLink {
-                uriPattern = "https://assistlyai.space/verify/{otp}"
+                uriPattern = "https://assistlyai.space/verify/{token}"
             }
         )
-    ) { backStackEntry ->
-        val token = backStackEntry.arguments?.getString("otp")
+    ) { _ ->
         VerificationScreen(
             onVerificationSuccess = onVerificationSuccess
         )

@@ -12,11 +12,11 @@ import kotlinx.serialization.Serializable
 data class RegisterRoute(val inviterId: String? = null, val inviteCode: String? = null)
 
 fun NavController.navigateToRegister(
-    userId: String? = null,
+    inviterId: String? = null,
     inviteCode: String? = null,
     navOptions: NavOptions? = null
 ) {
-    navigate(route = RegisterRoute(userId, inviteCode), navOptions = navOptions)
+    navigate(route = RegisterRoute(inviterId, inviteCode), navOptions = navOptions)
 }
 
 fun NavGraphBuilder.registerScreen(

@@ -114,12 +114,12 @@ fun VerificationScreen(
                 Spacer(modifier = Modifier.height(MaterialTheme.spacing.large))
 
                 OtpTextField(
-                    otpText = state.otpValue,
+                    otpText = state.verificationCodeValue,
                     onOtpTextChanged = { onAction(VerificationAction.OtpTextChanged(it)) }
                 )
 
                 Text(
-                    text = state.otpError.asString(),
+                    text = state.verificationCodeError.asString(),
                     color = MaterialTheme.colorScheme.error,
                     style = MaterialTheme.typography.bodySmall
                 )
