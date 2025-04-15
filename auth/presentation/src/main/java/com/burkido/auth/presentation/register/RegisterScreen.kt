@@ -32,6 +32,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.burkido.auth.domain.UserDataValidator
 import com.burkido.auth.presentation.components.MedicineAIPasswordTextField
+import com.burkido.auth.presentation.icons.EmailIcon
 import com.burkido.auth.presentation.register.components.GoogleAuthenticationButton
 import com.burkido.auth.presentation.register.components.PasswordRequirement
 import com.burkido.presentation.designsystem.components.MedicineAIActionButton
@@ -174,7 +175,7 @@ private fun RegisterScreen(
             }
             MedicineAITextField(
                 state = state.emailState,
-                startIcon = BoltIcon,
+                startIcon = EmailIcon,
                 endIcon = null,
                 keyboardType = KeyboardType.Email,
                 imeAction = ImeAction.Next,
