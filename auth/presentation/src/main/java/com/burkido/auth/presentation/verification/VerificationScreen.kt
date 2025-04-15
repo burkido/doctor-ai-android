@@ -15,18 +15,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.burkido.auth.presentation.verification.components.CodeResendDialog
 import com.burkido.auth.presentation.verification.components.OtpTextField
+import com.burkido.auth.presentation.verification.components.VerificationSuccessDialog
 import com.burkido.presentation.designsystem.components.MedicineAIActionButton
 import com.burkido.presentation.designsystem.components.MedicineAIDialog
 import com.burkido.presentation.designsystem.components.MedicineAIOutlinedActionButton
 import com.burkido.presentation.designsystem.components.background.GradientBackground
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
-import com.burkido.presentation.ui.HandleOneTimeEvent
 import com.burkido.presentation.ui.HandleOneTimeEventContent
 import com.burkido.presentation.ui.HandleOneTimeEventContentWithTimedDialog
 import com.burkido.presentation.ui.UiText
@@ -40,11 +40,18 @@ fun VerificationScreen(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val countdownState by viewModel.countdownSeconds.collectAsStateWithLifecycle()
 
-    HandleOneTimeEvent(
+    HandleOneTimeEventContentWithTimedDialog(
         state = state,
-        condition = { it.verificationSuccess },
-        onEvent = onVerificationSuccess,
-        onClear = { viewModel.onAction(VerificationAction.OnConsumeSuccessVerification) }
+        shouldRender = { it.verificationSuccess },
+        content = {
+            VerificationSuccessDialog(
+                onDismiss = {  }
+            )
+        },
+        onTimerComplete = {
+            onVerificationSuccess()
+            viewModel.onAction(VerificationAction.OnConsumeSuccessVerification)
+        }
     )
 
     HandleOneTimeEventContentWithTimedDialog(
@@ -163,7 +170,7 @@ private fun ResendButton(
     )
 }
 
-@Preview
+@PreviewLightDark
 @Composable
 private fun VerificationScreenPreview() {
     MedicineAITheme {

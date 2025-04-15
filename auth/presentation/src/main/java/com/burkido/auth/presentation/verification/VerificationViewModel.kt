@@ -8,6 +8,7 @@ import com.burkido.auth.domain.AuthRepository
 import com.burkido.auth.presentation.verification.components.CountDownTimerWrapper
 import com.burkido.auth.presentation.verification.navigation.VerificationRoute
 import com.burkido.core.domain.result.Result
+import com.burkido.core.domain.result.getServerErrorAsStringOrEmpty
 import com.burkido.presentation.ui.UiText
 import com.medicineai.auth.presentation.R
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -83,7 +84,7 @@ class VerificationViewModel @Inject constructor(
                 is Result.Failure -> _uiState.update {
                     it.copy(
                         isLoading = false,
-                        userMessage = UiText.DynamicString(result.error.toString())
+                        userMessage = UiText.DynamicString(result.getServerErrorAsStringOrEmpty())
                     )
                 }
 
