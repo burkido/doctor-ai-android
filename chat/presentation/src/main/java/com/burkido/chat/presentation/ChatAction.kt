@@ -13,5 +13,7 @@ sealed interface ChatAction {
     data object OnClearSelections : ChatAction
     data object OnClickUpgrade : ChatAction
     data class OnRewardEarned(val amount: Int) : ChatAction
+    data object OnMedicalWarningDismiss: ChatAction
     data object OnConsumeBackClick : ChatAction
+    data object OnConsumeMedicalWarning : ChatAction
 }

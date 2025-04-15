@@ -1,6 +1,7 @@
 package com.burkido.chat.presentation
 
 import android.app.Activity
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -30,15 +31,18 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.burkido.chat.presentation.components.AnimatedBlurryText
 import com.burkido.chat.presentation.components.ChatMessages
 import com.burkido.chat.presentation.components.ChatRenameBottomSheet
 import com.burkido.chat.presentation.components.ChatTopBar
 import com.burkido.chat.presentation.components.CreditOverBottomSheet
+import com.burkido.chat.presentation.components.ImportantMedicalWarningDialog
 import com.burkido.chat.presentation.components.UserInput
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.burkido.presentation.ui.HandleOneTimeEvent
+import com.burkido.presentation.ui.HandleOneTimeEventContent
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.admanager.AdManagerAdRequest
 import com.google.android.gms.ads.rewarded.RewardedAd
@@ -60,11 +64,18 @@ fun ChatScreen(
         onClear = { viewModel.onAction(ChatAction.OnConsumeBackClick) }
     )
 
+    HandleOneTimeEventContent(
+        state = state,
+        shouldRender = { it.showMedicalWarning },
+        content = {
+            ImportantMedicalWarningDialog(onDismiss = { viewModel.onAction(ChatAction.OnMedicalWarningDismiss) })
+        }
+    )
+
     ChatScreen(
         state = state,
         onAction = { action ->
             when (action) {
-                is ChatAction.OnBackClick -> onBackClick()
                 is ChatAction.OnNewChatClick -> onNewChatClick()
                 else -> viewModel.onAction(action)
             }
@@ -73,7 +84,7 @@ fun ChatScreen(
 }
 
 @Composable
-fun ChatScreen(
+private fun ChatScreen(
     state: ChatState,
     onAction: (ChatAction) -> Unit
 ) {
@@ -251,6 +262,8 @@ fun ChatScreen(
             )
         }
     }
+
+    BackHandler { onAction(ChatAction.OnBackClick) }
 }
 
 @PreviewLightDark

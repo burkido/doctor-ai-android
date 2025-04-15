@@ -31,6 +31,7 @@ data class ChatState(
     val chatTitle: String = "",
     val messages: List<MessageUi> = emptyList(),
     val selectedMessageIds: Set<Long> = emptySet(),
+    val showMedicalWarning: Boolean = false,
     val userMessage: UiText = UiText.Empty,
     val navigateToBack: Boolean = false
 )

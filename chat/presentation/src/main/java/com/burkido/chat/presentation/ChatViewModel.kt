@@ -47,6 +47,7 @@ class ChatViewModel @Inject constructor(
 
     fun onAction(action: ChatAction) {
         when (action) {
+            ChatAction.OnBackClick -> onBackClick()
             ChatAction.OnChatRenamed -> onChatRenamed()
             ChatAction.OnDeleteChatClick -> onClearChat()
             is ChatAction.OnSendMessage -> onSendMessage(action.message)
@@ -58,7 +59,17 @@ class ChatViewModel @Inject constructor(
             ChatAction.OnClearSelections -> onClearSelections()
             ChatAction.OnClickUpgrade -> onClickUpgrade()
             ChatAction.OnConsumeBackClick -> onConsumeBackClick()
+            ChatAction.OnConsumeMedicalWarning -> onConsumeMedicalWarning()
             else -> Unit
+        }
+    }
+
+    private fun onBackClick() {
+        val hasSelectedMessages = _uiState.value.selectedMessageIds.isNotEmpty()
+        if (hasSelectedMessages) {
+            _uiState.update { it.copy(selectedMessageIds = emptySet()) }
+        } else {
+            _uiState.update { it.copy(navigateToBack = true) }
         }
     }
 
@@ -112,6 +123,8 @@ class ChatViewModel @Inject constructor(
                     }
                     return@launch
                 }
+
+                _uiState.update { it.copy(showMedicalWarning = true) }
 
                 inboxId = (inboxResult as Result.Success).data
 
@@ -313,6 +326,12 @@ class ChatViewModel @Inject constructor(
     private fun onConsumeBackClick() {
         _uiState.update { it.copy(navigateToBack = false) }
     }
+
+    private fun onConsumeMedicalWarning() {
+        _uiState.update { it.copy(showMedicalWarning = false) }
+    }
+
+    // NON USER ACTION RELATED FUNCTIONS
 
     private fun handleParameters() {
         viewModelScope.launch {
