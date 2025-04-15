@@ -1,5 +1,6 @@
 package com.burkido.medicineai
 
+import android.content.Intent
 import android.content.res.Configuration
 import android.net.Uri
 import android.os.Bundle
@@ -8,14 +9,11 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
@@ -29,34 +27,17 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.serialization.Serializable
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
     private val viewModel: MainViewModel by viewModels()
+    private val deepLinkUri = mutableStateOf<Uri?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         installSplashScreen().apply {
             setKeepOnScreenCondition { viewModel.uiState.value.isCheckingAuth }
-        }
-
-        val data: Uri? = intent?.data
-
-        // Extract path segments for debugging
-        var extractedUserId: String? = null
-        var extractedInviteCode: String? = null
-
-        if (data != null) {
-            val pathSegments = data.pathSegments
-
-            if (pathSegments.size >= 4 &&
-                pathSegments[0] == "doctor" &&
-                pathSegments[1] == "register") {
-                extractedUserId = pathSegments[2]
-                extractedInviteCode = pathSegments[3]
-            }
         }
 
         val surfaceContainerLight = Color(0xFFC8EADC)
@@ -99,29 +80,24 @@ class MainActivity : ComponentActivity() {
                     if (uiState.startDestination.isNotEmpty()) {
                         MedicineAIApp(
                             appState = appState,
-                            startDestination = uiState.startDestination
+                            startDestination = uiState.startDestination,
+                            deepLinkUri = deepLinkUri.value,
                         )
                     }
                 }
             }
         }
     }
-}
 
-@Serializable
-data object HomeScreen
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        processIntent(intent)
+    }
 
-@Serializable
-data class DeepLinkScreen(val userId: String = "0", val inviteCode: String = "0")
-
-@Composable
-fun HomeScreen(modifier: Modifier = Modifier) {
-    Box(
-        modifier = modifier
-            .fillMaxSize(),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(text = "Home screen")
+    private fun processIntent(intent: Intent) {
+        val uri = intent.data
+        if (uri != null && intent.action == Intent.ACTION_VIEW) {
+            deepLinkUri.value = uri
+        }
     }
 }
-

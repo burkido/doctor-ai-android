@@ -28,7 +28,6 @@ fun rememberMedicineAIAppState(
 @Stable
 class MedicineAIAppState(val navController: NavHostController) {
 
-    // Inject user preferences
     @Inject
     lateinit var userPreferences: UserPreferences
 
@@ -63,23 +62,5 @@ class MedicineAIAppState(val navController: NavHostController) {
             TopLevelDestination.HOME -> navController.navigateToHome(topLevelNavOptions)
             TopLevelDestination.INBOX -> navController.navigateToInbox(topLevelNavOptions)
         }
-    }
-
-    @Composable
-    fun HandleAuthenticationEvents() {
-
-//        LaunchedEffect(userPreferences.isLoggedInStream()) {
-//            when (authState.value) {
-//                is AuthState.Invalid -> {
-//                    navController.navigate("login") {
-//                        popUpTo(navController.graph.id) {
-//                            inclusive = true
-//                        }
-//                    }
-//                    authenticationManager.resetState()
-//                }
-//                else -> Unit
-//            }
-//        }
     }
 }

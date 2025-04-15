@@ -1,9 +1,8 @@
 package com.burkido.medicineai.ui
 
+import android.net.Uri
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -12,6 +11,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -30,11 +31,22 @@ import kotlin.reflect.KClass
 fun MedicineAIApp(
     appState: MedicineAIAppState,
     startDestination: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    deepLinkUri: Uri?
 ) {
     val currentDestination = appState.currentDestination
     val isTopLevelDestination = appState.topLevelDestinations.any { destination ->
         currentDestination.isRouteInHierarchy(destination.route)
+    }
+
+    val appLinkHandler = remember(appState.navController) {
+        AppLinkHandler(appState.navController)
+    }
+
+    LaunchedEffect(deepLinkUri) {
+        deepLinkUri?.let {
+            appLinkHandler.handleAppLink(it)
+        }
     }
 
     Scaffold(
