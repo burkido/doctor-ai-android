@@ -6,13 +6,14 @@ import androidx.navigation.NavOptions
 import androidx.navigation.navigation
 import com.burkido.auth.presentation.login.navigation.navigateToLogin
 import com.burkido.chat.presentation.navigation.chatScreen
-import com.burkido.chat.presentation.navigation.navigateToChatWithInboxAndTopic
 import com.burkido.chat.presentation.navigation.navigateToChatWithEmpty
-import com.burkido.chat.presentation.navigation.navigateToChatWithInboxId
+import com.burkido.chat.presentation.navigation.navigateToChatWithInboxAndTopic
 import com.burkido.chat.presentation.navigation.navigateToChatWithoutInbox
 import com.burkido.home.presentation.navigation.HomeRoute
 import com.burkido.home.presentation.navigation.homeScreen
 import com.burkido.inbox.presentation.navigation.inboxScreen
+import com.medicineai.legal.presentation.legalScreen
+import com.medicineai.legal.presentation.navigateToLegal
 import kotlinx.serialization.Serializable
 
 @Serializable data object HomeGraph
@@ -21,7 +22,8 @@ fun NavGraphBuilder.homeGraph(navController: NavHostController) {
     navigation<HomeGraph>(startDestination = HomeRoute) {
         homeScreen(
             onStartChatClick = navController::navigateToChatWithoutInbox,
-            onSignOutClick = navController::navigateToLogin
+            onSignOutClick = navController::navigateToLogin,
+            onNavigateToLegal = navController::navigateToLegal
         )
         inboxScreen(
             onNewChatClick = navController::navigateToChatWithEmpty,
@@ -35,6 +37,9 @@ fun NavGraphBuilder.homeGraph(navController: NavHostController) {
                     .build()
                 navController.navigateToChatWithEmpty(navOptions)
             }
+        )
+        legalScreen(
+            onBackClick = navController::popBackStack
         )
     }
 }

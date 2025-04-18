@@ -41,6 +41,7 @@ import com.medicineai.home.presentation.R
 fun HomeRoute(
     onStartChatClick: (String, String, Int) -> Unit,
     onSignOutClick: () -> Unit,
+    onNavigateToLegal: (String, String) -> Unit,
     viewModel: HomeViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -62,6 +63,20 @@ fun HomeRoute(
         onEvent = onSignOutClick,
         onClear = { viewModel.onAction(HomeAction.OnConsumeLogin) }
     )
+    
+    HandleOneTimeEvent(
+        state = state.navigateToPrivacyPolicy,
+        condition = { it },
+        onEvent = { onNavigateToLegal("Privacy Policy", "https://legal.assistlyai.space") },
+        onClear = { viewModel.onAction(HomeAction.OnConsumePrivacyPolicy) }
+    )
+    
+    HandleOneTimeEvent(
+        state = state.navigateToTermsOfService,
+        condition = { it },
+        onEvent = { onNavigateToLegal("Terms of Service", "https://legal.assistlyai.space") },
+        onClear = { viewModel.onAction(HomeAction.OnConsumeTermsOfService) }
+    )
 
     HomeScreen(
         state = state,
@@ -74,7 +89,6 @@ private fun HomeScreen(
     state: HomeState,
     onAction: (HomeAction) -> Unit
 ) {
-
     var isRemainingCreditExpanded by remember { mutableStateOf(false) }
     var isInviteFriendExpanded by remember { mutableStateOf(false) }
     var isProfileExpanded by remember { mutableStateOf(false) }
