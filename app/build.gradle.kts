@@ -82,6 +82,8 @@ dependencies {
     implementation(projects.chat.data)
     implementation(projects.chat.remote)
 
+    implementation(projects.legal.presentation)
+
     // Core
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
