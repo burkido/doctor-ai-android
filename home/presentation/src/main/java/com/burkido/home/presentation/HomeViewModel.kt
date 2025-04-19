@@ -1,14 +1,15 @@
 package com.burkido.home.presentation
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.burkido.core.domain.UserPreferences
 import com.burkido.core.domain.orFallback
 import com.burkido.core.domain.result.Result
 import com.burkido.core.domain.result.getContentOrFallback
+import com.burkido.core.domain.result.getServerErrorAsStringOrEmpty
 import com.burkido.home.domain.HomeRepository
 import com.burkido.home.presentation.mapper.toUi
+import com.burkido.presentation.ui.UiText
 import com.burkido.presentation.ui.toIconId
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.async
@@ -45,6 +46,7 @@ class HomeViewModel @Inject constructor(
             HomeAction.OnRateUsClick -> onRateUsClick()
             HomeAction.OnPrivacyPolicyClick -> onPrivacyPolicyClick()
             HomeAction.OnTermsOfServiceClick -> onTermsOfServiceClick()
+            is HomeAction.OnDeleteAccountClick -> onDeleteAccountClick()
             HomeAction.OnSignOutClick -> onSignOutClick()
             is HomeAction.OnStartChatClick -> onStartChatClick(action.topicTitle, action.namespace, action.iconId)
             HomeAction.OnConsumeSubscription -> onConsumeSubscription()
@@ -54,6 +56,7 @@ class HomeViewModel @Inject constructor(
             HomeAction.OnConsumePrivacyPolicy -> onConsumePrivacyPolicy()
             HomeAction.OnConsumeTermsOfService -> onConsumeTermsOfService()
             HomeAction.OnConsumeLogin -> onConsumeLogin()
+            HomeAction.OnConsumeUserMessage -> onConsumeUserMessage()
         }
     }
 
@@ -119,6 +122,27 @@ class HomeViewModel @Inject constructor(
         _uiState.update { it.copy(navigateToTermsOfService = true) }
     }
 
+    private fun onDeleteAccountClick() {
+        _uiState.update { it.copy(isDeletingAccount = true) }
+        viewModelScope.launch {
+            when (val result = homeRepository.deleteAccount()) {
+                is Result.Failure -> {
+                    _uiState.update {
+                        it.copy(
+                            userMessage = UiText.DynamicString(result.getServerErrorAsStringOrEmpty()),
+                            isDeletingAccount = false
+                        )
+                    }
+                }
+
+                is Result.Success -> {
+                    userPreferences.setStartDestination("LOGIN")
+                    _uiState.update { it.copy(isDeletingAccount = false, navigateToLogin = true) }
+                }
+            }
+        }
+    }
+
     private fun onSignOutClick() {
         _uiState.update { it.copy(navigateToLogin = true) }
         viewModelScope.launch {
@@ -170,5 +194,9 @@ class HomeViewModel @Inject constructor(
 
     private fun onConsumeLogin() {
         _uiState.update { it.copy(navigateToLogin = false) }
+    }
+
+    private fun onConsumeUserMessage() {
+        _uiState.update { it.copy(userMessage = UiText.Empty) }
     }
 }

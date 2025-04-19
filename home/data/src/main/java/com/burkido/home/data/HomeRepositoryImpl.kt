@@ -1,14 +1,13 @@
 package com.burkido.home.data
 
-import android.content.Context
 import com.burkido.core.datastore.SecureDatastoreProvider
 import com.burkido.core.domain.result.DataError
 import com.burkido.core.domain.result.EmptyDataResult
 import com.burkido.core.domain.result.Result
 import com.burkido.core.domain.result.asEmptyDataResult
+import com.burkido.core.domain.result.getContentOrNull
 import com.burkido.core.domain.result.map
-import com.burkido.core.network.Dispatcher
-import com.burkido.core.network.MedicineAIDispatchers
+import com.burkido.core.network.delete
 import com.burkido.core.network.get
 import com.burkido.core.network.post
 import com.burkido.home.data.model.request.InviteFriendRequest
@@ -18,14 +17,10 @@ import com.burkido.home.data.model.response.toDomain
 import com.burkido.home.domain.ExploreTopicItem
 import com.burkido.home.domain.HomeRepository
 import com.burkido.home.domain.UserInfo
-import dagger.hilt.android.qualifiers.ApplicationContext
 import io.ktor.client.HttpClient
-import kotlinx.coroutines.CoroutineDispatcher
 import javax.inject.Inject
 
 class HomeRepositoryImpl @Inject constructor(
-    @ApplicationContext private val context: Context,
-    @Dispatcher(MedicineAIDispatchers.IO) private val ioDispatcher: CoroutineDispatcher,
     private val httpClient: HttpClient,
     private val secureDatastoreProvider: SecureDatastoreProvider
 ) : HomeRepository {
@@ -78,6 +73,17 @@ class HomeRepositoryImpl @Inject constructor(
                 )
             )
             .asEmptyDataResult()
+    }
+
+    override suspend fun deleteAccount(): EmptyDataResult<DataError.Network> {
+        val result = httpClient
+            .delete<String>("users/me")
+
+        result
+            .getContentOrNull()
+            ?.run { secureDatastoreProvider.clear() }
+
+        return result.asEmptyDataResult()
     }
 
     companion object {

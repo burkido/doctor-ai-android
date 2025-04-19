@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.DialogProperties
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.burkido.home.presentation.components.ExploreTopicItem
@@ -31,10 +32,13 @@ import com.burkido.home.presentation.components.ProfileBottomSheet
 import com.burkido.home.presentation.components.RemainingCreditsBottomSheet
 import com.burkido.home.presentation.components.UserRelatedTopBar
 import com.burkido.home.presentation.model.ExploreTopicItemUi
+import com.burkido.presentation.designsystem.components.MedicineAIDialog
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.burkido.presentation.ui.HandleOneTimeEvent
+import com.burkido.presentation.ui.HandleOneTimeEventContent
 import com.burkido.presentation.ui.LoadingContainer
+import com.burkido.presentation.ui.UiText
 import com.medicineai.home.presentation.R
 
 @Composable
@@ -76,6 +80,19 @@ fun HomeRoute(
         condition = { it },
         onEvent = { onNavigateToLegal("Terms of Service", "https://legal.assistlyai.space") },
         onClear = { viewModel.onAction(HomeAction.OnConsumeTermsOfService) }
+    )
+
+    // User message
+    HandleOneTimeEventContent(
+        state = state.userMessage,
+        shouldRender = { it != UiText.Empty },
+        content = {
+            MedicineAIDialog(
+                title = stringResource(id = R.string.error),
+                onDismiss = { viewModel.onAction(HomeAction.OnConsumeUserMessage) },
+                description = state.userMessage.asString(),
+            )
+        }
     )
 
     HomeScreen(
@@ -180,6 +197,7 @@ private fun HomeScreen(
         onRateUsClick = { onAction(HomeAction.OnRateUsClick) },
         onPrivacyPolicyClick = { onAction(HomeAction.OnPrivacyPolicyClick) },
         onTermsOfServiceClick = { onAction(HomeAction.OnTermsOfServiceClick) },
+        onDeleteAccountClick = { onAction(HomeAction.OnDeleteAccountClick) },
         onSignOutClick = { onAction(HomeAction.OnSignOutClick) }
     )
 }

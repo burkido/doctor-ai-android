@@ -13,4 +13,6 @@ interface HomeRepository {
     suspend fun postInviteFriend(invitedFriendEmail: String): EmptyDataResult<DataError.Network>
 
     suspend fun postRedeemCode(redeemCode: String): EmptyDataResult<DataError.Network>
+
+    suspend fun deleteAccount(): EmptyDataResult<DataError.Network>
 }

@@ -36,6 +36,18 @@ class SecureDatastoreProviderImpl @Inject constructor(
         }
     }
 
+    override suspend fun clear() {
+        dataStoreAuthInfo.updateData { authInfo ->
+            authInfo.copy(
+                accessToken = "",
+                refreshToken = "",
+                userId = "",
+                isPremium = false,
+                remainingCredits = 0
+            )
+        }
+    }
+
     override fun readValueStream(): Flow<AuthInfo> {
         return dataStoreAuthInfo.data
     }

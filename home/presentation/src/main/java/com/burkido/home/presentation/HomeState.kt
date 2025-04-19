@@ -2,6 +2,7 @@ package com.burkido.home.presentation
 
 import androidx.compose.foundation.text.input.TextFieldState
 import com.burkido.home.presentation.model.ExploreTopicItemUi
+import com.burkido.presentation.ui.UiText
 
 /**
  * Data class representing the state of the Home screen.
@@ -30,6 +31,8 @@ data class HomeState(
     val topicItems: List<ExploreTopicItemUi> = emptyList(),
     val clickedItem: ClickedItem? = null,
     val isInviteEmailSending: Boolean = false,
+    val isDeletingAccount: Boolean = false,
+    val userMessage:UiText = UiText.Empty,
     // Events
     val navigateToSubscription: Boolean = false,
     val navigateToChat: Boolean = false,

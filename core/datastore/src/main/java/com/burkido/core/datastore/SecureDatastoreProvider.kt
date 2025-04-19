@@ -7,5 +7,6 @@ interface SecureDatastoreProvider {
     suspend fun readValue(): AuthInfo
     suspend fun setIsPremium(isPremium: Boolean)
     suspend fun setRemainingCredits(remainingCredits: Int)
+    suspend fun clear()
     fun readValueStream(): Flow<AuthInfo>
 }

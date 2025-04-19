@@ -34,4 +34,10 @@
     <string name="use_code">Use Code</string>
     <string name="sign_out">Sign Out</string>
     <string name="free_account_description">DoctorAI uses artificial intelligence and database services to answer your medical questions based on medical books. If your question matches content from the books in our system with at least 51% similarity, 2 credits will be deducted. If there is no matching content, only 1 credit will be deducted.You can upgrade to a premium membership for unlimited access. Upcoming features include voice chat, MRI analysis, and support for other medical documents.</string>
+    <string name="delete_account">Delete Account</string>
+    <string name="delete_account_title">Delete Account</string>
+    <string name="delete_account_message">You are about to delete your account. This proccess cannot be undone. All your data will be permanently deleted.</string>
+    <string name="confirm">Confirm</string>
+    <string name="cancel">Cancel</string>
+    <string name="error">Error</string>
 </resources>

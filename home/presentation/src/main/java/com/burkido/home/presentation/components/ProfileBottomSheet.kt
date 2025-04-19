@@ -61,6 +61,7 @@ fun ProfileBottomSheet(
     onRateUsClick: () -> Unit,
     onPrivacyPolicyClick: () -> Unit,
     onTermsOfServiceClick: () -> Unit,
+    onDeleteAccountClick: () -> Unit,
     onSignOutClick: () -> Unit
 ) {
     val clipboardManager = LocalClipboardManager.current
@@ -71,6 +72,9 @@ fun ProfileBottomSheet(
 
     // Free Membership State
     var isFreeMembershipExpanded by remember { mutableStateOf(false) }
+
+    // DeleteAccount confirm state
+    var showDeleteAccountConfirmation by remember { mutableStateOf(false) }
 
     if (isExpanded) {
         MedicineAIBottomModalSheet(onDismissRequest = onDismiss) {
@@ -85,6 +89,7 @@ fun ProfileBottomSheet(
                 onRateUsClick = onRateUsClick,
                 onPrivacyPolicyClick = onPrivacyPolicyClick,
                 onTermsOfServiceClick = onTermsOfServiceClick,
+                onDeleteAccountClick = onDeleteAccountClick,
                 onSignOutClick = onSignOutClick
             )
         }
@@ -99,8 +104,17 @@ fun ProfileBottomSheet(
 
     FreeMembershipBottomSheet(
         isExpanded = isFreeMembershipExpanded,
-        onDismiss = { isFreeMembershipExpanded = false},
+        onDismiss = { isFreeMembershipExpanded = false },
         onUpgradeClick = onUpgradeClick
+    )
+
+    DeleteAccountConfirmDialog(
+        display = showDeleteAccountConfirmation,
+        onDismiss = { showDeleteAccountConfirmation = false },
+        onConfirm = {
+            showDeleteAccountConfirmation = false
+            onDeleteAccountClick()
+        }
     )
 }
 
@@ -116,6 +130,7 @@ private fun ProfileContent(
     onRateUsClick: () -> Unit,
     onPrivacyPolicyClick: () -> Unit,
     onTermsOfServiceClick: () -> Unit,
+    onDeleteAccountClick: () -> Unit,
     onSignOutClick: () -> Unit
 ) {
     Column(
@@ -145,7 +160,14 @@ private fun ProfileContent(
                 onTermsOfServiceClick = onTermsOfServiceClick
             )
         }
-        Spacer(Modifier.height(MaterialTheme.spacing.medium))
+        Text(
+            text = stringResource(R.string.delete_account),
+            color = MaterialTheme.colorScheme.onSurface,
+            style = MaterialTheme.typography.bodySmall,
+            modifier = Modifier
+                .padding(MaterialTheme.spacing.medium)
+                .clickable { onDeleteAccountClick() }
+        )
         MedicineAIActionButton(
             text = stringResource(R.string.sign_out),
             isLoading = false,
@@ -326,6 +348,7 @@ private fun ProfileContentPreview() {
             onRateUsClick = {},
             onPrivacyPolicyClick = {},
             onTermsOfServiceClick = {},
+            onDeleteAccountClick = {},
             onSignOutClick = {}
         )
     }
@@ -347,6 +370,7 @@ private fun ProfileBottomSheetPreview() {
             onRateUsClick = {},
             onPrivacyPolicyClick = {},
             onTermsOfServiceClick = {},
+            onDeleteAccountClick = {},
             onSignOutClick = {}
         )
     }
