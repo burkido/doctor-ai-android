@@ -15,6 +15,7 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.tasks.await
+import timber.log.Timber
 import javax.inject.Inject
 import kotlin.coroutines.cancellation.CancellationException
 
@@ -26,9 +27,12 @@ class GoogleAuthClient @Inject constructor(
 
     override suspend fun connectSocialAccount(): SocialLoginResult? {
         return try {
+            Timber.d("[Social Login - Google] Starting sign-in process")
             val result = buildCredentialRequest()
+            Timber.d("[Social Login - Google] Credential request completed successfully: Result: $result")
             handleSignIn(result)
         } catch (e: Exception) {
+            Timber.e("[Social Login - Google] Error during sign-in: ${e.message}")
             if (e is CancellationException) throw e
             null
         }

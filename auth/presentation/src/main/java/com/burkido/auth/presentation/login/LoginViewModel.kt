@@ -22,6 +22,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import timber.log.Timber
 import javax.inject.Inject
 
 @HiltViewModel
@@ -89,9 +90,11 @@ class LoginViewModel @Inject constructor(
 
     private fun onGoogleClick() {
         viewModelScope.launch {
+            Timber.d("[Social Login - Google] Google login clicked")
             val googleLoginResult = authRepository.googleSignIn()
 
             if (googleLoginResult is Result.Failure) {
+                Timber.d("[Social Login - Google] Google login failed: ${googleLoginResult.getServerErrorAsStringOrEmpty()}")
                 _uiState.update { it.copy(userMessage = UiText.DynamicString(googleLoginResult.getServerErrorAsStringOrEmpty())) }
                 return@launch
             }
@@ -101,6 +104,7 @@ class LoginViewModel @Inject constructor(
             val loginResult = authRepository.loginOverGoogle(email)
 
             if (loginResult is Result.Success) {
+                Timber.d("[Social Login - Google] User already exists, logging in")
                 userPreferences.setStartDestination("HOME")
                 _uiState.update { it.copy(isLoggingIn = false, navigateToHome = true) }
                 return@launch
@@ -115,6 +119,7 @@ class LoginViewModel @Inject constructor(
             )
 
             if (registerResult is Result.Failure) {
+                Timber.d("[Social Login - Google] User registration failed: ${registerResult.getServerErrorAsStringOrEmpty()}")
                 _uiState.update {
                     it.copy(
                         isLoggingIn = false,
@@ -126,6 +131,7 @@ class LoginViewModel @Inject constructor(
 
             val finalLoginResult = authRepository.loginOverGoogle(email)
             if (finalLoginResult is Result.Failure) {
+                Timber.d("[Social Login - Google] Final login failed: ${finalLoginResult.getServerErrorAsStringOrEmpty()}")
                 _uiState.update {
                     it.copy(
                         isLoggingIn = false,
@@ -133,6 +139,7 @@ class LoginViewModel @Inject constructor(
                     )
                 }
             } else {
+                Timber.d("[Social Login - Google] User successfully logged in")
                 userPreferences.setStartDestination("HOME")
                 _uiState.update { it.copy(isLoggingIn = false, navigateToHome = true) }
             }

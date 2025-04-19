@@ -22,24 +22,51 @@ class SecureSimpleDataSerializer(private val crypto: Crypto) : Serializer<AuthIn
         )
 
     override suspend fun readFrom(input: InputStream): AuthInfo {
-        val encryptedBytes = withContext(Dispatchers.IO) {  // TODO: Inject dispatcher
+        val encryptedBytes = withContext(Dispatchers.IO) {
             input.use { it.readBytes() }
         }
-        val encryptedBytesDecoded = Base64.getDecoder().decode(encryptedBytes)
+        
+        if (encryptedBytes.isEmpty()) {
+            return defaultValue
+        }
+        
+        // Decode the Base64 data 
+        val encryptedBytesDecoded = try {
+            Base64.getDecoder().decode(encryptedBytes)
+        } catch (e: IllegalArgumentException) {
+            return defaultValue
+        }
+        
+        // Decrypt the data
         val decryptedBytes = crypto.decrypt(encryptedBytesDecoded)
-        val decodedJsonString = decryptedBytes.decodeToString()
-        return Json.decodeFromString(decodedJsonString)
+        
+        if (decryptedBytes.isEmpty()) {
+            return defaultValue
+        }
+        
+        // Convert bytes to string and parse the JSON
+        val jsonString = decryptedBytes.decodeToString()
+        return try {
+            Json.decodeFromString<AuthInfo>(jsonString)
+        } catch (e: Exception) {
+            defaultValue
+        }
     }
 
     override suspend fun writeTo(t: AuthInfo, output: OutputStream) {
-        val json = Json.encodeToString(t)
-        val bytes = json.toByteArray()
-        val encryptedBytes = crypto.encrypt(bytes)
+        // Convert the object to JSON
+        val jsonString = Json.encodeToString(t)
+        val jsonBytes = jsonString.toByteArray()
+        
+        // Encrypt the data
+        val encryptedBytes = crypto.encrypt(jsonBytes)
+        
+        // Encode to Base64 for safe storage
         val encryptedBytesBase64 = Base64.getEncoder().encode(encryptedBytes)
+        
+        // Write to output stream
         withContext(Dispatchers.IO) {
-            output.use {
-                it.write(encryptedBytesBase64)
-            }
+            output.use { it.write(encryptedBytesBase64) }
         }
     }
 }
