@@ -14,7 +14,7 @@ interface AuthRepository {
         password: String
     ): EmptyDataResult<DataError.Network>
 
-    suspend fun loginOverGoogle(email: String): EmptyDataResult<DataError.Network>
+    suspend fun loginOverGoogle(googleId: String, email: String, username: String): EmptyDataResult<DataError.Network>
 
     suspend fun googleSignIn(): Result<SocialLoginResult, DataError.Network>
 

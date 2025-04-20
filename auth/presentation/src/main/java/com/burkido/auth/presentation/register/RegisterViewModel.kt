@@ -126,8 +126,7 @@ class RegisterViewModel @Inject constructor(
                 return@launch
             }
 
-            val loginOverGoogleResult =
-                authRepository.loginOverGoogle(email = googleRegisterResult.data.email)
+            val loginOverGoogleResult = authRepository.loginOverGoogle(googleRegisterResult.data.id, googleRegisterResult.data.email, googleRegisterResult.data.username)
 
             if (loginOverGoogleResult is Result.Failure) {
                 _uiState.update {

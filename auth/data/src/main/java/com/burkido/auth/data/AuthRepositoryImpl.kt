@@ -65,10 +65,10 @@ class AuthRepositoryImpl @Inject constructor(
         return result.asEmptyDataResult()
     }
 
-    override suspend fun loginOverGoogle(email: String): EmptyDataResult<DataError.Network> {
+    override suspend fun loginOverGoogle(googleId: String, email: String, username: String): EmptyDataResult<DataError.Network> {
         val result = httpClient.post<LoginOverGoogleRequest, LoginResponse>(
             route = "auth/login-google",
-            body = LoginOverGoogleRequest(email = email)
+            body = LoginOverGoogleRequest(googleId = googleId, email = email, username = username)
         )
         if (result is Result.Success) {
             secureDataStoreProvider.setValue(
@@ -136,7 +136,7 @@ class AuthRepositoryImpl @Inject constructor(
         inviteCode: String?,
         inviterId: String?
     ): EmptyDataResult<DataError.Network> {
-        val result = httpClient.post<RegisterOverGoogleRequest, RegisterResponse>(
+        val result = httpClient.post<RegisterOverGoogleRequest, GoogleRegisterResponse>(
             route = "auth/register-google",
             body = RegisterOverGoogleRequest(
                 googleId = googleId,
@@ -149,11 +149,11 @@ class AuthRepositoryImpl @Inject constructor(
         if (result is Result.Success) {
             secureDataStoreProvider.setValue(
                 AuthInfo(
-                    accessToken = "",
-                    refreshToken = "",
-                    userId = result.data.id,
-                    isPremium = false,
-                    remainingCredits = 0
+                    accessToken = result.data.accessToken,
+                    refreshToken = result.data.refreshToken,
+                    userId = result.data.userId,
+                    isPremium = result.data.isPremium,
+                    remainingCredits = result.data.remainingCredits
                 )
             )
         }

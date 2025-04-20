@@ -12,8 +12,6 @@ data class UserNetwork(
     @SerialName("is_superuser")
     val isSuperuser: Boolean,
     val credit: Int,
-    @SerialName("google_id")
-    val googleId: String?,
     @SerialName("is_premium")
     val isPremium: Boolean
 )

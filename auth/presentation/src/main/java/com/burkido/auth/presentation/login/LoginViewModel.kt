@@ -11,7 +11,6 @@ import com.burkido.core.domain.UserPreferences
 import com.burkido.core.domain.result.Result
 import com.burkido.core.domain.result.getServerErrorAsStringOrEmpty
 import com.burkido.presentation.ui.UiText
-import com.medicineai.auth.presentation.R
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -100,48 +99,13 @@ class LoginViewModel @Inject constructor(
             }
             _uiState.update { it.copy(isLoggingIn = true) }
 
-            val email = (googleLoginResult as Result.Success).data.email
-            val loginResult = authRepository.loginOverGoogle(email)
+            val googleLoginData = (googleLoginResult as Result.Success).data
+            val loginResult = authRepository.loginOverGoogle(googleLoginData.id, googleLoginData.email, googleLoginData.username)
 
             if (loginResult is Result.Success) {
-                Timber.d("[Social Login - Google] User already exists, logging in")
                 userPreferences.setStartDestination("HOME")
                 _uiState.update { it.copy(isLoggingIn = false, navigateToHome = true) }
                 return@launch
-            }
-
-            val registerResult = authRepository.registerOverGoogle(
-                googleId = googleLoginResult.data.id,
-                email = googleLoginResult.data.email,
-                fullName = googleLoginResult.data.username,
-                inviteCode = null,
-                inviterId = null
-            )
-
-            if (registerResult is Result.Failure) {
-                Timber.d("[Social Login - Google] User registration failed: ${registerResult.getServerErrorAsStringOrEmpty()}")
-                _uiState.update {
-                    it.copy(
-                        isLoggingIn = false,
-                        userMessage = UiText.DynamicString(registerResult.getServerErrorAsStringOrEmpty())
-                    )
-                }
-                return@launch
-            }
-
-            val finalLoginResult = authRepository.loginOverGoogle(email)
-            if (finalLoginResult is Result.Failure) {
-                Timber.d("[Social Login - Google] Final login failed: ${finalLoginResult.getServerErrorAsStringOrEmpty()}")
-                _uiState.update {
-                    it.copy(
-                        isLoggingIn = false,
-                        userMessage = UiText.StringResource(R.string.google_login_failure)
-                    )
-                }
-            } else {
-                Timber.d("[Social Login - Google] User successfully logged in")
-                userPreferences.setStartDestination("HOME")
-                _uiState.update { it.copy(isLoggingIn = false, navigateToHome = true) }
             }
         }
     }
