@@ -9,7 +9,7 @@ import com.burkido.auth.presentation.verification.navigation.navigateToVerificat
 class AppLinkHandler(private val navController: NavController) {
 
     companion object {
-        const val VERIFICATION_PATH = "/verify/"
+        const val VERIFICATION_PATH = "/doctor/verify/"
         const val DOCTOR_REGISTER_PATH = "/doctor/register/"
         const val PASSWORD_RESET_PATH = "/doctor/reset-password/"
     }
