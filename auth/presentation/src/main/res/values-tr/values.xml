@@ -32,7 +32,7 @@
     <string name="email_not_found">E-posta bulunamadı</string>
     <string name="check_your_email">E-postanızı kontrol edin</string>
     <string name="resend_email">E-postayı yeniden gönder</string>
-    <string name="resend_email_with_time">Yeniden gönderme süresi</string>
+    <string name="resend_email_with_time">Yeniden Gönder</string>
     <string name="sign_up_with_google">Google ile Kayıt Ol</string>
     <string name="google_login_failure">Google ile giriş yaparken bir hata oluştu</string>
 </resources>
