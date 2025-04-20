@@ -173,7 +173,7 @@ class AuthRepositoryImpl @Inject constructor(
         newPassword: String
     ): EmptyDataResult<DataError.Network> {
         val result = httpClient.post<ResetPasswordRequest, Unit>(
-            route = "auth/reset-password",
+            route = "auth/reset-password/",
             body = ResetPasswordRequest(
                 token = token,
                 newPassword = newPassword
