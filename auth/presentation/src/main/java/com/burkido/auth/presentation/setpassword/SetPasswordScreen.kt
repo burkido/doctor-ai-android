@@ -13,7 +13,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.window.DialogProperties
@@ -88,6 +92,14 @@ private fun SetPasswordScreen(
     state: SetPasswordState,
     onAction: (SetPasswordAction) -> Unit
 ) {
+    val keyboardController = LocalSoftwareKeyboardController.current
+    val confirmPasswordFocusRequester = remember { FocusRequester() }
+    
+    val onSetPasswordExplicitlyTriggered = {
+        keyboardController?.hide()
+        onAction(SetPasswordAction.OnSetPasswordClick)
+    }
+    
     GradientBackground {
         Column(
             modifier = Modifier
@@ -111,7 +123,8 @@ private fun SetPasswordScreen(
                 onTogglePasswordVisibility = { onAction(SetPasswordAction.OnTogglePasswordVisibilityClick) },
                 hint = stringResource(id = R.string.password),
                 title = stringResource(id = R.string.password),
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                onKeyboardAction = { confirmPasswordFocusRequester.requestFocus() }
             )
             Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
             MedicineAIPasswordTextField(
@@ -120,7 +133,14 @@ private fun SetPasswordScreen(
                 onTogglePasswordVisibility = { onAction(SetPasswordAction.OnToggleConfirmPasswordVisibilityClick) },
                 hint = stringResource(id = R.string.password_confirm),
                 title = stringResource(id = R.string.password_confirm),
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .focusRequester(confirmPasswordFocusRequester),
+                onKeyboardAction = {
+                    if (state.passwordValidationState.isValidPassword) {
+                        onSetPasswordExplicitlyTriggered()
+                    }
+                }
             )
             Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
             PasswordRequirement(
@@ -145,13 +165,17 @@ private fun SetPasswordScreen(
                 text = stringResource(id = R.string.contains_uppercase_char),
                 isValid = state.passwordValidationState.hasUpperCase
             )
+            PasswordRequirement(
+                text = stringResource(id = R.string.passwords_match),
+                isValid = state.passwordMatch
+            )
             Spacer(modifier = Modifier.height(MaterialTheme.spacing.xlarge))
             MedicineAIActionButton(
                 text = stringResource(id = R.string.confirm),
                 isLoading = state.isSettingPassword,
                 enabled = state.passwordValidationState.isValidPassword,
                 modifier = Modifier.fillMaxWidth(),
-                onClick = { onAction(SetPasswordAction.OnSetPasswordClick) }
+                onClick = { onSetPasswordExplicitlyTriggered() }
             )
         }
     }

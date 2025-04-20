@@ -15,7 +15,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
@@ -90,6 +92,13 @@ private fun EmailNotSent(
     state: ForgotPasswordState.EmailNotSent,
     onAction: (ForgotPasswordAction) -> Unit
 ) {
+    val keyboardController = LocalSoftwareKeyboardController.current
+
+    val onSendEmailExplicitlyTriggered = {
+        keyboardController?.hide()
+        onAction(ForgotPasswordAction.OnSendClick)
+    }
+
     Text(
         text = stringResource(id = R.string.forgot_password),
         style = MaterialTheme.typography.titleLarge,
@@ -103,7 +112,12 @@ private fun EmailNotSent(
         hint = stringResource(id = R.string.example_email),
         title = stringResource(id = R.string.email),
         modifier = Modifier.fillMaxWidth(),
-        keyboardType = KeyboardType.Email
+        keyboardType = KeyboardType.Email,
+        imeAction = ImeAction.Done,
+        onKeyboardAction = {
+            keyboardController?.hide()
+            onAction(ForgotPasswordAction.OnSendClick)
+        },
     )
     Spacer(modifier = Modifier.height(MaterialTheme.spacing.xlarge))
     MedicineAIActionButton(
@@ -111,7 +125,7 @@ private fun EmailNotSent(
         isLoading = state.isSending,
         enabled = state.validEmail,
         modifier = Modifier.fillMaxWidth(),
-        onClick = { onAction(ForgotPasswordAction.OnSendClick) }
+        onClick = { onSendEmailExplicitlyTriggered() },
     )
 }
 
