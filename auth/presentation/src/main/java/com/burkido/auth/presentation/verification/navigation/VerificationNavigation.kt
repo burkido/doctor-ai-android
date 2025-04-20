@@ -24,7 +24,7 @@ fun NavGraphBuilder.verificationScreen(
     composable<VerificationRoute>(
         deepLinks = listOf(
             navDeepLink {
-                uriPattern = "https://assistlyai.space/verify/{token}"
+                uriPattern = "https://assistlyai.space/doctor/verify/{token}"
             }
         )
     ) { _ ->
