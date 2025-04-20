@@ -60,7 +60,7 @@ class ForgotPasswordViewModel @Inject constructor(
     }
 
     private fun onSendClick() {
-        viewModelState.update { it.copy(isSending = true) }
+        viewModelState.update { it.copy(isSending = true, isEmailSent = false) }
         viewModelScope.launch {
             val email = viewModelState.value.emailState.text.toString()
             when (val result = authRepository.forgotPassword(email)) {

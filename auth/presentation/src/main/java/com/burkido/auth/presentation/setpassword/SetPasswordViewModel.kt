@@ -3,10 +3,14 @@
 package com.burkido.auth.presentation.setpassword
 
 import androidx.compose.runtime.snapshotFlow
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.toRoute
 import com.burkido.auth.domain.AuthRepository
 import com.burkido.auth.domain.UserDataValidator
+import com.burkido.auth.presentation.setpassword.navigation.ResetPasswordRoute
+import com.burkido.core.domain.orFallback
 import com.burkido.core.domain.result.Result
 import com.burkido.core.domain.result.getServerErrorAsStringOrEmpty
 import com.burkido.presentation.ui.UiText
@@ -27,7 +31,10 @@ import javax.inject.Inject
 class SetPasswordViewModel @Inject constructor(
     private val authRepository: AuthRepository,
     private val userDataValidator: UserDataValidator,
+    savedStateHandle: SavedStateHandle
 ) : ViewModel() {
+
+    private val token = savedStateHandle.toRoute<ResetPasswordRoute>().token
 
     private val _uiState = MutableStateFlow(SetPasswordState())
     val uiState: StateFlow<SetPasswordState> = _uiState.asStateFlow()
@@ -81,7 +88,7 @@ class SetPasswordViewModel @Inject constructor(
         _uiState.update { it.copy(isSettingPassword = true) }
         viewModelScope.launch {
             val password = _uiState.value.passwordState.text.toString()
-            when (val result = authRepository.resetPassword("UPDATE_WITH_TOKEN", password)) {
+            when (val result = authRepository.resetPassword(token.orFallback("0"), password)) {
                 is Result.Success -> {
                     _uiState.update { it.copy(
                         navigateToLogin = true,
