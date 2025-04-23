@@ -15,7 +15,6 @@ import com.burkido.core.network.get
 import com.burkido.core.network.post
 import com.burkido.core.network.postFormUrlEncoded
 import io.ktor.client.HttpClient
-import timber.log.Timber
 import javax.inject.Inject
 
 class AuthRepositoryImpl @Inject constructor(
@@ -86,16 +85,13 @@ class AuthRepositoryImpl @Inject constructor(
 
     override suspend fun googleSignIn(): Result<SocialLoginResult, DataError.Network> {
         return try {
-            Timber.d("[Social Login - Google] Attempting to connect Google account")
             googleAuthClient.connectSocialAccount()?.let { socialLoginResult ->
                 Result.Success(socialLoginResult)
             } ?: run {
-                Timber.d("[Social Login - Google] Google sign-in failed")
                 Result.Failure(DataError.Network.Unknown)
             }
             //Result.Failure(DataError.Network.Unknown)
         } catch (e: Exception) {
-            Timber.e("[Social Login - Google] Error during Google sign-in: ${e.message}")
             Result.Failure(DataError.Network.Unknown)
         }
     }

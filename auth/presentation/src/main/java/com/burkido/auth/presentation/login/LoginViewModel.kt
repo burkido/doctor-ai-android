@@ -89,11 +89,9 @@ class LoginViewModel @Inject constructor(
 
     private fun onGoogleClick() {
         viewModelScope.launch {
-            Timber.d("[Social Login - Google] Google login clicked")
             val googleLoginResult = authRepository.googleSignIn()
 
             if (googleLoginResult is Result.Failure) {
-                Timber.d("[Social Login - Google] Google login failed: ${googleLoginResult.getServerErrorAsStringOrEmpty()}")
                 _uiState.update { it.copy(userMessage = UiText.DynamicString(googleLoginResult.getServerErrorAsStringOrEmpty())) }
                 return@launch
             }

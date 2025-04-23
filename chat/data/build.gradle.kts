@@ -14,8 +14,8 @@ dependencies {
     implementation(projects.core.data)
     implementation(projects.core.domain)
     implementation(projects.core.database)
+    implementation(projects.core.datastore)
 
     implementation(projects.chat.domain)
     implementation(projects.chat.remote)
-    //implementation(projects.chat.local)
 }
