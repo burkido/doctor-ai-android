@@ -6,7 +6,7 @@ import com.medicineai.core.presentation.designsystem.R as DesignSystemR
 fun Int.toIconUi(): Int =
     when (this) {
         0 -> DesignSystemR.drawable.medicine_ai_logo
-        1 -> R.drawable.ic_baseline_person_24
+        1 -> R.drawable.ic_round_person_24
         2 -> R.drawable.ic_infectious_diseases
         3 -> R.drawable.ic_autoimmune_chronic_diseases
         4 -> R.drawable.ic_public_health_and_preventive_medicine
@@ -20,7 +20,7 @@ fun Int.toIconUi(): Int =
 fun Int.toIconId(): Int =
     when (this) {
         DesignSystemR.drawable.medicine_ai_logo -> 0
-        R.drawable.ic_baseline_person_24 -> 1
+        R.drawable.ic_round_person_24 -> 1
         R.drawable.ic_infectious_diseases -> 2
         R.drawable.ic_autoimmune_chronic_diseases -> 3
         R.drawable.ic_public_health_and_preventive_medicine -> 4
