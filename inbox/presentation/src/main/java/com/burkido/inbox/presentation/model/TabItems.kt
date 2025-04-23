@@ -2,7 +2,6 @@ package com.burkido.inbox.presentation.model
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import com.burkido.presentation.designsystem.theme.MedicineAIICons
 import com.medicineai.inbox.presentation.R
 
 enum class TabItem(
