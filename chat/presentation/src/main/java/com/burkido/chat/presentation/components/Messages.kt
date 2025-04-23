@@ -305,7 +305,6 @@ private fun MessageText(
  */
 @Composable
 private fun SourcesSection(sources: List<SourceUi>) {
-    // Section title with icon
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.padding(bottom = MaterialTheme.spacing.extraSmall)

@@ -63,8 +63,7 @@ fun ChatTopBar(
             onClick = if (selectedCount > 0) onClearSelection else onBackClick,
         ) {
             Icon(
-                imageVector = if (selectedCount > 0)
-                    Icons.Filled.Close else Icons.AutoMirrored.Filled.ArrowBack,
+                imageVector = if (selectedCount > 0) CloseIcon else ArrowBackIcon,
                 contentDescription = if (selectedCount > 0) "Clear selection" else "Back",
                 tint = MaterialTheme.colorScheme.onPrimaryContainer
             )

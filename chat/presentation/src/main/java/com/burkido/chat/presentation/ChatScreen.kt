@@ -31,7 +31,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.burkido.chat.presentation.components.AnimatedBlurryText
 import com.burkido.chat.presentation.components.ChatMessages
 import com.burkido.chat.presentation.components.ChatRenameBottomSheet
@@ -68,7 +67,7 @@ fun ChatScreen(
         state = state,
         shouldRender = { it.showMedicalWarning },
         content = {
-            ImportantMedicalWarningDialog(onDismiss = { viewModel.onAction(ChatAction.OnMedicalWarningDismiss) })
+            ImportantMedicalWarningDialog(onDismiss = { viewModel.onAction(ChatAction.OnConsumeMedicalWarning) })
         }
     )
 
@@ -91,7 +90,6 @@ private fun ChatScreen(
     val context = LocalContext.current
 
     val listState = rememberLazyListState()
-    val scope = rememberCoroutineScope()
 
     // UI State specific to this screen
     var isCreditBottomSheetExpanded by remember { mutableStateOf(false) }
