@@ -10,7 +10,6 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -22,7 +21,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.DialogProperties
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.burkido.home.presentation.components.ExploreTopicItem
@@ -46,6 +44,7 @@ fun HomeRoute(
     onStartChatClick: (String, String, Int) -> Unit,
     onSignOutClick: () -> Unit,
     onNavigateToLegal: (String, String) -> Unit,
+    onHelpClick: () -> Unit,
     viewModel: HomeViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -82,6 +81,13 @@ fun HomeRoute(
         onClear = { viewModel.onAction(HomeAction.OnConsumeTermsOfService) }
     )
 
+    HandleOneTimeEvent(
+        state = state.navigateToHelp,
+        condition = { it },
+        onEvent = onHelpClick,
+        onClear = { viewModel.onAction(HomeAction.OnConsumeHelp) }
+    )
+
     // User message
     HandleOneTimeEventContent(
         state = state.userMessage,
@@ -89,7 +95,19 @@ fun HomeRoute(
         content = {
             MedicineAIDialog(
                 title = stringResource(id = R.string.error),
-                onDismiss = { viewModel.onAction(HomeAction.OnConsumeUserMessage) },
+                onDismiss = { viewModel.onAction(HomeAction.OnConsumeAllUserRelatedEvents) },
+                description = state.userMessage.asString(),
+            )
+        }
+    )
+
+    HandleOneTimeEventContent(
+        state = state.isInvitationEmailSent,
+        shouldRender = { it },
+        content = {
+            MedicineAIDialog(
+                title = stringResource(id = R.string.congratulations),
+                onDismiss = { viewModel.onAction(HomeAction.OnConsumeAllUserRelatedEvents) },
                 description = state.userMessage.asString(),
             )
         }
@@ -180,7 +198,8 @@ private fun HomeScreen(
         onUpgradeClick = { onAction(HomeAction.OnUpgradeClick) }
     )
     InviteFriendBottomSheet(
-        emailState = remember { TextFieldState() },
+        emailState = state.invitedFriendEmailState,
+        isInviteEmailSending = state.isInvitationEmailSending,
         isExpanded = isInviteFriendExpanded,
         onDismiss = { isInviteFriendExpanded = false },
         onInviteClick = { onAction(HomeAction.OnInviteFriendClick(state.invitedFriendEmailState.text.toString())) }

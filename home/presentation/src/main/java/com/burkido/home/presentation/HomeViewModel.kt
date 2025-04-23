@@ -1,5 +1,6 @@
 package com.burkido.home.presentation
 
+import androidx.compose.foundation.text.input.clearText
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.burkido.core.domain.UserPreferences
@@ -11,6 +12,7 @@ import com.burkido.home.domain.HomeRepository
 import com.burkido.home.presentation.mapper.toUi
 import com.burkido.presentation.ui.UiText
 import com.burkido.presentation.ui.toIconId
+import com.medicineai.home.presentation.R
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -48,7 +50,12 @@ class HomeViewModel @Inject constructor(
             HomeAction.OnTermsOfServiceClick -> onTermsOfServiceClick()
             is HomeAction.OnDeleteAccountClick -> onDeleteAccountClick()
             HomeAction.OnSignOutClick -> onSignOutClick()
-            is HomeAction.OnStartChatClick -> onStartChatClick(action.topicTitle, action.namespace, action.iconId)
+            is HomeAction.OnStartChatClick -> onStartChatClick(
+                action.topicTitle,
+                action.namespace,
+                action.iconId
+            )
+
             HomeAction.OnConsumeSubscription -> onConsumeSubscription()
             HomeAction.OnConsumeChat -> onConsumeChat()
             HomeAction.OnConsumeHelp -> onConsumeHelp()
@@ -56,7 +63,7 @@ class HomeViewModel @Inject constructor(
             HomeAction.OnConsumePrivacyPolicy -> onConsumePrivacyPolicy()
             HomeAction.OnConsumeTermsOfService -> onConsumeTermsOfService()
             HomeAction.OnConsumeLogin -> onConsumeLogin()
-            HomeAction.OnConsumeUserMessage -> onConsumeUserMessage()
+            HomeAction.OnConsumeAllUserRelatedEvents -> onConsumeAllUserRelatedEvents()
         }
     }
 
@@ -90,10 +97,26 @@ class HomeViewModel @Inject constructor(
     }
 
     private fun onInviteFriendClick(invitedFriendEmail: String) {
+        _uiState.update { it.copy(isInvitationEmailSending = true) }
         viewModelScope.launch {
-            when (homeRepository.postInviteFriend(invitedFriendEmail)) {
-                is Result.Failure -> Unit
-                is Result.Success -> _uiState.update { it.copy(isInviteEmailSending = true) }
+            when (val result = homeRepository.postInviteFriend(invitedFriendEmail)) {
+                is Result.Failure -> {
+                    _uiState.update {
+                        it.copy(
+                            userMessage = UiText.DynamicString(result.getServerErrorAsStringOrEmpty()),
+                            isInvitationEmailSending = false
+                        )
+                    }
+                }
+
+                is Result.Success -> _uiState.update {
+                    _uiState.value.invitedFriendEmailState.clearText()
+                    it.copy(
+                        isInvitationEmailSending = false,
+                        isInvitationEmailSent = true,
+                        userMessage = UiText.StringResource(R.string.invite_friend_success_message)
+                    )
+                }
             }
         }
     }
@@ -196,7 +219,7 @@ class HomeViewModel @Inject constructor(
         _uiState.update { it.copy(navigateToLogin = false) }
     }
 
-    private fun onConsumeUserMessage() {
-        _uiState.update { it.copy(userMessage = UiText.Empty) }
+    private fun onConsumeAllUserRelatedEvents() {
+        _uiState.update { it.copy(userMessage = UiText.Empty, isInvitationEmailSent = false) }
     }
 }

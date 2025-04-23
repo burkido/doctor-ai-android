@@ -20,5 +20,5 @@ sealed interface HomeAction {
     data object OnConsumePrivacyPolicy : HomeAction
     data object OnConsumeTermsOfService : HomeAction
     data object OnConsumeLogin : HomeAction
-    data object OnConsumeUserMessage : HomeAction
+    data object OnConsumeAllUserRelatedEvents : HomeAction
 }

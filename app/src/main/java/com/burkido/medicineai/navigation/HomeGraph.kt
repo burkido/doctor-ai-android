@@ -12,6 +12,8 @@ import com.burkido.chat.presentation.navigation.navigateToChatWithoutInbox
 import com.burkido.home.presentation.navigation.HomeRoute
 import com.burkido.home.presentation.navigation.homeScreen
 import com.burkido.inbox.presentation.navigation.inboxScreen
+import com.medicineai.help.presentation.navigation.helpScreen
+import com.medicineai.help.presentation.navigation.navigateToHelp
 import com.medicineai.legal.presentation.legalScreen
 import com.medicineai.legal.presentation.navigateToLegal
 import kotlinx.serialization.Serializable
@@ -23,7 +25,8 @@ fun NavGraphBuilder.homeGraph(navController: NavHostController) {
         homeScreen(
             onStartChatClick = navController::navigateToChatWithoutInbox,
             onSignOutClick = navController::navigateToLogin,
-            onNavigateToLegal = navController::navigateToLegal
+            onNavigateToLegal = navController::navigateToLegal,
+            onHelpClick = navController::navigateToHelp
         )
         inboxScreen(
             onNewChatClick = navController::navigateToChatWithEmpty,
@@ -38,8 +41,7 @@ fun NavGraphBuilder.homeGraph(navController: NavHostController) {
                 navController.navigateToChatWithEmpty(navOptions)
             }
         )
-        legalScreen(
-            onBackClick = navController::popBackStack
-        )
+        legalScreen(onBackClick = navController::popBackStack)
+        helpScreen(onBackClick = navController::popBackStack)
     }
 }

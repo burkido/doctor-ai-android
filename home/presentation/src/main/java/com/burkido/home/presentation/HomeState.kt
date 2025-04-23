@@ -13,7 +13,7 @@ import com.burkido.presentation.ui.UiText
  * @property invitedFriendEmailState The state of the text field for inviting a friend via email.
  * @property topicItems A list of topics to be explored on the Home screen.
  * @property clickedItem Information about the currently selected topic including title, namespace and icon.
- * @property isInviteEmailSending Indicates if an invite email is currently being sent.
+ * @property isInvitationEmailSending Indicates if an invite email is currently being sent.
  * @property navigateToSubscription Event flag to navigate to the subscription screen.
  * @property navigateToChat Event flag to navigate to the chat screen.
  * @property navigateToHelp Event flag to navigate to the help screen.
@@ -30,7 +30,8 @@ data class HomeState(
     val invitedFriendEmailState: TextFieldState = TextFieldState(),
     val topicItems: List<ExploreTopicItemUi> = emptyList(),
     val clickedItem: ClickedItem? = null,
-    val isInviteEmailSending: Boolean = false,
+    val isInvitationEmailSending: Boolean = false,
+    val isInvitationEmailSent: Boolean = false,
     val isDeletingAccount: Boolean = false,
     val userMessage:UiText = UiText.Empty,
     // Events
