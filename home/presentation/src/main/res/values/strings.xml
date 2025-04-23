@@ -40,4 +40,6 @@
     <string name="confirm">Confirm</string>
     <string name="cancel">Cancel</string>
     <string name="error">Error</string>
+    <string name="invite_friend_success_message">Friend invited successfully! If they accept your invitation, you\'ll receive 10 extra credits, and your friend will start with 30 credits in their account.</string>
+    <string name="congratulations">Congratulations</string>
 </resources>
