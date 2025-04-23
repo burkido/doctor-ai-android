@@ -81,14 +81,6 @@ fun VerificationSuccessDialog(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center
             )
-
-            Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
-
-            MedicineAIActionButton(
-                text = stringResource(id = R.string.success),
-                isLoading = false,
-                onClick = onDismiss
-            )
         }
     }
 }
