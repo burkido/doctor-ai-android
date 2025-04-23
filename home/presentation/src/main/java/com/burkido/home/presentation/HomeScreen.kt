@@ -66,14 +66,14 @@ fun HomeRoute(
         onEvent = onSignOutClick,
         onClear = { viewModel.onAction(HomeAction.OnConsumeLogin) }
     )
-    
+
     HandleOneTimeEvent(
         state = state.navigateToPrivacyPolicy,
         condition = { it },
         onEvent = { onNavigateToLegal("Privacy Policy", "https://legal.assistlyai.space") },
         onClear = { viewModel.onAction(HomeAction.OnConsumePrivacyPolicy) }
     )
-    
+
     HandleOneTimeEvent(
         state = state.navigateToTermsOfService,
         condition = { it },
