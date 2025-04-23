@@ -85,6 +85,9 @@ dependencies {
 
     implementation(projects.legal.presentation)
 
+    implementation(projects.help.presentation)
+    implementation(projects.help.data)
+
     // Core
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
