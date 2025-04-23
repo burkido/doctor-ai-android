@@ -2,7 +2,6 @@ package com.burkido.chat.presentation
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.text.input.TextFieldState
-import com.burkido.chat.domain.Chat
 import com.burkido.chat.domain.Message
 import com.burkido.chat.domain.Source
 import com.burkido.presentation.ui.UiText
@@ -12,7 +11,7 @@ import com.burkido.presentation.ui.toIconUi
  * Data class representing the state of the chat UI.
  *
  * @property isLoading Indicates if the chat is currently loading.
- * @property isCreditOver Indicates if the user's credit is over.
+ * @property isCreditSufficient Indicates if the user's credit is over.
  * @property isPremium Indicates if the user has a premium account.
  * @property messageState The state of the message input field.
  * @property updatableChatTitleState The state of the chat title input field.
@@ -24,7 +23,7 @@ import com.burkido.presentation.ui.toIconUi
  */
 data class ChatState(
     val isLoading: Boolean = false,
-    val isCreditOver: Boolean = false,
+    val isCreditSufficient: Boolean = true,
     val isPremium: Boolean = false,
     val messageState: TextFieldState = TextFieldState(),
     val updatableChatTitleState: TextFieldState = TextFieldState(),

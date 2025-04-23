@@ -19,9 +19,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.burkido.chat.presentation.MessageType
 import com.burkido.presentation.designsystem.theme.spacing
@@ -42,7 +42,7 @@ fun GeneralMessage(
     timestamp: Long,
     role: MessageType,
     failed: Boolean,
-    isCreditOver: Boolean,
+    isCreditSufficient: Boolean,
     isLastAssistantMessage: Boolean,
     modifier: Modifier = Modifier,
     onRefreshClick: (Long, String) -> Unit,
@@ -77,8 +77,11 @@ fun GeneralMessage(
                     .weight(1f)
                     .padding(end = MaterialTheme.spacing.small)
                     .conditional(
-                        condition = isCreditOver && isLastAssistantMessage,
-                        ifTrue = { cloudy() },
+                        condition = !isCreditSufficient && isLastAssistantMessage,
+                        ifTrue = {
+                            cloudy(radius = 20)
+                                .clip(MaterialTheme.shapes.small)
+                                 },
                     ),
                 color = textColor
             )
@@ -113,7 +116,7 @@ fun GeneralMessage(
         }
 
         // Show "Watch Ad" prompt if credits are over for the last assistant message
-        if (isCreditOver && isLastAssistantMessage) {
+        if (!isCreditSufficient && isLastAssistantMessage) {
             Spacer(modifier = Modifier.height(MaterialTheme.spacing.small))
             Row(
                 modifier = Modifier

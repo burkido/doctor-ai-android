@@ -4,7 +4,6 @@ import com.burkido.chat.data.toDomain
 import com.burkido.chat.data.toEntity
 import com.burkido.chat.data.toRequest
 import com.burkido.chat.domain.AssistantAnswer
-import com.burkido.chat.domain.Chat
 import com.burkido.chat.domain.ChatRepository
 import com.burkido.chat.domain.HistoryItem
 import com.burkido.chat.domain.Inbox
@@ -12,18 +11,20 @@ import com.burkido.chat.domain.Message
 import com.burkido.chat.remote.ChatRequest
 import com.burkido.chat.remote.RemoteChatDataSource
 import com.burkido.core.database.LocalChatDataSource
-import com.burkido.core.database.model.ChatResource
+import com.burkido.core.datastore.SecureDatastoreProvider
 import com.burkido.core.domain.result.DataError
 import com.burkido.core.domain.result.EmptyDataResult
 import com.burkido.core.domain.result.Result
 import com.burkido.core.domain.result.map
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import timber.log.Timber
 import javax.inject.Inject
 
 class ChatRepositoryImpl @Inject constructor(
     private val localChatDataSource: LocalChatDataSource,
-    private val remoteChatDataSource: RemoteChatDataSource
+    private val remoteChatDataSource: RemoteChatDataSource,
+    private val secureDatastoreProvider: SecureDatastoreProvider
 ) : ChatRepository {
 
     override fun getMessagesStream(inboxId: Long): Flow<List<Message>> {
@@ -50,11 +51,16 @@ class ChatRepositoryImpl @Inject constructor(
         val request = ChatRequest(history.toRequest(), message, title, namespace)
         return remoteChatDataSource
             .postMessage(request)
-            .map { it.toDomain() }
+            .map { response ->
+                secureDatastoreProvider.setRemainingCredits(response.remainingCredit)
+                response.toDomain()
+            }
     }
 
     override suspend fun postAddCredit(amount: Int): EmptyDataResult<DataError.Network> {
-        return remoteChatDataSource.postAddCredit(amount)
+        return remoteChatDataSource
+            .postAddCredit(amount)
+            .map { response -> secureDatastoreProvider.setRemainingCredits(response.credit) }
     }
 
     override suspend fun deleteSelectedMessages(messageIds: List<Long>): EmptyDataResult<DataError.Local> {

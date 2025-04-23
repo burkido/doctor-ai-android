@@ -23,7 +23,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -42,11 +41,13 @@ import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.burkido.presentation.ui.HandleOneTimeEvent
 import com.burkido.presentation.ui.HandleOneTimeEventContent
+import com.google.android.gms.ads.AdError
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.admanager.AdManagerAdRequest
 import com.google.android.gms.ads.rewarded.RewardedAd
 import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
 import com.medicineai.chat.presentation.R
+import timber.log.Timber
 
 @Composable
 fun ChatScreen(
@@ -100,8 +101,8 @@ private fun ChatScreen(
     var isAdLoading by remember { mutableStateOf(false) }
     var showAdTrigger by remember { mutableStateOf(false) }
 
-    LaunchedEffect(state.isCreditOver) {
-        if (state.isCreditOver) {
+    LaunchedEffect(state.isCreditSufficient) {
+        if (!state.isCreditSufficient) {
             isCreditBottomSheetExpanded = true
         }
     }
@@ -113,7 +114,7 @@ private fun ChatScreen(
             val adRequest = AdManagerAdRequest.Builder().build()
             RewardedAd.load(
                 context,
-                "ca-app-pub-3940256099942544/5224354917",
+                "ca-app-pub-5291885153292560/5109404213",
                 adRequest,
                 object : RewardedAdLoadCallback() {
                     override fun onAdFailedToLoad(adError: LoadAdError) {
@@ -130,7 +131,7 @@ private fun ChatScreen(
                                     rewardedAdInstance = null
                                 }
 
-                                override fun onAdFailedToShowFullScreenContent(adError: com.google.android.gms.ads.AdError) {
+                                override fun onAdFailedToShowFullScreenContent(adError: AdError) {
                                     rewardedAdInstance = null
                                 }
 
@@ -146,6 +147,7 @@ private fun ChatScreen(
 
     // Effect to show the ad when triggered
     LaunchedEffect(showAdTrigger) {
+        isCreditBottomSheetExpanded = false
         if (showAdTrigger) {
             rewardedAdInstance?.let { ad ->
                 ad.show(context as Activity) { rewardItem ->
@@ -192,12 +194,11 @@ private fun ChatScreen(
                 .padding(innerPadding)
         ) {
             Box(modifier = Modifier.weight(1f)) {
-                // Use messages from ChatUi instead of the old state.messages
                 val chatMessages = state.messages
                 if (chatMessages.isNotEmpty()) {
                     ChatMessages(
                         modifier = Modifier.fillMaxSize(),
-                        isCreditOver = state.isCreditOver,
+                        isCreditSufficient = state.isCreditSufficient,
                         messages = chatMessages,
                         selectedMessageIds = state.selectedMessageIds,
                         listState = listState,
@@ -207,7 +208,9 @@ private fun ChatScreen(
                         onAssistantMessageAnimationIsOver = { messageId ->
                             onAction(ChatAction.OnAssistantMessageAnimationIsOver(messageId))
                         },
-                        onWatchAdsClick = { showAdTrigger = true },
+                        onWatchAdsClick = {
+                            showAdTrigger = true
+                        },
                         onRefreshClick = { messageId, content ->
                             onAction(ChatAction.OnRefreshMessage(messageId, content))
                         }
@@ -239,10 +242,7 @@ private fun ChatScreen(
             CreditOverBottomSheet(
                 isExpanded = isCreditBottomSheetExpanded,
                 onDismiss = { isCreditBottomSheetExpanded = false },
-                onWatchAdsClick = {
-                    showAdTrigger = true
-                    isCreditBottomSheetExpanded = false
-                },
+                onWatchAdsClick = { showAdTrigger = true },
                 onUpgradeClick = {
                     onAction(ChatAction.OnClickUpgrade)
                     isCreditBottomSheetExpanded = false
@@ -318,7 +318,7 @@ fun ChatScreenPreview() {
         ChatScreen(
             state = ChatState(
                 messages = sampleMessages,
-                isCreditOver = false,
+                isCreditSufficient = false,
             ),
             onAction = {}
         )

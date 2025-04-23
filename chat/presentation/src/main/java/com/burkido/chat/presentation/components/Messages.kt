@@ -63,6 +63,7 @@ import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.medicineai.chat.presentation.R
 import kotlinx.coroutines.launch
+import timber.log.Timber
 import java.time.Instant
 import java.time.ZoneId
 
@@ -70,7 +71,7 @@ import java.time.ZoneId
  * Main chat messages container that displays all messages in a conversation.
  * 
  * @param modifier The modifier to be applied to the container
- * @param isCreditOver Whether the user has run out of credits
+ * @param isCreditSufficient Whether the user has run out of credits
  * @param messages List of message UI models to display
  * @param selectedMessageIds Set of selected message IDs for multi-selection mode
  * @param listState State object for the lazy list
@@ -82,7 +83,7 @@ import java.time.ZoneId
 @Composable
 fun ChatMessages(
     modifier: Modifier = Modifier,
-    isCreditOver: Boolean,
+    isCreditSufficient: Boolean,
     messages: List<MessageUi>,
     selectedMessageIds: Set<Long>,
     listState: LazyListState,
@@ -128,7 +129,7 @@ fun ChatMessages(
                 MessageItem(
                     message = message,
                     isSelected = selectedMessageIds.contains(message.id),
-                    isCreditOver = isCreditOver,
+                    isCreditSufficient = isCreditSufficient,
                     isLastAndAssistantMessage = isLastAndAssistantMessage,
                     onLongClick = { onToggleSelection(message.id) },
                     onClick = {
@@ -182,7 +183,7 @@ private fun shouldShowDateHeader(messages: List<MessageUi>, index: Int): Boolean
 private fun MessageItem(
     message: MessageUi,
     isSelected: Boolean,
-    isCreditOver: Boolean,
+    isCreditSufficient: Boolean,
     isLastAndAssistantMessage: Boolean,
     onLongClick: () -> Unit,
     onClick: () -> Unit,
@@ -212,7 +213,7 @@ private fun MessageItem(
         Spacer(modifier = Modifier.width(MaterialTheme.spacing.small))
         MessageContent(
             message = message,
-            isCreditOver = isCreditOver,
+            isCreditSufficient = isCreditSufficient,
             isLastAndAssistantMessage = isLastAndAssistantMessage,
             onAssistantMessageAnimationIsOver = onAssistantMessageAnimationIsOver,
             onWatchAdsClick = onWatchAdsClick,
@@ -245,7 +246,7 @@ private fun MessageIcon(iconResId: Int) {
 @Composable
 private fun RowScope.MessageContent(
     message: MessageUi,
-    isCreditOver: Boolean,
+    isCreditSufficient: Boolean,
     isLastAndAssistantMessage: Boolean,
     onAssistantMessageAnimationIsOver: (Long) -> Unit,
     onWatchAdsClick: () -> Unit,
@@ -254,7 +255,7 @@ private fun RowScope.MessageContent(
     Column(modifier = Modifier.weight(1f)) {
         MessageText(
             message = message,
-            isCreditOver = isCreditOver,
+            isCreditSufficient = isCreditSufficient,
             isLastAndAssistantMessage = isLastAndAssistantMessage,
             onAssistantMessageAnimationIsOver = onAssistantMessageAnimationIsOver,
             onWatchAdsClick = onWatchAdsClick,
@@ -274,13 +275,13 @@ private fun RowScope.MessageContent(
 @Composable
 private fun MessageText(
     message: MessageUi,
-    isCreditOver: Boolean,
+    isCreditSufficient: Boolean,
     isLastAndAssistantMessage: Boolean,
     onAssistantMessageAnimationIsOver: (Long) -> Unit,
     onWatchAdsClick: () -> Unit,
     onRefreshClick: (Long, String) -> Unit
 ) {
-    if (!isCreditOver && isLastAndAssistantMessage && !message.read) {
+    if (isCreditSufficient && isLastAndAssistantMessage && !message.read) {
         TypewriterEffect(
             text = message.content,
             onAnimationFinished = { onAssistantMessageAnimationIsOver(message.id) }
@@ -292,7 +293,7 @@ private fun MessageText(
             timestamp = message.date.toLong(),
             role = message.role,
             failed = message.failed,
-            isCreditOver = isCreditOver,
+            isCreditSufficient = isCreditSufficient,
             isLastAssistantMessage = isLastAndAssistantMessage,
             onRefreshClick = onRefreshClick,
             onWatchAdsClick = onWatchAdsClick
@@ -573,7 +574,7 @@ fun ChatMessagesPreview() {
         )
 
         ChatMessages(
-            isCreditOver = false,
+            isCreditSufficient = false,
             messages = messages,
             selectedMessageIds = emptySet(),
             listState = rememberLazyListState(),

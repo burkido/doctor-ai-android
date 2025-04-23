@@ -12,6 +12,8 @@ import com.burkido.chat.domain.toHistoryItem
 import com.burkido.chat.presentation.navigation.ChatRoute
 import com.burkido.core.datastore.SecureDatastoreProvider
 import com.burkido.core.domain.result.Result
+import com.burkido.core.domain.result.getContentOrNull
+import com.burkido.core.domain.result.map
 import com.burkido.presentation.ui.UiText
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -22,6 +24,7 @@ import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import timber.log.Timber
 import javax.inject.Inject
 
 @HiltViewModel
@@ -160,6 +163,8 @@ class ChatViewModel @Inject constructor(
                 return@launch
             }
 
+            val isCreditSufficient = apiResult.getContentOrNull()?.isCreditSufficient ?: true
+
             val assistantAnswer = (apiResult as Result.Success).data
             val assistantMessage = Message(
                 content = assistantAnswer.content,
@@ -187,7 +192,7 @@ class ChatViewModel @Inject constructor(
                 return@launch
             }
 
-            _uiState.update { it.copy(isLoading = false) }
+            _uiState.update { it.copy(isLoading = false, isCreditSufficient = isCreditSufficient) }
         }
     }
 
@@ -348,11 +353,12 @@ class ChatViewModel @Inject constructor(
             combine(
                 chatRepository.getMessagesStream(inboxId),
                 secureDataStoreProvider.readValueStream()
-            ) { messages, isPremium ->
+            ) { messages, authInfo ->
                 _uiState.update { state ->
                     state.copy(
                         messages = messages.map { it.toUi() },
-                        isPremium = isPremium.isPremium
+                        isPremium = authInfo.isPremium,
+                        isCreditSufficient = authInfo.remainingCredits > 0,
                     )
                 }
             }.collectLatest { }
