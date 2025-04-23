@@ -37,7 +37,7 @@ fun ImportantMedicalWarningDialog(
 ) {
     Dialog(
         onDismissRequest = onDismiss,
-        properties = DialogProperties(dismissOnClickOutside = false)
+        properties = DialogProperties(dismissOnClickOutside = true)
     ) {
         Column(
             modifier = modifier
