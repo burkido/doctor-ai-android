@@ -7,6 +7,7 @@ import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import com.burkido.presentation.designsystem.components.MedicineAIActionButton
@@ -22,8 +23,16 @@ fun InviteFriendBottomSheet(
     isExpanded: Boolean,
     onDismiss: () -> Unit,
     onInviteClick: () -> Unit,
+    isInviteEmailSending: Boolean,
 ) {
     if (isExpanded) {
+        val keyboardController = LocalSoftwareKeyboardController.current
+
+        val onLoginExplicitlyTriggered = {
+            keyboardController?.hide()
+            onInviteClick()
+        }
+
         MedicineAIBottomModalSheet(onDismissRequest = onDismiss) {
             Column(
                 modifier = Modifier
@@ -35,13 +44,18 @@ fun InviteFriendBottomSheet(
                     startIcon = BoltIcon,
                     endIcon = null,
                     keyboardType = KeyboardType.Email,
+                    onKeyboardAction = {
+                        if (emailState.text.isNotEmpty()) {
+                            onLoginExplicitlyTriggered()
+                        }
+                    },
                     hint = stringResource(R.string.example_email),
                     title = stringResource(R.string.email),
                     modifier = Modifier.fillMaxWidth()
                 )
                 MedicineAIActionButton(
                     text = stringResource(id = R.string.invite),
-                    isLoading = false,
+                    isLoading = isInviteEmailSending,
                     enabled = emailState.text.isNotEmpty(),
                     onClick = onInviteClick,
                     modifier = Modifier
