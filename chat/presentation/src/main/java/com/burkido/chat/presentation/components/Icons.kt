@@ -20,3 +20,11 @@ val SourceIcon: ImageVector
 val SendIcon: ImageVector
     @Composable
     get() = ImageVector.vectorResource(R.drawable.ic_rounded_send_24)
+
+val ArrowBackIcon: ImageVector
+    @Composable
+    get() = ImageVector.vectorResource(R.drawable.ic_round_arrow_back_24)
+
+val CloseIcon: ImageVector
+    @Composable
+    get() = ImageVector.vectorResource(R.drawable.ic_round_close_24)

@@ -9,10 +9,6 @@ val BoltIcon: ImageVector
     @Composable
     get() = ImageVector.vectorResource(id = R.drawable.ic_outline_bolt_24)
 
-val PersonIcon: ImageVector
-    @Composable
-    get() = ImageVector.vectorResource(id = R.drawable.ic_baseline_person_24)
-
 val DiamondIcon: ImageVector
     @Composable
     get() = ImageVector.vectorResource(id = R.drawable.ic_baseline_diamond_24)
@@ -52,3 +48,7 @@ val PrivacyPolicyIcon: ImageVector
 val TermsOfServiceIcon: ImageVector
     @Composable
     get() = ImageVector.vectorResource(id = R.drawable.ic_baseline_menu_book_24)
+
+val PersonIcon: ImageVector
+    @Composable
+    get() = ImageVector.vectorResource(id = R.drawable.ic_round_person_24)
