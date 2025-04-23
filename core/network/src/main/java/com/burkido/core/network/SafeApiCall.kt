@@ -28,6 +28,7 @@ suspend inline fun <reified T> responseToResult(response: HttpResponse): Result<
     return when (response.status.value) {
         in 200..299 -> Result.Success(response.body<T>())
         else -> {
+            Timber.e("HttpClient responseToResult error: ${response.status.value} ${response.status.description}")
             val error = Json.decodeFromString<ErrorResponse>(response.bodyAsText())
             Result.Failure(DataError.Network.Server(error.detail))
         }
