@@ -15,6 +15,6 @@ class MedicineAIApplication : Application() {
         if (BuildConfig.DEBUG) {
             Timber.plant(Timber.DebugTree())
         }
-        Firebase.crashlytics.isCrashlyticsCollectionEnabled = false
+        //Firebase.crashlytics.isCrashlyticsCollectionEnabled = true
     }
 }
