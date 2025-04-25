@@ -46,6 +46,7 @@ import com.burkido.presentation.ui.HandleOneTimeEvent
 import com.burkido.presentation.ui.HandleOneTimeEventContent
 import com.burkido.presentation.ui.UiText
 import com.medicineai.auth.presentation.R
+import com.medicineai.core.analytics.TrackScreenViewEvent
 
 @Composable
 fun RegisterRoute(
@@ -53,6 +54,8 @@ fun RegisterRoute(
     onNavigateToHome: () -> Unit,
     viewModel: RegisterViewModel = hiltViewModel()
 ) {
+    TrackScreenViewEvent(screenName = "Register")
+
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
     LaunchedEffect(Unit) {

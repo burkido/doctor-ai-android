@@ -34,12 +34,15 @@ import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.burkido.presentation.ui.HandleOneTimeEvent
 import com.medicineai.auth.presentation.R
+import com.medicineai.core.analytics.TrackScreenViewEvent
 
 @Composable
 fun ForgotPasswordRoute(
     onBackClick: () -> Unit,
     viewModel: ForgotPasswordViewModel = hiltViewModel()
 ) {
+    TrackScreenViewEvent(screenName = "ForgotPassword")
+
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
     HandleOneTimeEvent(

@@ -43,6 +43,7 @@ import com.burkido.presentation.ui.HandleOneTimeEvent
 import com.burkido.presentation.ui.HandleOneTimeEventContent
 import com.burkido.presentation.ui.UiText
 import com.medicineai.auth.presentation.R
+import com.medicineai.core.analytics.TrackScreenViewEvent
 
 @Composable
 fun LoginRoute(
@@ -51,6 +52,8 @@ fun LoginRoute(
     onSuccessfullyLoggedIn: () -> Unit,
     viewModel: LoginViewModel = hiltViewModel(),
 ) {
+    TrackScreenViewEvent(screenName = "Login")
+
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
     LaunchedEffect(Unit) {

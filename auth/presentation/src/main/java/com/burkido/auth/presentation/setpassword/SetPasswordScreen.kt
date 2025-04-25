@@ -35,12 +35,15 @@ import com.burkido.presentation.ui.HandleOneTimeEventContent
 import com.burkido.presentation.ui.HandleOneTimeEventContentWithTimedDialog
 import com.burkido.presentation.ui.UiText
 import com.medicineai.auth.presentation.R
+import com.medicineai.core.analytics.TrackScreenViewEvent
 
 @Composable
 fun SetPasswordRoute(
     onSetPasswordSuccessfully: () -> Unit,
     viewModel: SetPasswordViewModel = hiltViewModel()
 ) {
+    TrackScreenViewEvent(screenName = "SetPassword")
+
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
     LaunchedEffect(Unit) {

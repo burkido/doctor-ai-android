@@ -31,12 +31,15 @@ import com.burkido.presentation.ui.HandleOneTimeEventContent
 import com.burkido.presentation.ui.HandleOneTimeEventContentWithTimedDialog
 import com.burkido.presentation.ui.UiText
 import com.medicineai.auth.presentation.R
+import com.medicineai.core.analytics.TrackScreenViewEvent
 
 @Composable
 fun VerificationScreen(
     onVerificationSuccess: () -> Unit,
     viewModel: VerificationViewModel = hiltViewModel(),
 ) {
+    TrackScreenViewEvent(screenName = "Verification")
+
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val countdownState by viewModel.countdownSeconds.collectAsStateWithLifecycle()
 

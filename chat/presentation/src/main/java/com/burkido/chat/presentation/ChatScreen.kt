@@ -47,6 +47,7 @@ import com.google.android.gms.ads.admanager.AdManagerAdRequest
 import com.google.android.gms.ads.rewarded.RewardedAd
 import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
 import com.medicineai.chat.presentation.R
+import com.medicineai.core.analytics.TrackScreenViewEvent
 import timber.log.Timber
 
 @Composable
@@ -55,6 +56,8 @@ fun ChatScreen(
     onNewChatClick: () -> Unit,
     viewModel: ChatViewModel = hiltViewModel()
 ) {
+    TrackScreenViewEvent(screenName = "Chat")
+
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
     HandleOneTimeEvent(

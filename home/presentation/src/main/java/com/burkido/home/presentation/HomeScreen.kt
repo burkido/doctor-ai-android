@@ -37,6 +37,7 @@ import com.burkido.presentation.ui.HandleOneTimeEvent
 import com.burkido.presentation.ui.HandleOneTimeEventContent
 import com.burkido.presentation.ui.LoadingContainer
 import com.burkido.presentation.ui.UiText
+import com.medicineai.core.analytics.TrackScreenViewEvent
 import com.medicineai.home.presentation.R
 
 @Composable
@@ -47,6 +48,8 @@ fun HomeRoute(
     onHelpClick: () -> Unit,
     viewModel: HomeViewModel = hiltViewModel()
 ) {
+    TrackScreenViewEvent(screenName = "Home")
+
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
     HandleOneTimeEvent(

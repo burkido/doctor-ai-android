@@ -12,6 +12,7 @@ import androidx.activity.viewModels
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
@@ -23,16 +24,22 @@ import com.burkido.medicineai.ui.MedicineAIApp
 import com.burkido.medicineai.ui.rememberMedicineAIAppState
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.google.android.gms.ads.MobileAds
+import com.medicineai.core.analytics.LocalAnalyticsHelper
+import com.medicineai.core.analytics.Logger
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
     private val viewModel: MainViewModel by viewModels()
     private val deepLinkUri = mutableStateOf<Uri?>(null)
+
+    @Inject
+    lateinit var analyticsLogger: Logger
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -57,9 +64,7 @@ class MainActivity : ComponentActivity() {
             )
         }
 
-        enableEdgeToEdge(
-            navigationBarStyle = systemBarStyle,
-        )
+        enableEdgeToEdge(navigationBarStyle = systemBarStyle)
 
         val backgroundScope = CoroutineScope(Dispatchers.IO)
 
@@ -73,16 +78,18 @@ class MainActivity : ComponentActivity() {
                 val uiState by viewModel.uiState.collectAsStateWithLifecycle()
                 val appState = rememberMedicineAIAppState()
 
-                Surface(
-                    modifier = Modifier.fillMaxSize(),
-                    color = MaterialTheme.colorScheme.surfaceContainer
-                ) {
-                    if (uiState.startDestination.isNotEmpty()) {
-                        MedicineAIApp(
-                            appState = appState,
-                            startDestination = uiState.startDestination,
-                            deepLinkUri = deepLinkUri.value,
-                        )
+                CompositionLocalProvider(LocalAnalyticsHelper provides analyticsLogger) {
+                    Surface(
+                        modifier = Modifier.fillMaxSize(),
+                        color = MaterialTheme.colorScheme.surfaceContainer
+                    ) {
+                        if (uiState.startDestination.isNotEmpty()) {
+                            MedicineAIApp(
+                                appState = appState,
+                                startDestination = uiState.startDestination,
+                                deepLinkUri = deepLinkUri.value,
+                            )
+                        }
                     }
                 }
             }

@@ -33,6 +33,7 @@ import com.burkido.presentation.designsystem.components.MedicineAIToolbar
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.burkido.presentation.ui.HandleOneTimeEventContent
+import com.medicineai.core.analytics.TrackScreenViewEvent
 
 private const val MAX_FEEDBACK_LENGTH = 500
 
@@ -42,6 +43,8 @@ fun HelpScreen(
     onBackClick: () -> Unit,
     viewModel: HelpViewModel = hiltViewModel()
 ) {
+    TrackScreenViewEvent(screenName = "Help")
+
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     
     LaunchedEffect(Unit) {
