@@ -14,7 +14,6 @@ import com.burkido.auth.presentation.extension.logGoogleRegisterAttempt
 import com.burkido.auth.presentation.extension.logGoogleRegisterFailure
 import com.burkido.auth.presentation.extension.logGoogleRegisterSuccess
 import com.burkido.auth.presentation.extension.logLoginFromRegisterClick
-import com.burkido.auth.presentation.extension.logPasswordValidationChange
 import com.burkido.auth.presentation.extension.logRegisterAttempt
 import com.burkido.auth.presentation.extension.logRegisterFailure
 import com.burkido.auth.presentation.extension.logRegisterSuccess
@@ -90,13 +89,7 @@ class RegisterViewModel @Inject constructor(
                         confirmPassword.toString()
                     )
                     
-                    val wasRegisterEnabled = _uiState.value.isRegisterEnabled
                     val isRegisterEnabled = isValidEmail && passwordValidation.isValidPassword && passwordsMatch
-                    
-                    // Log password validation state changes
-                    if (wasRegisterEnabled != isRegisterEnabled) {
-                        logger.logPasswordValidationChange(isRegisterEnabled)
-                    }
 
                     _uiState.update {
                         it.copy(

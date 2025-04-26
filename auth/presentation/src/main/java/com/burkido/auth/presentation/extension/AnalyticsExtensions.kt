@@ -146,20 +146,37 @@ internal fun Logger.logGoogleRegisterFailure(errorMessage: String, hasInviteCode
         ),
     )
 
-internal fun Logger.logPasswordValidationChange(isValid: Boolean) =
-    logEvent(
-        AnalyticsEvent(
-            type = "password_validation_change",
-            extras = listOf(
-                Param(key = "is_valid", value = isValid.toString()),
-            ),
-        ),
-    )
-
 internal fun Logger.logLoginFromRegisterClick() =
     logEvent(
         AnalyticsEvent(
             type = "login_from_register_click",
             extras = emptyList(),
+        ),
+    )
+
+// Set/Reset Password analytics events
+internal fun Logger.logPasswordResetAttempt() =
+    logEvent(
+        AnalyticsEvent(
+            type = "password_reset_attempt",
+            extras = emptyList(),
+        ),
+    )
+
+internal fun Logger.logPasswordResetSuccess() =
+    logEvent(
+        AnalyticsEvent(
+            type = "password_reset_success",
+            extras = emptyList(),
+        ),
+    )
+
+internal fun Logger.logPasswordResetFailure(errorMessage: String) =
+    logEvent(
+        AnalyticsEvent(
+            type = "password_reset_failure",
+            extras = listOf(
+                Param(key = "error_message", value = errorMessage),
+            ),
         ),
     )
