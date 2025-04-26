@@ -32,6 +32,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.burkido.auth.domain.UserDataValidator
 import com.burkido.auth.presentation.components.MedicineAIPasswordTextField
+import com.burkido.auth.presentation.extension.logLoginFromRegisterClick
 import com.burkido.auth.presentation.icons.EmailIcon
 import com.burkido.auth.presentation.register.components.GoogleAuthenticationButton
 import com.burkido.auth.presentation.register.components.PasswordRequirement
@@ -46,6 +47,7 @@ import com.burkido.presentation.ui.HandleOneTimeEvent
 import com.burkido.presentation.ui.HandleOneTimeEventContent
 import com.burkido.presentation.ui.UiText
 import com.medicineai.auth.presentation.R
+import com.medicineai.core.analytics.LocalAnalyticsHelper
 import com.medicineai.core.analytics.TrackScreenViewEvent
 
 @Composable
@@ -99,6 +101,7 @@ private fun RegisterScreen(
     state: RegisterState,
     onAction: (RegisterAction) -> Unit,
 ) {
+    val logger = LocalAnalyticsHelper.current
     val keyboardController = LocalSoftwareKeyboardController.current
     val focusRequester = remember { FocusRequester() }
 
@@ -153,6 +156,7 @@ private fun RegisterScreen(
                         start = offset,
                         end = offset
                     ).firstOrNull()?.let {
+                        logger.logLoginFromRegisterClick()
                         onAction(RegisterAction.OnLoginClick)
                     }
                 }
