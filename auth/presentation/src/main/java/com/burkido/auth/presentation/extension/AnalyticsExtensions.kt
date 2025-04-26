@@ -2,31 +2,40 @@ package com.burkido.auth.presentation.extension
 
 import com.medicineai.core.analytics.AnalyticsEvent
 import com.medicineai.core.analytics.AnalyticsEvent.Param
+import com.medicineai.core.analytics.AnalyticsEvent.Types
+import com.medicineai.core.analytics.AnalyticsEvent.ParamKeys
 import com.medicineai.core.analytics.Logger
 
 // Login analytics events
 internal fun Logger.logLoginAttempt() =
     logEvent(
         AnalyticsEvent(
-            type = "login_attempt",
-            extras = emptyList(),
+            type = Types.LOGIN,
+            extras = listOf(
+                Param(key = ParamKeys.METHOD, value = "email"),
+            ),
         ),
     )
 
 internal fun Logger.logLoginSuccess() =
     logEvent(
         AnalyticsEvent(
-            type = "login_success",
-            extras = emptyList(),
+            type = Types.LOGIN,
+            extras = listOf(
+                Param(key = ParamKeys.METHOD, value = "email"),
+                Param(key = ParamKeys.SUCCESS, value = "1"),
+            ),
         ),
     )
 
 internal fun Logger.logLoginFailure(errorMessage: String) =
     logEvent(
         AnalyticsEvent(
-            type = "login_failure",
+            type = Types.LOGIN,
             extras = listOf(
-                Param(key = "error_message", value = errorMessage),
+                Param(key = ParamKeys.METHOD, value = "email"),
+                Param(key = ParamKeys.SUCCESS, value = "0"),
+                Param(key = ParamKeys.ERROR_MESSAGE, value = errorMessage),
             ),
         ),
     )
@@ -34,25 +43,32 @@ internal fun Logger.logLoginFailure(errorMessage: String) =
 internal fun Logger.logGoogleSignInAttempt() =
     logEvent(
         AnalyticsEvent(
-            type = "google_sign_in_attempt",
-            extras = emptyList(),
+            type = Types.LOGIN,
+            extras = listOf(
+                Param(key = ParamKeys.METHOD, value = "google"),
+            ),
         ),
     )
 
 internal fun Logger.logGoogleSignInSuccess() =
     logEvent(
         AnalyticsEvent(
-            type = "google_sign_in_success",
-            extras = emptyList(),
+            type = Types.LOGIN,
+            extras = listOf(
+                Param(key = ParamKeys.METHOD, value = "google"),
+                Param(key = ParamKeys.SUCCESS, value = "1"),
+            ),
         ),
     )
 
 internal fun Logger.logGoogleSignInFailure(errorMessage: String) =
     logEvent(
         AnalyticsEvent(
-            type = "google_sign_in_failure",
+            type = Types.LOGIN,
             extras = listOf(
-                Param(key = "error_message", value = errorMessage),
+                Param(key = ParamKeys.METHOD, value = "google"),
+                Param(key = ParamKeys.SUCCESS, value = "0"),
+                Param(key = ParamKeys.ERROR_MESSAGE, value = errorMessage),
             ),
         ),
     )
@@ -60,7 +76,7 @@ internal fun Logger.logGoogleSignInFailure(errorMessage: String) =
 internal fun Logger.logForgotPasswordClick() =
     logEvent(
         AnalyticsEvent(
-            type = "forgot_password_click",
+            type = Types.FORGOT_PASSWORD_CLICK,
             extras = emptyList(),
         ),
     )
@@ -68,7 +84,7 @@ internal fun Logger.logForgotPasswordClick() =
 internal fun Logger.logSignUpClick() =
     logEvent(
         AnalyticsEvent(
-            type = "sign_up_click",
+            type = Types.SIGN_UP_CLICK,
             extras = emptyList(),
         ),
     )
@@ -76,9 +92,9 @@ internal fun Logger.logSignUpClick() =
 internal fun Logger.logTogglePasswordVisibility(isVisible: Boolean) =
     logEvent(
         AnalyticsEvent(
-            type = "toggle_password_visibility",
+            type = Types.TOGGLE_PASSWORD_VISIBILITY,
             extras = listOf(
-                Param(key = "is_visible", value = isVisible.toString()),
+                Param(key = ParamKeys.IS_VISIBLE, value = isVisible.toString()),
             ),
         ),
     )
@@ -87,9 +103,10 @@ internal fun Logger.logTogglePasswordVisibility(isVisible: Boolean) =
 internal fun Logger.logRegisterAttempt(hasInviteCode: Boolean) =
     logEvent(
         AnalyticsEvent(
-            type = "register_attempt",
+            type = Types.SIGN_UP,
             extras = listOf(
-                Param(key = "has_invite_code", value = hasInviteCode.toString()),
+                Param(key = ParamKeys.METHOD, value = "email"),
+                Param(key = ParamKeys.HAS_INVITE_CODE, value = hasInviteCode.toString()),
             ),
         ),
     )
@@ -97,9 +114,11 @@ internal fun Logger.logRegisterAttempt(hasInviteCode: Boolean) =
 internal fun Logger.logRegisterSuccess(hasInviteCode: Boolean) =
     logEvent(
         AnalyticsEvent(
-            type = "register_success",
+            type = Types.SIGN_UP,
             extras = listOf(
-                Param(key = "has_invite_code", value = hasInviteCode.toString()),
+                Param(key = ParamKeys.METHOD, value = "email"),
+                Param(key = ParamKeys.SUCCESS, value = "1"),
+                Param(key = ParamKeys.HAS_INVITE_CODE, value = hasInviteCode.toString()),
             ),
         ),
     )
@@ -107,10 +126,12 @@ internal fun Logger.logRegisterSuccess(hasInviteCode: Boolean) =
 internal fun Logger.logRegisterFailure(errorMessage: String, hasInviteCode: Boolean) =
     logEvent(
         AnalyticsEvent(
-            type = "register_failure",
+            type = Types.SIGN_UP,
             extras = listOf(
-                Param(key = "error_message", value = errorMessage),
-                Param(key = "has_invite_code", value = hasInviteCode.toString()),
+                Param(key = ParamKeys.METHOD, value = "email"),
+                Param(key = ParamKeys.SUCCESS, value = "0"),
+                Param(key = ParamKeys.ERROR_MESSAGE, value = errorMessage),
+                Param(key = ParamKeys.HAS_INVITE_CODE, value = hasInviteCode.toString()),
             ),
         ),
     )
@@ -118,9 +139,10 @@ internal fun Logger.logRegisterFailure(errorMessage: String, hasInviteCode: Bool
 internal fun Logger.logGoogleRegisterAttempt(hasInviteCode: Boolean) =
     logEvent(
         AnalyticsEvent(
-            type = "google_register_attempt",
+            type = Types.SIGN_UP,
             extras = listOf(
-                Param(key = "has_invite_code", value = hasInviteCode.toString()),
+                Param(key = ParamKeys.METHOD, value = "google"),
+                Param(key = ParamKeys.HAS_INVITE_CODE, value = hasInviteCode.toString()),
             ),
         ),
     )
@@ -128,9 +150,11 @@ internal fun Logger.logGoogleRegisterAttempt(hasInviteCode: Boolean) =
 internal fun Logger.logGoogleRegisterSuccess(hasInviteCode: Boolean) =
     logEvent(
         AnalyticsEvent(
-            type = "google_register_success",
+            type = Types.SIGN_UP,
             extras = listOf(
-                Param(key = "has_invite_code", value = hasInviteCode.toString()),
+                Param(key = ParamKeys.METHOD, value = "google"),
+                Param(key = ParamKeys.SUCCESS, value = "1"),
+                Param(key = ParamKeys.HAS_INVITE_CODE, value = hasInviteCode.toString()),
             ),
         ),
     )
@@ -138,10 +162,12 @@ internal fun Logger.logGoogleRegisterSuccess(hasInviteCode: Boolean) =
 internal fun Logger.logGoogleRegisterFailure(errorMessage: String, hasInviteCode: Boolean) =
     logEvent(
         AnalyticsEvent(
-            type = "google_register_failure",
+            type = Types.SIGN_UP,
             extras = listOf(
-                Param(key = "error_message", value = errorMessage),
-                Param(key = "has_invite_code", value = hasInviteCode.toString()),
+                Param(key = ParamKeys.METHOD, value = "google"),
+                Param(key = ParamKeys.SUCCESS, value = "0"),
+                Param(key = ParamKeys.ERROR_MESSAGE, value = errorMessage),
+                Param(key = ParamKeys.HAS_INVITE_CODE, value = hasInviteCode.toString()),
             ),
         ),
     )
@@ -149,7 +175,7 @@ internal fun Logger.logGoogleRegisterFailure(errorMessage: String, hasInviteCode
 internal fun Logger.logLoginFromRegisterClick() =
     logEvent(
         AnalyticsEvent(
-            type = "login_from_register_click",
+            type = Types.LOGIN_FROM_REGISTER_CLICK,
             extras = emptyList(),
         ),
     )
@@ -158,7 +184,7 @@ internal fun Logger.logLoginFromRegisterClick() =
 internal fun Logger.logPasswordResetAttempt() =
     logEvent(
         AnalyticsEvent(
-            type = "password_reset_attempt",
+            type = Types.PASSWORD_RESET_ATTEMPT,
             extras = emptyList(),
         ),
     )
@@ -166,7 +192,7 @@ internal fun Logger.logPasswordResetAttempt() =
 internal fun Logger.logPasswordResetSuccess() =
     logEvent(
         AnalyticsEvent(
-            type = "password_reset_success",
+            type = Types.PASSWORD_RESET_SUCCESS,
             extras = emptyList(),
         ),
     )
@@ -174,9 +200,9 @@ internal fun Logger.logPasswordResetSuccess() =
 internal fun Logger.logPasswordResetFailure(errorMessage: String) =
     logEvent(
         AnalyticsEvent(
-            type = "password_reset_failure",
+            type = Types.PASSWORD_RESET_FAILURE,
             extras = listOf(
-                Param(key = "error_message", value = errorMessage),
+                Param(key = ParamKeys.ERROR_MESSAGE, value = errorMessage),
             ),
         ),
     )
@@ -185,7 +211,7 @@ internal fun Logger.logPasswordResetFailure(errorMessage: String) =
 internal fun Logger.logVerificationAttempt() =
     logEvent(
         AnalyticsEvent(
-            type = "verification_attempt",
+            type = Types.VERIFICATION_ATTEMPT,
             extras = emptyList(),
         ),
     )
@@ -193,7 +219,7 @@ internal fun Logger.logVerificationAttempt() =
 internal fun Logger.logVerificationSuccess() =
     logEvent(
         AnalyticsEvent(
-            type = "verification_success",
+            type = Types.VERIFICATION_SUCCESS,
             extras = emptyList(),
         ),
     )
@@ -201,9 +227,9 @@ internal fun Logger.logVerificationSuccess() =
 internal fun Logger.logVerificationFailure(errorMessage: String) =
     logEvent(
         AnalyticsEvent(
-            type = "verification_failure",
+            type = Types.VERIFICATION_FAILURE,
             extras = listOf(
-                Param(key = "error_message", value = errorMessage),
+                Param(key = ParamKeys.ERROR_MESSAGE, value = errorMessage),
             ),
         ),
     )
@@ -211,7 +237,7 @@ internal fun Logger.logVerificationFailure(errorMessage: String) =
 internal fun Logger.logResendCodeAttempt() =
     logEvent(
         AnalyticsEvent(
-            type = "resend_code_attempt",
+            type = Types.RESEND_CODE_ATTEMPT,
             extras = emptyList(),
         ),
     )
@@ -219,7 +245,7 @@ internal fun Logger.logResendCodeAttempt() =
 internal fun Logger.logResendCodeSuccess() =
     logEvent(
         AnalyticsEvent(
-            type = "resend_code_success",
+            type = Types.RESEND_CODE_SUCCESS,
             extras = emptyList(),
         ),
     )
@@ -227,9 +253,9 @@ internal fun Logger.logResendCodeSuccess() =
 internal fun Logger.logResendCodeFailure(errorMessage: String) =
     logEvent(
         AnalyticsEvent(
-            type = "resend_code_failure",
+            type = Types.RESEND_CODE_FAILURE,
             extras = listOf(
-                Param(key = "error_message", value = errorMessage),
+                Param(key = ParamKeys.ERROR_MESSAGE, value = errorMessage),
             ),
         ),
     )
@@ -238,7 +264,7 @@ internal fun Logger.logResendCodeFailure(errorMessage: String) =
 internal fun Logger.logForgotPasswordAttempt() =
     logEvent(
         AnalyticsEvent(
-            type = "forgot_password_attempt",
+            type = Types.FORGOT_PASSWORD_ATTEMPT,
             extras = emptyList(),
         ),
     )
@@ -246,7 +272,7 @@ internal fun Logger.logForgotPasswordAttempt() =
 internal fun Logger.logForgotPasswordSuccess() =
     logEvent(
         AnalyticsEvent(
-            type = "forgot_password_success",
+            type = Types.FORGOT_PASSWORD_SUCCESS,
             extras = emptyList(),
         ),
     )
@@ -254,9 +280,9 @@ internal fun Logger.logForgotPasswordSuccess() =
 internal fun Logger.logForgotPasswordFailure(errorMessage: String) =
     logEvent(
         AnalyticsEvent(
-            type = "forgot_password_failure",
+            type = Types.FORGOT_PASSWORD_FAILURE,
             extras = listOf(
-                Param(key = "error_message", value = errorMessage),
+                Param(key = ParamKeys.ERROR_MESSAGE, value = errorMessage),
             ),
         ),
     )
@@ -264,7 +290,7 @@ internal fun Logger.logForgotPasswordFailure(errorMessage: String) =
 internal fun Logger.logForgotPasswordBackClick() =
     logEvent(
         AnalyticsEvent(
-            type = "forgot_password_back_click",
+            type = Types.FORGOT_PASSWORD_BACK_CLICK,
             extras = emptyList(),
         ),
     )

@@ -10,6 +10,26 @@ data class AnalyticsEvent(
     class Types {
         companion object {
             const val SCREEN_VIEW = FirebaseAnalytics.Event.SCREEN_VIEW
+            const val LOGIN = FirebaseAnalytics.Event.LOGIN
+            const val SIGN_UP = FirebaseAnalytics.Event.SIGN_UP
+
+            const val FORGOT_PASSWORD_CLICK = "forgot_password_click"
+            const val SIGN_UP_CLICK = "sign_up_click"
+            const val TOGGLE_PASSWORD_VISIBILITY = "toggle_password_visibility"
+            const val LOGIN_FROM_REGISTER_CLICK = "login_from_register_click"
+            const val PASSWORD_RESET_ATTEMPT = "password_reset_attempt"
+            const val PASSWORD_RESET_SUCCESS = "password_reset_success" 
+            const val PASSWORD_RESET_FAILURE = "password_reset_failure"
+            const val VERIFICATION_ATTEMPT = "verification_attempt"
+            const val VERIFICATION_SUCCESS = "verification_success"
+            const val VERIFICATION_FAILURE = "verification_failure"
+            const val RESEND_CODE_ATTEMPT = "resend_code_attempt"
+            const val RESEND_CODE_SUCCESS = "resend_code_success"
+            const val RESEND_CODE_FAILURE = "resend_code_failure"
+            const val FORGOT_PASSWORD_ATTEMPT = "forgot_password_attempt"
+            const val FORGOT_PASSWORD_SUCCESS = "forgot_password_success"
+            const val FORGOT_PASSWORD_FAILURE = "forgot_password_failure"
+            const val FORGOT_PASSWORD_BACK_CLICK = "forgot_password_back_click"
         }
     }
 
@@ -17,7 +37,13 @@ data class AnalyticsEvent(
 
     class ParamKeys {
         companion object {
-            const val SCREEN_NAME = "screen_name"
+            const val SCREEN_NAME = FirebaseAnalytics.Param.SCREEN_NAME
+            const val METHOD = FirebaseAnalytics.Param.METHOD
+            const val SUCCESS = FirebaseAnalytics.Param.SUCCESS
+
+            const val ERROR_MESSAGE = "error_message"
+            const val IS_VISIBLE = "is_visible"
+            const val HAS_INVITE_CODE = "has_invite_code"
         }
     }
 }
