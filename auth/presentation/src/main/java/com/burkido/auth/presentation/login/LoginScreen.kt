@@ -31,6 +31,8 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.burkido.auth.presentation.components.MedicineAIPasswordTextField
+import com.burkido.auth.presentation.extension.logForgotPasswordClick
+import com.burkido.auth.presentation.extension.logSignUpClick
 import com.burkido.auth.presentation.icons.EmailIcon
 import com.burkido.auth.presentation.register.components.GoogleAuthenticationButton
 import com.burkido.presentation.designsystem.components.MedicineAIActionButton
@@ -43,6 +45,7 @@ import com.burkido.presentation.ui.HandleOneTimeEvent
 import com.burkido.presentation.ui.HandleOneTimeEventContent
 import com.burkido.presentation.ui.UiText
 import com.medicineai.auth.presentation.R
+import com.medicineai.core.analytics.LocalAnalyticsHelper
 import com.medicineai.core.analytics.TrackScreenViewEvent
 
 @Composable
@@ -103,6 +106,7 @@ private fun LoginScreen(
     state: LoginState,
     onAction: (action: LoginAction) -> Unit
 ) {
+    val logger = LocalAnalyticsHelper.current
     val keyboardController = LocalSoftwareKeyboardController.current
 
     val onLoginExplicitlyTriggered = {
@@ -165,7 +169,10 @@ private fun LoginScreen(
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier
                     .align(Alignment.CenterHorizontally)
-                    .clickable { onAction(LoginAction.OnForgotPasswordClick) }
+                    .clickable {
+                        logger.logForgotPasswordClick()
+                        onAction(LoginAction.OnForgotPasswordClick)
+                    }
             )
             Spacer(modifier = Modifier.height(MaterialTheme.spacing.xlarge))
             MedicineAIActionButton(
@@ -220,6 +227,7 @@ private fun LoginScreen(
                             start = offset,
                             end = offset
                         ).firstOrNull()?.let {
+                            logger.logSignUpClick()
                             onAction(LoginAction.OnSignUpClick)
                         }
                     }

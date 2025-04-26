@@ -7,10 +7,20 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.burkido.auth.domain.AuthRepository
 import com.burkido.auth.domain.UserDataValidator
+import com.burkido.auth.presentation.extension.logForgotPasswordClick
+import com.burkido.auth.presentation.extension.logGoogleSignInAttempt
+import com.burkido.auth.presentation.extension.logGoogleSignInFailure
+import com.burkido.auth.presentation.extension.logGoogleSignInSuccess
+import com.burkido.auth.presentation.extension.logLoginAttempt
+import com.burkido.auth.presentation.extension.logLoginFailure
+import com.burkido.auth.presentation.extension.logLoginSuccess
+import com.burkido.auth.presentation.extension.logSignUpClick
+import com.burkido.auth.presentation.extension.logTogglePasswordVisibility
 import com.burkido.core.domain.UserPreferences
 import com.burkido.core.domain.result.Result
 import com.burkido.core.domain.result.getServerErrorAsStringOrEmpty
 import com.burkido.presentation.ui.UiText
+import com.medicineai.core.analytics.Logger
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -28,7 +38,8 @@ import javax.inject.Inject
 class LoginViewModel @Inject constructor(
     private val authRepository: AuthRepository,
     private val userDataValidator: UserDataValidator,
-    private val userPreferences: UserPreferences
+    private val userPreferences: UserPreferences,
+    private val logger: Logger
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(LoginState())
@@ -74,14 +85,23 @@ class LoginViewModel @Inject constructor(
             val email = _uiState.value.emailState.text.toString().trim()
             val password = _uiState.value.passwordState.text.toString()
 
+            // Log login attempt
+            logger.logLoginAttempt(email)
+
             when (val result = authRepository.login(email, password)) {
                 is Result.Success -> {
+                    // Log successful login
+                    logger.logLoginSuccess(email)
                     userPreferences.setStartDestination("HOME")
                     _uiState.update { it.copy(isLoggingIn = false, navigateToHome = true) }
                 }
 
-                is Result.Failure ->
-                    _uiState.update { it.copy(isLoggingIn = false, userMessage = UiText.DynamicString(result.getServerErrorAsStringOrEmpty())) }
+                is Result.Failure -> {
+                    // Log login failure
+                    val errorMessage = result.getServerErrorAsStringOrEmpty()
+                    logger.logLoginFailure(email, errorMessage)
+                    _uiState.update { it.copy(isLoggingIn = false, userMessage = UiText.DynamicString(errorMessage)) }
+                }
             }
         }
     }
@@ -89,10 +109,15 @@ class LoginViewModel @Inject constructor(
 
     private fun onGoogleClick() {
         viewModelScope.launch {
+            // Log Google sign-in attempt
+            logger.logGoogleSignInAttempt()
+            
             val googleLoginResult = authRepository.googleSignIn()
 
             if (googleLoginResult is Result.Failure) {
-                _uiState.update { it.copy(userMessage = UiText.DynamicString(googleLoginResult.getServerErrorAsStringOrEmpty())) }
+                val errorMessage = googleLoginResult.getServerErrorAsStringOrEmpty()
+                logger.logGoogleSignInFailure(errorMessage)
+                _uiState.update { it.copy(userMessage = UiText.DynamicString(errorMessage)) }
                 return@launch
             }
             _uiState.update { it.copy(isLoggingIn = true) }
@@ -101,23 +126,39 @@ class LoginViewModel @Inject constructor(
             val loginResult = authRepository.loginOverGoogle(googleLoginData.id, googleLoginData.email, googleLoginData.username)
 
             if (loginResult is Result.Success) {
+                // Log Google sign-in success
+                logger.logGoogleSignInSuccess(googleLoginData.email)
                 userPreferences.setStartDestination("HOME")
                 _uiState.update { it.copy(isLoggingIn = false, navigateToHome = true) }
                 return@launch
+            }
+            
+            // If we reach here, Google login failed at the second step
+            val errorMessage = (loginResult as Result.Failure).getServerErrorAsStringOrEmpty()
+            logger.logGoogleSignInFailure(errorMessage)
+            _uiState.update { 
+                it.copy(
+                    isLoggingIn = false, 
+                    userMessage = UiText.DynamicString(errorMessage)
+                ) 
             }
         }
     }
 
     private fun onSignUpClick() {
+        logger.logSignUpClick()
         _uiState.update { it.copy(navigateToSignUp = true) }
     }
 
     private fun onForgotPasswordClick() {
+        logger.logForgotPasswordClick()
         _uiState.update { it.copy(navigateToForgotPassword = true) }
     }
 
     private fun onTogglePasswordVisibilityClick() {
-        _uiState.update { it.copy(isPasswordVisible = !it.isPasswordVisible) }
+        val newVisibility = !_uiState.value.isPasswordVisible
+        logger.logTogglePasswordVisibility(newVisibility)
+        _uiState.update { it.copy(isPasswordVisible = newVisibility) }
     }
 
     private fun onConsumeUserMessageEvent() {
