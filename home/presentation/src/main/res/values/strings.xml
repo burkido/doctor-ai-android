@@ -42,4 +42,6 @@
     <string name="error">Error</string>
     <string name="invite_friend_success_message">Friend invited successfully! If they accept your invitation, you\'ll receive 10 extra credits, and your friend will start with 30 credits in their account.</string>
     <string name="congratulations">Congratulations</string>
+    <string name="redeem_code_hint">Enter your redeem code to earn credits</string>
+    <string name="redeem_code_success_message">Your code has been successfully redeemed! Additional credits have been added to your account.</string>
 </resources>

@@ -11,9 +11,15 @@ import com.burkido.presentation.ui.UiText
  * @property isPremium Indicates if the user has a Pro subscription.
  * @property remainingCreditCount The number of remaining credits the user has.
  * @property invitedFriendEmailState The state of the text field for inviting a friend via email.
+ * @property redeemCodeState The state of the text field for redeeming a code.
  * @property topicItems A list of topics to be explored on the Home screen.
  * @property clickedItem Information about the currently selected topic including title, namespace and icon.
  * @property isInvitationEmailSending Indicates if an invite email is currently being sent.
+ * @property isInvitationEmailSent Indicates if an invite email has been sent.
+ * @property isRedeemingCode Indicates if a redeem code operation is in progress.
+ * @property isRedeemCodeSuccessful Indicates if the redeem code operation was successful.
+ * @property isDeletingAccount Indicates if the account deletion process is in progress.
+ * @property userMessage A message to be displayed to the user.
  * @property navigateToSubscription Event flag to navigate to the subscription screen.
  * @property navigateToChat Event flag to navigate to the chat screen.
  * @property navigateToHelp Event flag to navigate to the help screen.
@@ -28,12 +34,15 @@ data class HomeState(
     val isPremium: Boolean = false,
     val remainingCreditCount: Int = 0,
     val invitedFriendEmailState: TextFieldState = TextFieldState(),
+    val redeemCodeState: TextFieldState = TextFieldState(),
     val topicItems: List<ExploreTopicItemUi> = emptyList(),
     val clickedItem: ClickedItem? = null,
     val isInvitationEmailSending: Boolean = false,
     val isInvitationEmailSent: Boolean = false,
+    val isRedeemingCode: Boolean = false,
+    val isRedeemCodeSuccessful: Boolean = false,
     val isDeletingAccount: Boolean = false,
-    val userMessage:UiText = UiText.Empty,
+    val userMessage: UiText = UiText.Empty,
     // Events
     val navigateToSubscription: Boolean = false,
     val navigateToChat: Boolean = false,

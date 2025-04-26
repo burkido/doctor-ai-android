@@ -41,10 +41,15 @@ import com.burkido.home.presentation.components.icons.PrivacyPolicyIcon
 import com.burkido.home.presentation.components.icons.RateIcon
 import com.burkido.home.presentation.components.icons.RedeemIcon
 import com.burkido.home.presentation.components.icons.TermsOfServiceIcon
+import com.burkido.home.presentation.extension.logBottomSheetDisplayed
+import com.burkido.home.presentation.extension.logCopyUserId
+import com.burkido.home.presentation.extension.logDeleteAccountConfirm
+import com.burkido.home.presentation.extension.logProfileClick
 import com.burkido.presentation.designsystem.components.MedicineAIActionButton
 import com.burkido.presentation.designsystem.components.MedicineAIBottomModalSheet
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
+import com.medicineai.core.analytics.LocalAnalyticsHelper
 import com.medicineai.home.presentation.R
 import java.util.Locale
 
@@ -54,9 +59,10 @@ fun ProfileBottomSheet(
     isExpanded: Boolean,
     isPremium: Boolean,
     creditCount: Int,
+    isRedeemCodeLoading: Boolean = false,
     onDismiss: () -> Unit,
     onUpgradeClick: () -> Unit,
-    onEnterRedeemCodeClick: () -> Unit,
+    onEnterRedeemCodeClick: (String) -> Unit,
     onHelpClick: () -> Unit,
     onRateUsClick: () -> Unit,
     onPrivacyPolicyClick: () -> Unit,
@@ -64,6 +70,7 @@ fun ProfileBottomSheet(
     onDeleteAccountClick: () -> Unit,
     onSignOutClick: () -> Unit
 ) {
+    val logger = LocalAnalyticsHelper.current
     val clipboardManager = LocalClipboardManager.current
 
     // Redeem Code State
@@ -77,29 +84,45 @@ fun ProfileBottomSheet(
     var showDeleteAccountConfirmation by remember { mutableStateOf(false) }
 
     if (isExpanded) {
+        logger.logBottomSheetDisplayed("profile_sheet")
+        logger.logProfileClick()
+
         MedicineAIBottomModalSheet(onDismissRequest = onDismiss) {
             ProfileContent(
                 id = id,
                 isPremium = isPremium,
                 creditCount = creditCount,
-                onFreeCreditClick = { isFreeMembershipExpanded = true },
-                onRedeemCodeClick = { isRedeemCodeExpanded = true },
-                onCopyUserId = { clipboardManager.setText(AnnotatedString(id)) },
+                onFreeCreditClick = {
+                    isFreeMembershipExpanded = true
+                },
+                onRedeemCodeClick = {
+                    isRedeemCodeExpanded = true
+                },
+                onCopyUserId = {
+                    clipboardManager.setText(AnnotatedString(id))
+                    logger.logCopyUserId()
+                },
                 onHelpClick = onHelpClick,
                 onRateUsClick = onRateUsClick,
                 onPrivacyPolicyClick = onPrivacyPolicyClick,
                 onTermsOfServiceClick = onTermsOfServiceClick,
-                onDeleteAccountClick = onDeleteAccountClick,
+                onDeleteAccountClick = {
+                    showDeleteAccountConfirmation = true
+                },
                 onSignOutClick = onSignOutClick
             )
         }
     }
 
     RedeemCodeBottomSheet(
-        codeState = redeemCodeState,
         isExpanded = isRedeemCodeExpanded,
+        codeState = redeemCodeState,
+        isLoading = isRedeemCodeLoading,
         onDismiss = { isRedeemCodeExpanded = false },
-        onRedeemClick = { onEnterRedeemCodeClick() }
+        onRedeemClick = {
+            onEnterRedeemCodeClick(redeemCodeState.text.toString())
+            isRedeemCodeExpanded = false
+        }
     )
 
     FreeMembershipBottomSheet(
@@ -112,6 +135,7 @@ fun ProfileBottomSheet(
         display = showDeleteAccountConfirmation,
         onDismiss = { showDeleteAccountConfirmation = false },
         onConfirm = {
+            logger.logDeleteAccountConfirm()
             showDeleteAccountConfirmation = false
             onDeleteAccountClick()
         }

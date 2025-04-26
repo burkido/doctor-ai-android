@@ -9,9 +9,23 @@ import com.burkido.core.domain.result.Result
 import com.burkido.core.domain.result.getContentOrFallback
 import com.burkido.core.domain.result.getServerErrorAsStringOrEmpty
 import com.burkido.home.domain.HomeRepository
+import com.burkido.home.presentation.extension.logDeleteAccountClick
+import com.burkido.home.presentation.extension.logDeleteAccountConfirm
+import com.burkido.home.presentation.extension.logFreeCreditView
+import com.burkido.home.presentation.extension.logHelpClick
+import com.burkido.home.presentation.extension.logInviteFriendClick
+import com.burkido.home.presentation.extension.logInviteFriendSend
+import com.burkido.home.presentation.extension.logPrivacyPolicyClick
+import com.burkido.home.presentation.extension.logRateUsClick
+import com.burkido.home.presentation.extension.logRedeemCodeClick
+import com.burkido.home.presentation.extension.logSignOut
+import com.burkido.home.presentation.extension.logTermsOfServiceClick
+import com.burkido.home.presentation.extension.logTopicClick
+import com.burkido.home.presentation.extension.logUpgradeClick
 import com.burkido.home.presentation.mapper.toUi
 import com.burkido.presentation.ui.UiText
 import com.burkido.presentation.ui.toIconId
+import com.medicineai.core.analytics.Logger
 import com.medicineai.home.presentation.R
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.async
@@ -26,7 +40,8 @@ import javax.inject.Inject
 @HiltViewModel
 class HomeViewModel @Inject constructor(
     private val homeRepository: HomeRepository,
-    private val userPreferences: UserPreferences
+    private val userPreferences: UserPreferences,
+    private val logger: Logger
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(HomeState())
@@ -43,7 +58,7 @@ class HomeViewModel @Inject constructor(
             HomeAction.OnUpgradeClick -> onUpgradeClick()
             is HomeAction.OnInviteFriendClick -> onInviteFriendClick(action.invitedFriendEmail)
             HomeAction.OnFreeCreditClick -> onFreeCreditClick()
-            HomeAction.OnEnterRedeemCodeClick -> onEnterRedeemCodeClick()
+            is HomeAction.OnEnterRedeemCodeClick -> onEnterRedeemCodeClick(action.redeemCode)
             HomeAction.OnHelpClick -> onHelpClick()
             HomeAction.OnRateUsClick -> onRateUsClick()
             HomeAction.OnPrivacyPolicyClick -> onPrivacyPolicyClick()
@@ -91,12 +106,13 @@ class HomeViewModel @Inject constructor(
         }
     }
 
-
     private fun onUpgradeClick() {
+        logger.logUpgradeClick()
         _uiState.update { it.copy(navigateToSubscription = true) }
     }
 
     private fun onInviteFriendClick(invitedFriendEmail: String) {
+        logger.logInviteFriendClick()
         _uiState.update { it.copy(isInvitationEmailSending = true) }
         viewModelScope.launch {
             when (val result = homeRepository.postInviteFriend(invitedFriendEmail)) {
@@ -109,43 +125,75 @@ class HomeViewModel @Inject constructor(
                     }
                 }
 
-                is Result.Success -> _uiState.update {
-                    _uiState.value.invitedFriendEmailState.clearText()
-                    it.copy(
-                        isInvitationEmailSending = false,
-                        isInvitationEmailSent = true,
-                        userMessage = UiText.StringResource(R.string.invite_friend_success_message)
-                    )
+                is Result.Success -> {
+                    logger.logInviteFriendSend(invitedFriendEmail)
+                    _uiState.update {
+                        _uiState.value.invitedFriendEmailState.clearText()
+                        it.copy(
+                            isInvitationEmailSending = false,
+                            isInvitationEmailSent = true,
+                            userMessage = UiText.StringResource(R.string.invite_friend_success_message)
+                        )
+                    }
                 }
             }
         }
     }
 
     private fun onFreeCreditClick() {
-        TODO("Not yet implemented")
+        logger.logFreeCreditView()
+        // TODO("Not yet implemented")
     }
 
-    private fun onEnterRedeemCodeClick() {
-        TODO("Not yet implemented")
+    private fun onEnterRedeemCodeClick(redeemCode: String) {
+        logger.logRedeemCodeClick()
+        _uiState.update { it.copy(isRedeemingCode = true) }
+        viewModelScope.launch {
+            when (val result = homeRepository.postRedeemCode(redeemCode)) {
+                is Result.Failure -> {
+                    _uiState.update {
+                        it.copy(
+                            userMessage = UiText.DynamicString(result.getServerErrorAsStringOrEmpty()),
+                            isRedeemingCode = false
+                        )
+                    }
+                }
+
+                is Result.Success -> {
+                    _uiState.update {
+                        it.copy(
+                            isRedeemingCode = false,
+                            isRedeemCodeSuccessful = true,
+                            userMessage = UiText.StringResource(R.string.redeem_code_success_message)
+                        )
+                    }
+                }
+            }
+        }
     }
 
     private fun onHelpClick() {
+        logger.logHelpClick()
         _uiState.update { it.copy(navigateToHelp = true) }
     }
 
     private fun onRateUsClick() {
+        logger.logRateUsClick()
         _uiState.update { it.copy(navigateToRateUs = true) }
     }
 
     private fun onPrivacyPolicyClick() {
+        logger.logPrivacyPolicyClick()
         _uiState.update { it.copy(navigateToPrivacyPolicy = true) }
     }
 
     private fun onTermsOfServiceClick() {
+        logger.logTermsOfServiceClick()
         _uiState.update { it.copy(navigateToTermsOfService = true) }
     }
 
     private fun onDeleteAccountClick() {
+        logger.logDeleteAccountClick()
         _uiState.update { it.copy(isDeletingAccount = true) }
         viewModelScope.launch {
             when (val result = homeRepository.deleteAccount()) {
@@ -159,6 +207,7 @@ class HomeViewModel @Inject constructor(
                 }
 
                 is Result.Success -> {
+                    logger.logDeleteAccountConfirm()
                     userPreferences.setStartDestination("LOGIN")
                     _uiState.update { it.copy(isDeletingAccount = false, navigateToLogin = true) }
                 }
@@ -167,6 +216,7 @@ class HomeViewModel @Inject constructor(
     }
 
     private fun onSignOutClick() {
+        logger.logSignOut()
         _uiState.update { it.copy(navigateToLogin = true) }
         viewModelScope.launch {
             userPreferences.setStartDestination("LOGIN")
@@ -174,6 +224,11 @@ class HomeViewModel @Inject constructor(
     }
 
     private fun onStartChatClick(topicTitle: String?, namespace: String, iconId: Int) {
+        val topic = _uiState.value.topicItems.find { it.topic == namespace }
+        topic?.let {
+            logger.logTopicClick(it)
+        }
+
         _uiState.update {
             it.copy(
                 clickedItem = ClickedItem(

@@ -37,6 +37,7 @@ import com.burkido.presentation.ui.HandleOneTimeEvent
 import com.burkido.presentation.ui.HandleOneTimeEventContent
 import com.burkido.presentation.ui.LoadingContainer
 import com.burkido.presentation.ui.UiText
+import com.medicineai.core.analytics.LocalAnalyticsHelper
 import com.medicineai.core.analytics.TrackScreenViewEvent
 import com.medicineai.home.presentation.R
 
@@ -116,6 +117,18 @@ fun HomeRoute(
         }
     )
 
+    HandleOneTimeEventContent(
+        state = state.isRedeemCodeSuccessful,
+        shouldRender = { it },
+        content = {
+            MedicineAIDialog(
+                title = stringResource(id = R.string.congratulations),
+                onDismiss = { viewModel.onAction(HomeAction.OnConsumeAllUserRelatedEvents) },
+                description = state.userMessage.asString(),
+            )
+        }
+    )
+
     HomeScreen(
         state = state,
         onAction = viewModel::onAction
@@ -130,7 +143,7 @@ private fun HomeScreen(
     var isRemainingCreditExpanded by remember { mutableStateOf(false) }
     var isInviteFriendExpanded by remember { mutableStateOf(false) }
     var isProfileExpanded by remember { mutableStateOf(false) }
-
+    
     LazyVerticalGrid(
         modifier = Modifier
             .fillMaxSize()
@@ -213,8 +226,9 @@ private fun HomeScreen(
         onDismiss = { isProfileExpanded = false },
         isPremium = state.isPremium,
         creditCount = state.remainingCreditCount,
+        isRedeemCodeLoading = state.isRedeemingCode,
         onUpgradeClick = { onAction(HomeAction.OnFreeCreditClick) },
-        onEnterRedeemCodeClick = { onAction(HomeAction.OnEnterRedeemCodeClick) },
+        onEnterRedeemCodeClick = { onAction(HomeAction.OnEnterRedeemCodeClick(it)) },
         onHelpClick = { onAction(HomeAction.OnHelpClick) },
         onRateUsClick = { onAction(HomeAction.OnRateUsClick) },
         onPrivacyPolicyClick = { onAction(HomeAction.OnPrivacyPolicyClick) },

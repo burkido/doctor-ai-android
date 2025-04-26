@@ -5,7 +5,7 @@ sealed interface HomeAction {
     data object OnUpgradeClick : HomeAction
     data class OnInviteFriendClick(val invitedFriendEmail: String) : HomeAction
     data object OnFreeCreditClick : HomeAction
-    data object OnEnterRedeemCodeClick : HomeAction
+    data class OnEnterRedeemCodeClick(val redeemCode: String) : HomeAction
     data object OnHelpClick : HomeAction
     data object OnRateUsClick : HomeAction
     data object OnPrivacyPolicyClick : HomeAction
