@@ -4,32 +4,28 @@ import com.medicineai.core.analytics.AnalyticsEvent
 import com.medicineai.core.analytics.AnalyticsEvent.Param
 import com.medicineai.core.analytics.Logger
 
-internal fun Logger.logLoginAttempt(emailDomain: String) =
+// Login analytics events
+internal fun Logger.logLoginAttempt() =
     logEvent(
         AnalyticsEvent(
             type = "login_attempt",
-            extras = listOf(
-                Param(key = "email_domain", value = emailDomain.substringAfter('@', "unknown")),
-            ),
+            extras = emptyList(),
         ),
     )
 
-internal fun Logger.logLoginSuccess(emailDomain: String) =
+internal fun Logger.logLoginSuccess() =
     logEvent(
         AnalyticsEvent(
             type = "login_success",
-            extras = listOf(
-                Param(key = "email_domain", value = emailDomain.substringAfter('@', "unknown")),
-            ),
+            extras = emptyList(),
         ),
     )
 
-internal fun Logger.logLoginFailure(emailDomain: String, errorMessage: String) =
+internal fun Logger.logLoginFailure(errorMessage: String) =
     logEvent(
         AnalyticsEvent(
             type = "login_failure",
             extras = listOf(
-                Param(key = "email_domain", value = emailDomain.substringAfter('@', "unknown")),
                 Param(key = "error_message", value = errorMessage),
             ),
         ),
@@ -43,13 +39,11 @@ internal fun Logger.logGoogleSignInAttempt() =
         ),
     )
 
-internal fun Logger.logGoogleSignInSuccess(emailDomain: String) =
+internal fun Logger.logGoogleSignInSuccess() =
     logEvent(
         AnalyticsEvent(
             type = "google_sign_in_success",
-            extras = listOf(
-                Param(key = "email_domain", value = emailDomain.substringAfter('@', "unknown")),
-            ),
+            extras = emptyList(),
         ),
     )
 
@@ -86,5 +80,86 @@ internal fun Logger.logTogglePasswordVisibility(isVisible: Boolean) =
             extras = listOf(
                 Param(key = "is_visible", value = isVisible.toString()),
             ),
+        ),
+    )
+
+// Register analytics events
+internal fun Logger.logRegisterAttempt(hasInviteCode: Boolean) =
+    logEvent(
+        AnalyticsEvent(
+            type = "register_attempt",
+            extras = listOf(
+                Param(key = "has_invite_code", value = hasInviteCode.toString()),
+            ),
+        ),
+    )
+
+internal fun Logger.logRegisterSuccess(hasInviteCode: Boolean) =
+    logEvent(
+        AnalyticsEvent(
+            type = "register_success",
+            extras = listOf(
+                Param(key = "has_invite_code", value = hasInviteCode.toString()),
+            ),
+        ),
+    )
+
+internal fun Logger.logRegisterFailure(errorMessage: String, hasInviteCode: Boolean) =
+    logEvent(
+        AnalyticsEvent(
+            type = "register_failure",
+            extras = listOf(
+                Param(key = "error_message", value = errorMessage),
+                Param(key = "has_invite_code", value = hasInviteCode.toString()),
+            ),
+        ),
+    )
+
+internal fun Logger.logGoogleRegisterAttempt(hasInviteCode: Boolean) =
+    logEvent(
+        AnalyticsEvent(
+            type = "google_register_attempt",
+            extras = listOf(
+                Param(key = "has_invite_code", value = hasInviteCode.toString()),
+            ),
+        ),
+    )
+
+internal fun Logger.logGoogleRegisterSuccess(hasInviteCode: Boolean) =
+    logEvent(
+        AnalyticsEvent(
+            type = "google_register_success",
+            extras = listOf(
+                Param(key = "has_invite_code", value = hasInviteCode.toString()),
+            ),
+        ),
+    )
+
+internal fun Logger.logGoogleRegisterFailure(errorMessage: String, hasInviteCode: Boolean) =
+    logEvent(
+        AnalyticsEvent(
+            type = "google_register_failure",
+            extras = listOf(
+                Param(key = "error_message", value = errorMessage),
+                Param(key = "has_invite_code", value = hasInviteCode.toString()),
+            ),
+        ),
+    )
+
+internal fun Logger.logPasswordValidationChange(isValid: Boolean) =
+    logEvent(
+        AnalyticsEvent(
+            type = "password_validation_change",
+            extras = listOf(
+                Param(key = "is_valid", value = isValid.toString()),
+            ),
+        ),
+    )
+
+internal fun Logger.logLoginFromRegisterClick() =
+    logEvent(
+        AnalyticsEvent(
+            type = "login_from_register_click",
+            extras = emptyList(),
         ),
     )

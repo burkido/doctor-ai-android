@@ -86,12 +86,12 @@ class LoginViewModel @Inject constructor(
             val password = _uiState.value.passwordState.text.toString()
 
             // Log login attempt
-            logger.logLoginAttempt(email)
+            logger.logLoginAttempt()
 
             when (val result = authRepository.login(email, password)) {
                 is Result.Success -> {
                     // Log successful login
-                    logger.logLoginSuccess(email)
+                    logger.logLoginSuccess()
                     userPreferences.setStartDestination("HOME")
                     _uiState.update { it.copy(isLoggingIn = false, navigateToHome = true) }
                 }
@@ -99,13 +99,12 @@ class LoginViewModel @Inject constructor(
                 is Result.Failure -> {
                     // Log login failure
                     val errorMessage = result.getServerErrorAsStringOrEmpty()
-                    logger.logLoginFailure(email, errorMessage)
+                    logger.logLoginFailure(errorMessage)
                     _uiState.update { it.copy(isLoggingIn = false, userMessage = UiText.DynamicString(errorMessage)) }
                 }
             }
         }
     }
-
 
     private fun onGoogleClick() {
         viewModelScope.launch {
@@ -127,7 +126,7 @@ class LoginViewModel @Inject constructor(
 
             if (loginResult is Result.Success) {
                 // Log Google sign-in success
-                logger.logGoogleSignInSuccess(googleLoginData.email)
+                logger.logGoogleSignInSuccess()
                 userPreferences.setStartDestination("HOME")
                 _uiState.update { it.copy(isLoggingIn = false, navigateToHome = true) }
                 return@launch
