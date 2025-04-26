@@ -180,3 +180,56 @@ internal fun Logger.logPasswordResetFailure(errorMessage: String) =
             ),
         ),
     )
+
+// Verification analytics events
+internal fun Logger.logVerificationAttempt() =
+    logEvent(
+        AnalyticsEvent(
+            type = "verification_attempt",
+            extras = emptyList(),
+        ),
+    )
+
+internal fun Logger.logVerificationSuccess() =
+    logEvent(
+        AnalyticsEvent(
+            type = "verification_success",
+            extras = emptyList(),
+        ),
+    )
+
+internal fun Logger.logVerificationFailure(errorMessage: String) =
+    logEvent(
+        AnalyticsEvent(
+            type = "verification_failure",
+            extras = listOf(
+                Param(key = "error_message", value = errorMessage),
+            ),
+        ),
+    )
+
+internal fun Logger.logResendCodeAttempt() =
+    logEvent(
+        AnalyticsEvent(
+            type = "resend_code_attempt",
+            extras = emptyList(),
+        ),
+    )
+
+internal fun Logger.logResendCodeSuccess() =
+    logEvent(
+        AnalyticsEvent(
+            type = "resend_code_success",
+            extras = emptyList(),
+        ),
+    )
+
+internal fun Logger.logResendCodeFailure(errorMessage: String) =
+    logEvent(
+        AnalyticsEvent(
+            type = "resend_code_failure",
+            extras = listOf(
+                Param(key = "error_message", value = errorMessage),
+            ),
+        ),
+    )
