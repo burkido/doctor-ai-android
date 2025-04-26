@@ -29,10 +29,13 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.burkido.inbox.presentation.components.icons.BookmarkBorderIcon
 import com.burkido.inbox.presentation.components.icons.BookmarkFilledIcon
+import com.burkido.inbox.presentation.extension.logChatOpen
+import com.burkido.inbox.presentation.extension.logToggleFavorite
 import com.burkido.inbox.presentation.model.InboxUi
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.burkido.presentation.ui.UiText
+import com.medicineai.core.analytics.LocalAnalyticsHelper
 import com.medicineai.inbox.presentation.R
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -47,6 +50,8 @@ fun InboxListItem(
     onLongClick: () -> Unit,
     onToggleSelection: () -> Unit
 ) {
+    val logger = LocalAnalyticsHelper.current
+    
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -55,6 +60,7 @@ fun InboxListItem(
                     if (isSelectionMode) {
                         onToggleSelection()
                     } else {
+                        logger.logChatOpen(item.chatTitle)
                         onChatClick(item.id, item.topicTitle, item.chatTitle, item.appIcon)
                     }
                 },
@@ -139,7 +145,10 @@ fun InboxListItem(
                             contentDescription = null,
                             modifier = Modifier
                                 .clip(MaterialTheme.shapes.medium)
-                                .clickable { onFavoriteClick(item.id) }
+                                .clickable { 
+                                    logger.logToggleFavorite(!item.isFavorite)
+                                    onFavoriteClick(item.id) 
+                                }
                         )
                     }
                 }

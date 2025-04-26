@@ -23,9 +23,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.burkido.inbox.presentation.components.icons.DeselectAllIcon
 import com.burkido.inbox.presentation.components.icons.SelectAllIcon
+import com.burkido.inbox.presentation.extension.logNewChatClick
+import com.burkido.inbox.presentation.extension.logSelectAllToggle
 import com.burkido.presentation.designsystem.components.background.solarFlareShaderBackground
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
+import com.medicineai.core.analytics.LocalAnalyticsHelper
 import com.medicineai.inbox.presentation.R
 
 @Composable
@@ -38,6 +41,8 @@ fun InboxTopBar(
     onCancelClick: () -> Unit,
     onSelectAllClick: () -> Unit
 ) {
+    val logger = LocalAnalyticsHelper.current
+    
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -66,7 +71,10 @@ fun InboxTopBar(
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier
                         .clip(MaterialTheme.shapes.small)
-                        .clickable(onClick = onSelectAllClick)
+                        .clickable {
+                            logger.logSelectAllToggle(!isAllSelected, selectedCount)
+                            onSelectAllClick()
+                        }
                         .padding(MaterialTheme.spacing.extraSmall)
                 )
                 Icon(
@@ -98,7 +106,10 @@ fun InboxTopBar(
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.onSurface
             )
-            NewChatIcon { onNewChatClick() }
+            NewChatIcon { 
+                logger.logNewChatClick()
+                onNewChatClick() 
+            }
         }
     }
 }

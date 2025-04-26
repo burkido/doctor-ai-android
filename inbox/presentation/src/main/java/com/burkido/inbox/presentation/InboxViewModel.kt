@@ -89,7 +89,6 @@ class InboxViewModel @Inject constructor(
         )
     }
 
-
     private fun onChatClick(inboxId: Long, topicTitle: String, chatTitle: String, icon: Int) {
         _uiState.update {
             it.copy(
@@ -98,7 +97,6 @@ class InboxViewModel @Inject constructor(
                 clickedInboxTopic = topicTitle,
                 clickedInboxTitle = chatTitle,
                 clickedInboxIcon = icon
-
             )
         }
     }

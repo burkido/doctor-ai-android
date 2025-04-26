@@ -21,17 +21,20 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import com.burkido.inbox.presentation.extension.logTabSwitch
 import com.burkido.inbox.presentation.model.TabItem
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
+import com.medicineai.core.analytics.LocalAnalyticsHelper
 
 @Composable
 fun ScrollableChatTabRow(
     allContent: @Composable () -> Unit,
-    favoritesContent: @Composable () -> Unit
+    favoritesContent: @Composable () -> Unit,
 ) {
     val tabItems: List<TabItem> = TabItem.entries
     var selectedTabIndex by remember { mutableIntStateOf(0) }
     val pagerState = rememberPagerState { tabItems.size }
+    val logger = LocalAnalyticsHelper.current
 
     LaunchedEffect(selectedTabIndex) {
         pagerState.animateScrollToPage(selectedTabIndex)
@@ -52,7 +55,17 @@ fun ScrollableChatTabRow(
             tabItems.forEachIndexed { index, tabItem ->
                 Tab(
                     selected = index == selectedTabIndex,
-                    onClick = { selectedTabIndex = index },
+                    onClick = { 
+                        if (index != selectedTabIndex) {
+                            val tabName = when (index) {
+                                ALL -> "all"
+                                FAVORITES -> "favorites"
+                                else -> "unknown"
+                            }
+                            logger.logTabSwitch(tabName)
+                            selectedTabIndex = index 
+                        }
+                    },
                     text = {
                         Text(text = stringResource(tabItem.title))
                     },

@@ -38,7 +38,7 @@ fun InboxRoute(
 
     InboxScreen(
         state = state,
-        onAction = viewModel::onAction,
+        onAction = viewModel::onAction
     )
 }
 
