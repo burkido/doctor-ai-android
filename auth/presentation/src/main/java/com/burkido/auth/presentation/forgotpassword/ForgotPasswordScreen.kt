@@ -35,6 +35,7 @@ import com.burkido.presentation.designsystem.theme.spacing
 import com.burkido.presentation.ui.HandleOneTimeEvent
 import com.medicineai.auth.presentation.R
 import com.medicineai.core.analytics.TrackScreenViewEvent
+import com.medicineai.core.analytics.LocalAnalyticsHelper
 
 @Composable
 fun ForgotPasswordRoute(

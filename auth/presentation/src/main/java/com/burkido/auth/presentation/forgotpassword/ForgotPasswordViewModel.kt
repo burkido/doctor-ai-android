@@ -7,9 +7,14 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.burkido.auth.domain.AuthRepository
 import com.burkido.auth.domain.UserDataValidator
+import com.burkido.auth.presentation.extension.logForgotPasswordAttempt
+import com.burkido.auth.presentation.extension.logForgotPasswordBackClick
+import com.burkido.auth.presentation.extension.logForgotPasswordFailure
+import com.burkido.auth.presentation.extension.logForgotPasswordSuccess
 import com.burkido.core.domain.result.Result
 import com.burkido.core.domain.result.getServerErrorAsStringOrEmpty
 import com.burkido.presentation.ui.UiText
+import com.medicineai.core.analytics.Logger
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,7 +31,8 @@ import javax.inject.Inject
 @HiltViewModel
 class ForgotPasswordViewModel @Inject constructor(
     private val authRepository: AuthRepository,
-    private val userDataValidator: UserDataValidator
+    private val userDataValidator: UserDataValidator,
+    private val logger: Logger
 ) : ViewModel() {
 
     private val viewModelState = MutableStateFlow(ForgotPasswordViewModelState())
@@ -65,20 +71,34 @@ class ForgotPasswordViewModel @Inject constructor(
         viewModelState.update { it.copy(isSending = true, isEmailSent = false) }
         viewModelScope.launch {
             val email = viewModelState.value.emailState.text.toString()
+            
+            // Log forgot password attempt
+            logger.logForgotPasswordAttempt()
+            
             val result = authRepository.forgotPassword(email)
             viewModelState.update {
                 when (result) {
-                    is Result.Success -> it.copy(isSending = false, isEmailSent = true)
-                    is Result.Failure -> it.copy(
-                        isSending = false,
-                        userMessage = UiText.DynamicString(result.getServerErrorAsStringOrEmpty())
-                    )
+                    is Result.Success -> {
+                        // Log forgot password success
+                        logger.logForgotPasswordSuccess()
+                        it.copy(isSending = false, isEmailSent = true)
+                    }
+                    is Result.Failure -> {
+                        // Log forgot password failure
+                        val errorMessage = result.getServerErrorAsStringOrEmpty()
+                        logger.logForgotPasswordFailure(errorMessage)
+                        it.copy(
+                            isSending = false,
+                            userMessage = UiText.DynamicString(errorMessage)
+                        )
+                    }
                 }
             }
         }
     }
 
     private fun onBackClick() {
+        logger.logForgotPasswordBackClick()
         viewModelState.update { it.copy(navigateToBack = true) }
     }
 

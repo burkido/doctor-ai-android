@@ -233,3 +233,38 @@ internal fun Logger.logResendCodeFailure(errorMessage: String) =
             ),
         ),
     )
+
+// Forgot Password analytics events
+internal fun Logger.logForgotPasswordAttempt() =
+    logEvent(
+        AnalyticsEvent(
+            type = "forgot_password_attempt",
+            extras = emptyList(),
+        ),
+    )
+
+internal fun Logger.logForgotPasswordSuccess() =
+    logEvent(
+        AnalyticsEvent(
+            type = "forgot_password_success",
+            extras = emptyList(),
+        ),
+    )
+
+internal fun Logger.logForgotPasswordFailure(errorMessage: String) =
+    logEvent(
+        AnalyticsEvent(
+            type = "forgot_password_failure",
+            extras = listOf(
+                Param(key = "error_message", value = errorMessage),
+            ),
+        ),
+    )
+
+internal fun Logger.logForgotPasswordBackClick() =
+    logEvent(
+        AnalyticsEvent(
+            type = "forgot_password_back_click",
+            extras = emptyList(),
+        ),
+    )
