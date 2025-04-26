@@ -19,7 +19,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -92,7 +91,6 @@ private fun SetPasswordScreen(
     state: SetPasswordState,
     onAction: (SetPasswordAction) -> Unit
 ) {
-    val logger = LocalAnalyticsHelper.current
     val keyboardController = LocalSoftwareKeyboardController.current
     val confirmPasswordFocusRequester = remember { FocusRequester() }
     
@@ -113,15 +111,9 @@ private fun SetPasswordScreen(
                 .padding(top = MaterialTheme.spacing.medium),
         ) {
             Text(
-                text = stringResource(id = R.string.set_password),
-                style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Text(
-                text = stringResource(R.string.enter_new_password),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                style = MaterialTheme.typography.bodyMedium,
+                text = stringResource(id = R.string.enter_your_password),
+                color = MaterialTheme.colorScheme.onBackground,
+                style = MaterialTheme.typography.headlineMedium
             )
             Spacer(modifier = Modifier.height(MaterialTheme.spacing.large))
             MedicineAIPasswordTextField(
@@ -178,7 +170,7 @@ private fun SetPasswordScreen(
             )
             Spacer(modifier = Modifier.height(MaterialTheme.spacing.xlarge))
             MedicineAIActionButton(
-                text = stringResource(id = R.string.set_password),
+                text = stringResource(id = R.string.confirm),
                 isLoading = state.isSettingPassword,
                 enabled = state.passwordValidationState.isValidPassword && state.passwordMatch,
                 modifier = Modifier.fillMaxWidth(),
