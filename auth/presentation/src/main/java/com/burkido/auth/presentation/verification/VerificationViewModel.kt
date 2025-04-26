@@ -5,12 +5,19 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import com.burkido.auth.domain.AuthRepository
+import com.burkido.auth.presentation.extension.logResendCodeAttempt
+import com.burkido.auth.presentation.extension.logResendCodeFailure
+import com.burkido.auth.presentation.extension.logResendCodeSuccess
+import com.burkido.auth.presentation.extension.logVerificationAttempt
+import com.burkido.auth.presentation.extension.logVerificationFailure
+import com.burkido.auth.presentation.extension.logVerificationSuccess
 import com.burkido.auth.presentation.verification.components.CountDownTimerWrapper
 import com.burkido.auth.presentation.verification.navigation.VerificationRoute
 import com.burkido.core.domain.result.Result
 import com.burkido.core.domain.result.getServerErrorAsStringOrEmpty
 import com.burkido.presentation.ui.UiText
 import com.medicineai.auth.presentation.R
+import com.medicineai.core.analytics.Logger
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -22,6 +29,7 @@ import javax.inject.Inject
 @HiltViewModel
 class VerificationViewModel @Inject constructor(
     private val authRepository: AuthRepository,
+    private val logger: Logger,
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
@@ -79,16 +87,26 @@ class VerificationViewModel @Inject constructor(
             }
 
             _uiState.update { it.copy(isLoading = true) }
+            
+            // Log verification attempt
+            logger.logVerificationAttempt()
 
             when (val result = authRepository.verifyAccount(code = currentOtp)) {
-                is Result.Failure -> _uiState.update {
-                    it.copy(
-                        isLoading = false,
-                        userMessage = UiText.DynamicString(result.getServerErrorAsStringOrEmpty())
-                    )
+                is Result.Failure -> {
+                    val errorMessage = result.getServerErrorAsStringOrEmpty()
+                    // Log verification failure
+                    logger.logVerificationFailure(errorMessage)
+                    _uiState.update {
+                        it.copy(
+                            isLoading = false,
+                            userMessage = UiText.DynamicString(errorMessage)
+                        )
+                    }
                 }
 
                 is Result.Success -> {
+                    // Log verification success
+                    logger.logVerificationSuccess()
                     _uiState.update { it.copy(isLoading = false, verificationSuccess = true) }
                     resetTimer()
                 }
@@ -99,17 +117,27 @@ class VerificationViewModel @Inject constructor(
     private fun resendVerificationCode() {
         viewModelScope.launch {
             _uiState.update { it.copy(isResendingOtp = true) }
+            
+            // Log resend code attempt
+            logger.logResendCodeAttempt()
 
             when (val result = authRepository.resendVerificationCode()) {
                 is Result.Failure -> {
-                    _uiState.update { it.copy(userMessage = UiText.DynamicString(result.error.toString())) }
+                    val errorMessage = result.error.toString()
+                    // Log resend code failure
+                    logger.logResendCodeFailure(errorMessage)
+                    _uiState.update { it.copy(userMessage = UiText.DynamicString(errorMessage)) }
                 }
 
-                is Result.Success -> _uiState.update {
-                    it.copy(
-                        isResendingOtp = false,
-                        resendSuccess = true
-                    )
+                is Result.Success -> {
+                    // Log resend code success
+                    logger.logResendCodeSuccess()
+                    _uiState.update {
+                        it.copy(
+                            isResendingOtp = false,
+                            resendSuccess = true
+                        )
+                    }
                 }
             }
         }

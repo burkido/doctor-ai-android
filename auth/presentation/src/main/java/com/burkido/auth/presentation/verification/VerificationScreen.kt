@@ -32,6 +32,7 @@ import com.burkido.presentation.ui.HandleOneTimeEventContentWithTimedDialog
 import com.burkido.presentation.ui.UiText
 import com.medicineai.auth.presentation.R
 import com.medicineai.core.analytics.TrackScreenViewEvent
+import com.medicineai.core.analytics.LocalAnalyticsHelper
 
 @Composable
 fun VerificationScreen(
@@ -93,6 +94,7 @@ fun VerificationScreen(
     countdownState: Long,
     onAction: (VerificationAction) -> Unit
 ) {
+    val logger = LocalAnalyticsHelper.current
 
     GradientBackground {
         Box(
