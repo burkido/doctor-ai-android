@@ -19,6 +19,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -32,9 +33,9 @@ import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.burkido.presentation.ui.HandleOneTimeEvent
 import com.burkido.presentation.ui.HandleOneTimeEventContent
-import com.burkido.presentation.ui.HandleOneTimeEventContentWithTimedDialog
 import com.burkido.presentation.ui.UiText
 import com.medicineai.auth.presentation.R
+import com.medicineai.core.analytics.LocalAnalyticsHelper
 import com.medicineai.core.analytics.TrackScreenViewEvent
 
 @Composable
@@ -57,29 +58,27 @@ fun SetPasswordRoute(
         onClear = { viewModel.onAction(SetPasswordAction.OnConsumeLoginNavigationEvent) }
     )
 
-    HandleOneTimeEventContentWithTimedDialog(
-        state = state.userSuccessMessage,
-        shouldRender = { it != UiText.Empty },
-        durationMillis = 2000,
-        content = {
-            MedicineAIDialog(
-                title = stringResource(id = R.string.success),
-                onDismiss = { viewModel.onAction(SetPasswordAction.OnConsumeUserSuccessMessageEvent) },
-                description = state.userSuccessMessage.asString(),
-            )
-        }
-    )
-
     HandleOneTimeEventContent(
-        state = state.userErrorMessage,
-        shouldRender = { it != UiText.Empty },
+        state = state,
+        shouldRender = { it.userErrorMessage != UiText.Empty },
         content = {
             MedicineAIDialog(
                 title = stringResource(id = R.string.error),
-                onDismiss = { viewModel.onAction(SetPasswordAction.OnConsumeUserErrorMessageEvent) },
-                description = state.userErrorMessage.asString()
+                description = state.userErrorMessage.asString(),
+                onDismiss = { viewModel.onAction(SetPasswordAction.OnConsumeUserErrorMessageEvent) }
             )
-        }
+        },
+    )
+    HandleOneTimeEventContent(
+        state = state,
+        shouldRender = { it.userSuccessMessage != UiText.Empty },
+        content = {
+            MedicineAIDialog(
+                title = stringResource(id = R.string.success),
+                description = state.userSuccessMessage.asString(),
+                onDismiss = { viewModel.onAction(SetPasswordAction.OnConsumeUserSuccessMessageEvent) }
+            )
+        },
     )
 
     SetPasswordScreen(
@@ -93,6 +92,7 @@ private fun SetPasswordScreen(
     state: SetPasswordState,
     onAction: (SetPasswordAction) -> Unit
 ) {
+    val logger = LocalAnalyticsHelper.current
     val keyboardController = LocalSoftwareKeyboardController.current
     val confirmPasswordFocusRequester = remember { FocusRequester() }
     
@@ -113,11 +113,17 @@ private fun SetPasswordScreen(
                 .padding(top = MaterialTheme.spacing.medium),
         ) {
             Text(
-                text = stringResource(id = R.string.enter_your_password),
-                color = MaterialTheme.colorScheme.onBackground,
-                style = MaterialTheme.typography.headlineMedium
+                text = stringResource(id = R.string.set_password),
+                style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Spacer(modifier = Modifier.height(MaterialTheme.spacing.xlarge))
+            Text(
+                text = stringResource(R.string.enter_new_password),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            Spacer(modifier = Modifier.height(MaterialTheme.spacing.large))
             MedicineAIPasswordTextField(
                 state = state.passwordState,
                 isPasswordVisible = state.isPasswordVisible,
@@ -138,7 +144,7 @@ private fun SetPasswordScreen(
                     .fillMaxWidth()
                     .focusRequester(confirmPasswordFocusRequester),
                 onKeyboardAction = {
-                    if (state.passwordValidationState.isValidPassword) {
+                    if (state.passwordValidationState.isValidPassword && state.passwordMatch) {
                         onSetPasswordExplicitlyTriggered()
                     }
                 }
@@ -172,9 +178,9 @@ private fun SetPasswordScreen(
             )
             Spacer(modifier = Modifier.height(MaterialTheme.spacing.xlarge))
             MedicineAIActionButton(
-                text = stringResource(id = R.string.confirm),
+                text = stringResource(id = R.string.set_password),
                 isLoading = state.isSettingPassword,
-                enabled = state.passwordValidationState.isValidPassword,
+                enabled = state.passwordValidationState.isValidPassword && state.passwordMatch,
                 modifier = Modifier.fillMaxWidth(),
                 onClick = { onSetPasswordExplicitlyTriggered() }
             )
