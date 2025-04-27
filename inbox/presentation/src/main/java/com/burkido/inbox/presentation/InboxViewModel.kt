@@ -176,8 +176,8 @@ class InboxViewModel @Inject constructor(
             ) { inboxItems, isPremium ->
                 val transformedItems = inboxItems
                     .map { it.toUi(isPremium) }
-                    .transformToListWithAds()
-                InboxState(items = transformedItems)
+                    .transformToListWithAds(isPremium)
+                InboxState(items = transformedItems, isPremium = isPremium)
             }.collect { newState ->
                 _uiState.update { newState }
 
@@ -190,12 +190,15 @@ class InboxViewModel @Inject constructor(
         }
     }
 
-    private fun List<InboxUi>.transformToListWithAds(): List<InboxListItem> {
+    private fun List<InboxUi>.transformToListWithAds(isPremium: Boolean): List<InboxListItem> {
+        if (isPremium) {
+            return map { InboxListItem.Content(it) }
+        }
+        
         return chunked(3).flatMapIndexed { groupIndex, chunk ->
             buildList {
                 addAll(chunk.map { InboxListItem.Content(it) })
                 if (chunk.size == 3) {
-                    // Create NativeAd with a deterministic ID based on group index
                     add(InboxListItem.NativeAd(adId = "ad-position-$groupIndex"))
                 }
             }
