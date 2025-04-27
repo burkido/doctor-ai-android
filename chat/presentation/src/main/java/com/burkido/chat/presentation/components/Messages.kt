@@ -79,6 +79,7 @@ import java.time.ZoneId
  * @param onAssistantMessageAnimationIsOver Callback when typing animation completes
  * @param onWatchAdsClick Callback when user clicks to watch ads
  * @param onRefreshClick Callback when user clicks to refresh a message
+ * @param onJumpToBottomClick Callback when user clicks the jump to bottom button
  */
 @Composable
 fun ChatMessages(
@@ -90,7 +91,8 @@ fun ChatMessages(
     onToggleSelection: (Long) -> Unit,
     onAssistantMessageAnimationIsOver: (Long) -> Unit,
     onWatchAdsClick: () -> Unit,
-    onRefreshClick: (Long, String) -> Unit
+    onRefreshClick: (Long, String) -> Unit,
+    onJumpToBottomClick: () -> Unit = {}
 ) {
     val scope = rememberCoroutineScope()
     val jumpThresholdPx = with(LocalDensity.current) { JumpToBottomThreshold.toPx() }
@@ -151,7 +153,10 @@ fun ChatMessages(
 
         JumpToBottom(
             enabled = jumpToBottomButtonEnabled,
-            onClicked = { scope.launch { listState.animateScrollToItem(0) } },
+            onClicked = { 
+                scope.launch { listState.animateScrollToItem(0) }
+                onJumpToBottomClick()
+            },
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .padding(bottom = MaterialTheme.spacing.medium)
@@ -581,7 +586,8 @@ fun ChatMessagesPreview() {
             onToggleSelection = {},
             onAssistantMessageAnimationIsOver = {},
             onWatchAdsClick = {},
-            onRefreshClick = { _, _ -> }
+            onRefreshClick = { _, _ -> },
+            onJumpToBottomClick = {}
         )
     }
 }

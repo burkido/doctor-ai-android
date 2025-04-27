@@ -9,12 +9,20 @@ import com.burkido.chat.domain.ChatRepository
 import com.burkido.chat.domain.Inbox
 import com.burkido.chat.domain.Message
 import com.burkido.chat.domain.toHistoryItem
+import com.burkido.chat.presentation.extension.logDeleteChatClick
+import com.burkido.chat.presentation.extension.logDeleteMessages
+import com.burkido.chat.presentation.extension.logJumpToBottom
+import com.burkido.chat.presentation.extension.logNewChatClick
+import com.burkido.chat.presentation.extension.logRenameChatClick
+import com.burkido.chat.presentation.extension.logRenameChatSubmit
+import com.burkido.chat.presentation.extension.logSelectMessage
+import com.burkido.chat.presentation.extension.logSendMessage
 import com.burkido.chat.presentation.navigation.ChatRoute
 import com.burkido.core.datastore.SecureDatastoreProvider
 import com.burkido.core.domain.result.Result
 import com.burkido.core.domain.result.getContentOrNull
-import com.burkido.core.domain.result.map
 import com.burkido.presentation.ui.UiText
+import com.medicineai.core.analytics.Logger
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -24,13 +32,13 @@ import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import timber.log.Timber
 import javax.inject.Inject
 
 @HiltViewModel
 class ChatViewModel @Inject constructor(
     private val chatRepository: ChatRepository,
     private val secureDataStoreProvider: SecureDatastoreProvider,
+    private val logger: Logger,
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
@@ -53,6 +61,7 @@ class ChatViewModel @Inject constructor(
             ChatAction.OnBackClick -> onBackClick()
             ChatAction.OnChatRenamed -> onChatRenamed()
             ChatAction.OnDeleteChatClick -> onClearChat()
+            ChatAction.OnRenameClick -> onRenameClick()
             is ChatAction.OnSendMessage -> onSendMessage(action.message)
             is ChatAction.OnRefreshMessage -> onRefreshMessage(action.id, action.message)
             is ChatAction.OnAssistantMessageAnimationIsOver -> onAssistantMessageAnimationIsOver(action.messageId)
@@ -63,7 +72,8 @@ class ChatViewModel @Inject constructor(
             ChatAction.OnClickUpgrade -> onClickUpgrade()
             ChatAction.OnConsumeBackClick -> onConsumeBackClick()
             ChatAction.OnConsumeMedicalWarning -> onConsumeMedicalWarning()
-            else -> Unit
+            ChatAction.OnJumpToBottomClick -> onJumpToBottomClick()
+            ChatAction.OnNewChatClick -> onNewChatClick()
         }
     }
 
@@ -78,20 +88,45 @@ class ChatViewModel @Inject constructor(
 
     private fun onChatRenamed() {
         viewModelScope.launch {
+            val oldTitle = _uiState.value.chatTitle
             val updatedTitle = _uiState.value.updatableChatTitleState.text.toString()
             _uiState.update { it.copy(chatTitle = updatedTitle) }
             chatRepository.updateChatTitle(
                 inboxId = inboxId,
                 title = updatedTitle
             )
+            
+            logger.logRenameChatSubmit(
+                oldTitle = oldTitle,
+                newTitle = updatedTitle,
+                chatId = inboxId
+            )
         }
     }
 
     private fun onClearChat() {
         viewModelScope.launch {
+            val chatTitle = _uiState.value.chatTitle
+            val messageCount = _uiState.value.messages.size
+            
+            logger.logDeleteChatClick(
+                chatTitle = chatTitle,
+                chatId = inboxId,
+                messageCount = messageCount
+            )
+            
             chatRepository.clearChat(inboxId)
             _uiState.update { it.copy(navigateToBack = true) }
         }
+    }
+
+    private fun onRenameClick() {
+        _uiState.update { it.copy(updatableChatTitleState = androidx.compose.foundation.text.input.TextFieldState(it.chatTitle)) }
+        
+        logger.logRenameChatClick(
+            currentTitle = _uiState.value.chatTitle,
+            chatId = inboxId
+        )
     }
 
     private fun onSendMessage(content: String) {
@@ -102,6 +137,12 @@ class ChatViewModel @Inject constructor(
                 _uiState.update { it.copy(isLoading = false) }
                 return@launch
             }
+
+            logger.logSendMessage(
+                messageLength = content.length,
+                chatTopic = _uiState.value.chatTitle,
+                chatId = inboxId
+            )
 
             val timestamp = System.currentTimeMillis()
             val userMessage = Message(content = content, timestamp = timestamp, role = "user", icon = 1, isRead = true)
@@ -200,7 +241,6 @@ class ChatViewModel @Inject constructor(
         viewModelScope.launch {
             var resendMessageId: Long = 0
 
-            // Set loading to true when refreshing a message
             _uiState.update { it.copy(isLoading = true) }
 
             if (message.isBlank()) {
@@ -214,7 +254,6 @@ class ChatViewModel @Inject constructor(
             val timestamp = System.currentTimeMillis()
 
             if (isLatestUserMessage) {
-                // Update the existing message
                 val updateResult = chatRepository.updateMessage(failedMessageId, message, timestamp)
                 if (updateResult is Result.Failure) {
                     _uiState.update {
@@ -226,7 +265,6 @@ class ChatViewModel @Inject constructor(
                     return@launch
                 }
             } else {
-                // Insert as a new message
                 val userMessage = Message(content = message, timestamp = timestamp, role = "user", icon = 1, isRead = true)
                 val localResult = chatRepository.insertMessage(inboxId, userMessage)
 
@@ -242,10 +280,8 @@ class ChatViewModel @Inject constructor(
                 resendMessageId = (localResult as Result.Success).data
             }
 
-            // Continue with the server API call
             val history = _uiState.value.messages.map { it.toDomain().toHistoryItem() }
 
-            // Send the message to the server
             val apiResult =
                 chatRepository.postMessage(history, message, topic, "doctor-ai-test")
             if (apiResult is Result.Failure) {
@@ -267,13 +303,11 @@ class ChatViewModel @Inject constructor(
                 icon = iconId,
             )
 
-            // Update the chat title if the assistant message contains a title
             assistantResponse.title?.let { chatTitle ->
                 _uiState.update { it.copy(chatTitle = chatTitle) }
                 chatRepository.updateChatTitle(inboxId, chatTitle)
             }
 
-            // Save the assistant message locally
             val insertResult = chatRepository.insertMessage(inboxId, assistantMessage)
             if (insertResult is Result.Failure) {
                 _uiState.update {
@@ -285,7 +319,6 @@ class ChatViewModel @Inject constructor(
                 return@launch
             }
 
-            // If everything was successful, set isLoading to false
             _uiState.update { it.copy(isLoading = false) }
         }
     }
@@ -303,6 +336,16 @@ class ChatViewModel @Inject constructor(
     }
 
     private fun onToggleMessageSelection(messageId: Long) {
+        val message = _uiState.value.messages.find { it.id == messageId }
+        message?.let {
+            if (!_uiState.value.selectedMessageIds.contains(messageId)) {
+                logger.logSelectMessage(
+                    messageId = messageId,
+                    messageType = message.role.name.lowercase()
+                )
+            }
+        }
+        
         _uiState.update {
             it.copy(
                 selectedMessageIds = if (it.selectedMessageIds.contains(messageId)) {
@@ -316,6 +359,11 @@ class ChatViewModel @Inject constructor(
 
     private fun onDeleteSelectedMessages(selectedMessageIds: Set<Long>) {
         viewModelScope.launch {
+            logger.logDeleteMessages(
+                count = selectedMessageIds.size,
+                messageIds = selectedMessageIds.toList()
+            )
+            
             chatRepository.deleteSelectedMessages(selectedMessageIds.toList())
         }
     }
@@ -334,6 +382,14 @@ class ChatViewModel @Inject constructor(
 
     private fun onConsumeMedicalWarning() {
         _uiState.update { it.copy(showMedicalWarning = false) }
+    }
+    
+    private fun onJumpToBottomClick() {
+        logger.logJumpToBottom()
+    }
+    
+    private fun onNewChatClick() {
+        logger.logNewChatClick(currentChatId = inboxId)
     }
 
     // NON USER ACTION RELATED FUNCTIONS

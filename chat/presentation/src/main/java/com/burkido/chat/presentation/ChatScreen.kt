@@ -72,7 +72,10 @@ fun ChatScreen(
         state = state,
         onAction = { action ->
             when (action) {
-                is ChatAction.OnNewChatClick -> onNewChatClick()
+                is ChatAction.OnNewChatClick -> {
+                    viewModel.onAction(action)
+                    onNewChatClick()
+                }
                 else -> viewModel.onAction(action)
             }
         }
@@ -145,7 +148,11 @@ private fun ChatTopAppBar(
         topicTitle = state.chatTitle,
         selectedCount = state.selectedMessageIds.size,
         onBackClick = { onAction(ChatAction.OnBackClick) },
-        onRenameClick = onRenameClick,
+        onRenameClick = { 
+            // Log rename click before showing the bottom sheet
+            onAction(ChatAction.OnRenameClick)
+            onRenameClick() 
+        },
         onDeleteChatClick = { onAction(ChatAction.OnDeleteChatClick) },
         onNewChatClick = { onAction(ChatAction.OnNewChatClick) },
         onDeleteSelectedMessages = { 
@@ -234,6 +241,9 @@ private fun MessagesList(
         onWatchAdsClick = onWatchAdsClick,
         onRefreshClick = { messageId, content ->
             onAction(ChatAction.OnRefreshMessage(messageId, content))
+        },
+        onJumpToBottomClick = {
+            onAction(ChatAction.OnJumpToBottomClick)
         }
     )
 }

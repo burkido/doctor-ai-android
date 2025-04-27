@@ -30,6 +30,17 @@ data class AnalyticsEvent(
             const val FORGOT_PASSWORD_SUCCESS = "forgot_password_success"
             const val FORGOT_PASSWORD_FAILURE = "forgot_password_failure"
             const val FORGOT_PASSWORD_BACK_CLICK = "forgot_password_back_click"
+            
+            // Chat screen events
+            const val CHAT_SEND_MESSAGE = "chat_send_message"
+            const val CHAT_DELETE_MESSAGE = "chat_delete_message"
+            const val CHAT_JUMP_TO_BOTTOM = "chat_jump_to_bottom"
+            const val CHAT_SELECT_MESSAGE = "chat_select_message"
+            const val CHAT_DELETE_MESSAGES = "chat_delete_messages"
+            const val CHAT_RENAME_CLICK = "chat_rename_click"
+            const val CHAT_RENAME_SUBMIT = "chat_rename_submit"
+            const val CHAT_DELETE_CLICK = "chat_delete_click"
+            const val CHAT_NEW_CLICK = "chat_new_click"
         }
     }
 
@@ -44,6 +55,15 @@ data class AnalyticsEvent(
             const val ERROR_MESSAGE = "error_message"
             const val IS_VISIBLE = "is_visible"
             const val HAS_INVITE_CODE = "has_invite_code"
+            
+            // Chat parameter keys
+            const val MESSAGE_ID = "message_id"
+            const val MESSAGE_LENGTH = "message_length"
+            const val SELECTION_COUNT = "selection_count"
+            const val OLD_TITLE = "old_title"
+            const val NEW_TITLE = "new_title"
+            const val CHAT_ID = "chat_id"
+            const val MESSAGE_TYPE = "message_type"
         }
     }
 }

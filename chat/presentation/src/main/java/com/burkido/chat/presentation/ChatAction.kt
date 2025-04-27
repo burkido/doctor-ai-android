@@ -5,6 +5,7 @@ sealed interface ChatAction {
     data object OnChatRenamed : ChatAction
     data object OnDeleteChatClick : ChatAction
     data object OnNewChatClick : ChatAction
+    data object OnRenameClick : ChatAction
     data class OnSendMessage(val message: String) : ChatAction
     data class OnRefreshMessage(val id: Long, val message: String) : ChatAction
     data class OnAssistantMessageAnimationIsOver(val messageId: Long) : ChatAction
@@ -15,4 +16,5 @@ sealed interface ChatAction {
     data class OnRewardEarned(val amount: Int) : ChatAction
     data object OnConsumeBackClick : ChatAction
     data object OnConsumeMedicalWarning : ChatAction
+    data object OnJumpToBottomClick : ChatAction
 }
