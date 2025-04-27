@@ -84,14 +84,6 @@ internal fun Logger.logDeleteChats(count: Int, chatTitles: List<String>) =
         ),
     )
 
-internal fun Logger.logClearInbox() =
-    logEvent(
-        AnalyticsEvent(
-            type = "inbox_clear_all",
-            extras = emptyList(),
-        ),
-    )
-
 internal fun Logger.logAdImpression(position: Int) =
     logEvent(
         AnalyticsEvent(

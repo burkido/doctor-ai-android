@@ -10,7 +10,6 @@ sealed interface InboxAction {
     data object OnExitSelectionMode : InboxAction
     data class OnToggleItemSelection(val id: Long) : InboxAction
     data class OnDeleteChats(val ids: Set<Long>) : InboxAction
-    data object OnClearInbox : InboxAction
     data object OnConsumeNavigateToChat : InboxAction
     data object OnConsumeNavigateToNewChat : InboxAction
 }

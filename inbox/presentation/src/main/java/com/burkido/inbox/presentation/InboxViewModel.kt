@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.burkido.core.datastore.SecureDatastoreProvider
 import com.burkido.inbox.domain.InboxRepository
+import com.burkido.inbox.presentation.extension.logDeleteChats
 import com.burkido.inbox.presentation.mapper.toUi
 import com.burkido.inbox.presentation.model.InboxUi
 import com.google.android.gms.ads.AdListener
@@ -13,6 +14,7 @@ import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.nativead.NativeAd
 import com.google.android.gms.ads.nativead.NativeAdOptions
+import com.medicineai.core.analytics.Logger
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Job
@@ -32,7 +34,8 @@ import kotlin.coroutines.resume
 class InboxViewModel @Inject constructor(
     @ApplicationContext private val application: Context,
     private val inboxRepository: InboxRepository,
-    private val secureDataStoreProvider: SecureDatastoreProvider
+    private val secureDataStoreProvider: SecureDatastoreProvider,
+    private val logger: Logger
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(InboxState())
@@ -57,7 +60,6 @@ class InboxViewModel @Inject constructor(
             InboxAction.OnExitSelectionMode -> onExitSelectionMode()
             is InboxAction.OnToggleItemSelection -> onToggleItemSelection(action.id)
             is InboxAction.OnDeleteChats -> onDeleteChats(action.ids)
-            InboxAction.OnClearInbox -> onClearInbox()
             InboxAction.OnConsumeNavigateToChat -> onConsumeNavigateToChat()
             InboxAction.OnConsumeNavigateToNewChat -> onConsumeNavigateToNewChat()
         }
@@ -130,7 +132,6 @@ class InboxViewModel @Inject constructor(
 
             if (selectedItems.contains(id)) selectedItems.remove(id) else selectedItems.add(id)
 
-            // If all items are unselected, exit selection mode
             if (selectedItems.isEmpty() && currentState.isSelectionMode)
                 currentState.copy(selectedItems = selectedItems.toSet(), isSelectionMode = false)
             else
@@ -140,12 +141,15 @@ class InboxViewModel @Inject constructor(
 
     private fun onDeleteChats(ids: Set<Long>) {
         viewModelScope.launch {
+            val selectedChats = _uiState.value.items
+                .filterIsInstance<InboxListItem.Content>()
+                .filter { ids.contains(it.inboxUi.id) }
+            
+            val chatTitles = selectedChats.map { it.inboxUi.chatTitle }
+            logger.logDeleteChats(ids.size, chatTitles)
+            
             inboxRepository.deleteInboxItems(ids)
         }
-    }
-
-    private fun onClearInbox() {
-        viewModelScope.launch { inboxRepository.deleteAllInboxItems() }
     }
 
     private fun onConsumeNavigateToChat() {
@@ -264,7 +268,6 @@ class InboxViewModel @Inject constructor(
             adLoader.loadAd(AdRequest.Builder().build())
 
             continuation.invokeOnCancellation {
-                // Clean up if needed
             }
         }
 
