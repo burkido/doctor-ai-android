@@ -1,6 +1,5 @@
 package com.burkido.chat.presentation
 
-import android.app.Activity
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -21,34 +20,28 @@ import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.burkido.chat.presentation.components.AdHandler
 import com.burkido.chat.presentation.components.AnimatedBlurryText
+import com.burkido.chat.presentation.components.BottomSheetHandler
 import com.burkido.chat.presentation.components.ChatMessages
 import com.burkido.chat.presentation.components.ChatRenameBottomSheet
 import com.burkido.chat.presentation.components.ChatTopBar
 import com.burkido.chat.presentation.components.CreditOverBottomSheet
 import com.burkido.chat.presentation.components.ImportantMedicalWarningDialog
 import com.burkido.chat.presentation.components.UserInput
+import com.burkido.chat.presentation.components.rememberAdHandler
+import com.burkido.chat.presentation.components.rememberBottomSheetHandler
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.burkido.presentation.ui.HandleOneTimeEvent
 import com.burkido.presentation.ui.HandleOneTimeEventContent
-import com.google.android.gms.ads.AdError
-import com.google.android.gms.ads.LoadAdError
-import com.google.android.gms.ads.admanager.AdManagerAdRequest
-import com.google.android.gms.ads.rewarded.RewardedAd
-import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
 import com.medicineai.chat.presentation.R
 import com.medicineai.core.analytics.TrackScreenViewEvent
-import timber.log.Timber
 
 @Composable
 fun ChatScreen(
@@ -91,98 +84,37 @@ private fun ChatScreen(
     state: ChatState,
     onAction: (ChatAction) -> Unit
 ) {
-    val context = LocalContext.current
-
     val listState = rememberLazyListState()
-
-    // UI State specific to this screen
-    var isCreditBottomSheetExpanded by remember { mutableStateOf(false) }
-    var isChatRenameBottomSheetExpanded by remember { mutableStateOf(false) }
-
-    // Ad State
-    var rewardedAdInstance by remember { mutableStateOf<RewardedAd?>(null) }
-    var isAdLoading by remember { mutableStateOf(false) }
-    var showAdTrigger by remember { mutableStateOf(false) }
+    val bottomSheetHandler = rememberBottomSheetHandler()
+    val adHandler = rememberAdHandler(
+        adUnitId = "ca-app-pub-5291885153292560/5109404213",
+        isPremium = state.isPremium,
+        onRewardEarned = { rewardAmount -> onAction(ChatAction.OnRewardEarned(rewardAmount)) }
+    )
 
     LaunchedEffect(state.isCreditSufficient) {
         if (!state.isCreditSufficient) {
-            isCreditBottomSheetExpanded = true
+            bottomSheetHandler.showCreditBottomSheet()
         }
     }
-
-    // Load the Rewarded Ad only if the user is not premium and an ad isn't already loaded/loading
-    LaunchedEffect(state.isPremium, rewardedAdInstance, isAdLoading) {
-        if (!state.isPremium && rewardedAdInstance == null && !isAdLoading) {
-            isAdLoading = true
-            val adRequest = AdManagerAdRequest.Builder().build()
-            RewardedAd.load(
-                context,
-                "ca-app-pub-5291885153292560/5109404213",
-                adRequest,
-                object : RewardedAdLoadCallback() {
-                    override fun onAdFailedToLoad(adError: LoadAdError) {
-                        rewardedAdInstance = null
-                        isAdLoading = false
-                    }
-
-                    override fun onAdLoaded(ad: RewardedAd) {
-                        rewardedAdInstance = ad
-                        isAdLoading = false
-                        ad.fullScreenContentCallback =
-                            object : com.google.android.gms.ads.FullScreenContentCallback() {
-                                override fun onAdDismissedFullScreenContent() {
-                                    rewardedAdInstance = null
-                                }
-
-                                override fun onAdFailedToShowFullScreenContent(adError: AdError) {
-                                    rewardedAdInstance = null
-                                }
-
-                                override fun onAdShowedFullScreenContent() {
-                                    // Ad shown
-                                }
-                            }
-                    }
-                }
-            )
-        }
+    
+    LaunchedEffect(state.isPremium, adHandler.rewardedAd, adHandler.isAdLoading) {
+        adHandler.loadRewardedAd()
     }
-
-    // Effect to show the ad when triggered
-    LaunchedEffect(showAdTrigger) {
-        isCreditBottomSheetExpanded = false
-        if (showAdTrigger) {
-            rewardedAdInstance?.let { ad ->
-                ad.show(context as Activity) { rewardItem ->
-                    val rewardAmount = rewardItem.amount
-                    onAction(ChatAction.OnRewardEarned(rewardAmount))
-                }
-                showAdTrigger = false
-            } ?: run {
-                showAdTrigger = false
-            }
-        }
-    }
-
-    // Add this LaunchedEffect to watch for new messages to scroll to bottom
-    LaunchedEffect(state.messages.size) {
-        if (state.messages.isNotEmpty()) {
-            // When messages list changes, scroll to the latest message
-            listState.animateScrollToItem(0)
+    
+    LaunchedEffect(adHandler.showAdTrigger) {
+        if (adHandler.showAdTrigger) {
+            bottomSheetHandler.hideCreditBottomSheet()
+            adHandler.handleAdShow()
         }
     }
 
     Scaffold(
         topBar = {
-            ChatTopBar(
-                topicTitle = state.chatTitle,
-                selectedCount = state.selectedMessageIds.size,
-                onBackClick = { onAction(ChatAction.OnBackClick) },
-                onRenameClick = { isChatRenameBottomSheetExpanded = true },
-                onDeleteChatClick = { onAction(ChatAction.OnDeleteChatClick) },
-                onNewChatClick = { onAction(ChatAction.OnNewChatClick) },
-                onDeleteSelectedMessages = { onAction(ChatAction.OnDeleteSelectedMessages(state.selectedMessageIds)) },
-                onClearSelection = { onAction(ChatAction.OnClearSelections) }
+            ChatTopAppBar(
+                state = state,
+                onAction = onAction,
+                onRenameClick = { bottomSheetHandler.showChatRenameBottomSheet() }
             )
         },
         contentWindowInsets = ScaffoldDefaults
@@ -190,81 +122,159 @@ private fun ChatScreen(
             .exclude(WindowInsets.navigationBars)
             .exclude(WindowInsets.ime),
     ) { innerPadding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(MaterialTheme.colorScheme.surfaceContainer)
-                .padding(innerPadding)
-        ) {
-            Box(modifier = Modifier.weight(1f)) {
-                val chatMessages = state.messages
-                if (chatMessages.isNotEmpty()) {
-                    ChatMessages(
-                        modifier = Modifier.fillMaxSize(),
-                        isCreditSufficient = state.isCreditSufficient,
-                        messages = chatMessages,
-                        selectedMessageIds = state.selectedMessageIds,
-                        listState = listState,
-                        onToggleSelection = { messageId ->
-                            onAction(ChatAction.OnToggleMessageSelection(messageId))
-                        },
-                        onAssistantMessageAnimationIsOver = { messageId ->
-                            onAction(ChatAction.OnAssistantMessageAnimationIsOver(messageId))
-                        },
-                        onWatchAdsClick = {
-                            showAdTrigger = true
-                        },
-                        onRefreshClick = { messageId, content ->
-                            onAction(ChatAction.OnRefreshMessage(messageId, content))
-                        }
-                    )
-                } else {
-                    // TODO: Display sample messages
-                }
-            }
-
-            if (state.isLoading) {
-                AnimatedBlurryText(
-                    text = stringResource(R.string.thinking),
-                    modifier = Modifier.padding(
-                        horizontal = MaterialTheme.spacing.medium,
-                        vertical = MaterialTheme.spacing.small
-                    )
-                )
-            }
-
-            UserInput(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .navigationBarsPadding()
-                    .imePadding(),
-                userInputState = state.messageState,
-                onClickSendMessage = { onAction(ChatAction.OnSendMessage(state.messageState.text.toString())) },
-            )
-
-            CreditOverBottomSheet(
-                isExpanded = isCreditBottomSheetExpanded,
-                onDismiss = { isCreditBottomSheetExpanded = false },
-                onWatchAdsClick = { showAdTrigger = true },
-                onUpgradeClick = {
-                    onAction(ChatAction.OnClickUpgrade)
-                    isCreditBottomSheetExpanded = false
-                }
-            )
-
-            ChatRenameBottomSheet(
-                isExpanded = isChatRenameBottomSheetExpanded,
-                onDismiss = { isChatRenameBottomSheetExpanded = false },
-                onRenameClick = {
-                    onAction(ChatAction.OnChatRenamed)
-                    isChatRenameBottomSheetExpanded = false
-                },
-                renameInputState = state.updatableChatTitleState
-            )
-        }
+        ChatContent(
+            modifier = Modifier.padding(innerPadding),
+            state = state,
+            listState = listState,
+            onAction = onAction,
+            bottomSheetHandler = bottomSheetHandler,
+            adHandler = adHandler
+        )
     }
 
     BackHandler { onAction(ChatAction.OnBackClick) }
+}
+
+@Composable
+private fun ChatTopAppBar(
+    state: ChatState,
+    onAction: (ChatAction) -> Unit,
+    onRenameClick: () -> Unit
+) {
+    ChatTopBar(
+        topicTitle = state.chatTitle,
+        selectedCount = state.selectedMessageIds.size,
+        onBackClick = { onAction(ChatAction.OnBackClick) },
+        onRenameClick = onRenameClick,
+        onDeleteChatClick = { onAction(ChatAction.OnDeleteChatClick) },
+        onNewChatClick = { onAction(ChatAction.OnNewChatClick) },
+        onDeleteSelectedMessages = { 
+            onAction(ChatAction.OnDeleteSelectedMessages(state.selectedMessageIds)) 
+        },
+        onClearSelection = { onAction(ChatAction.OnClearSelections) }
+    )
+}
+
+@Composable
+private fun ChatContent(
+    modifier: Modifier,
+    state: ChatState,
+    listState: androidx.compose.foundation.lazy.LazyListState,
+    onAction: (ChatAction) -> Unit,
+    bottomSheetHandler: BottomSheetHandler,
+    adHandler: AdHandler
+) {
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.surfaceContainer)
+    ) {
+        Box(modifier = Modifier.weight(1f)) {
+            if (state.messages.isNotEmpty()) {
+                MessagesList(
+                    state = state,
+                    listState = listState,
+                    onAction = onAction,
+                    onWatchAdsClick = { adHandler.showAd() }
+                )
+            } else {
+                // TODO: Display sample messages
+            }
+        }
+
+        if (state.isLoading) {
+            LoadingIndicator()
+        }
+
+        UserInput(
+            modifier = Modifier
+                .fillMaxWidth()
+                .navigationBarsPadding()
+                .imePadding(),
+            userInputState = state.messageState,
+            onClickSendMessage = { 
+                onAction(ChatAction.OnSendMessage(state.messageState.text.toString())) 
+            },
+        )
+
+        BottomSheets(
+            state = state,
+            bottomSheetHandler = bottomSheetHandler,
+            onAction = onAction,
+            onWatchAdsClick = { adHandler.showAd() }
+        )
+    }
+}
+
+@Composable
+private fun MessagesList(
+    state: ChatState,
+    listState: androidx.compose.foundation.lazy.LazyListState,
+    onAction: (ChatAction) -> Unit,
+    onWatchAdsClick: () -> Unit
+) {
+    LaunchedEffect(state.messages.size) {
+        if (state.messages.isNotEmpty()) {
+            listState.animateScrollToItem(0)
+        }
+    }
+    
+    ChatMessages(
+        modifier = Modifier.fillMaxSize(),
+        isCreditSufficient = state.isCreditSufficient,
+        messages = state.messages,
+        selectedMessageIds = state.selectedMessageIds,
+        listState = listState,
+        onToggleSelection = { messageId ->
+            onAction(ChatAction.OnToggleMessageSelection(messageId))
+        },
+        onAssistantMessageAnimationIsOver = { messageId ->
+            onAction(ChatAction.OnAssistantMessageAnimationIsOver(messageId))
+        },
+        onWatchAdsClick = onWatchAdsClick,
+        onRefreshClick = { messageId, content ->
+            onAction(ChatAction.OnRefreshMessage(messageId, content))
+        }
+    )
+}
+
+@Composable
+private fun LoadingIndicator() {
+    AnimatedBlurryText(
+        text = stringResource(R.string.thinking),
+        modifier = Modifier.padding(
+            horizontal = MaterialTheme.spacing.medium,
+            vertical = MaterialTheme.spacing.small
+        )
+    )
+}
+
+@Composable
+private fun BottomSheets(
+    state: ChatState,
+    bottomSheetHandler: BottomSheetHandler,
+    onAction: (ChatAction) -> Unit,
+    onWatchAdsClick: () -> Unit
+) {
+    CreditOverBottomSheet(
+        isExpanded = bottomSheetHandler.isCreditBottomSheetExpanded,
+        onDismiss = { bottomSheetHandler.hideCreditBottomSheet() },
+        onWatchAdsClick = onWatchAdsClick,
+        onUpgradeClick = {
+            onAction(ChatAction.OnClickUpgrade)
+            bottomSheetHandler.hideCreditBottomSheet()
+        }
+    )
+
+    ChatRenameBottomSheet(
+        isExpanded = bottomSheetHandler.isChatRenameBottomSheetExpanded,
+        onDismiss = { bottomSheetHandler.hideChatRenameBottomSheet() },
+        onRenameClick = {
+            onAction(ChatAction.OnChatRenamed)
+            bottomSheetHandler.hideChatRenameBottomSheet()
+        },
+        renameInputState = state.updatableChatTitleState
+    )
 }
 
 @PreviewLightDark
