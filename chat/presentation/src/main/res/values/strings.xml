@@ -18,7 +18,7 @@
     <string name="new_title">New Title</string>
     <string name="cd_delete_chat">Delete Chat</string>
     <string name="cd_new_chat">Start a new chat</string>
-    <string name="jumpBottom">Jump to bottom</string>
+    <string name="jump_to_bottom">Jump to bottom</string>
     <string name="sending_message_failed">Message failed to send. Tap to retry.</string>
     <string name="cd_user_profile_icon">User profile icon</string>
     <string name="cd_retry">Retry icon to resend the message</string>

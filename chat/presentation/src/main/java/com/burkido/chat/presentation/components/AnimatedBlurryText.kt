@@ -3,8 +3,7 @@ package com.burkido.chat.presentation.components
 import android.graphics.BlurMaskFilter
 import android.graphics.Paint
 import android.graphics.Rect
-import android.os.Build
-import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.StartOffset
 import androidx.compose.animation.core.animateFloat
@@ -22,75 +21,54 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.graphics.BlurEffect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
-import kotlin.math.roundToInt
+import com.medicineai.chat.presentation.R
 
 @Composable
 fun AnimatedBlurryText(
     text: String,
     modifier: Modifier = Modifier
 ) {
-    val blurList = text.mapIndexed { index, character ->
-        if (character == ' ') {
-            remember {
-                mutableFloatStateOf(0f)
-            }
-        } else {
-            val infiniteTransition =
-                rememberInfiniteTransition(label = "infinite transition $index")
-            infiniteTransition.animateFloat(
-                initialValue = 8f,
-                targetValue = 1f,
-                animationSpec = infiniteRepeatable(
-                    animation = tween(
-                        durationMillis = ANIMATION_DURATION,
-                        easing = LinearEasing
-                    ),
-                    repeatMode = RepeatMode.Reverse,
-                    initialStartOffset = StartOffset(
-                        offsetMillis = (ANIMATION_DURATION / text.length) * index
-                    )
-                ),
-                label = "blur animation"
-            )
-        }
-    }
-
     Row(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
     ) {
         text.forEachIndexed { index, character ->
+            val animatedAlpha = if (character == ' ') {
+                remember { mutableFloatStateOf(1f) }
+            } else {
+                val infiniteTransition = rememberInfiniteTransition(label = "infinite transition $index")
+                infiniteTransition.animateFloat(
+                    initialValue = 0.2f,
+                    targetValue = 1f,
+                    animationSpec = infiniteRepeatable(
+                        animation = tween(
+                            durationMillis = ANIMATION_DURATION,
+                            easing = FastOutSlowInEasing
+                        ),
+                        repeatMode = RepeatMode.Reverse,
+                        initialStartOffset = StartOffset(
+                            offsetMillis = (ANIMATION_DURATION / text.length) * index
+                        )
+                    ),
+                    label = "opacity animation"
+                )
+            }
+
             Text(
                 text = character.toString(),
+                style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier
-                    .graphicsLayer {
-                        if (character != ' ') {
-                            val blurAmount = blurList[index].value
-                            renderEffect = BlurEffect(
-                                radiusX = blurAmount,
-                                radiusY = blurAmount
-                            )
-                        }
-                    }
-                    .then(
-                        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.S_V2) {
-                            Modifier.fullContentBlur(
-                                blurRadius = { blurList[index].value.roundToInt() }
-                            )
-                        } else {
-                            Modifier
-                        }
-                    )
+                modifier = Modifier.graphicsLayer {
+                    alpha = if (character != ' ') animatedAlpha.value else 1f
+                }
             )
         }
     }
@@ -136,9 +114,9 @@ private fun AnimatedBlurryTextPreview() {
         Box(
             modifier = Modifier.background(MaterialTheme.colorScheme.surfaceContainer)
         ) {
-            AnimatedBlurryText("Hello World!")
+            AnimatedBlurryText(stringResource(R.string.thinking))
         }
     }
 }
 
-private const val ANIMATION_DURATION = 1500
+private const val ANIMATION_DURATION = 750
