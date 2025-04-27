@@ -1,23 +1,26 @@
 package com.burkido.chat.presentation.components
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.animation.core.animateDp
+import androidx.compose.animation.core.updateTransition
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material3.ExtendedFloatingActionButton
-import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.medicineai.chat.presentation.R
+
+private enum class Visibility {
+    VISIBLE,
+    GONE
+}
 
 @Composable
 fun JumpToBottom(
@@ -25,39 +28,35 @@ fun JumpToBottom(
     onClicked: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    AnimatedVisibility(
-        visible = enabled,
-        enter = fadeIn(),
-        exit = fadeOut(),
-        modifier = modifier
-    ) {
-        val rotation by animateFloatAsState(if (enabled) 0f else 180f, label = "rotation")
-        
+    val transition = updateTransition(
+        if (enabled) Visibility.VISIBLE else Visibility.GONE,
+        label = "JumpToBottom visibility animation"
+    )
+    val bottomOffset by transition.animateDp(label = "JumpToBottom offset animation") {
+        if (it == Visibility.GONE) {
+            (-32).dp
+        } else {
+            32.dp
+        }
+    }
+    if (bottomOffset > 0.dp) {
         ExtendedFloatingActionButton(
-            shape = CircleShape,
-            onClick = onClicked,
-            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.9f),
-            elevation = FloatingActionButtonDefaults.elevation(
-                defaultElevation = 6.dp,
-                pressedElevation = 8.dp
-            ),
             icon = {
                 Icon(
-                    imageVector = ArrowBackIcon,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier
-                        .size(20.dp)
-                        .rotate(rotation),
+                    imageVector = Icons.Filled.KeyboardArrowDown,
+                    modifier = Modifier.height(18.dp),
                     contentDescription = null
                 )
             },
             text = {
-                Text(
-                    text = stringResource(R.string.jump_to_bottom),
-                    color = MaterialTheme.colorScheme.primary,
-                    style = MaterialTheme.typography.labelMedium
-                )
-            }
+                Text(text = stringResource(id = R.string.jump_to_bottom))
+            },
+            onClick = onClicked,
+            containerColor = MaterialTheme.colorScheme.surface,
+            contentColor = MaterialTheme.colorScheme.primary,
+            modifier = modifier
+                .offset(x = 0.dp, y = -bottomOffset)
+                .height(36.dp)
         )
     }
 }
