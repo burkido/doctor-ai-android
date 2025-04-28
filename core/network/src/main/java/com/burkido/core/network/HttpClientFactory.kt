@@ -1,5 +1,7 @@
 package com.burkido.core.network
 
+import com.burkido.core.datastore.DatastoreKeys
+import com.burkido.core.datastore.DatastoreProvider
 import com.burkido.core.datastore.SecureDatastoreProvider
 import com.burkido.core.domain.result.Result
 import io.ktor.client.HttpClient
@@ -32,6 +34,7 @@ import java.util.Locale
 
 class HttpClientFactory(
     private val secureDatastoreProvider: SecureDatastoreProvider,
+    private val datastoreProvider: DatastoreProvider
 ) {
 
     fun build(): HttpClient {
@@ -88,6 +91,7 @@ class HttpClientFactory(
                         val currentAuth = secureDatastoreProvider.readValue()
 
                         if (currentAuth.refreshToken.isBlank()) {
+                            markAuthFailure()
                             return@refreshTokens BearerTokens("", "")
                         }
 
@@ -110,17 +114,27 @@ class HttpClientFactory(
                             }
 
                             is Result.Failure -> {
+                                markAuthFailure()
                                 BearerTokens("", "")
                             }
                         }
                     } catch (e: Exception) {
-                        // Return empty tokens on error
+                        markAuthFailure()
                         BearerTokens("", "")
                     }
                 }
 
                 sendWithoutRequest { request -> !request.url.toString().contains("auth/login") }
             }
+        }
+    }
+
+    private suspend fun markAuthFailure() {
+        try {
+            secureDatastoreProvider.clear()
+            datastoreProvider.setValue(DatastoreKeys.KEY_AUTH_FAILURE, true)
+        } catch (e: Exception) {
+            Timber.e(e, "Failed to mark auth failure")
         }
     }
 
@@ -138,7 +152,6 @@ class HttpClientFactory(
                 val isAuthRoute = url.contains("auth/")
                 val isRefreshRoute = url.contains("auth/refresh-token")
 
-                // If it's a successful auth request (excluding refresh), clear the token
                 if (isAuthRoute && !isRefreshRoute && response.status.isSuccess()) {
                     response.call.client.authProvider<BearerAuthProvider>()?.clearToken()
                 }

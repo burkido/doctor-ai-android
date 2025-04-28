@@ -1,5 +1,8 @@
 package com.burkido.core.data.userpreferences
 
+import com.burkido.core.datastore.DatastoreKeys.DEFAULT_START_DESTINATION
+import com.burkido.core.datastore.DatastoreKeys.IS_LOGGED_IN
+import com.burkido.core.datastore.DatastoreKeys.START_DESTINATION
 import com.burkido.core.datastore.DatastoreProvider
 import com.burkido.core.domain.UserPreferences
 import kotlinx.coroutines.flow.Flow
@@ -24,14 +27,4 @@ class DatastoreUserPreferences @Inject constructor(
     override suspend fun setLoggedIn(isLoggedIn: Boolean) {
         datastore.setValue(IS_LOGGED_IN, isLoggedIn)
     }
-
 }
-
-private const val START_DESTINATION = "start_destination"
-private const val IS_LOGGED_IN = "is_logged_in"
-// START DESTINATION ROUTES
-private const val ONBOARDING = "ONBOARDING"
-private const val LOGIN = "LOGIN"
-private const val HOME = "HOME"
-
-private const val DEFAULT_START_DESTINATION = "ONBOARDING"

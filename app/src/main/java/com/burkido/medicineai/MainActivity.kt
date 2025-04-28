@@ -20,6 +20,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.burkido.core.datastore.DatastoreProvider
 import com.burkido.medicineai.ui.MedicineAIApp
 import com.burkido.medicineai.ui.rememberMedicineAIAppState
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
@@ -40,6 +41,9 @@ class MainActivity : ComponentActivity() {
 
     @Inject
     lateinit var analyticsLogger: Logger
+
+    @Inject
+    lateinit var datastoreProvider: DatastoreProvider
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -88,6 +92,7 @@ class MainActivity : ComponentActivity() {
                                 appState = appState,
                                 startDestination = uiState.startDestination,
                                 deepLinkUri = deepLinkUri.value,
+                                datastoreProvider = datastoreProvider
                             )
                         }
                     }

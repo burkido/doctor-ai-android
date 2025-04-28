@@ -22,6 +22,9 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
+import com.burkido.auth.presentation.login.navigation.navigateToLoginAndClearBackStack
+import com.burkido.core.datastore.DatastoreProvider
+import com.burkido.medicineai.auth.AuthStateObserver
 import com.burkido.medicineai.navigation.MedicineAINavHost
 import com.burkido.presentation.designsystem.components.MedicineAINavigationBar
 import com.burkido.presentation.designsystem.components.MedicineAINavigationBarItem
@@ -32,7 +35,8 @@ fun MedicineAIApp(
     appState: MedicineAIAppState,
     startDestination: String,
     modifier: Modifier = Modifier,
-    deepLinkUri: Uri?
+    deepLinkUri: Uri?,
+    datastoreProvider: DatastoreProvider
 ) {
     val currentDestination = appState.currentDestination
     val isTopLevelDestination = appState.topLevelDestinations.any { destination ->
@@ -42,6 +46,11 @@ fun MedicineAIApp(
     val appLinkHandler = remember(appState.navController) {
         AppLinkHandler(appState.navController)
     }
+
+    AuthStateObserver(
+        datastoreProvider = datastoreProvider,
+        onNavigateToLogin = { appState.navController.navigateToLoginAndClearBackStack() }
+    )
 
     LaunchedEffect(deepLinkUri) {
         deepLinkUri?.let {
