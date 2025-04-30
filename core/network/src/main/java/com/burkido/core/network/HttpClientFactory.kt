@@ -91,7 +91,6 @@ class HttpClientFactory(
                         val currentAuth = secureDatastoreProvider.readValue()
 
                         if (currentAuth.refreshToken.isBlank()) {
-                            markAuthFailure()
                             return@refreshTokens BearerTokens("", "")
                         }
 
@@ -119,7 +118,10 @@ class HttpClientFactory(
                             }
                         }
                     } catch (e: Exception) {
-                        markAuthFailure()
+                        val currentAuth = secureDatastoreProvider.readValue()
+                        if (currentAuth.refreshToken.isNotBlank()) {
+                            markAuthFailure()
+                        }
                         BearerTokens("", "")
                     }
                 }
