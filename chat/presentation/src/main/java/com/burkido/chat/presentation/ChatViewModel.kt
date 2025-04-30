@@ -91,10 +91,7 @@ class ChatViewModel @Inject constructor(
             val oldTitle = _uiState.value.chatTitle
             val updatedTitle = _uiState.value.updatableChatTitleState.text.toString()
             _uiState.update { it.copy(chatTitle = updatedTitle) }
-            chatRepository.updateChatTitle(
-                inboxId = inboxId,
-                title = updatedTitle
-            )
+            chatRepository.updateChatTitle(inboxId, updatedTitle)
             
             logger.logRenameChatSubmit(
                 oldTitle = oldTitle,

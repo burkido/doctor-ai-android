@@ -7,9 +7,21 @@ import com.burkido.core.database.entity.MessageFtsEntity
 @Dao
 interface MessageFtsDao {
 
-    @Query("SELECT rowid, content FROM messages_fts WHERE messages_fts MATCH :query")
-    suspend fun searchMessages(query: String): List<MessageFtsEntity>
+    @Query("""
+        SELECT messages_fts.rowid, messages_fts.content
+        FROM messages_fts
+        JOIN messages ON messages_fts.rowid = messages.id
+        JOIN inbox ON messages.inboxId = inbox.id
+        WHERE messages_fts MATCH :query AND inbox.userId = :userId
+    """)
+    suspend fun searchMessages(query: String, userId: String): List<MessageFtsEntity>
 
-    @Query("SELECT COUNT(rowid) FROM messages_fts WHERE messages_fts MATCH :query")
-    suspend fun countSearchMessages(query: String): Int
+    @Query("""
+        SELECT COUNT(messages_fts.rowid)
+        FROM messages_fts
+        JOIN messages ON messages_fts.rowid = messages.id
+        JOIN inbox ON messages.inboxId = inbox.id
+        WHERE messages_fts MATCH :query AND inbox.userId = :userId
+    """)
+    suspend fun countSearchMessages(query: String, userId: String): Int
 }

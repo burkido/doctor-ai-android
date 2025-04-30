@@ -15,8 +15,11 @@ class RoomLocalChatDataSource @Inject constructor(
     private val inboxDao: InboxDao,
 ) : LocalChatDataSource {
 
-    override fun getChatStream(inboxId: Long): Flow<List<MessageEntity>> =
-        messageDao.getMessagesByInboxId(inboxId)
+    override fun getChatStream(inboxId: Long, userId: String): Flow<List<MessageEntity>> =
+        messageDao.getMessagesByInboxId(inboxId, userId)
+
+    override fun getInboxesByUserId(userId: String): Flow<List<InboxEntity>> =
+        inboxDao.getInboxesByUserId(userId)
 
     override suspend fun sendMessage(
         inboxId: Long,
@@ -37,53 +40,50 @@ class RoomLocalChatDataSource @Inject constructor(
         }
     }
 
-    override suspend fun deleteSelectedMessages(messageIds: List<Long>): EmptyDataResult<DataError.Local> {
+    override suspend fun deleteSelectedMessages(messageIds: List<Long>, userId: String): EmptyDataResult<DataError.Local> {
         return safeDbCall {
-            messageDao.deleteSelectedMessages(messageIds)
+            messageDao.deleteSelectedMessages(messageIds, userId)
         }
     }
 
-    override suspend fun updateFailure(messageId: Long, failed: Boolean) {
-        messageDao.updateMessageFailure(messageId, failed)
+    override suspend fun updateFailure(messageId: Long, failed: Boolean, userId: String) {
+        messageDao.updateMessageFailure(messageId, failed, userId)
     }
 
-    override suspend fun updateMessageRead(messageId: Long, isRead: Boolean) {
-        messageDao.updateMessageRead(messageId, isRead)
+    override suspend fun updateMessageRead(messageId: Long, isRead: Boolean, userId: String) {
+        messageDao.updateMessageRead(messageId, isRead, userId)
     }
 
     override suspend fun updateMessage(
         messageId: Long,
         content: String,
-        timestamp: Long
+        timestamp: Long,
+        userId: String
     ): Result<Unit, DataError.Local> {
         return safeDbCallData {
-            messageDao.updateMessage(messageId, content, timestamp)
+            messageDao.updateMessage(messageId, content, timestamp, userId)
         }
     }
 
     override suspend fun updateChatTitle(
         inboxId: Long,
-        title: String
+        title: String,
+        userId: String
     ): EmptyDataResult<DataError.Local> {
         return safeDbCall {
-            inboxDao.updateChatTitle(inboxId, title)
+            inboxDao.updateChatTitle(inboxId, title, userId)
         }
     }
 
     override suspend fun generateInbox(entity: InboxEntity): Result<Long, DataError.Local> {
         return safeDbCallData {
-            val inboxEntity = InboxEntity(
-                chatTitle = entity.chatTitle,
-                topicTitle = entity.topicTitle,
-                icon = entity.icon
-            )
-            inboxDao.insertInbox(inboxEntity)
+            inboxDao.insertInbox(entity)
         }
     }
 
-    override suspend fun clearChat(inboxId: Long): EmptyDataResult<DataError.Local> {
+    override suspend fun clearChat(inboxId: Long, userId: String): EmptyDataResult<DataError.Local> {
         return safeDbCall {
-            inboxDao.deleteInbox(inboxId)
+            inboxDao.deleteInbox(inboxId, userId)
         }
     }
 }

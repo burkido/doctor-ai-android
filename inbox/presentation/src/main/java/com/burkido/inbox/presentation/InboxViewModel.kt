@@ -108,7 +108,7 @@ class InboxViewModel @Inject constructor(
             val isFavorite = _uiState.value.items
                 .filterIsInstance<InboxListItem.Content>()
                 .firstOrNull { it.inboxUi.id == id }?.inboxUi?.isFavorite ?: false
-
+            
             inboxRepository.updateFavorite(id, !isFavorite)
         }
     }

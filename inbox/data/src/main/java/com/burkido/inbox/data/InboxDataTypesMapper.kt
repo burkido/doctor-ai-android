@@ -4,11 +4,12 @@ import com.burkido.core.database.entity.InboxEntity
 import com.burkido.core.database.model.InboxResource
 import com.burkido.inbox.domain.Inbox
 
-fun Inbox.toEntity(): InboxEntity {
+fun Inbox.toEntity(userId: String): InboxEntity {
     return InboxEntity(
+        userId = userId,
         topicTitle = topicTitle,
         chatTitle = chatTitle,
-        icon = 0, // Assuming a default icon
+        icon = icon,
     )
 }
 

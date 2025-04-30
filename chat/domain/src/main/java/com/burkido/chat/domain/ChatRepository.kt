@@ -8,6 +8,8 @@ import kotlinx.coroutines.flow.Flow
 interface ChatRepository {
 
     fun getMessagesStream(inboxId: Long): Flow<List<Message>>
+    
+    fun getInboxesStream(): Flow<List<Inbox>>
 
     suspend fun insertMessage(
         inboxId: Long,

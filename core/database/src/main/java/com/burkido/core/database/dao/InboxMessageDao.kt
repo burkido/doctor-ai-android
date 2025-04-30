@@ -22,9 +22,10 @@ interface InboxMessageDao {
         inbox.icon AS icon
     FROM inbox
     LEFT JOIN messages ON inbox.id = messages.inboxId
+    WHERE inbox.userId = :userId
     GROUP BY inbox.id
     ORDER BY COALESCE(MAX(messages.timestamp), 0) DESC
 """
     )
-    fun getInboxItemsWithLatestMessage(): Flow<List<InboxResource>>
+    fun getInboxItemsWithLatestMessage(userId: String): Flow<List<InboxResource>>
 }

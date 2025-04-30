@@ -1,43 +1,58 @@
+@file:OptIn(ExperimentalCoroutinesApi::class)
+
 package com.burkido.inbox.data.repository
 
 import com.burkido.core.database.dao.InboxDao
 import com.burkido.core.database.dao.InboxMessageDao
+import com.burkido.core.datastore.SecureDatastoreProvider
 import com.burkido.inbox.data.toEntity
 import com.burkido.inbox.data.toInbox
 import com.burkido.inbox.domain.Inbox
 import com.burkido.inbox.domain.InboxRepository
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 
 class InboxRepositoryImpl @Inject constructor(
     private val inboxDao: InboxDao,
-    private val inboxMessageDao: InboxMessageDao
+    private val inboxMessageDao: InboxMessageDao,
+    private val secureDatastoreProvider: SecureDatastoreProvider
 ) : InboxRepository {
 
     override fun getInboxStream(): Flow<List<Inbox>> {
-        return inboxMessageDao
-            .getInboxItemsWithLatestMessage()
-            .map { it.map { inboxResource -> inboxResource.toInbox() } }
+        return secureDatastoreProvider.readValueStream()
+            .flatMapLatest { authInfo ->
+                inboxMessageDao
+                    .getInboxItemsWithLatestMessage(authInfo.userId)
+                    .map { it.map { inboxResource -> inboxResource.toInbox() } }
+            }
     }
 
     override suspend fun insertInboxItem(inbox: Inbox): Long {
-        return inboxDao.insertInbox(inbox.toEntity())
+        val userId = secureDatastoreProvider.readValue().userId
+        val inboxEntity = inbox.toEntity(userId)
+        return inboxDao.insertInbox(inboxEntity)
     }
 
     override suspend fun updateChatTitle(inboxId: Long, chatTitle: String) {
-        inboxDao.updateChatTitle(inboxId, chatTitle)
+        val userId = secureDatastoreProvider.readValue().userId
+        inboxDao.updateChatTitle(inboxId, chatTitle, userId)
     }
 
     override suspend fun updateFavorite(inboxId: Long, isFavorite: Boolean) {
-        inboxDao.updateFavorite(inboxId, isFavorite)
+        val userId = secureDatastoreProvider.readValue().userId
+        inboxDao.updateFavorite(inboxId, isFavorite, userId)
     }
 
     override suspend fun deleteInboxItems(ids: Set<Long>) {
-        inboxDao.deleteInboxes(ids)
+        val userId = secureDatastoreProvider.readValue().userId
+        inboxDao.deleteInboxes(ids, userId)
     }
 
     override suspend fun deleteAllInboxItems() {
-        inboxDao.deleteAllInboxItems()
+        val userId = secureDatastoreProvider.readValue().userId
+        inboxDao.deleteAllInboxItemsForUser(userId)
     }
 }

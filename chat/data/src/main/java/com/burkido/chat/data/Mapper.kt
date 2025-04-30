@@ -41,7 +41,8 @@ fun InboxEntity.toDomain() = Inbox(
     icon = icon
 )
 
-fun Inbox.toEntity() = InboxEntity(
+fun Inbox.toEntity(userId: String) = InboxEntity(
+    userId = userId,
     topicTitle = topicTitle,
     chatTitle = chatTitle,
     isFavorite = isFavorite,

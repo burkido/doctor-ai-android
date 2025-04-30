@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalCoroutinesApi::class)
+
 package com.burkido.chat.data.repository
 
 import com.burkido.chat.data.toDomain
@@ -16,9 +18,10 @@ import com.burkido.core.domain.result.DataError
 import com.burkido.core.domain.result.EmptyDataResult
 import com.burkido.core.domain.result.Result
 import com.burkido.core.domain.result.map
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
-import timber.log.Timber
 import javax.inject.Inject
 
 class ChatRepositoryImpl @Inject constructor(
@@ -28,10 +31,18 @@ class ChatRepositoryImpl @Inject constructor(
 ) : ChatRepository {
 
     override fun getMessagesStream(inboxId: Long): Flow<List<Message>> {
-        return localChatDataSource
-            .getChatStream(inboxId)
-            .map { messages ->
-                messages.map { it.toDomain() }
+        return secureDatastoreProvider.readValueStream()
+            .flatMapLatest { authInfo ->
+                localChatDataSource.getChatStream(inboxId, authInfo.userId)
+                    .map { messages -> messages.map { it.toDomain() } }
+            }
+    }
+    
+    override fun getInboxesStream(): Flow<List<Inbox>> {
+        return secureDatastoreProvider.readValueStream()
+            .flatMapLatest { authInfo ->
+                localChatDataSource.getInboxesByUserId(authInfo.userId)
+                    .map { inboxes -> inboxes.map { it.toDomain() } }
             }
     }
 
@@ -64,15 +75,18 @@ class ChatRepositoryImpl @Inject constructor(
     }
 
     override suspend fun deleteSelectedMessages(messageIds: List<Long>): EmptyDataResult<DataError.Local> {
-        return localChatDataSource.deleteSelectedMessages(messageIds)
+        val userId = secureDatastoreProvider.readValue().userId
+        return localChatDataSource.deleteSelectedMessages(messageIds, userId)
     }
 
     override suspend fun updateMessageFailure(messageId: Long, failed: Boolean) {
-        localChatDataSource.updateFailure(messageId, failed)
+        val userId = secureDatastoreProvider.readValue().userId
+        localChatDataSource.updateFailure(messageId, failed, userId)
     }
 
     override suspend fun updateMessageRead(messageId: Long, isRead: Boolean) {
-        localChatDataSource.updateMessageRead(messageId, isRead)
+        val userId = secureDatastoreProvider.readValue().userId
+        localChatDataSource.updateMessageRead(messageId, isRead, userId)
     }
 
     override suspend fun updateMessage(
@@ -80,21 +94,26 @@ class ChatRepositoryImpl @Inject constructor(
         content: String,
         timestamp: Long
     ): Result<Unit, DataError.Local> {
-        return localChatDataSource.updateMessage(messageId, content, timestamp)
+        val userId = secureDatastoreProvider.readValue().userId
+        return localChatDataSource.updateMessage(messageId, content, timestamp, userId)
     }
 
     override suspend fun updateChatTitle(
         inboxId: Long,
         title: String
     ): EmptyDataResult<DataError.Local> {
-        return localChatDataSource.updateChatTitle(inboxId, title)
+        val userId = secureDatastoreProvider.readValue().userId
+        return localChatDataSource.updateChatTitle(inboxId, title, userId)
     }
 
     override suspend fun generateInbox(inbox: Inbox): Result<Long, DataError.Local> {
-        return localChatDataSource.generateInbox(inbox.toEntity())
+        val userId = secureDatastoreProvider.readValue().userId
+        val inboxWithUserId = inbox.toEntity(userId)
+        return localChatDataSource.generateInbox(inboxWithUserId)
     }
 
     override suspend fun clearChat(inboxId: Long): EmptyDataResult<DataError.Local> {
-        return localChatDataSource.clearChat(inboxId)
+        val userId = secureDatastoreProvider.readValue().userId
+        return localChatDataSource.clearChat(inboxId, userId)
     }
 }
