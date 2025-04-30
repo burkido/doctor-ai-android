@@ -7,7 +7,6 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.burkido.core.datastore.DatastoreKeys
 import com.burkido.core.datastore.DatastoreProvider
-import timber.log.Timber
 
 @Composable
 fun AuthStateObserver(
@@ -22,7 +21,6 @@ fun AuthStateObserver(
     
     LaunchedEffect(authFailure) {
         if (authFailure) {
-            Timber.d("Authentication failure detected, navigating to login screen")
             datastoreProvider.setValue(DatastoreKeys.KEY_AUTH_FAILURE, false)
             currentNavigateToLogin()
         }
