@@ -33,4 +33,8 @@ interface LocalChatDataSource {
     suspend fun generateInbox(entity: InboxEntity): Result<Long, DataError.Local>
 
     suspend fun clearChat(inboxId: Long, userId: String): EmptyDataResult<DataError.Local>
+    
+    suspend fun searchMessages(query: String, userId: String): Result<List<MessageEntity>, DataError.Local>
+    
+    suspend fun countSearchResults(query: String, userId: String): Result<Int, DataError.Local>
 }

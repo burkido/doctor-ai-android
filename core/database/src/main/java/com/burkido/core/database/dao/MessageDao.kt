@@ -60,4 +60,10 @@ interface MessageDao {
         )
     """)
     suspend fun deleteMessagesByInboxId(inboxId: Long, userId: String)
+
+    @Query("""
+        SELECT * FROM messages
+        WHERE messages.id IN (:messageIds)
+    """)
+    suspend fun getMessagesByIds(messageIds: List<Long>): List<MessageEntity>
 }

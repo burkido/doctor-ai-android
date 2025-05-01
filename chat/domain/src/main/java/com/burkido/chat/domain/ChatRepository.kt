@@ -44,5 +44,8 @@ interface ChatRepository {
     suspend fun generateInbox(inbox: Inbox): Result<Long, DataError.Local>
 
     suspend fun clearChat(inboxId: Long): EmptyDataResult<DataError.Local>
-
+    
+    suspend fun searchMessages(query: String): Result<List<Message>, DataError.Local>
+    
+    suspend fun countSearchResults(query: String): Result<Int, DataError.Local>
 }

@@ -2,6 +2,7 @@ package com.burkido.core.database
 
 import com.burkido.core.database.dao.InboxDao
 import com.burkido.core.database.dao.MessageDao
+import com.burkido.core.database.dao.MessageFtsDao
 import com.burkido.core.database.entity.InboxEntity
 import com.burkido.core.database.entity.MessageEntity
 import com.burkido.core.domain.result.DataError
@@ -13,6 +14,7 @@ import javax.inject.Inject
 class RoomLocalChatDataSource @Inject constructor(
     private val messageDao: MessageDao,
     private val inboxDao: InboxDao,
+    private val messageFtsDao: MessageFtsDao
 ) : LocalChatDataSource {
 
     override fun getChatStream(inboxId: Long, userId: String): Flow<List<MessageEntity>> =
@@ -84,6 +86,25 @@ class RoomLocalChatDataSource @Inject constructor(
     override suspend fun clearChat(inboxId: Long, userId: String): EmptyDataResult<DataError.Local> {
         return safeDbCall {
             inboxDao.deleteInbox(inboxId, userId)
+        }
+    }
+
+    override suspend fun searchMessages(query: String, userId: String): Result<List<MessageEntity>, DataError.Local> {
+        return safeDbCallData {
+            val ftsResults = messageFtsDao.searchMessages(query, userId)
+            
+            val messageIds = ftsResults.map { it.rowId }
+            if (messageIds.isNotEmpty()) {
+                messageDao.getMessagesByIds(messageIds)
+            } else {
+                emptyList()
+            }
+        }
+    }
+    
+    override suspend fun countSearchResults(query: String, userId: String): Result<Int, DataError.Local> {
+        return safeDbCallData {
+            messageFtsDao.countSearchMessages(query, userId)
         }
     }
 }
