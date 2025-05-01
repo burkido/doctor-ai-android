@@ -1,4 +1,4 @@
-package com.burkido.chat.presentation
+package com.burkido.chat.presentation.type
 
 enum class MessageType {
     SYSTEM,
