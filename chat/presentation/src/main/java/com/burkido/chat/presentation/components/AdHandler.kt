@@ -1,6 +1,7 @@
 package com.burkido.chat.presentation.components
 
 import android.app.Activity
+import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
@@ -17,7 +18,7 @@ import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
 
 @Stable
 class AdHandler(
-    private val context: Activity,
+    private val context: Context,
     private val adUnitId: String,
     private val isPremium: Boolean,
     private val onRewardEarned: (Int) -> Unit
@@ -78,7 +79,7 @@ class AdHandler(
         if (!showAdTrigger) return false
         
         rewardedAd?.let { ad ->
-            ad.show(context) { rewardItem ->
+            ad.show(context as Activity) { rewardItem ->
                 val rewardAmount = rewardItem.amount
                 onRewardEarned(rewardAmount)
             }
@@ -97,12 +98,11 @@ fun rememberAdHandler(
     isPremium: Boolean,
     onRewardEarned: (Int) -> Unit
 ): AdHandler {
-    val activity = androidx.activity.compose.LocalActivity.current
-        ?: throw IllegalStateException("LocalActivity not available")
+    val context = LocalContext.current
 
     return remember(adUnitId, isPremium) {
         AdHandler(
-            context = activity,
+            context = context,
             adUnitId = adUnitId,
             isPremium = isPremium,
             onRewardEarned = onRewardEarned
