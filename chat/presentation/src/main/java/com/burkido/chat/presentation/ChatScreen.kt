@@ -147,6 +147,7 @@ private fun ChatTopAppBar(
     ChatTopBar(
         topicTitle = state.chatTitle,
         selectedCount = state.selectedMessageIds.size,
+        topBarState = state.topBarState,
         onBackClick = { onAction(ChatAction.OnBackClick) },
         onRenameClick = { 
             // Log rename click before showing the bottom sheet
@@ -155,6 +156,15 @@ private fun ChatTopAppBar(
         },
         onDeleteChatClick = { onAction(ChatAction.OnDeleteChatClick) },
         onNewChatClick = { onAction(ChatAction.OnNewChatClick) },
+        onSearchClick = { onAction(ChatAction.OnSearchClick) },
+        onSearchQueryChanged = { query -> onAction(ChatAction.OnSearchQueryChanged(query)) },
+        onNextSearchResult = { onAction(ChatAction.OnNextSearchResult) },
+        onPreviousSearchResult = { onAction(ChatAction.OnPreviousSearchResult) },
+        onSearchClosed = { onAction(ChatAction.OnSearchClosed) },
+        searchState = state.searchMessageState,
+        searchResultCount = state.searchResults.size,
+        currentSearchResultIndex = state.currentSearchResultIndex,
+        isSearchActive = state.isSearching,
         onDeleteSelectedMessages = { 
             onAction(ChatAction.OnDeleteSelectedMessages(state.selectedMessageIds)) 
         },
@@ -232,6 +242,9 @@ private fun MessagesList(
         messages = state.messages,
         selectedMessageIds = state.selectedMessageIds,
         listState = listState,
+        searchQuery = state.searchMessageState.text.toString(),
+        searchResults = state.searchResults,
+        currentSearchResultIndex = state.currentSearchResultIndex,
         onToggleSelection = { messageId ->
             onAction(ChatAction.OnToggleMessageSelection(messageId))
         },
@@ -341,7 +354,7 @@ fun ChatScreenPreview() {
         ChatScreen(
             state = ChatState(
                 messages = sampleMessages,
-                isCreditSufficient = false,
+                chatTitle = "Chat with AI",
             ),
             onAction = {}
         )

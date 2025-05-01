@@ -23,7 +23,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.burkido.chat.presentation.MessageType
+import com.burkido.chat.presentation.type.MessageType
 import com.burkido.presentation.designsystem.theme.spacing
 import com.burkido.presentation.ui.conditional
 import com.medicineai.chat.presentation.R
@@ -45,6 +45,7 @@ fun GeneralMessage(
     isCreditSufficient: Boolean,
     isLastAssistantMessage: Boolean,
     modifier: Modifier = Modifier,
+    searchQuery: String = "",
     onRefreshClick: (Long, String) -> Unit,
     onWatchAdsClick: () -> Unit,
 ) {
@@ -70,21 +71,41 @@ fun GeneralMessage(
             verticalAlignment = Alignment.Top,
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text(
-                text = content,
-                style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(end = MaterialTheme.spacing.small)
-                    .conditional(
-                        condition = !isCreditSufficient && isLastAssistantMessage,
-                        ifTrue = {
-                            cloudy(radius = 20)
-                                .clip(MaterialTheme.shapes.small)
-                                 },
-                    ),
-                color = textColor
-            )
+            if (searchQuery.isNotBlank() && content.contains(searchQuery, ignoreCase = true)) {
+                HighlightedText(
+                    text = content,
+                    searchQuery = searchQuery,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = textColor,
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(end = MaterialTheme.spacing.small)
+                        .conditional(
+                            condition = !isCreditSufficient && isLastAssistantMessage,
+                            ifTrue = {
+                                cloudy(radius = 20)
+                                    .clip(MaterialTheme.shapes.small)
+                            },
+                        )
+                )
+            } else {
+                Text(
+                    text = content,
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(end = MaterialTheme.spacing.small)
+                        .conditional(
+                            condition = !isCreditSufficient && isLastAssistantMessage,
+                            ifTrue = {
+                                cloudy(radius = 20)
+                                    .clip(MaterialTheme.shapes.small)
+                            },
+                        ),
+                    color = textColor
+                )
+            }
+            
             Text(
                 text = formattedTime,
                 style = MaterialTheme.typography.labelSmall,
@@ -96,6 +117,7 @@ fun GeneralMessage(
             Spacer(modifier = Modifier.height(MaterialTheme.spacing.small))
             Row(
                 modifier = Modifier
+                    .fillMaxWidth()
                     .align(Alignment.Start)
                     .clickable { onRefreshClick(id, content) },
                 verticalAlignment = Alignment.CenterVertically

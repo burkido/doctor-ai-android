@@ -86,7 +86,7 @@ class ChatViewModel @Inject constructor(
     private fun onBackClick() {
         val hasSelectedMessages = _uiState.value.selectedMessageIds.isNotEmpty()
         if (hasSelectedMessages) {
-            _uiState.update { it.copy(selectedMessageIds = emptySet()) }
+            _uiState.update { it.copy(selectedMessageIds = emptySet(), topBarState = TopBarState.DEFAULT) }
         } else {
             _uiState.update { it.copy(navigateToBack = true) }
         }
@@ -137,7 +137,13 @@ class ChatViewModel @Inject constructor(
     }
 
     private fun onSearchClosed() {
-        _uiState.update { it.copy(topBarState = TopBarState.DEFAULT) }
+        _uiState.update { it.copy(
+            topBarState = TopBarState.DEFAULT,
+            searchMessageState = androidx.compose.foundation.text.input.TextFieldState(""),
+            searchResults = emptyList(),
+            currentSearchResultIndex = -1,
+            isSearching = false
+        ) }
     }
 
     private fun onSearchQueryChanged(query: String) {
@@ -415,12 +421,20 @@ class ChatViewModel @Inject constructor(
         }
         
         _uiState.update {
+            val newSelectedIds = if (it.selectedMessageIds.contains(messageId)) {
+                it.selectedMessageIds - messageId
+            } else {
+                it.selectedMessageIds + messageId
+            }
+            
+            val newTopBarState = when {
+                newSelectedIds.isEmpty() -> TopBarState.DEFAULT
+                else -> TopBarState.SELECTION
+            }
+            
             it.copy(
-                selectedMessageIds = if (it.selectedMessageIds.contains(messageId)) {
-                    it.selectedMessageIds - messageId
-                } else {
-                    it.selectedMessageIds + messageId
-                }
+                selectedMessageIds = newSelectedIds,
+                topBarState = newTopBarState
             )
         }
     }
@@ -437,7 +451,7 @@ class ChatViewModel @Inject constructor(
     }
 
     private fun onClearSelections() {
-        _uiState.update { it.copy(selectedMessageIds = emptySet()) }
+        _uiState.update { it.copy(selectedMessageIds = emptySet(), topBarState = TopBarState.DEFAULT) }
     }
 
     private fun onClickUpgrade() {
