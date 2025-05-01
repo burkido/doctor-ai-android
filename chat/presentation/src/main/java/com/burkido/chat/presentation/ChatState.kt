@@ -4,6 +4,8 @@ import androidx.annotation.DrawableRes
 import androidx.compose.foundation.text.input.TextFieldState
 import com.burkido.chat.domain.Message
 import com.burkido.chat.domain.Source
+import com.burkido.chat.presentation.type.MessageType
+import com.burkido.chat.presentation.type.TopBarState
 import com.burkido.presentation.ui.UiText
 import com.burkido.presentation.ui.toIconUi
 
@@ -20,6 +22,9 @@ import com.burkido.presentation.ui.toIconUi
  * @property selectedMessageIds The set of selected message IDs.
  * @property userMessage The message from the user.
  * @property navigateToBack Indicates if the navigation should go back.
+ * @property isSearching Indicates if a search is currently active.
+ * @property searchResults The list of messages matching the search query.
+ * @property currentSearchResultIndex The index of the current search result.
  */
 data class ChatState(
     val isLoading: Boolean = false,
@@ -30,9 +35,14 @@ data class ChatState(
     val chatTitle: String = "",
     val messages: List<MessageUi> = emptyList(),
     val selectedMessageIds: Set<Long> = emptySet(),
+    val searchMessageState: TextFieldState = TextFieldState(),
+    val topBarState: TopBarState = TopBarState.DEFAULT,
     val showMedicalWarning: Boolean = false,
     val userMessage: UiText = UiText.Empty,
-    val navigateToBack: Boolean = false
+    val navigateToBack: Boolean = false,
+    val isSearching: Boolean = false,
+    val searchResults: List<MessageUi> = emptyList(),
+    val currentSearchResultIndex: Int = -1
 )
 
 sealed interface MessageUi {

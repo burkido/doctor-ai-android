@@ -18,6 +18,7 @@ import com.burkido.chat.presentation.extension.logRenameChatSubmit
 import com.burkido.chat.presentation.extension.logSelectMessage
 import com.burkido.chat.presentation.extension.logSendMessage
 import com.burkido.chat.presentation.navigation.ChatRoute
+import com.burkido.chat.presentation.type.TopBarState
 import com.burkido.core.datastore.SecureDatastoreProvider
 import com.burkido.core.domain.result.Result
 import com.burkido.core.domain.result.getContentOrNull
@@ -62,6 +63,11 @@ class ChatViewModel @Inject constructor(
             ChatAction.OnChatRenamed -> onChatRenamed()
             ChatAction.OnDeleteChatClick -> onClearChat()
             ChatAction.OnRenameClick -> onRenameClick()
+            ChatAction.OnSearchClick -> onSearchClick()
+            ChatAction.OnSearchClosed -> onSearchClosed()
+            is ChatAction.OnSearchQueryChanged -> onSearchQueryChanged(action.query)
+            ChatAction.OnNextSearchResult -> onNextSearchResult()
+            ChatAction.OnPreviousSearchResult -> onPreviousSearchResult()
             is ChatAction.OnSendMessage -> onSendMessage(action.message)
             is ChatAction.OnRefreshMessage -> onRefreshMessage(action.id, action.message)
             is ChatAction.OnAssistantMessageAnimationIsOver -> onAssistantMessageAnimationIsOver(action.messageId)
@@ -124,6 +130,71 @@ class ChatViewModel @Inject constructor(
             currentTitle = _uiState.value.chatTitle,
             chatId = inboxId
         )
+    }
+
+    private fun onSearchClick() {
+        _uiState.update { it.copy(topBarState = TopBarState.SEARCH) }
+    }
+
+    private fun onSearchClosed() {
+        _uiState.update { it.copy(topBarState = TopBarState.DEFAULT) }
+    }
+
+    private fun onSearchQueryChanged(query: String) {
+        viewModelScope.launch {
+            _uiState.update { it.copy(
+                searchMessageState = androidx.compose.foundation.text.input.TextFieldState(query),
+                isSearching = query.length >= 2
+            )}
+            
+            if (query.length >= 2) {
+                performSearch(query)
+            } else {
+                _uiState.update { it.copy(
+                    searchResults = emptyList(),
+                    currentSearchResultIndex = -1
+                )}
+            }
+        }
+    }
+    
+    private suspend fun performSearch(query: String) {
+        _uiState.update { it.copy(isSearching = true) }
+        
+        // Option 1: Filter in memory (for quick feedback)
+        val results = _uiState.value.messages.filter { 
+            it.content.contains(query, ignoreCase = true) 
+        }
+        
+        // Option 2: Use database search (for more complex searches)
+        // val result = chatRepository.searchMessages(query)
+        // val results = if (result is Result.Success) result.data.map { it.toUi() } else emptyList()
+        
+        _uiState.update { it.copy(
+            searchResults = results,
+            currentSearchResultIndex = if (results.isNotEmpty()) 0 else -1,
+            isSearching = false
+        )}
+    }
+    
+    private fun onNextSearchResult() {
+        val results = _uiState.value.searchResults
+        if (results.isEmpty()) return
+        
+        val currentIndex = _uiState.value.currentSearchResultIndex
+        val nextIndex = if (currentIndex >= results.size - 1) 0 else currentIndex + 1
+        
+        _uiState.update { it.copy(currentSearchResultIndex = nextIndex) }
+    }
+    
+    private fun onPreviousSearchResult() {
+        val results = _uiState.value.searchResults
+        if (results.isEmpty()) return
+        
+        val currentIndex = _uiState.value.currentSearchResultIndex
+        val previousIndex = if (currentIndex <= 0) results.size - 1 else currentIndex - 1
+        
+        _uiState.update { it.copy(currentSearchResultIndex = previousIndex) }
     }
 
     private fun onSendMessage(content: String) {

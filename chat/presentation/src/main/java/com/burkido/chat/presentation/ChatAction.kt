@@ -6,6 +6,11 @@ sealed interface ChatAction {
     data object OnDeleteChatClick : ChatAction
     data object OnNewChatClick : ChatAction
     data object OnRenameClick : ChatAction
+    data object OnSearchClick : ChatAction
+    data object OnSearchClosed : ChatAction
+    data object OnNextSearchResult : ChatAction
+    data object OnPreviousSearchResult : ChatAction
+    data class OnSearchQueryChanged(val query: String) : ChatAction
     data class OnSendMessage(val message: String) : ChatAction
     data class OnRefreshMessage(val id: Long, val message: String) : ChatAction
     data class OnAssistantMessageAnimationIsOver(val messageId: Long) : ChatAction
