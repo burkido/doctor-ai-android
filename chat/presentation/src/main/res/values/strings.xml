@@ -32,5 +32,5 @@
     <string name="search_messages_hint">Search messages...</string>
     <string name="cd_next_search_result">Go to next search result</string>
     <string name="cd_previous_search_result">Go to previous search result</string>
-    <string name="no_search_results">No messages match your search</string>
+    <string name="no_results">No results</string>
 </resources>

@@ -88,23 +88,20 @@ class RoomLocalChatDataSource @Inject constructor(
             inboxDao.deleteInbox(inboxId, userId)
         }
     }
-
-    override suspend fun searchMessages(query: String, userId: String): Result<List<MessageEntity>, DataError.Local> {
+    
+    override suspend fun countSearchResultsByInbox(query: String, userId: String, inboxId: Long): Result<Int, DataError.Local> {
         return safeDbCallData {
-            val ftsResults = messageFtsDao.searchMessages(query, userId)
-            
-            val messageIds = ftsResults.map { it.rowId }
-            if (messageIds.isNotEmpty()) {
-                messageDao.getMessagesByIds(messageIds)
-            } else {
-                emptyList()
-            }
+            messageFtsDao.countSearchMessagesByInbox("*$query*", userId, inboxId)
+        }
+    }
+
+    override suspend fun searchMessageIdsByInbox(query: String, userId: String, inboxId: Long): Result<List<Long>, DataError.Local> {
+        return safeDbCallData {
+            messageFtsDao.searchMessagesByInbox("*$query*", userId, inboxId)
         }
     }
     
-    override suspend fun countSearchResults(query: String, userId: String): Result<Int, DataError.Local> {
-        return safeDbCallData {
-            messageFtsDao.countSearchMessages(query, userId)
-        }
+    override suspend fun getMessagesByIds(messageIds: List<Long>): List<MessageEntity> {
+        return messageDao.getMessagesByIds(messageIds)
     }
 }

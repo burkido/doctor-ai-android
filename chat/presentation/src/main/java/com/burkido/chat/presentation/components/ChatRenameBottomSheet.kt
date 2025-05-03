@@ -5,7 +5,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material3.MaterialTheme
@@ -24,7 +24,7 @@ import com.medicineai.chat.presentation.R
 @Composable
 fun ChatRenameBottomSheet(
     isExpanded: Boolean,
-    renameInputState: TextFieldState,
+    renameInputState: String,
     onDismiss: () -> Unit,
     onRenameClick: () -> Unit
 ) {
@@ -42,11 +42,15 @@ fun ChatRenameBottomSheet(
                     modifier = Modifier.align(Alignment.CenterHorizontally)
                 )
                 Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
+                
+                // Create a temporary TextFieldState from the String
+                val textFieldState = rememberTextFieldState(initialText = renameInputState)
+                
                 MedicineAITextField(
-                    state = renameInputState,
+                    state = textFieldState,
                     startIcon = Icons.Outlined.Edit,
                     endIcon = null,
-                    keyboardType = KeyboardType.Email,
+                    keyboardType = KeyboardType.Text,
                     hint = stringResource(R.string.new_title),
                     title = stringResource(R.string.new_title),
                     modifier = Modifier.fillMaxWidth()
@@ -55,7 +59,7 @@ fun ChatRenameBottomSheet(
                 MedicineAIActionButton(
                     text = stringResource(id = R.string.rename),
                     isLoading = false,
-                    enabled = renameInputState.text.isNotEmpty(),
+                    enabled = textFieldState.text.isNotEmpty(),
                     onClick = onRenameClick
                 )
             }

@@ -25,6 +25,7 @@ import com.burkido.core.domain.result.getContentOrNull
 import com.burkido.presentation.ui.UiText
 import com.medicineai.core.analytics.Logger
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.collectLatest
@@ -33,6 +34,7 @@ import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import timber.log.Timber
 import javax.inject.Inject
 
 @HiltViewModel
@@ -70,7 +72,10 @@ class ChatViewModel @Inject constructor(
             ChatAction.OnPreviousSearchResult -> onPreviousSearchResult()
             is ChatAction.OnSendMessage -> onSendMessage(action.message)
             is ChatAction.OnRefreshMessage -> onRefreshMessage(action.id, action.message)
-            is ChatAction.OnAssistantMessageAnimationIsOver -> onAssistantMessageAnimationIsOver(action.messageId)
+            is ChatAction.OnAssistantMessageAnimationIsOver -> onAssistantMessageAnimationIsOver(
+                action.messageId
+            )
+
             is ChatAction.OnRewardEarned -> onRewardEarned(action.amount)
             is ChatAction.OnToggleMessageSelection -> onToggleMessageSelection(action.messageId)
             is ChatAction.OnDeleteSelectedMessages -> onDeleteSelectedMessages(action.selectedMessageIds)
@@ -86,7 +91,12 @@ class ChatViewModel @Inject constructor(
     private fun onBackClick() {
         val hasSelectedMessages = _uiState.value.selectedMessageIds.isNotEmpty()
         if (hasSelectedMessages) {
-            _uiState.update { it.copy(selectedMessageIds = emptySet(), topBarState = TopBarState.DEFAULT) }
+            _uiState.update {
+                it.copy(
+                    selectedMessageIds = emptySet(),
+                    topBarState = TopBarState.DEFAULT
+                )
+            }
         } else {
             _uiState.update { it.copy(navigateToBack = true) }
         }
@@ -95,10 +105,10 @@ class ChatViewModel @Inject constructor(
     private fun onChatRenamed() {
         viewModelScope.launch {
             val oldTitle = _uiState.value.chatTitle
-            val updatedTitle = _uiState.value.updatableChatTitleState.text.toString()
+            val updatedTitle = _uiState.value.updatableChatTitleState
             _uiState.update { it.copy(chatTitle = updatedTitle) }
             chatRepository.updateChatTitle(inboxId, updatedTitle)
-            
+
             logger.logRenameChatSubmit(
                 oldTitle = oldTitle,
                 newTitle = updatedTitle,
@@ -111,21 +121,21 @@ class ChatViewModel @Inject constructor(
         viewModelScope.launch {
             val chatTitle = _uiState.value.chatTitle
             val messageCount = _uiState.value.messages.size
-            
+
             logger.logDeleteChatClick(
                 chatTitle = chatTitle,
                 chatId = inboxId,
                 messageCount = messageCount
             )
-            
+
             chatRepository.clearChat(inboxId)
             _uiState.update { it.copy(navigateToBack = true) }
         }
     }
 
     private fun onRenameClick() {
-        _uiState.update { it.copy(updatableChatTitleState = androidx.compose.foundation.text.input.TextFieldState(it.chatTitle)) }
-        
+        _uiState.update { it.copy(updatableChatTitleState = it.chatTitle) }
+
         logger.logRenameChatClick(
             currentTitle = _uiState.value.chatTitle,
             chatId = inboxId
@@ -137,71 +147,73 @@ class ChatViewModel @Inject constructor(
     }
 
     private fun onSearchClosed() {
-        _uiState.update { it.copy(
-            topBarState = TopBarState.DEFAULT,
-            searchMessageState = androidx.compose.foundation.text.input.TextFieldState(""),
-            searchResults = emptyList(),
-            currentSearchResultIndex = -1,
-            isSearching = false
-        ) }
+        _uiState.update {
+            it.copy(
+                topBarState = TopBarState.DEFAULT,
+                searchQuery = "",
+                searchResultIds = emptyList(),
+                currentSearchResultIndex = -1,
+                isSearchActive = false
+            )
+        }
     }
 
     private fun onSearchQueryChanged(query: String) {
+        _uiState.update { it.copy(searchQuery = query) }
+        if (query.isBlank()) {
+            _uiState.update {
+                it.copy(
+                    searchResultIds = emptyList(),
+                    currentSearchResultIndex = -1,
+                    searchResultCount = 0
+                )
+            }
+            return
+        }
+
         viewModelScope.launch {
-            _uiState.update { it.copy(
-                searchMessageState = androidx.compose.foundation.text.input.TextFieldState(query),
-                isSearching = query.length >= 2
-            )}
-            
-            if (query.length >= 2) {
-                performSearch(query)
-            } else {
-                _uiState.update { it.copy(
-                    searchResults = emptyList(),
-                    currentSearchResultIndex = -1
-                )}
+            val idsResult = chatRepository.searchMessages(query, inboxId)
+
+            if (idsResult is Result.Success) {
+                val messageIds = idsResult.data
+                Timber.d("[FTS] Message IDs: $messageIds")
+                
+                _uiState.update {
+                    it.copy(
+                        searchResultIds = messageIds,
+                        currentSearchResultIndex = if (messageIds.isNotEmpty()) (messageIds.size - 1) else -1,
+                        searchResultCount = messageIds.size,
+                        isSearchActive = true
+                    )
+                }
             }
         }
     }
-    
-    private suspend fun performSearch(query: String) {
-        _uiState.update { it.copy(isSearching = true) }
-        
-        // Option 1: Filter in memory (for quick feedback)
-        val results = _uiState.value.messages.filter { 
-            it.content.contains(query, ignoreCase = true) 
-        }
-        
-        // Option 2: Use database search (for more complex searches)
-        // val result = chatRepository.searchMessages(query)
-        // val results = if (result is Result.Success) result.data.map { it.toUi() } else emptyList()
-        
-        _uiState.update { it.copy(
-            searchResults = results,
-            currentSearchResultIndex = if (results.isNotEmpty()) 0 else -1,
-            isSearching = false
-        )}
-    }
-    
+
     private fun onNextSearchResult() {
-        val results = _uiState.value.searchResults
-        if (results.isEmpty()) return
-        
-        val currentIndex = _uiState.value.currentSearchResultIndex
-        val nextIndex = if (currentIndex >= results.size - 1) 0 else currentIndex + 1
-        
-        _uiState.update { it.copy(currentSearchResultIndex = nextIndex) }
+        viewModelScope.launch(Dispatchers.Default) {
+            val resultIds = _uiState.value.searchResultIds
+            if (resultIds.isEmpty()) return@launch
+
+            val currentIndex = _uiState.value.currentSearchResultIndex
+            val nextIndex = if (currentIndex >= resultIds.size - 1) 0 else currentIndex + 1
+
+            updateSearchResultIndex(nextIndex)
+        }
     }
-    
+
     private fun onPreviousSearchResult() {
-        val results = _uiState.value.searchResults
-        if (results.isEmpty()) return
-        
-        val currentIndex = _uiState.value.currentSearchResultIndex
-        val previousIndex = if (currentIndex <= 0) results.size - 1 else currentIndex - 1
-        
-        _uiState.update { it.copy(currentSearchResultIndex = previousIndex) }
+        viewModelScope.launch(Dispatchers.Default) {
+            val resultIds = _uiState.value.searchResultIds
+            if (resultIds.isEmpty()) return@launch
+
+            val currentIndex = _uiState.value.currentSearchResultIndex
+            val previousIndex = if (currentIndex <= 0) resultIds.size - 1 else currentIndex - 1
+
+            updateSearchResultIndex(previousIndex)
+        }
     }
+
 
     private fun onSendMessage(content: String) {
         viewModelScope.launch {
@@ -219,7 +231,13 @@ class ChatViewModel @Inject constructor(
             )
 
             val timestamp = System.currentTimeMillis()
-            val userMessage = Message(content = content, timestamp = timestamp, role = "user", icon = 1, isRead = true)
+            val userMessage = Message(
+                content = content,
+                timestamp = timestamp,
+                role = "user",
+                icon = 1,
+                isRead = true
+            )
 
             // Check if we need to create a new inbox first
             if (inboxId == -1L) {
@@ -339,7 +357,13 @@ class ChatViewModel @Inject constructor(
                     return@launch
                 }
             } else {
-                val userMessage = Message(content = message, timestamp = timestamp, role = "user", icon = 1, isRead = true)
+                val userMessage = Message(
+                    content = message,
+                    timestamp = timestamp,
+                    role = "user",
+                    icon = 1,
+                    isRead = true
+                )
                 val localResult = chatRepository.insertMessage(inboxId, userMessage)
 
                 if (localResult is Result.Failure) {
@@ -419,19 +443,19 @@ class ChatViewModel @Inject constructor(
                 )
             }
         }
-        
+
         _uiState.update {
             val newSelectedIds = if (it.selectedMessageIds.contains(messageId)) {
                 it.selectedMessageIds - messageId
             } else {
                 it.selectedMessageIds + messageId
             }
-            
+
             val newTopBarState = when {
                 newSelectedIds.isEmpty() -> TopBarState.DEFAULT
                 else -> TopBarState.SELECTION
             }
-            
+
             it.copy(
                 selectedMessageIds = newSelectedIds,
                 topBarState = newTopBarState
@@ -445,13 +469,18 @@ class ChatViewModel @Inject constructor(
                 count = selectedMessageIds.size,
                 messageIds = selectedMessageIds.toList()
             )
-            
+
             chatRepository.deleteSelectedMessages(selectedMessageIds.toList())
         }
     }
 
     private fun onClearSelections() {
-        _uiState.update { it.copy(selectedMessageIds = emptySet(), topBarState = TopBarState.DEFAULT) }
+        _uiState.update {
+            it.copy(
+                selectedMessageIds = emptySet(),
+                topBarState = TopBarState.DEFAULT
+            )
+        }
     }
 
     private fun onClickUpgrade() {
@@ -465,11 +494,11 @@ class ChatViewModel @Inject constructor(
     private fun onConsumeMedicalWarning() {
         _uiState.update { it.copy(showMedicalWarning = false) }
     }
-    
+
     private fun onJumpToBottomClick() {
         logger.logJumpToBottom()
     }
-    
+
     private fun onNewChatClick() {
         logger.logNewChatClick(currentChatId = inboxId)
     }
@@ -500,6 +529,19 @@ class ChatViewModel @Inject constructor(
                     )
                 }
             }.collectLatest { }
+        }
+    }
+
+    private fun updateSearchResultIndex(newIndex: Int) {
+        Timber.d(" [THREAD] Current thread is: ${Thread.currentThread().name}")
+        val resultId = _uiState.value.searchResultIds.getOrNull(newIndex)
+        val messageIndex = _uiState.value.messages.indexOfFirst { it.id == resultId }
+
+        _uiState.update {
+            it.copy(
+                currentSearchResultIndex = newIndex,
+                currentSearchResultMessageIndex = messageIndex
+            )
         }
     }
 }

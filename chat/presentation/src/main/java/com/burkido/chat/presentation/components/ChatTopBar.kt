@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Close
@@ -58,11 +57,11 @@ fun ChatTopBar(
     onDeleteSelectedMessages: () -> Unit,
     onClearSelection: () -> Unit,
     onSearchClick: () -> Unit,
-    onSearchClosed: () -> Unit = {},
-    onSearchQueryChanged: (String) -> Unit = {},
-    onNextSearchResult: () -> Unit = {},
-    onPreviousSearchResult: () -> Unit = {},
-    searchState: TextFieldState = TextFieldState(),
+    onSearchClosed: () -> Unit,
+    onSearchQueryChanged: (String) -> Unit,
+    onNextSearchResult: () -> Unit,
+    onPreviousSearchResult: () -> Unit,
+    searchQuery: String = "",
     searchResultCount: Int = 0,
     currentSearchResultIndex: Int = -1,
     isSearchActive: Boolean = false
@@ -78,7 +77,7 @@ fun ChatTopBar(
         )
         TopBarState.SEARCH -> SearchChatTopBar(
             onBackClick = onSearchClosed,
-            searchState = searchState,
+            searchQuery = searchQuery,
             onSearchQueryChanged = onSearchQueryChanged,
             onNextClick = onNextSearchResult,
             onPreviousClick = onPreviousSearchResult,
@@ -224,7 +223,7 @@ fun DefaultChatTopBar(
 @Composable
 fun SearchChatTopBar(
     onBackClick: () -> Unit,
-    searchState: TextFieldState = TextFieldState(),
+    searchQuery: String = "",
     onSearchQueryChanged: (String) -> Unit = {},
     onNextClick: () -> Unit = {},
     onPreviousClick: () -> Unit = {},
@@ -249,13 +248,14 @@ fun SearchChatTopBar(
                 .padding(horizontal = MaterialTheme.spacing.small)
         ) {
             BasicTextField(
-                state = searchState,
+                value = searchQuery,
+                onValueChange = onSearchQueryChanged,
                 textStyle = MaterialTheme.typography.bodyLarge.copy(
                     color = MaterialTheme.colorScheme.onPrimaryContainer
                 ),
-                decorator = { innerTextField ->
+                decorationBox = { innerTextField ->
                     Box {
-                        if (searchState.text.isEmpty()) {
+                        if (searchQuery.isEmpty()) {
                             Text(
                                 text = stringResource(R.string.search_messages_hint),
                                 style = MaterialTheme.typography.bodyLarge,
@@ -269,30 +269,54 @@ fun SearchChatTopBar(
         }
 
         // Right area - search navigation controls
-        if (isSearchActive && resultCount > 0) {
-            // Result counter
-            Text(
-                text = "${currentResultIndex + 1}/$resultCount",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
-                modifier = Modifier.align(Alignment.CenterVertically)
-            )
-
-            // Previous result button
-            IconButton(onClick = onPreviousClick) {
-                Icon(
-                    imageVector = Icons.Filled.KeyboardArrowUp,
-                    contentDescription = stringResource(R.string.cd_previous_search_result),
-                    tint = MaterialTheme.colorScheme.onPrimaryContainer
+        if (isSearchActive && searchQuery.isNotBlank()) {
+            if (resultCount > 0) {
+                // Result counter with improved visibility
+                Text(
+                    text = "${currentResultIndex + 1}/$resultCount",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier
+                        .padding(end = MaterialTheme.spacing.extraSmall)
+                        .align(Alignment.CenterVertically)
                 )
-            }
 
-            // Next result button
-            IconButton(onClick = onNextClick) {
-                Icon(
-                    imageVector = Icons.Filled.KeyboardArrowDown,
-                    contentDescription = stringResource(R.string.cd_next_search_result),
-                    tint = MaterialTheme.colorScheme.onPrimaryContainer
+                IconButton(
+                    onClick = onPreviousClick,
+                    enabled = resultCount > 1
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.KeyboardArrowUp,
+                        contentDescription = stringResource(R.string.cd_previous_search_result),
+                        tint = if (resultCount > 1) 
+                            MaterialTheme.colorScheme.primary 
+                        else 
+                            MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.5f)
+                    )
+                }
+
+                IconButton(
+                    onClick = onNextClick,
+                    enabled = resultCount > 1
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.KeyboardArrowDown,
+                        contentDescription = stringResource(R.string.cd_next_search_result),
+                        tint = if (resultCount > 1) 
+                            MaterialTheme.colorScheme.primary 
+                        else 
+                            MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.5f)
+                    )
+                }
+            } else {
+                // Show "No results" when there's an active search but no matches
+                Text(
+                    text = stringResource(R.string.no_results),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.error.copy(alpha = 0.8f),
+                    modifier = Modifier
+                        .padding(end = MaterialTheme.spacing.medium)
+                        .align(Alignment.CenterVertically)
                 )
             }
         }

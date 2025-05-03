@@ -161,10 +161,10 @@ private fun ChatTopAppBar(
         onNextSearchResult = { onAction(ChatAction.OnNextSearchResult) },
         onPreviousSearchResult = { onAction(ChatAction.OnPreviousSearchResult) },
         onSearchClosed = { onAction(ChatAction.OnSearchClosed) },
-        searchState = state.searchMessageState,
-        searchResultCount = state.searchResults.size,
+        searchQuery = state.searchQuery,
+        searchResultCount = state.searchResultCount,
         currentSearchResultIndex = state.currentSearchResultIndex,
-        isSearchActive = state.isSearching,
+        isSearchActive = state.isSearchActive,
         onDeleteSelectedMessages = { 
             onAction(ChatAction.OnDeleteSelectedMessages(state.selectedMessageIds)) 
         },
@@ -242,8 +242,8 @@ private fun MessagesList(
         messages = state.messages,
         selectedMessageIds = state.selectedMessageIds,
         listState = listState,
-        searchQuery = state.searchMessageState.text.toString(),
-        searchResults = state.searchResults,
+        searchQuery = state.searchQuery,
+        searchResultIds = state.searchResultIds,
         currentSearchResultIndex = state.currentSearchResultIndex,
         onToggleSelection = { messageId ->
             onAction(ChatAction.OnToggleMessageSelection(messageId))

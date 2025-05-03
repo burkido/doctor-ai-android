@@ -117,14 +117,13 @@ class ChatRepositoryImpl @Inject constructor(
         return localChatDataSource.clearChat(inboxId, userId)
     }
     
-    override suspend fun searchMessages(query: String): Result<List<Message>, DataError.Local> {
+    override suspend fun searchMessages(query: String, inboxId: Long): Result<List<Long>, DataError.Local> {
         val userId = secureDatastoreProvider.readValue().userId
-        return localChatDataSource.searchMessages(query, userId)
-            .map { messages -> messages.map { it.toDomain() } }
+        return localChatDataSource.searchMessageIdsByInbox(query, userId, inboxId)
     }
     
-    override suspend fun countSearchResults(query: String): Result<Int, DataError.Local> {
+    override suspend fun countSearchResults(query: String, inboxId: Long): Result<Int, DataError.Local> {
         val userId = secureDatastoreProvider.readValue().userId
-        return localChatDataSource.countSearchResults(query, userId)
+        return localChatDataSource.countSearchResultsByInbox(query, userId, inboxId)
     }
 }

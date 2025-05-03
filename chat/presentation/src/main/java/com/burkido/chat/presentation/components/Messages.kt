@@ -53,7 +53,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -71,7 +70,7 @@ import java.time.ZoneId
 
 /**
  * Main chat messages container that displays all messages in a conversation.
- * 
+ *
  * @param modifier The modifier to be applied to the container
  * @param isCreditSufficient Whether the user has run out of credits
  * @param messages List of message UI models to display
@@ -92,10 +91,11 @@ fun ChatMessages(
     isCreditSufficient: Boolean,
     messages: List<MessageUi>,
     selectedMessageIds: Set<Long>,
+    searchResultIds: List<Long> = emptyList(),
     listState: LazyListState,
     searchQuery: String = "",
-    searchResults: List<MessageUi> = emptyList(),
     currentSearchResultIndex: Int = -1,
+    currentSearchResultMessagePosition: Int = -1,
     onToggleSelection: (Long) -> Unit,
     onAssistantMessageAnimationIsOver: (Long) -> Unit,
     onWatchAdsClick: () -> Unit,
@@ -103,33 +103,27 @@ fun ChatMessages(
     onJumpToBottomClick: () -> Unit = {}
 ) {
     val scope = rememberCoroutineScope()
+    val currentResultId = remember(currentSearchResultIndex, searchResultIds) {
+        if (currentSearchResultIndex >= 0) searchResultIds.getOrNull(currentSearchResultIndex) else null
+    }
+
     val jumpThresholdPx = with(LocalDensity.current) { JumpToBottomThreshold.toPx() }
 
-    // derivedStateOf optimizes state reads based on listState changes
     val jumpToBottomButtonEnabled by remember {
         derivedStateOf {
             listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > jumpThresholdPx
         }
     }
 
-    // Auto-scroll to bottom when new messages arrive
     LaunchedEffect(messages) {
         if (messages.isNotEmpty() && listState.firstVisibleItemIndex < 2) {
             listState.animateScrollToItem(0)
         }
     }
-    
-    // Auto-scroll to the current search result when it changes
-    LaunchedEffect(currentSearchResultIndex, searchResults) {
-        if (currentSearchResultIndex >= 0 && searchResults.isNotEmpty()) {
-            val currentResult = searchResults.getOrNull(currentSearchResultIndex)
-            currentResult?.let { result ->
-                // Find the index of this message in the main messages list
-                val messageIndex = messages.indexOfFirst { it.id == result.id }
-                if (messageIndex >= 0) {
-                    listState.animateScrollToItem(messageIndex)
-                }
-            }
+
+    LaunchedEffect(currentSearchResultIndex) {
+        if (currentSearchResultMessagePosition >= 0) {
+            listState.animateScrollToItem(currentSearchResultMessagePosition)
         }
     }
 
@@ -149,12 +143,7 @@ fun ChatMessages(
                 val isNewestMessage = index == 0
                 val isAssistantRole = message.role == MessageType.ASSISTANT
                 val isLastAndAssistantMessage = isNewestMessage && isAssistantRole
-                
-                // Check if this message is the current search result
-                val isCurrentSearchResult = if (currentSearchResultIndex >= 0 && searchResults.isNotEmpty()) {
-                    val currentResultId = searchResults.getOrNull(currentSearchResultIndex)?.id
-                    message.id == currentResultId
-                } else false
+                val isCurrentSearchResult = message.id == currentResultId
 
                 MessageItem(
                     message = message,
@@ -183,7 +172,7 @@ fun ChatMessages(
 
         JumpToBottom(
             enabled = jumpToBottomButtonEnabled,
-            onClicked = { 
+            onClicked = {
                 scope.launch { listState.animateScrollToItem(0) }
                 onJumpToBottomClick()
             },
@@ -191,22 +180,6 @@ fun ChatMessages(
                 .align(Alignment.BottomCenter)
                 .padding(bottom = MaterialTheme.spacing.medium)
         )
-        
-        // Show "No results" message when search is active but no results found
-        if (searchQuery.isNotBlank() && searchResults.isEmpty()) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(MaterialTheme.spacing.medium),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = stringResource(R.string.no_search_results),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        }
     }
 }
 
@@ -217,7 +190,7 @@ fun ChatMessages(
 private fun shouldShowDateHeader(messages: List<MessageUi>, index: Int): Boolean {
     val message = messages[index]
     val nextMessageTimestamp = messages.getOrNull(index + 1)?.date
-    
+
     return remember(messages.size, index, message.date) {
         index == messages.lastIndex || nextMessageTimestamp == null || !isSameDay(
             message.date.toLong(),
@@ -246,7 +219,9 @@ private fun MessageItem(
 ) {
     val backgroundModifier = if (isSelected || isCurrentSearchResult) {
         Modifier.background(
-            color = if (isCurrentSearchResult) MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.3f)
+            color = if (isCurrentSearchResult) MaterialTheme.colorScheme.secondaryContainer.copy(
+                alpha = 0.3f
+            )
             else MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f),
             shape = MaterialTheme.shapes.small
         )
@@ -591,7 +566,7 @@ private fun isSameDay(timestamp1: Long, timestamp2: Long): Boolean {
 
 /**
  * Displays a text with search highlights.
- * 
+ *
  * @param text The full text content to display
  * @param searchQuery The query to highlight in the text (case insensitive)
  * @param style The text style to apply
@@ -617,27 +592,42 @@ fun HighlightedText(
         return
     }
 
+    // Get the highlight color outside the remember block
+    val highlightColor = MaterialTheme.colorScheme.secondaryContainer
+
     val annotatedString = remember(text, searchQuery) {
         buildAnnotatedString {
             append(text)
-            
-            // Find all occurrences of search query (case insensitive)
+
+            // Find all occurrences where text starts with the search query (case insensitive)
             val indices = mutableListOf<IntRange>()
-            var startIndex = 0
-            
-            while (true) {
-                val index = text.indexOf(searchQuery, startIndex, ignoreCase = true)
-                if (index < 0) break
-                indices.add(index until (index + searchQuery.length))
-                startIndex = index + searchQuery.length
+            val textLower = text.lowercase()
+            val queryLower = searchQuery.lowercase()
+
+            // Split the text into words
+            val words = textLower.split(Regex("\\s+"))
+            var currentIndex = 0
+
+            // Check each word if it starts with the search query
+            for (word in words) {
+                if (word.startsWith(queryLower)) {
+                    val startIndex = textLower.indexOf(word, currentIndex)
+                    if (startIndex >= 0) {
+                        indices.add(startIndex until (startIndex + queryLower.length))
+                    }
+                }
+                // Move current index past this word
+                val wordIndex = textLower.indexOf(word, currentIndex)
+                if (wordIndex >= 0) {
+                    currentIndex = wordIndex + word.length
+                }
             }
 
             // Apply background spans for all matches
             indices.forEach { range ->
                 addStyle(
                     style = SpanStyle(
-                        background = Color(0xFFBBDEFB),
-                        fontWeight = FontWeight.Bold
+                        background = highlightColor,
                     ),
                     start = range.first,
                     end = range.last + 1
@@ -645,7 +635,7 @@ fun HighlightedText(
             }
         }
     }
-    
+
     Text(
         text = annotatedString,
         style = style,
@@ -702,7 +692,7 @@ fun ChatMessagesPreview() {
             selectedMessageIds = emptySet(),
             listState = rememberLazyListState(),
             searchQuery = "",
-            searchResults = emptyList(),
+            searchResultIds = emptyList(),
             currentSearchResultIndex = -1,
             onToggleSelection = {},
             onAssistantMessageAnimationIsOver = {},

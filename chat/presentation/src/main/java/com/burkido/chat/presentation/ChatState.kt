@@ -16,33 +16,37 @@ import com.burkido.presentation.ui.toIconUi
  * @property isCreditSufficient Indicates if the user's credit is over.
  * @property isPremium Indicates if the user has a premium account.
  * @property messageState The state of the message input field.
- * @property updatableChatTitleState The state of the chat title input field.
+ * @property updatableChatTitleState The string value for the chat title input field.
  * @property chatTitle The title of the chat topic.
  * @property messages The list of messages in the chat.
  * @property selectedMessageIds The set of selected message IDs.
+ * @property searchQuery The current search query as a string.
  * @property userMessage The message from the user.
  * @property navigateToBack Indicates if the navigation should go back.
- * @property isSearching Indicates if a search is currently active.
- * @property searchResults The list of messages matching the search query.
- * @property currentSearchResultIndex The index of the current search result.
+ * @property isSearchActive Indicates if a search is currently active.
+ * @property searchResultIds List of IDs of messages that match the current search query.
+ * @property currentSearchResultIndex The index of the current search result being viewed.
+ * @property searchResultCount The total number of search results.
  */
 data class ChatState(
     val isLoading: Boolean = false,
     val isCreditSufficient: Boolean = true,
     val isPremium: Boolean = false,
     val messageState: TextFieldState = TextFieldState(),
-    val updatableChatTitleState: TextFieldState = TextFieldState(),
+    val updatableChatTitleState: String = "",
     val chatTitle: String = "",
     val messages: List<MessageUi> = emptyList(),
     val selectedMessageIds: Set<Long> = emptySet(),
-    val searchMessageState: TextFieldState = TextFieldState(),
+    val searchQuery: String = "",
     val topBarState: TopBarState = TopBarState.DEFAULT,
     val showMedicalWarning: Boolean = false,
     val userMessage: UiText = UiText.Empty,
     val navigateToBack: Boolean = false,
-    val isSearching: Boolean = false,
-    val searchResults: List<MessageUi> = emptyList(),
-    val currentSearchResultIndex: Int = -1
+    val isSearchActive: Boolean = false,
+    val searchResultIds: List<Long> = emptyList(),
+    val searchResultCount: Int = 0,
+    val currentSearchResultIndex: Int = -1,
+    val currentSearchResultMessageIndex: Int = -1,
 )
 
 sealed interface MessageUi {
@@ -116,6 +120,7 @@ fun Message.toUi(): MessageUi {
             read = isRead,
             sources = sources.map { it.toUi() }
         )
+
         else -> SystemMessageUi(
             id = id,
             content = content,

@@ -8,20 +8,20 @@ import com.burkido.core.database.entity.MessageFtsEntity
 interface MessageFtsDao {
 
     @Query("""
-        SELECT messages_fts.rowid, messages_fts.content
+        SELECT messages_fts.rowid
         FROM messages_fts
         JOIN messages ON messages_fts.rowid = messages.id
         JOIN inbox ON messages.inboxId = inbox.id
-        WHERE messages_fts MATCH :query AND inbox.userId = :userId
+        WHERE messages_fts MATCH :query AND inbox.userId = :userId AND messages.inboxId = :inboxId
     """)
-    suspend fun searchMessages(query: String, userId: String): List<MessageFtsEntity>
+    suspend fun searchMessagesByInbox(query: String, userId: String, inboxId: Long): List<Long>
 
     @Query("""
         SELECT COUNT(messages_fts.rowid)
         FROM messages_fts
         JOIN messages ON messages_fts.rowid = messages.id
         JOIN inbox ON messages.inboxId = inbox.id
-        WHERE messages_fts MATCH :query AND inbox.userId = :userId
+        WHERE messages_fts MATCH :query AND inbox.userId = :userId AND messages.inboxId = :inboxId
     """)
-    suspend fun countSearchMessages(query: String, userId: String): Int
+    suspend fun countSearchMessagesByInbox(query: String, userId: String, inboxId: Long): Int
 }
