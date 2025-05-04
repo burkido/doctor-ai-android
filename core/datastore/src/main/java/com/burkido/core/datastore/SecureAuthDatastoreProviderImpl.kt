@@ -5,10 +5,9 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import javax.inject.Inject
 
-// TODO: Think about making this a DataSource
-class SecureDatastoreProviderImpl @Inject constructor(
+class SecureAuthDatastoreProviderImpl @Inject constructor(
     private val dataStoreAuthInfo: DataStore<AuthInfo>,
-) : SecureDatastoreProvider {
+) : SecureAuthDatastoreProvider {
 
     override suspend fun setValue(value: AuthInfo) {
         dataStoreAuthInfo.updateData { authInfo ->

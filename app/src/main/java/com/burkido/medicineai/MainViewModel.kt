@@ -3,7 +3,7 @@ package com.burkido.medicineai
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.burkido.auth.domain.AuthRepository
-import com.burkido.core.datastore.SecureDatastoreProvider
+import com.burkido.core.datastore.SecureAuthDatastoreProvider
 import com.burkido.core.domain.UserPreferences
 import com.burkido.core.domain.result.Result
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -20,7 +20,7 @@ import javax.inject.Inject
 class MainViewModel @Inject constructor(
     private val userPreferences: UserPreferences,
     private val authRepository: AuthRepository,
-    private val secureDataStore: SecureDatastoreProvider
+    private val secureDataStore: SecureAuthDatastoreProvider
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(MainState())

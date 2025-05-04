@@ -1,6 +1,6 @@
 package com.burkido.home.data
 
-import com.burkido.core.datastore.SecureDatastoreProvider
+import com.burkido.core.datastore.SecureAuthDatastoreProvider
 import com.burkido.core.domain.result.DataError
 import com.burkido.core.domain.result.EmptyDataResult
 import com.burkido.core.domain.result.Result
@@ -22,7 +22,7 @@ import javax.inject.Inject
 
 class HomeRepositoryImpl @Inject constructor(
     private val httpClient: HttpClient,
-    private val secureDatastoreProvider: SecureDatastoreProvider
+    private val secureAuthDatastoreProvider: SecureAuthDatastoreProvider
 ) : HomeRepository {
 
     override suspend fun fetchUserInfo(): Result<UserInfo, DataError.Network> {
@@ -32,7 +32,7 @@ class HomeRepositoryImpl @Inject constructor(
 
         when (result) {
             is Result.Success -> {
-                secureDatastoreProvider.setRemainingCredits(result.data.remainingCredits)
+                secureAuthDatastoreProvider.setRemainingCredits(result.data.remainingCredits)
             }
 
             is Result.Failure -> Unit
@@ -48,7 +48,7 @@ class HomeRepositoryImpl @Inject constructor(
     }
 
     override suspend fun postInviteFriend(invitedFriendEmail: String): EmptyDataResult<DataError.Network> {
-        val userId = secureDatastoreProvider.readValue().userId
+        val userId = secureAuthDatastoreProvider.readValue().userId
 
         return httpClient
             .post<InviteFriendRequest, String>(
@@ -62,7 +62,7 @@ class HomeRepositoryImpl @Inject constructor(
     }
 
     override suspend fun postRedeemCode(redeemCode: String): EmptyDataResult<DataError.Network> {
-        val userId = secureDatastoreProvider.readValue().userId
+        val userId = secureAuthDatastoreProvider.readValue().userId
 
         return httpClient
             .post<RedeemCodeRequest, String>(
@@ -81,7 +81,7 @@ class HomeRepositoryImpl @Inject constructor(
 
         result
             .getContentOrNull()
-            ?.run { secureDatastoreProvider.clear() }
+            ?.run { secureAuthDatastoreProvider.clear() }
 
         return result.asEmptyDataResult()
     }

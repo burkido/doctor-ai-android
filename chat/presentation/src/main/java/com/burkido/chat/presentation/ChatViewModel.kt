@@ -19,7 +19,7 @@ import com.burkido.chat.presentation.extension.logSelectMessage
 import com.burkido.chat.presentation.extension.logSendMessage
 import com.burkido.chat.presentation.navigation.ChatRoute
 import com.burkido.chat.presentation.type.TopBarState
-import com.burkido.core.datastore.SecureDatastoreProvider
+import com.burkido.core.datastore.SecureAuthDatastoreProvider
 import com.burkido.core.domain.result.Result
 import com.burkido.core.domain.result.getContentOrNull
 import com.burkido.presentation.ui.UiText
@@ -40,7 +40,7 @@ import javax.inject.Inject
 @HiltViewModel
 class ChatViewModel @Inject constructor(
     private val chatRepository: ChatRepository,
-    private val secureDataStoreProvider: SecureDatastoreProvider,
+    private val secureAuthDataStoreProvider: SecureAuthDatastoreProvider,
     private val logger: Logger,
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
@@ -519,7 +519,7 @@ class ChatViewModel @Inject constructor(
         viewModelScope.launch {
             combine(
                 chatRepository.getMessagesStream(inboxId),
-                secureDataStoreProvider.readValueStream()
+                secureAuthDataStoreProvider.readValueStream()
             ) { messages, authInfo ->
                 _uiState.update { state ->
                     state.copy(

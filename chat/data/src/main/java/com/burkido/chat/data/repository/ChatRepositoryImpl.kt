@@ -13,7 +13,7 @@ import com.burkido.chat.domain.Message
 import com.burkido.chat.remote.ChatRequest
 import com.burkido.chat.remote.RemoteChatDataSource
 import com.burkido.core.database.LocalChatDataSource
-import com.burkido.core.datastore.SecureDatastoreProvider
+import com.burkido.core.datastore.SecureAuthDatastoreProvider
 import com.burkido.core.domain.result.DataError
 import com.burkido.core.domain.result.EmptyDataResult
 import com.burkido.core.domain.result.Result
@@ -27,11 +27,11 @@ import javax.inject.Inject
 class ChatRepositoryImpl @Inject constructor(
     private val localChatDataSource: LocalChatDataSource,
     private val remoteChatDataSource: RemoteChatDataSource,
-    private val secureDatastoreProvider: SecureDatastoreProvider
+    private val secureAuthDatastoreProvider: SecureAuthDatastoreProvider
 ) : ChatRepository {
 
     override fun getMessagesStream(inboxId: Long): Flow<List<Message>> {
-        return secureDatastoreProvider.readValueStream()
+        return secureAuthDatastoreProvider.readValueStream()
             .flatMapLatest { authInfo ->
                 localChatDataSource.getChatStream(inboxId, authInfo.userId)
                     .map { messages -> messages.map { it.toDomain() } }
@@ -39,7 +39,7 @@ class ChatRepositoryImpl @Inject constructor(
     }
     
     override fun getInboxesStream(): Flow<List<Inbox>> {
-        return secureDatastoreProvider.readValueStream()
+        return secureAuthDatastoreProvider.readValueStream()
             .flatMapLatest { authInfo ->
                 localChatDataSource.getInboxesByUserId(authInfo.userId)
                     .map { inboxes -> inboxes.map { it.toDomain() } }
@@ -63,7 +63,7 @@ class ChatRepositoryImpl @Inject constructor(
         return remoteChatDataSource
             .postMessage(request)
             .map { response ->
-                secureDatastoreProvider.setRemainingCredits(response.remainingCredit)
+                secureAuthDatastoreProvider.setRemainingCredits(response.remainingCredit)
                 response.toDomain()
             }
     }
@@ -71,21 +71,21 @@ class ChatRepositoryImpl @Inject constructor(
     override suspend fun postAddCredit(amount: Int): EmptyDataResult<DataError.Network> {
         return remoteChatDataSource
             .postAddCredit(amount)
-            .map { response -> secureDatastoreProvider.setRemainingCredits(response.credit) }
+            .map { response -> secureAuthDatastoreProvider.setRemainingCredits(response.credit) }
     }
 
     override suspend fun deleteSelectedMessages(messageIds: List<Long>): EmptyDataResult<DataError.Local> {
-        val userId = secureDatastoreProvider.readValue().userId
+        val userId = secureAuthDatastoreProvider.readValue().userId
         return localChatDataSource.deleteSelectedMessages(messageIds, userId)
     }
 
     override suspend fun updateMessageFailure(messageId: Long, failed: Boolean) {
-        val userId = secureDatastoreProvider.readValue().userId
+        val userId = secureAuthDatastoreProvider.readValue().userId
         localChatDataSource.updateFailure(messageId, failed, userId)
     }
 
     override suspend fun updateMessageRead(messageId: Long, isRead: Boolean) {
-        val userId = secureDatastoreProvider.readValue().userId
+        val userId = secureAuthDatastoreProvider.readValue().userId
         localChatDataSource.updateMessageRead(messageId, isRead, userId)
     }
 
@@ -94,7 +94,7 @@ class ChatRepositoryImpl @Inject constructor(
         content: String,
         timestamp: Long
     ): Result<Unit, DataError.Local> {
-        val userId = secureDatastoreProvider.readValue().userId
+        val userId = secureAuthDatastoreProvider.readValue().userId
         return localChatDataSource.updateMessage(messageId, content, timestamp, userId)
     }
 
@@ -102,28 +102,28 @@ class ChatRepositoryImpl @Inject constructor(
         inboxId: Long,
         title: String
     ): EmptyDataResult<DataError.Local> {
-        val userId = secureDatastoreProvider.readValue().userId
+        val userId = secureAuthDatastoreProvider.readValue().userId
         return localChatDataSource.updateChatTitle(inboxId, title, userId)
     }
 
     override suspend fun generateInbox(inbox: Inbox): Result<Long, DataError.Local> {
-        val userId = secureDatastoreProvider.readValue().userId
+        val userId = secureAuthDatastoreProvider.readValue().userId
         val inboxWithUserId = inbox.toEntity(userId)
         return localChatDataSource.generateInbox(inboxWithUserId)
     }
 
     override suspend fun clearChat(inboxId: Long): EmptyDataResult<DataError.Local> {
-        val userId = secureDatastoreProvider.readValue().userId
+        val userId = secureAuthDatastoreProvider.readValue().userId
         return localChatDataSource.clearChat(inboxId, userId)
     }
     
     override suspend fun searchMessages(query: String, inboxId: Long): Result<List<Long>, DataError.Local> {
-        val userId = secureDatastoreProvider.readValue().userId
+        val userId = secureAuthDatastoreProvider.readValue().userId
         return localChatDataSource.searchMessageIdsByInbox(query, userId, inboxId)
     }
     
     override suspend fun countSearchResults(query: String, inboxId: Long): Result<Int, DataError.Local> {
-        val userId = secureDatastoreProvider.readValue().userId
+        val userId = secureAuthDatastoreProvider.readValue().userId
         return localChatDataSource.countSearchResultsByInbox(query, userId, inboxId)
     }
 }

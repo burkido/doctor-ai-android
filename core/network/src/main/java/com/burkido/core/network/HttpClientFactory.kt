@@ -2,7 +2,7 @@ package com.burkido.core.network
 
 import com.burkido.core.datastore.DatastoreKeys
 import com.burkido.core.datastore.DatastoreProvider
-import com.burkido.core.datastore.SecureDatastoreProvider
+import com.burkido.core.datastore.SecureAuthDatastoreProvider
 import com.burkido.core.domain.result.Result
 import io.ktor.client.HttpClient
 import io.ktor.client.HttpClientConfig
@@ -33,7 +33,7 @@ import timber.log.Timber
 import java.util.Locale
 
 class HttpClientFactory(
-    private val secureDatastoreProvider: SecureDatastoreProvider,
+    private val secureAuthDatastoreProvider: SecureAuthDatastoreProvider,
     private val datastoreProvider: DatastoreProvider
 ) {
 
@@ -81,14 +81,14 @@ class HttpClientFactory(
         install(Auth) {
             bearer {
                 loadTokens {
-                    with(secureDatastoreProvider.readValue()) {
+                    with(secureAuthDatastoreProvider.readValue()) {
                         BearerTokens(accessToken, refreshToken)
                     }
                 }
 
                 refreshTokens {
                     try {
-                        val currentAuth = secureDatastoreProvider.readValue()
+                        val currentAuth = secureAuthDatastoreProvider.readValue()
 
                         if (currentAuth.refreshToken.isBlank()) {
                             return@refreshTokens BearerTokens("", "")
@@ -108,7 +108,7 @@ class HttpClientFactory(
                                     accessToken = response.data.accessToken,
                                     refreshToken = response.data.refreshToken
                                 )
-                                secureDatastoreProvider.setValue(newAuth)
+                                secureAuthDatastoreProvider.setValue(newAuth)
                                 BearerTokens(newAuth.accessToken, newAuth.refreshToken)
                             }
 
@@ -118,7 +118,7 @@ class HttpClientFactory(
                             }
                         }
                     } catch (e: Exception) {
-                        val currentAuth = secureDatastoreProvider.readValue()
+                        val currentAuth = secureAuthDatastoreProvider.readValue()
                         if (currentAuth.refreshToken.isNotBlank()) {
                             markAuthFailure()
                         }
@@ -133,7 +133,7 @@ class HttpClientFactory(
 
     private suspend fun markAuthFailure() {
         try {
-            secureDatastoreProvider.clear()
+            secureAuthDatastoreProvider.clear()
             datastoreProvider.setValue(DatastoreKeys.KEY_AUTH_FAILURE, true)
         } catch (e: Exception) {
             Timber.e(e, "Failed to mark auth failure")

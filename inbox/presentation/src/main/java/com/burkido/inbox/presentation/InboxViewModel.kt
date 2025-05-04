@@ -3,7 +3,7 @@ package com.burkido.inbox.presentation
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.burkido.core.datastore.SecureDatastoreProvider
+import com.burkido.core.datastore.SecureAuthDatastoreProvider
 import com.burkido.inbox.domain.InboxRepository
 import com.burkido.inbox.presentation.extension.logDeleteChats
 import com.burkido.inbox.presentation.mapper.toUi
@@ -34,7 +34,7 @@ import kotlin.coroutines.resume
 class InboxViewModel @Inject constructor(
     @ApplicationContext private val application: Context,
     private val inboxRepository: InboxRepository,
-    private val secureDataStoreProvider: SecureDatastoreProvider,
+    private val secureAuthDataStoreProvider: SecureAuthDatastoreProvider,
     private val logger: Logger
 ) : ViewModel() {
 
@@ -172,7 +172,7 @@ class InboxViewModel @Inject constructor(
         viewModelScope.launch {
             combine(
                 inboxRepository.getInboxStream(),
-                secureDataStoreProvider.readValueStream().map { it.isPremium }
+                secureAuthDataStoreProvider.readValueStream().map { it.isPremium }
             ) { inboxItems, isPremium ->
                 val transformedItems = inboxItems
                     .map { it.toUi(isPremium) }

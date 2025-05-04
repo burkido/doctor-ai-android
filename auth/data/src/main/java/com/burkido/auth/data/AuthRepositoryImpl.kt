@@ -5,7 +5,7 @@ import com.burkido.auth.domain.AuthRepository
 import com.burkido.auth.domain.SocialAuthentication
 import com.burkido.auth.domain.model.SocialLoginResult
 import com.burkido.core.datastore.AuthInfo
-import com.burkido.core.datastore.SecureDatastoreProvider
+import com.burkido.core.datastore.SecureAuthDatastoreProvider
 import com.burkido.core.domain.result.DataError
 import com.burkido.core.domain.result.EmptyDataResult
 import com.burkido.core.domain.result.Result
@@ -20,7 +20,7 @@ import javax.inject.Inject
 class AuthRepositoryImpl @Inject constructor(
     private val httpClient: HttpClient,
     @GoogleAuthentication private val googleAuthClient: SocialAuthentication,
-    private val secureDataStoreProvider: SecureDatastoreProvider
+    private val secureAuthDataStoreProvider: SecureAuthDatastoreProvider
 ) : AuthRepository {
 
     override suspend fun fetchMe(): Result<Boolean, DataError.Network> {
@@ -50,7 +50,7 @@ class AuthRepositoryImpl @Inject constructor(
         )
 
         if (result is Result.Success) {
-            secureDataStoreProvider.setValue(
+            secureAuthDataStoreProvider.setValue(
                 AuthInfo(
                     accessToken = result.data.accessToken,
                     refreshToken = result.data.refreshToken,
@@ -70,7 +70,7 @@ class AuthRepositoryImpl @Inject constructor(
             body = LoginOverGoogleRequest(googleId = googleId, email = email, username = username)
         )
         if (result is Result.Success) {
-            secureDataStoreProvider.setValue(
+            secureAuthDataStoreProvider.setValue(
                 AuthInfo(
                     accessToken = result.data.accessToken,
                     refreshToken = result.data.refreshToken,
@@ -112,7 +112,7 @@ class AuthRepositoryImpl @Inject constructor(
             )
         )
         if (result is Result.Success) {
-            secureDataStoreProvider.setValue(
+            secureAuthDataStoreProvider.setValue(
                 AuthInfo(
                     accessToken = "",
                     refreshToken = "",
@@ -143,7 +143,7 @@ class AuthRepositoryImpl @Inject constructor(
             )
         )
         if (result is Result.Success) {
-            secureDataStoreProvider.setValue(
+            secureAuthDataStoreProvider.setValue(
                 AuthInfo(
                     accessToken = result.data.accessToken,
                     refreshToken = result.data.refreshToken,
@@ -179,7 +179,7 @@ class AuthRepositoryImpl @Inject constructor(
     }
 
     override suspend fun verifyAccount(code: String): EmptyDataResult<DataError.Network> {
-        val userId = secureDataStoreProvider.readValue().userId
+        val userId = secureAuthDataStoreProvider.readValue().userId
 
         val result = httpClient.post<VerifyAccountRequest, Unit>(
             route = "auth/verify-email",
@@ -192,7 +192,7 @@ class AuthRepositoryImpl @Inject constructor(
     }
 
     override suspend fun resendVerificationCode(): EmptyDataResult<DataError.Network> {
-        val userId = secureDataStoreProvider.readValue().userId
+        val userId = secureAuthDataStoreProvider.readValue().userId
 
         val result = httpClient.post<ResendVerificationCodeRequest, Unit>(
             route = "auth/verify-email-resend",
