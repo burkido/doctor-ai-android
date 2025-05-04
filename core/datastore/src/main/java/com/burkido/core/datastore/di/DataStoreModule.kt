@@ -12,9 +12,14 @@ import androidx.datastore.preferences.preferencesDataStoreFile
 import com.burkido.core.common.dispatchers.Dispatcher
 import com.burkido.core.common.dispatchers.MedicineAIDispatchers
 import com.burkido.core.common.dispatchers.di.ApplicationScope
+import com.burkido.core.datastore.AdInfo
+import com.burkido.core.datastore.AdList
 import com.burkido.core.datastore.AuthInfo
+import com.burkido.core.datastore.SecureAdDataStoreProvider
+import com.burkido.core.datastore.SecureAdDataStoreProviderImpl
+import com.burkido.core.datastore.serializer.SecureAdListSerializer
+import com.burkido.core.datastore.serializer.SecureAuthDataSerializer
 import com.burkido.core.datastore.security.Crypto
-import com.burkido.core.datastore.serializer.SecureSimpleDataSerializer
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -30,16 +35,35 @@ object DatastoreModule {
 
     @Singleton
     @Provides
-    fun provideSecureDataStoreProto(
+    fun provideSecureAuthDataStoreProto(
         @ApplicationContext context: Context,
         @ApplicationScope scope: CoroutineScope,
         @Dispatcher(MedicineAIDispatchers.IO) ioDispatcher: CoroutineDispatcher,
         crypto: Crypto
     ): DataStore<AuthInfo> = DataStoreFactory.create(
-        serializer = SecureSimpleDataSerializer(crypto),
+        serializer = SecureAuthDataSerializer(crypto),
         scope = CoroutineScope(scope.coroutineContext + ioDispatcher),
         produceFile = { context.dataStoreFile("auth_info.pb") },
     )
+
+    @Singleton
+    @Provides
+    fun provideSecureAdListDataStore(
+        @ApplicationContext context: Context,
+        @ApplicationScope scope: CoroutineScope,
+        @Dispatcher(MedicineAIDispatchers.IO) ioDispatcher: CoroutineDispatcher,
+        crypto: Crypto
+    ): DataStore<AdList> = DataStoreFactory.create(
+        serializer = SecureAdListSerializer(crypto),
+        scope = CoroutineScope(scope.coroutineContext + ioDispatcher),
+        produceFile = { context.dataStoreFile("ad_list.pb") },
+    )
+    
+    @Singleton
+    @Provides
+    fun provideSecureAdDataStoreProvider(
+        dataStore: DataStore<AdList>
+    ): SecureAdDataStoreProvider = SecureAdDataStoreProviderImpl(dataStore)
 
     @Singleton
     @Provides
@@ -54,5 +78,4 @@ object DatastoreModule {
         scope = CoroutineScope(scope.coroutineContext + ioDispatcher),
         produceFile = { context.preferencesDataStoreFile("user_preferences.pb") }
     )
-
 }
