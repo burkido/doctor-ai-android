@@ -32,6 +32,7 @@ data class ChatState(
     val isLoading: Boolean = false,
     val isCreditSufficient: Boolean = true,
     val isPremium: Boolean = false,
+    val adUnitId: String = "",
     val messageState: TextFieldState = TextFieldState(),
     val updatableChatTitleState: String = "",
     val chatTitle: String = "",

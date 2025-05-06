@@ -23,6 +23,7 @@ import com.burkido.core.datastore.SecureAuthDatastoreProvider
 import com.burkido.core.domain.result.Result
 import com.burkido.core.domain.result.getContentOrNull
 import com.burkido.presentation.ui.UiText
+import com.medicineai.ad.domain.AdRepository
 import com.medicineai.core.analytics.Logger
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
@@ -41,6 +42,7 @@ import javax.inject.Inject
 class ChatViewModel @Inject constructor(
     private val chatRepository: ChatRepository,
     private val secureAuthDataStoreProvider: SecureAuthDatastoreProvider,
+    private val adRepository: AdRepository,
     private val logger: Logger,
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
@@ -519,13 +521,15 @@ class ChatViewModel @Inject constructor(
         viewModelScope.launch {
             combine(
                 chatRepository.getMessagesStream(inboxId),
-                secureAuthDataStoreProvider.readValueStream()
-            ) { messages, authInfo ->
+                secureAuthDataStoreProvider.readValueStream(),
+                adRepository.fetchAdUnitIdStream("reward-message-display")
+            ) { messages, authInfo, ad ->
                 _uiState.update { state ->
                     state.copy(
                         messages = messages.map { it.toUi() },
                         isPremium = authInfo.isPremium,
                         isCreditSufficient = authInfo.remainingCredits > 0,
+                        adUnitId = ad,
                     )
                 }
             }.collectLatest { }

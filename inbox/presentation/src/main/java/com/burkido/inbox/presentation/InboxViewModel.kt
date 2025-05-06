@@ -14,6 +14,7 @@ import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.nativead.NativeAd
 import com.google.android.gms.ads.nativead.NativeAdOptions
+import com.medicineai.ad.domain.AdRepository
 import com.medicineai.core.analytics.Logger
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -34,6 +35,7 @@ import kotlin.coroutines.resume
 class InboxViewModel @Inject constructor(
     @ApplicationContext private val application: Context,
     private val inboxRepository: InboxRepository,
+    private val adRepository: AdRepository,
     private val secureAuthDataStoreProvider: SecureAuthDatastoreProvider,
     private val logger: Logger
 ) : ViewModel() {
@@ -48,6 +50,7 @@ class InboxViewModel @Inject constructor(
         )
 
     private val adLoadJobs = mutableMapOf<Int, Job>()
+    private lateinit var adUnitId: String
 
     fun onAction(action: InboxAction) {
         when (action) {
@@ -172,8 +175,10 @@ class InboxViewModel @Inject constructor(
         viewModelScope.launch {
             combine(
                 inboxRepository.getInboxStream(),
-                secureAuthDataStoreProvider.readValueStream().map { it.isPremium }
-            ) { inboxItems, isPremium ->
+                secureAuthDataStoreProvider.readValueStream().map { it.isPremium },
+                adRepository.fetchAdUnitIdStream("native-ad-inbox-item")
+            ) { inboxItems, isPremium, ad ->
+                adUnitId = ad
                 val transformedItems = inboxItems
                     .map { it.toUi(isPremium) }
                     .transformToListWithAds(isPremium)
@@ -219,7 +224,6 @@ class InboxViewModel @Inject constructor(
 
         adLoadJobs[position] = viewModelScope.launch {
             try {
-                val adUnitId = "ca-app-pub-3940256099942544/2247696110"
                 val nativeAd = loadNativeAdSuspend(adUnitId)
                 updateAdStateAtPosition(position) {
                     InboxListItem.NativeAd(nativeAd, isLoading = false)

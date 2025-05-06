@@ -17,5 +17,7 @@ dependencies {
     implementation(projects.core.datastore)
     implementation(projects.core.domain)
 
+    implementation(projects.ad.domain)
+
     implementation(projects.inbox.domain)
 }

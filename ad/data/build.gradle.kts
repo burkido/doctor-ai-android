@@ -11,6 +11,11 @@ android {
 dependencies {
     implementation(libs.timber)
 
-    implementation(projects.core.network)
     implementation(projects.core.datastore)
+    implementation(projects.core.domain)
+    implementation(projects.core.network)
+
+    implementation(projects.ad.domain)
+    implementation(projects.ad.local)
+    implementation(projects.ad.remote)
 }

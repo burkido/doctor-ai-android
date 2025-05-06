@@ -90,7 +90,7 @@ private fun ChatScreen(
     val listState = rememberLazyListState()
     val bottomSheetHandler = rememberBottomSheetHandler()
     val adHandler = rememberAdHandler(
-        adUnitId = "ca-app-pub-5291885153292560/5109404213",
+        adUnitId = state.adUnitId,
         isPremium = state.isPremium,
         onRewardEarned = { rewardAmount -> onAction(ChatAction.OnRewardEarned(rewardAmount)) }
     )
