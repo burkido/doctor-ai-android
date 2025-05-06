@@ -8,7 +8,6 @@ interface LocalAdDataSource {
     suspend fun getAdUnitId(adName: String): String?
     fun getAdUnitIdStream(adName: String): Flow<String?>
     
-    // New methods for multiple ads
     suspend fun getAllAds(): List<AdInfo>
     fun getAllAdsStream(): Flow<List<AdInfo>>
     suspend fun deleteAd(adName: String)
