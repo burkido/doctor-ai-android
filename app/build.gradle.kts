@@ -70,6 +70,8 @@ dependencies {
     implementation(projects.onboarding.presentation)
 
     implementation(projects.ad.data)
+    implementation(projects.ad.local)
+    implementation(projects.ad.remote)
 
     implementation(projects.auth.presentation)
     implementation(projects.auth.domain)
