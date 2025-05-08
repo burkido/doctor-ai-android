@@ -82,15 +82,19 @@ class HttpClientFactory(
             bearer {
                 loadTokens {
                     with(secureAuthDatastoreProvider.readValue()) {
+                        Timber.d("[REFRESH] Bearer token loaded: $accessToken")
                         BearerTokens(accessToken, refreshToken)
                     }
                 }
 
                 refreshTokens {
                     try {
+                        Timber.d("[REFRESH] Bearer token refresh started")
                         val currentAuth = secureAuthDatastoreProvider.readValue()
 
                         if (currentAuth.refreshToken.isBlank()) {
+                            Timber.d("[REFRESH] No refresh token available")
+                            markAuthFailure()
                             return@refreshTokens BearerTokens("", "")
                         }
 
@@ -104,6 +108,7 @@ class HttpClientFactory(
 
                         when (response) {
                             is Result.Success -> {
+                                Timber.d("[REFRESH] Bearer token refresh succeeded ${response.data.accessToken}, ${response.data.refreshToken}")
                                 val newAuth = currentAuth.copy(
                                     accessToken = response.data.accessToken,
                                     refreshToken = response.data.refreshToken
@@ -113,11 +118,13 @@ class HttpClientFactory(
                             }
 
                             is Result.Failure -> {
+                                Timber.d("[REFRESH] Bearer token refresh failed ${response.error}")
                                 markAuthFailure()
                                 BearerTokens("", "")
                             }
                         }
                     } catch (e: Exception) {
+                        Timber.e(e, "[REFRESH ] Bearer token refresh failed")
                         val currentAuth = secureAuthDatastoreProvider.readValue()
                         if (currentAuth.refreshToken.isNotBlank()) {
                             markAuthFailure()
