@@ -1,5 +1,15 @@
 package com.burkido.inbox.presentation.components
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -33,15 +43,21 @@ import com.medicineai.inbox.presentation.R
 
 @Composable
 fun InboxTopBar(
+    topBarContentType: TopBarContentType,
     onNewChatClick: () -> Unit,
-    isSelectionMode: Boolean = false,
-    isAllSelected: Boolean = false,
     selectedCount: Int = 0,
+    isAllSelected: Boolean = false,
     onDeleteClick: () -> Unit,
     onCancelClick: () -> Unit,
     onSelectAllClick: () -> Unit
 ) {
     val logger = LocalAnalyticsHelper.current
+    
+    val topBarState = InboxTopBarState(
+        contentType = topBarContentType,
+        selectedCount = selectedCount,
+        isAllSelected = isAllSelected
+    )
     
     Row(
         modifier = Modifier
@@ -55,62 +71,127 @@ fun InboxTopBar(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (isSelectionMode) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = "$selectedCount selected",
-                    color = MaterialTheme.colorScheme.onSurface,
-                    style = MaterialTheme.typography.titleLarge
+        AnimatedContent(
+            targetState = topBarState,
+            transitionSpec = { topBarContentTransform() },
+            modifier = Modifier.fillMaxWidth(),
+            label = "TopBarAnimation"
+        ) { state ->
+            when (state.contentType) {
+                TopBarContentType.SELECTION -> SelectionModeContent(
+                    selectedCount = state.selectedCount,
+                    isAllSelected = state.isAllSelected,
+                    onSelectAllClick = {
+                        logger.logSelectAllToggle(!isAllSelected, selectedCount)
+                        onSelectAllClick()
+                    },
+                    onDeleteClick = onDeleteClick,
+                    onCancelClick = onCancelClick
                 )
-            }
-
-            Row(horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small)) {
-                Icon(
-                    imageVector = if (isAllSelected) DeselectAllIcon else SelectAllIcon,
-                    contentDescription = stringResource(if (isAllSelected) R.string.cd_deselect_all else R.string.cd_select_all),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier
-                        .clip(MaterialTheme.shapes.small)
-                        .clickable {
-                            logger.logSelectAllToggle(!isAllSelected, selectedCount)
-                            onSelectAllClick()
-                        }
-                        .padding(MaterialTheme.spacing.extraSmall)
+                TopBarContentType.DEFAULT -> DefaultContent(
+                    onNewChatClick = {
+                        logger.logNewChatClick()
+                        onNewChatClick()
+                    }
                 )
-                Icon(
-                    imageVector = Icons.Outlined.Delete,
-                    contentDescription = stringResource(R.string.cd_delete_selected),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier
-                        .clip(MaterialTheme.shapes.small)
-                        .clickable(onClick = onDeleteClick)
-                        .padding(MaterialTheme.spacing.extraSmall)
-                )
-                Icon(
-                    imageVector = Icons.Default.Close,
-                    contentDescription = stringResource(R.string.cd_cancel_selection),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier
-                        .background(
-                            color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f),
-                            shape = MaterialTheme.shapes.small
-                        )
-                        .clip(MaterialTheme.shapes.small)
-                        .clickable(onClick = onCancelClick)
-                        .padding(MaterialTheme.spacing.extraSmall)
-                )
-            }
-        } else {
-            Text(
-                text = stringResource(R.string.chats),
-                style = MaterialTheme.typography.titleLarge,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-            NewChatIcon { 
-                logger.logNewChatClick()
-                onNewChatClick() 
             }
         }
+    }
+}
+
+/**
+ * The transition specification for top bar content changes.
+ */
+private fun AnimatedContentTransitionScope<InboxTopBarState>.topBarContentTransform(): ContentTransform {
+    return if (targetState.contentType == TopBarContentType.SELECTION) {
+        // Entering selection mode
+        (slideInVertically(animationSpec = tween(300)) { height -> -height } + fadeIn(animationSpec = tween(150)))
+            .togetherWith(slideOutVertically(animationSpec = tween(300)) { height -> height } + fadeOut(animationSpec = tween(150)))
+    } else {
+        // Exiting selection mode
+        (slideInVertically(animationSpec = tween(300)) { height -> height } + fadeIn(animationSpec = tween(150)))
+            .togetherWith(slideOutVertically(animationSpec = tween(300)) { height -> -height } + fadeOut(animationSpec = tween(150)))
+    }.using(SizeTransform(clip = false))
+}
+
+/**
+ * Content displayed when in selection mode.
+ */
+@Composable
+private fun SelectionModeContent(
+    selectedCount: Int,
+    isAllSelected: Boolean,
+    onSelectAllClick: () -> Unit,
+    onDeleteClick: () -> Unit,
+    onCancelClick: () -> Unit
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = "$selectedCount selected",
+                color = MaterialTheme.colorScheme.onSurface,
+                style = MaterialTheme.typography.titleLarge
+            )
+        }
+
+        Row(horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small)) {
+            Icon(
+                imageVector = if (isAllSelected) DeselectAllIcon else SelectAllIcon,
+                contentDescription = stringResource(if (isAllSelected) R.string.cd_deselect_all else R.string.cd_select_all),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier
+                    .clip(MaterialTheme.shapes.small)
+                    .clickable(onClick = onSelectAllClick)
+                    .padding(MaterialTheme.spacing.extraSmall)
+            )
+            Icon(
+                imageVector = Icons.Outlined.Delete,
+                contentDescription = stringResource(R.string.cd_delete_selected),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier
+                    .clip(MaterialTheme.shapes.small)
+                    .clickable(onClick = onDeleteClick)
+                    .padding(MaterialTheme.spacing.extraSmall)
+            )
+            Icon(
+                imageVector = Icons.Default.Close,
+                contentDescription = stringResource(R.string.cd_cancel_selection),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier
+                    .background(
+                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f),
+                        shape = MaterialTheme.shapes.small
+                    )
+                    .clip(MaterialTheme.shapes.small)
+                    .clickable(onClick = onCancelClick)
+                    .padding(MaterialTheme.spacing.extraSmall)
+            )
+        }
+    }
+}
+
+/**
+ * Content displayed when in default mode.
+ */
+@Composable
+private fun DefaultContent(
+    onNewChatClick: () -> Unit
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = stringResource(R.string.chats),
+            style = MaterialTheme.typography.titleLarge,
+            color = MaterialTheme.colorScheme.onSurface
+        )
+        NewChatIcon(onClick = onNewChatClick)
     }
 }
 
@@ -142,6 +223,7 @@ private fun NewChatIcon(
 private fun TopAppBarPreview() {
     MedicineAITheme {
         InboxTopBar(
+            topBarContentType = TopBarContentType.DEFAULT,
             onNewChatClick = {},
             onDeleteClick = {},
             onCancelClick = {},
@@ -155,12 +237,37 @@ private fun TopAppBarPreview() {
 private fun TopAppBarSelectionModePreview() {
     MedicineAITheme {
         InboxTopBar(
+            topBarContentType = TopBarContentType.SELECTION,
+            isAllSelected = false,
             onNewChatClick = {},
-            isSelectionMode = true,
             selectedCount = 3,
             onDeleteClick = {},
             onCancelClick = {},
             onSelectAllClick = {},
+        )
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun SelectionContentPreview() {
+    MedicineAITheme {
+        SelectionModeContent(
+            selectedCount = 3,
+            isAllSelected = false,
+            onSelectAllClick = {},
+            onDeleteClick = {},
+            onCancelClick = {}
+        )
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun DefaultContentPreview() {
+    MedicineAITheme {
+        DefaultContent(
+            onNewChatClick = {}
         )
     }
 }

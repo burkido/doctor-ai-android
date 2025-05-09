@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.burkido.core.datastore.SecureAuthDatastoreProvider
 import com.burkido.inbox.domain.InboxRepository
+import com.burkido.inbox.presentation.components.TopBarContentType
 import com.burkido.inbox.presentation.extension.logDeleteChats
 import com.burkido.inbox.presentation.mapper.toUi
 import com.burkido.inbox.presentation.model.InboxUi
@@ -111,7 +112,7 @@ class InboxViewModel @Inject constructor(
             val isFavorite = _uiState.value.items
                 .filterIsInstance<InboxListItem.Content>()
                 .firstOrNull { it.inboxUi.id == id }?.inboxUi?.isFavorite ?: false
-            
+
             inboxRepository.updateFavorite(id, !isFavorite)
         }
     }
@@ -120,13 +121,20 @@ class InboxViewModel @Inject constructor(
         _uiState.update {
             it.copy(
                 isSelectionMode = true,
-                selectedItems = setOf(initialSelectedId)
+                selectedItems = setOf(initialSelectedId),
+                topBarContentType = TopBarContentType.SELECTION
             )
         }
     }
 
     private fun onExitSelectionMode() {
-        _uiState.update { it.copy(isSelectionMode = false, selectedItems = emptySet()) }
+        _uiState.update {
+            it.copy(
+                isSelectionMode = false,
+                selectedItems = emptySet(),
+                topBarContentType = TopBarContentType.DEFAULT
+            )
+        }
     }
 
     private fun onToggleItemSelection(id: Long) {
@@ -136,9 +144,16 @@ class InboxViewModel @Inject constructor(
             if (selectedItems.contains(id)) selectedItems.remove(id) else selectedItems.add(id)
 
             if (selectedItems.isEmpty() && currentState.isSelectionMode)
-                currentState.copy(selectedItems = selectedItems.toSet(), isSelectionMode = false)
+                currentState.copy(
+                    selectedItems = selectedItems.toSet(),
+                    isSelectionMode = false,
+                    topBarContentType = TopBarContentType.DEFAULT
+                )
             else
-                currentState.copy(selectedItems = selectedItems.toSet())
+                currentState.copy(
+                    selectedItems = selectedItems.toSet(),
+                    topBarContentType = TopBarContentType.SELECTION
+                )
         }
     }
 
@@ -147,10 +162,10 @@ class InboxViewModel @Inject constructor(
             val selectedChats = _uiState.value.items
                 .filterIsInstance<InboxListItem.Content>()
                 .filter { ids.contains(it.inboxUi.id) }
-            
+
             val chatTitles = selectedChats.map { it.inboxUi.chatTitle }
             logger.logDeleteChats(ids.size, chatTitles)
-            
+
             inboxRepository.deleteInboxItems(ids)
         }
     }
@@ -199,7 +214,7 @@ class InboxViewModel @Inject constructor(
         if (isPremium) {
             return map { InboxListItem.Content(it) }
         }
-        
+
         return chunked(3).flatMapIndexed { groupIndex, chunk ->
             buildList {
                 addAll(chunk.map { InboxListItem.Content(it) })

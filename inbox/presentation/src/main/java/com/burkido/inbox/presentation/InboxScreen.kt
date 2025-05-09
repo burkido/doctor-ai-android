@@ -49,8 +49,8 @@ private fun InboxScreen(
 ) {
     Column {
         InboxTopBar(
+            topBarContentType = state.topBarContentType,
             onNewChatClick = { onAction(InboxAction.OnNewChatClick) },
-            isSelectionMode = state.isSelectionMode,
             selectedCount = state.selectedItems.size,
             onDeleteClick = { onAction(InboxAction.OnDeleteChats(state.selectedItems)) },
             onCancelClick = { onAction(InboxAction.OnExitSelectionMode) },
