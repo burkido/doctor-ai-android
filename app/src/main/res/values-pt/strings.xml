@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MedicineAI</string>
+    <string name="home">Início</string>
+    <string name="inbox">Caixa de entrada</string>
+</resources>

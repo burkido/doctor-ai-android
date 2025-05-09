@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MedicineAI</string>
+    <string name="home">홈</string>
+    <string name="inbox">받은편지함</string>
+</resources>
