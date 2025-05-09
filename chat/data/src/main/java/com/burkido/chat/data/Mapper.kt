@@ -20,6 +20,7 @@ fun MessageEntity.toDomain() = Message(
     icon = icon,
     failed = failed,
     isRead = isRead,
+    hasSufficientCredit = hasSufficientCredit,
     sources = SourceConverter().toSourceList(sourcesJson).toDomain()
 )
 
@@ -31,6 +32,7 @@ fun Message.toEntity(inboxId: Long) = MessageEntity(
     icon = icon,
     failed = failed,
     isRead = isRead,
+    hasSufficientCredit = hasSufficientCredit,
     sourcesJson = SourceConverter().fromSourceList(sources.toTypeConverterModel())
 )
 

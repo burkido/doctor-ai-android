@@ -89,6 +89,7 @@ import java.time.ZoneId
 fun ChatMessages(
     modifier: Modifier = Modifier,
     isCreditSufficient: Boolean,
+    remainingCredit: Short,
     messages: List<MessageUi>,
     selectedMessageIds: Set<Long>,
     searchResultIds: List<Long> = emptyList(),
@@ -98,9 +99,10 @@ fun ChatMessages(
     currentSearchResultMessagePosition: Int = -1,
     onToggleSelection: (Long) -> Unit,
     onAssistantMessageAnimationIsOver: (Long) -> Unit,
-    onWatchAdsClick: () -> Unit,
     onRefreshClick: (Long, String) -> Unit,
-    onJumpToBottomClick: () -> Unit = {}
+    onWatchAdsClick: (Long) -> Unit,
+    onUseCreditToDisplayMessageClick: (Long) -> Unit,
+    onJumpToBottomClick: () -> Unit
 ) {
     val scope = rememberCoroutineScope()
     val currentResultId = remember(currentSearchResultIndex, searchResultIds) {
@@ -151,6 +153,7 @@ fun ChatMessages(
                     isCurrentSearchResult = isCurrentSearchResult,
                     searchQuery = searchQuery,
                     isCreditSufficient = isCreditSufficient,
+                    remainingCredit = remainingCredit,
                     isLastAndAssistantMessage = isLastAndAssistantMessage,
                     onLongClick = { onToggleSelection(message.id) },
                     onClick = {
@@ -160,8 +163,9 @@ fun ChatMessages(
                         }
                     },
                     onAssistantMessageAnimationIsOver = onAssistantMessageAnimationIsOver,
-                    onWatchAdsClick = onWatchAdsClick,
                     onRefreshClick = onRefreshClick,
+                    onWatchAdsClick = onWatchAdsClick,
+                    onUseCreditToDisplayMessageClick = onUseCreditToDisplayMessageClick
                 )
 
                 if (showDateHeader) {
@@ -210,12 +214,14 @@ private fun MessageItem(
     isCurrentSearchResult: Boolean,
     searchQuery: String,
     isCreditSufficient: Boolean,
+    remainingCredit: Short,
     isLastAndAssistantMessage: Boolean,
     onLongClick: () -> Unit,
     onClick: () -> Unit,
     onAssistantMessageAnimationIsOver: (Long) -> Unit,
-    onWatchAdsClick: () -> Unit,
     onRefreshClick: (Long, String) -> Unit,
+    onWatchAdsClick: (Long) -> Unit,
+    onUseCreditToDisplayMessageClick: (Long) -> Unit
 ) {
     val backgroundModifier = if (isSelected || isCurrentSearchResult) {
         Modifier.background(
@@ -244,10 +250,12 @@ private fun MessageItem(
             message = message,
             searchQuery = searchQuery,
             isCreditSufficient = isCreditSufficient,
+            remainingCredit = remainingCredit,
             isLastAndAssistantMessage = isLastAndAssistantMessage,
             onAssistantMessageAnimationIsOver = onAssistantMessageAnimationIsOver,
+            onRefreshClick = onRefreshClick,
             onWatchAdsClick = onWatchAdsClick,
-            onRefreshClick = onRefreshClick
+            onUseCreditToDisplayMessageClick = onUseCreditToDisplayMessageClick
         )
     }
 }
@@ -278,20 +286,24 @@ private fun RowScope.MessageContent(
     message: MessageUi,
     searchQuery: String,
     isCreditSufficient: Boolean,
+    remainingCredit: Short,
     isLastAndAssistantMessage: Boolean,
     onAssistantMessageAnimationIsOver: (Long) -> Unit,
-    onWatchAdsClick: () -> Unit,
-    onRefreshClick: (Long, String) -> Unit
+    onRefreshClick: (Long, String) -> Unit,
+    onWatchAdsClick: (Long) -> Unit,
+    onUseCreditToDisplayMessageClick: (Long) -> Unit
 ) {
     Column(modifier = Modifier.weight(1f)) {
         MessageText(
             message = message,
             searchQuery = searchQuery,
             isCreditSufficient = isCreditSufficient,
+            remainingCredit = remainingCredit,
             isLastAndAssistantMessage = isLastAndAssistantMessage,
             onAssistantMessageAnimationIsOver = onAssistantMessageAnimationIsOver,
+            onRefreshClick = onRefreshClick,
             onWatchAdsClick = onWatchAdsClick,
-            onRefreshClick = onRefreshClick
+            onUseCreditToDisplayMessageClick = onUseCreditToDisplayMessageClick
         )
 
         if (message is AssistantMessageUi && message.sources.isNotEmpty()) {
@@ -309,10 +321,12 @@ private fun MessageText(
     message: MessageUi,
     searchQuery: String,
     isCreditSufficient: Boolean,
+    remainingCredit: Short,
     isLastAndAssistantMessage: Boolean,
     onAssistantMessageAnimationIsOver: (Long) -> Unit,
-    onWatchAdsClick: () -> Unit,
-    onRefreshClick: (Long, String) -> Unit
+    onRefreshClick: (Long, String) -> Unit,
+    onWatchAdsClick: (Long) -> Unit,
+    onUseCreditToDisplayMessageClick: (Long) -> Unit
 ) {
     if (isCreditSufficient && isLastAndAssistantMessage && !message.read) {
         TypewriterEffect(
@@ -327,10 +341,12 @@ private fun MessageText(
             role = message.role,
             failed = message.failed,
             isCreditSufficient = isCreditSufficient,
+            remainingCredit = remainingCredit,
             isLastAssistantMessage = isLastAndAssistantMessage,
             searchQuery = searchQuery,
             onRefreshClick = onRefreshClick,
-            onWatchAdsClick = onWatchAdsClick
+            onWatchAdsClick = onWatchAdsClick,
+            onUseCreditToDisplayMessageClick = onUseCreditToDisplayMessageClick
         )
     }
 }
@@ -688,6 +704,7 @@ fun ChatMessagesPreview() {
 
         ChatMessages(
             isCreditSufficient = false,
+            remainingCredit = 2,
             messages = messages,
             selectedMessageIds = emptySet(),
             listState = rememberLazyListState(),
@@ -696,8 +713,9 @@ fun ChatMessagesPreview() {
             currentSearchResultIndex = -1,
             onToggleSelection = {},
             onAssistantMessageAnimationIsOver = {},
-            onWatchAdsClick = {},
             onRefreshClick = { _, _ -> },
+            onWatchAdsClick = { _ -> },
+            onUseCreditToDisplayMessageClick = { _ -> },
             onJumpToBottomClick = {}
         )
     }

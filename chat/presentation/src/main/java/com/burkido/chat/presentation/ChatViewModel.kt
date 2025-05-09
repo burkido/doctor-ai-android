@@ -18,6 +18,7 @@ import com.burkido.chat.presentation.extension.logRenameChatSubmit
 import com.burkido.chat.presentation.extension.logSelectMessage
 import com.burkido.chat.presentation.extension.logSendMessage
 import com.burkido.chat.presentation.navigation.ChatRoute
+import com.burkido.chat.presentation.type.MessageType
 import com.burkido.chat.presentation.type.TopBarState
 import com.burkido.core.datastore.SecureAuthDatastoreProvider
 import com.burkido.core.domain.result.Result
@@ -79,6 +80,7 @@ class ChatViewModel @Inject constructor(
             )
 
             is ChatAction.OnRewardEarned -> onRewardEarned(action.amount)
+            is ChatAction.OnUseCreditToDisplayTheMessage -> onUseCreditToOpenTheMessage(action.messageId)
             is ChatAction.OnToggleMessageSelection -> onToggleMessageSelection(action.messageId)
             is ChatAction.OnDeleteSelectedMessages -> onDeleteSelectedMessages(action.selectedMessageIds)
             ChatAction.OnClearSelections -> onClearSelections()
@@ -179,7 +181,7 @@ class ChatViewModel @Inject constructor(
             if (idsResult is Result.Success) {
                 val messageIds = idsResult.data
                 Timber.d("[FTS] Message IDs: $messageIds")
-                
+
                 _uiState.update {
                     it.copy(
                         searchResultIds = messageIds,
@@ -215,7 +217,6 @@ class ChatViewModel @Inject constructor(
             updateSearchResultIndex(previousIndex)
         }
     }
-
 
     private fun onSendMessage(content: String) {
         viewModelScope.launch {
@@ -300,14 +301,19 @@ class ChatViewModel @Inject constructor(
 
             val isCreditSufficient = apiResult.getContentOrNull()?.isCreditSufficient ?: true
 
+            Timber.d("[CREDIT] Line 302 Is credit sufficient: $isCreditSufficient")
+
             val assistantAnswer = (apiResult as Result.Success).data
             val assistantMessage = Message(
                 content = assistantAnswer.content,
                 timestamp = System.currentTimeMillis(),
                 role = "assistant",
                 icon = iconId,
+                hasSufficientCredit = isCreditSufficient,
                 sources = assistantAnswer.sources.orEmpty()
             )
+
+            Timber.d("[CREDIT] Line 314 Assistant message: $assistantMessage")
 
             // Update the chat title if the assistant message contains a title
             assistantAnswer.title?.let { chatTitle ->
@@ -431,7 +437,19 @@ class ChatViewModel @Inject constructor(
 
     private fun onRewardEarned(amount: Int) {
         viewModelScope.launch {
+            val latestAssistantMessageId = _uiState.value.messages
+                .firstOrNull { it.role == MessageType.ASSISTANT }
+                ?.id ?: 0L
+            chatRepository.updateMessageCreditSufficiency(latestAssistantMessageId, true)
             chatRepository.postAddCredit(amount)
+        }
+    }
+
+    private fun onUseCreditToOpenTheMessage(messageId: Long) {
+        viewModelScope.launch {
+            chatRepository.updateMessageCreditSufficiency(messageId, true)
+            chatRepository.updateMessageRead(messageId, true)
+            secureAuthDataStoreProvider.setRemainingCredits(remainingCredits = (_uiState.value.remainingCredit - 1).toShort())
         }
     }
 
@@ -524,15 +542,20 @@ class ChatViewModel @Inject constructor(
                 secureAuthDataStoreProvider.readValueStream(),
                 adRepository.fetchAdUnitIdStream("reward-message-display")
             ) { messages, authInfo, ad ->
+                val isCreditSufficient = messages
+                    .firstOrNull { it.role == "assistant" }
+                    ?.hasSufficientCredit ?: true
+
                 _uiState.update { state ->
                     state.copy(
                         messages = messages.map { it.toUi() },
                         isPremium = authInfo.isPremium,
-                        isCreditSufficient = authInfo.remainingCredits > 0,
-                        adUnitId = ad,
+                        isCreditSufficient = isCreditSufficient,
+                        remainingCredit = authInfo.remainingCredits,
+                        adUnitId = ad
                     )
                 }
-            }.collectLatest { }
+            }.collectLatest { /* No-op, just collect the flow */ }
         }
     }
 

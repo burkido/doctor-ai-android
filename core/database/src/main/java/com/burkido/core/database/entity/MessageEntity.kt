@@ -37,5 +37,6 @@ data class MessageEntity(
     val icon: Int,
     val failed: Boolean = false,
     val isRead: Boolean = false,
+    val hasSufficientCredit: Boolean = false,
     val sourcesJson: String = ""
 )

@@ -89,6 +89,11 @@ class ChatRepositoryImpl @Inject constructor(
         localChatDataSource.updateMessageRead(messageId, isRead, userId)
     }
 
+    override suspend fun updateMessageCreditSufficiency(messageId: Long, hasSufficientCredit: Boolean) {
+        val userId = secureAuthDatastoreProvider.readValue().userId
+        localChatDataSource.updateMessageCreditSufficiency(messageId, hasSufficientCredit, userId)
+    }
+
     override suspend fun updateMessage(
         messageId: Long,
         content: String,

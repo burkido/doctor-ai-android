@@ -1,7 +1,13 @@
 package com.burkido.chat.presentation.components
 
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -10,24 +16,37 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.burkido.chat.presentation.type.MessageType
+import com.burkido.presentation.designsystem.theme.BoltIcon
+import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.burkido.presentation.ui.conditional
 import com.medicineai.chat.presentation.R
 import com.skydoves.cloudy.cloudy
+import kotlinx.coroutines.delay
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -43,11 +62,13 @@ fun GeneralMessage(
     role: MessageType,
     failed: Boolean,
     isCreditSufficient: Boolean,
+    remainingCredit: Short,
     isLastAssistantMessage: Boolean,
     modifier: Modifier = Modifier,
     searchQuery: String = "",
     onRefreshClick: (Long, String) -> Unit,
-    onWatchAdsClick: () -> Unit,
+    onWatchAdsClick: (Long) -> Unit,
+    onUseCreditToDisplayMessageClick: (Long) -> Unit
 ) {
     val formattedTime = remember(timestamp) {
         try {
@@ -105,7 +126,7 @@ fun GeneralMessage(
                     color = textColor
                 )
             }
-            
+
             Text(
                 text = formattedTime,
                 style = MaterialTheme.typography.labelSmall,
@@ -137,36 +158,131 @@ fun GeneralMessage(
             }
         }
 
-        // Show "Watch Ad" prompt if credits are over for the last assistant message
+        // Display "Watch Ad" prompt if credits are over for the last assistant message
         if (!isCreditSufficient && isLastAssistantMessage) {
             Spacer(modifier = Modifier.height(MaterialTheme.spacing.small))
-            Row(
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable(onClick = onWatchAdsClick),
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically
+                    .background(
+                        color = MaterialTheme.colorScheme.surface,
+                        shape = RoundedCornerShape(MaterialTheme.spacing.small)
+                    )
             ) {
-                Icon(
-                    imageVector = AdIcon,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(MaterialTheme.spacing.medium)
-                )
-                Spacer(modifier = Modifier.width(MaterialTheme.spacing.extraSmall))
-                Text(
-                    text = stringResource(R.string.blur_message_ad_title),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.primary,
-                )
-                Spacer(modifier = Modifier.width(MaterialTheme.spacing.extraSmall))
-                Icon(
-                    imageVector = AdIcon,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(16.dp)
-                )
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(MaterialTheme.spacing.extraSmall))
+                ) {
+                    var animateBolt by remember { mutableStateOf(false) }
+
+                    LaunchedEffect(Unit) {
+                        while (true) {
+                            delay(1000)
+                            animateBolt = true
+                            delay(100)
+                            animateBolt = false
+                        }
+                    }
+
+                    val boltScale by animateFloatAsState(
+                        targetValue = if (animateBolt) 1.7f else 1f,
+                        animationSpec = tween(
+                            durationMillis = 300,
+                            easing = FastOutSlowInEasing
+                        ),
+                        label = "boltScale"
+                    )
+
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable(onClick = { onWatchAdsClick(id) })
+                            .padding(MaterialTheme.spacing.small),
+                        horizontalArrangement = Arrangement.Center,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            imageVector = AdIcon,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier
+                                .size(20.dp)
+                                .scale(boltScale)
+                        )
+                        Spacer(modifier = Modifier.width(MaterialTheme.spacing.small))
+                        Text(
+                            text = stringResource(R.string.blur_message_ad_title),
+                            style = MaterialTheme.typography.labelMedium,
+                            textAlign = TextAlign.Center,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.weight(1f)
+                        )
+                        Icon(
+                            imageVector = AdIcon,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier
+                                .size(20.dp)
+                                .scale(boltScale)
+                        )
+                    }
+                }
+                if (remainingCredit > 0) {
+                    HorizontalDivider(
+                        modifier = Modifier.padding(vertical = MaterialTheme.spacing.extraSmall),
+                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+                    )
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable(onClick = { onUseCreditToDisplayMessageClick(id) })
+                            .padding(MaterialTheme.spacing.small),
+                        horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.extraSmall),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            imageVector = BoltIcon,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Text(
+                            text = stringResource(R.string.display_msg_with_credit, remainingCredit),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.weight(1f)
+                        )
+                        Icon(
+                            imageVector = BoltIcon,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(16.dp)
+                        )
+                    }
+                }
             }
         }
+    }
+}
+
+@PreviewLightDark
+@Composable
+fun PreviewGeneralMessage() {
+    MedicineAITheme {
+        GeneralMessage(
+            id = 1L,
+            content = "This is a test message",
+            timestamp = System.currentTimeMillis(),
+            role = MessageType.ASSISTANT,
+            failed = false,
+            isCreditSufficient = false,
+            remainingCredit = 2,
+            isLastAssistantMessage = true,
+            onRefreshClick = { _, _ -> },
+            onWatchAdsClick = {},
+            onUseCreditToDisplayMessageClick = {}
+        )
     }
 }

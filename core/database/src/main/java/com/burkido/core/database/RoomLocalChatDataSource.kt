@@ -36,6 +36,7 @@ class RoomLocalChatDataSource @Inject constructor(
                     icon = message.icon,
                     inboxId = inboxId,
                     failed = message.failed,
+                    hasSufficientCredit = message.hasSufficientCredit,
                     sourcesJson = message.sourcesJson
                 )
             )
@@ -54,6 +55,10 @@ class RoomLocalChatDataSource @Inject constructor(
 
     override suspend fun updateMessageRead(messageId: Long, isRead: Boolean, userId: String) {
         messageDao.updateMessageRead(messageId, isRead, userId)
+    }
+
+    override suspend fun updateMessageCreditSufficiency(messageId: Long, hasSufficientCredit: Boolean, userId: String) {
+        messageDao.updateMessageCreditSufficiency(messageId, hasSufficientCredit, userId)
     }
 
     override suspend fun updateMessage(

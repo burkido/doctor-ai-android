@@ -8,6 +8,7 @@ data class Message(
     val icon: Int,
     val failed: Boolean = false,
     val isRead: Boolean = false,
+    val hasSufficientCredit: Boolean = true,
     val sources: List<Source> = emptyList()
 )
 

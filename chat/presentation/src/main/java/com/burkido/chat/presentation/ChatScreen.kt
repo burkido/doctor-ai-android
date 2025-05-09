@@ -209,7 +209,7 @@ private fun ChatContent(
                 .navigationBarsPadding()
                 .imePadding(),
             userInputState = state.messageState,
-            onClickSendMessage = { 
+            onClickSendMessage = {
                 onAction(ChatAction.OnSendMessage(state.messageState.text.toString())) 
             },
         )
@@ -228,7 +228,7 @@ private fun MessagesList(
     state: ChatState,
     listState: androidx.compose.foundation.lazy.LazyListState,
     onAction: (ChatAction) -> Unit,
-    onWatchAdsClick: () -> Unit
+    onWatchAdsClick: (Long) -> Unit
 ) {
     LaunchedEffect(state.messages.size) {
         if (state.messages.isNotEmpty()) {
@@ -239,6 +239,7 @@ private fun MessagesList(
     ChatMessages(
         modifier = Modifier.fillMaxSize(),
         isCreditSufficient = state.isCreditSufficient,
+        remainingCredit = state.remainingCredit,
         messages = state.messages,
         selectedMessageIds = state.selectedMessageIds,
         listState = listState,
@@ -251,9 +252,12 @@ private fun MessagesList(
         onAssistantMessageAnimationIsOver = { messageId ->
             onAction(ChatAction.OnAssistantMessageAnimationIsOver(messageId))
         },
-        onWatchAdsClick = onWatchAdsClick,
         onRefreshClick = { messageId, content ->
             onAction(ChatAction.OnRefreshMessage(messageId, content))
+        },
+        onWatchAdsClick = onWatchAdsClick,
+        onUseCreditToDisplayMessageClick = { messageId ->
+            onAction(ChatAction.OnUseCreditToDisplayTheMessage(messageId))
         },
         onJumpToBottomClick = {
             onAction(ChatAction.OnJumpToBottomClick)

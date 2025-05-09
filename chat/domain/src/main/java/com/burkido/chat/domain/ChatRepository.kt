@@ -33,6 +33,8 @@ interface ChatRepository {
 
     suspend fun updateMessageRead(messageId: Long, isRead: Boolean)
 
+    suspend fun updateMessageCreditSufficiency(messageId: Long, hasSufficientCredit: Boolean)
+
     suspend fun updateMessage(
         messageId: Long,
         content: String,

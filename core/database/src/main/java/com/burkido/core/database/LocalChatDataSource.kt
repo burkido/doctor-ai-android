@@ -21,6 +21,12 @@ interface LocalChatDataSource {
 
     suspend fun updateMessageRead(messageId: Long, isRead: Boolean, userId: String)
 
+    suspend fun updateMessageCreditSufficiency(
+        messageId: Long,
+        hasSufficientCredit: Boolean,
+        userId: String
+    )
+
     suspend fun updateMessage(
         messageId: Long,
         content: String,
