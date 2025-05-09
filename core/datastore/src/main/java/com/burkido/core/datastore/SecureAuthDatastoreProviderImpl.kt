@@ -29,7 +29,7 @@ class SecureAuthDatastoreProviderImpl @Inject constructor(
         }
     }
 
-    override suspend fun setRemainingCredits(remainingCredits: Int) {
+    override suspend fun setRemainingCredits(remainingCredits: Short) {
         dataStoreAuthInfo.updateData { authInfo ->
             authInfo.copy(remainingCredits = remainingCredits)
         }

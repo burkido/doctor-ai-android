@@ -12,7 +12,7 @@ data class UserNetwork(
     val isActive: Boolean,
     @SerialName("is_superuser")
     val isSuperuser: Boolean,
-    val credit: Int,
+    val credit: Short,
     @SerialName("is_premium")
     val isPremium: Boolean
 )

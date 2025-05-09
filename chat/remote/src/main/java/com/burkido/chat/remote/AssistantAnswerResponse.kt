@@ -9,7 +9,7 @@ data class AssistantAnswerResponse(
     val title: String?,
     val sources: List<Source> = emptyList(),
     @SerialName("remaining_credit")
-    val remainingCredit: Int,
+    val remainingCredit: Short,
     @SerialName("is_credit_sufficient")
     val isCreditSufficient: Boolean
 )

@@ -16,5 +16,5 @@ data class GoogleRegisterResponse(
     @SerialName("is_premium")
     val isPremium: Boolean,
     @SerialName("remaining_credits")
-    val remainingCredits: Int = 10
+    val remainingCredits: Short = 10
 )

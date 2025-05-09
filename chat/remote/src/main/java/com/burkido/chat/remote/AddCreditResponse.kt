@@ -4,5 +4,5 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class AddCreditResponse(
-    val credit: Int
+    val credit: Short
 )

@@ -89,6 +89,8 @@ dependencies {
 
     implementation(projects.legal.presentation)
 
+    implementation(projects.profile.presentation)
+
     implementation(projects.help.presentation)
     implementation(projects.help.data)
 

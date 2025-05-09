@@ -8,5 +8,5 @@ data class AuthInfo(
     val refreshToken: String,
     val userId: String,
     val isPremium: Boolean,
-    val remainingCredits: Int
+    val remainingCredits: Short
 )

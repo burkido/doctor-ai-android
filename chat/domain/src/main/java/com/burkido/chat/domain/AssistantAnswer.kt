@@ -4,7 +4,7 @@ data class AssistantAnswer(
     val content: String,
     val title: String?,
     val sources: List<Source>?,
-    val remainingCredit: Int,
+    val remainingCredit: Short,
     val isCreditSufficient: Boolean
 )
 

@@ -58,7 +58,7 @@ fun ProfileBottomSheet(
     id: String,
     isExpanded: Boolean,
     isPremium: Boolean,
-    creditCount: Int,
+    creditCount: Short,
     isRedeemCodeLoading: Boolean = false,
     onDismiss: () -> Unit,
     onUpgradeClick: () -> Unit,
@@ -146,7 +146,7 @@ fun ProfileBottomSheet(
 private fun ProfileContent(
     id: String,
     isPremium: Boolean,
-    creditCount: Int,
+    creditCount: Short,
     onFreeCreditClick: () -> Unit,
     onRedeemCodeClick: () -> Unit,
     onCopyUserId: () -> Unit,
@@ -213,7 +213,7 @@ private fun ProfileHeader() {
 @Composable
 private fun AccountStatusSection(
     isPremium: Boolean,
-    creditCount: Int,
+    creditCount: Short,
     onFreeCreditClick: () -> Unit
 ) {
     if (isPremium) {

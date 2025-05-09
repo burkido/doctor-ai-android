@@ -32,7 +32,7 @@ data class HomeState(
     val id: String = "",
     val isLoading: Boolean = true,
     val isPremium: Boolean = false,
-    val remainingCreditCount: Int = 0,
+    val remainingCreditCount: Short = 0,
     val invitedFriendEmailState: TextFieldState = TextFieldState(),
     val redeemCodeState: TextFieldState = TextFieldState(),
     val topicItems: List<ExploreTopicItemUi> = emptyList(),
