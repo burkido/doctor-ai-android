@@ -94,7 +94,7 @@ class HttpClientFactory(
 
                         if (currentAuth.refreshToken.isBlank()) {
                             Timber.d("[REFRESH] No refresh token available")
-                            markAuthFailure()
+                            //markAuthFailure()
                             return@refreshTokens BearerTokens("", "")
                         }
 
