@@ -33,4 +33,5 @@
     <string name="cd_next_search_result">Go to next search result</string>
     <string name="cd_previous_search_result">Go to previous search result</string>
     <string name="no_results">No results</string>
+    <string name="display_msg_with_credit">You have %1$s credits available. You can click this to display the message by using 1 credit.</string>
 </resources>
