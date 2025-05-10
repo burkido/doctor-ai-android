@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="help_screen_title">フィードバックを送信</string>
+    <string name="help_feedback_hint">アプリについての感想や問題を報告してください…</string>
+    <string name="help_send_button">フィードバックを送信</string>
+    <string name="help_character_count">%1$d / %2$d</string>
+    <string name="empty_feedback_error">フィードバックを入力してください</string>
+    <string name="feedback_success_title">ありがとうございます！</string>
+    <string name="feedback_success_message">フィードバックが正常に送信されました。ご意見をありがとうございます！</string>
+    <string name="feedback_success_button">OK</string>
+    <string name="max_character_limit_reached">文字数制限に達しました</string>
+</resources>
