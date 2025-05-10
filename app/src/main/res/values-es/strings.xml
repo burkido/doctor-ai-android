@@ -2,5 +2,5 @@
 <resources>
     <string name="app_name">MedicineAI</string>
     <string name="home">Inicio</string>
-    <string name="inbox">Bandeja de entrada</string>
+    <string name="inbox">Chats</string>
 </resources>

@@ -2,5 +2,5 @@
 <resources>
     <string name="app_name">MedicineAI</string>
     <string name="home">首页</string>
-    <string name="inbox">收件箱</string>
+    <string name="inbox">聊天</string>
 </resources>

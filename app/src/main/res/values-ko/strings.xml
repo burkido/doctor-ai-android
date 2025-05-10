@@ -2,5 +2,5 @@
 <resources>
     <string name="app_name">MedicineAI</string>
     <string name="home">홈</string>
-    <string name="inbox">받은편지함</string>
+    <string name="inbox">채팅</string>
 </resources>

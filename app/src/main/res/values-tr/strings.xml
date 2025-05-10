@@ -2,5 +2,5 @@
 <resources>
     <string name="app_name">MedicineAI</string>
     <string name="home">Ana Sayfa</string>
-    <string name="inbox">Gelen Kutusu</string>
+    <string name="inbox">Sohbetler</string>
 </resources>

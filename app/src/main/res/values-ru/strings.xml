@@ -2,5 +2,5 @@
 <resources>
     <string name="app_name">MedicineAI</string>
     <string name="home">Главная</string>
-    <string name="inbox">Входящие</string>
+    <string name="inbox">Чаты</string>
 </resources>
