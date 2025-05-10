@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_language">Язык приложения</string>
+    <string name="app_logo_cd">Логотип приложения</string>
+    <string name="invite">Пригласить</string>
+    <string name="explore">Исследовать</string>
+    <string name="credit">Кредит</string>
+    <string name="credits">Кредиты</string>
+    <string name="no_credit">Нет кредитов</string>
+    <string name="settings">Настройки</string>
+    <string name="profile_icon_cd">Значок профиля</string>
+    <string name="profile">Профиль</string>
+    <string name="remaining_credits_info">Использование больших языковых моделей требует вычислительной мощности, а сторонние поставщики LLM требуют за это деньги.</string>
+    <string name="upgrade_to_pro">Вы можете обновить свою учетную запись до тарифа Pro, чтобы отправлять неограниченное количество сообщений.</string>
+    <string name="upgrade">Обновить</string>
+    <string name="ask_a_question">Задать вопрос</string>
+    <string name="language_info_msg">Это обновление просто изменит интерфейс приложения. Вы все равно можете говорить на любом языке с DoctorAI</string>
+    <string name="notifications">Уведомления</string>
+    <string name="help">Помощь</string>
+    <string name="rate_us">Оцените нас</string>
+    <string name="privacy_policy">Политика конфиденциальности</string>
+    <string name="terms_of_service">Условия использования</string>
+    <string name="redeem_code">Активировать код</string>
+    <string name="user_id">ID пользователя</string>
+    <string name="pro">PRO</string>
+    <string name="example_email">пример@mail.com</string>
+    <string name="email">Электронная почта</string>
+    <string name="cd_remaining_credit">Оставшийся кредит</string>
+    <string name="cd_invite_friend">Пригласить друга</string>
+    <string name="cd_profile">Профиль</string>
+    <string name="premium">Премиум</string>
+    <string name="free_account_type">БЕСПЛАТНО</string>
+    <string name="enter_code">Введите код активации</string>
+    <string name="use_code">Использовать код</string>
+    <string name="sign_out">Выйти</string>
+    <string name="free_account_description">DoctorAI использует искусственный интеллект и сервисы баз данных для ответа на ваши медицинские вопросы на основе медицинских книг. Если ваш вопрос совпадает с содержанием книг в нашей системе с минимальным сходством 51%, будет списано 2 кредита. Если соответствующего содержания нет, будет списан только 1 кредит. Вы можете перейти на премиум-членство для неограниченного доступа. Будущие функции включают голосовой чат, анализ МРТ и поддержку других медицинских документов.</string>
+    <string name="delete_account">Удалить аккаунт</string>
+    <string name="delete_account_title">Удалить аккаунт</string>
+    <string name="delete_account_message">Вы собираетесь удалить свою учетную запись. Этот процесс не может быть отменен. Все ваши данные будут удалены навсегда.</string>
+    <string name="confirm">Подтвердить</string>
+    <string name="cancel">Отмена</string>
+    <string name="error">Ошибка</string>
+    <string name="invite_friend_success_message">Друг успешно приглашен! Если они примут ваше приглашение, вы получите 10 дополнительных кредитов, а ваш друг начнет с 30 кредитов на своем счету.</string>
+    <string name="congratulations">Поздравляем</string>
+    <string name="redeem_code_hint">Введите код активации, чтобы получить кредиты</string>
+    <string name="redeem_code_success_message">Ваш код успешно активирован! Дополнительные кредиты были добавлены на ваш счет.</string>
+</resources>

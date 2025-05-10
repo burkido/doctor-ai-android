@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_language">Uygulama Dili</string>
+    <string name="app_logo_cd">Uygulama Logosu</string>
+    <string name="invite">Davet Et</string>
+    <string name="explore">Keşfet</string>
+    <string name="credit">Kredi</string>
+    <string name="credits">Krediler</string>
+    <string name="no_credit">Kredi yok</string>
+    <string name="settings">Ayarlar</string>
+    <string name="profile_icon_cd">Profil İkonu</string>
+    <string name="profile">Profil</string>
+    <string name="remaining_credits_info">Büyük dil modellerinin kullanımı hesaplama gücü gerektirir ve üçüncü taraf LLM sağlayıcıları bunun için para talep eder.</string>
+    <string name="upgrade_to_pro">Sınırsız mesaj göndermek için hesabınızı Pro planına yükseltebilirsiniz.</string>
+    <string name="upgrade">Yükselt</string>
+    <string name="ask_a_question">Bir soru sor</string>
+    <string name="language_info_msg">Bu güncelleme sadece uygulamanın arayüzünü değiştirecektir. DoctorAI\'ye istediğiniz dilde konuşmaya devam edebilirsiniz</string>
+    <string name="notifications">Bildirimler</string>
+    <string name="help">Yardım</string>
+    <string name="rate_us">Bizi Değerlendirin</string>
+    <string name="privacy_policy">Gizlilik Politikası</string>
+    <string name="terms_of_service">Hizmet Şartları</string>
+    <string name="redeem_code">Kodu Kullan</string>
+    <string name="user_id">Kullanıcı Kimliği</string>
+    <string name="pro">PRO</string>
+    <string name="example_email">ornek@mail.com</string>
+    <string name="email">E-posta</string>
+    <string name="cd_remaining_credit">Kalan Kredi</string>
+    <string name="cd_invite_friend">Arkadaşını Davet Et</string>
+    <string name="cd_profile">Profil</string>
+    <string name="premium">Premium</string>
+    <string name="free_account_type">ÜCRETSİZ</string>
+    <string name="enter_code">Kullanım kodunu girin</string>
+    <string name="use_code">Kodu Kullan</string>
+    <string name="sign_out">Çıkış Yap</string>
+    <string name="free_account_description">DoctorAI, tıbbi kitaplara dayalı tıbbi sorularınızı yanıtlamak için yapay zeka ve veritabanı hizmetlerini kullanır. Sorunuz sistemdeki kitapların içeriğiyle en az %51 benzerlikte eşleşirse, 2 kredi düşülecektir. Eşleşen içerik yoksa, sadece 1 kredi düşülecektir. Sınırsız erişim için premium üyeliğe yükseltebilirsiniz. Yakında gelecek özellikler arasında sesli sohbet, MRI analizi ve diğer tıbbi belgelere destek yer alıyor.</string>
+    <string name="delete_account">Hesabı Sil</string>
+    <string name="delete_account_title">Hesabı Sil</string>
+    <string name="delete_account_message">Hesabınızı silmek üzeresiniz. Bu işlem geri alınamaz. Tüm verileriniz kalıcı olarak silinecektir.</string>
+    <string name="confirm">Onayla</string>
+    <string name="cancel">İptal</string>
+    <string name="error">Hata</string>
+    <string name="invite_friend_success_message">Arkadaş başarıyla davet edildi! Davetinizi kabul ederlerse, 10 ekstra kredi alacaksınız ve arkadaşınız hesabında 30 kredi ile başlayacak.</string>
+    <string name="congratulations">Tebrikler</string>
+    <string name="redeem_code_hint">Kredi kazanmak için kullanım kodunuzu girin</string>
+    <string name="redeem_code_success_message">Kodunuz başarıyla kullanıldı! Hesabınıza ek krediler eklendi.</string>
+</resources>
