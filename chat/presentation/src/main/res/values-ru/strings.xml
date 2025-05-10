@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="me">Я</string>
+    <string name="now">Сейчас</string>
+    <string name="credit_over_title">Кредиты закончились</string>
+    <string name="credit_over_description">Если вы хотите увидеть ответ, вы можете посмотреть рекламу, нажав на кнопку ниже. Также, приобретение подписки позволяет вам общаться, как вы хотите, и убирает рекламу.</string>
+    <string name="primary_text_credit_over_label">Смотрите рекламу, чтобы получить 3 кредита</string>
+    <string name="secondary_text_credit_over_label">Получить подписку</string>
+    <string name="thinking">Думаю</string>
+    <string name="message_saving_error">Произошла неизвестная ошибка при сохранении сообщения.</string>
+    <string name="today">Сегодня</string>
+    <string name="cd_click_to_display_the_message_it_will_show_you_an_ad_and_add_credit">Нажмите, чтобы отобразить сообщение. Это покажет вам рекламу и добавит кредит.</string>
+    <string name="blur_message_ad_title">Разблокируйте сообщение и увеличьте свой кредит — просто посмотрите короткую рекламу!</string>
+    <string name="cd_rename_chat_title">Переименовать заголовок чата</string>
+    <string name="rename">Переименовать</string>
+    <string name="delete_chat">Удалить чат</string>
+    <string name="new_chat">Новый чат</string>
+    <string name="new_title">Новый заголовок</string>
+    <string name="cd_delete_chat">Удалить чат</string>
+    <string name="cd_new_chat">Начать новый чат</string>
+    <string name="jump_to_bottom">Прокрутить вниз</string>
+    <string name="sending_message_failed">Не удалось отправить сообщение. Нажмите, чтобы повторить попытку.</string>
+    <string name="cd_user_profile_icon">Значок профиля пользователя</string>
+    <string name="cd_retry">Значок повтора для повторной отправки сообщения</string>
+    <string name="sources">Источники</string>
+    <string name="user_input_hint">Спросите что угодно</string>
+    <string name="medical_warning_desc">Информация, предоставленная этим приложением, сгенерирована ИИ и предназначена только для информационных целей. Она не должна рассматриваться как медицинский совет или замена профессиональной консультации, диагностики или лечения. Всегда обращайтесь к квалифицированному медицинскому специалисту с любыми вопросами о вашем здоровье. Если у вас возникла медицинская экстренная ситуация или серьезные симптомы, немедленно обратитесь к врачу или в медицинскую службу.</string>
+    <string name="medical_warning_desc_bold">Не полагайтесь исключительно на ответы этого приложения для принятия решений о здоровье.</string>
+    <string name="ok">OK</string>
+    <string name="search">Поиск</string>
+    <string name="cd_search">Нажмите на этот элемент для поиска текста в истории этого чата</string>
+    <string name="search_messages_hint">Поиск сообщений...</string>
+    <string name="cd_next_search_result">Перейти к следующему результату поиска</string>
+    <string name="cd_previous_search_result">Перейти к предыдущему результату поиска</string>
+    <string name="no_results">Нет результатов</string>
+    <string name="display_msg_with_credit">У вас есть %1$s доступных кредитов. Вы можете нажать здесь, чтобы отобразить сообщение, используя 1 кредит.</string>
+</resources>

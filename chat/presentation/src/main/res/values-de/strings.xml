@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="me">Ich</string>
+    <string name="now">Jetzt</string>
+    <string name="credit_over_title">Guthaben aufgebraucht</string>
+    <string name="credit_over_description">Wenn Sie die Antwort sehen möchten, können Sie durch Klicken auf die Schaltfläche unten eine Anzeige ansehen. Mit einer Mitgliedschaft können Sie außerdem unbegrenzt chatten und Werbung entfernen.</string>
+    <string name="primary_text_credit_over_label">Werbung ansehen, um 3 Guthaben zu erhalten</string>
+    <string name="secondary_text_credit_over_label">Eine Mitgliedschaft erwerben</string>
+    <string name="thinking">Denkt nach</string>
+    <string name="message_saving_error">Beim Speichern der Nachricht ist ein unbekannter Fehler aufgetreten.</string>
+    <string name="today">Heute</string>
+    <string name="cd_click_to_display_the_message_it_will_show_you_an_ad_and_add_credit">Klicken Sie, um die Nachricht anzuzeigen. Es wird Ihnen eine Anzeige zeigen und Guthaben hinzufügen.</string>
+    <string name="blur_message_ad_title">Entsperren Sie Ihre Nachricht und erhöhen Sie Ihr Guthaben — sehen Sie sich einfach eine kurze Anzeige an!</string>
+    <string name="cd_rename_chat_title">Chat-Titel umbenennen</string>
+    <string name="rename">Umbenennen</string>
+    <string name="delete_chat">Chat löschen</string>
+    <string name="new_chat">Neuer Chat</string>
+    <string name="new_title">Neuer Titel</string>
+    <string name="cd_delete_chat">Chat löschen</string>
+    <string name="cd_new_chat">Neuen Chat starten</string>
+    <string name="jump_to_bottom">Nach unten springen</string>
+    <string name="sending_message_failed">Nachricht konnte nicht gesendet werden. Tippen Sie, um es erneut zu versuchen.</string>
+    <string name="cd_user_profile_icon">Benutzerprofilsymbol</string>
+    <string name="cd_retry">Wiederholen-Symbol, um die Nachricht erneut zu senden</string>
+    <string name="sources">Quellen</string>
+    <string name="user_input_hint">Fragen Sie etwas</string>
+    <string name="medical_warning_desc">Die von dieser App bereitgestellten Informationen werden von einer KI generiert und dienen ausschließlich zu Informationszwecken. Sie sollten nicht als medizinischer Rat oder als Ersatz für eine professionelle Beratung, Diagnose oder Behandlung betrachtet werden. Wenden Sie sich immer an einen qualifizierten Gesundheitsexperten, wenn Sie Fragen zu Ihrer Gesundheit haben. Wenn Sie einen medizinischen Notfall oder ernsthafte Symptome haben, kontaktieren Sie bitte sofort einen Arzt oder einen medizinischen Dienst.</string>
+    <string name="medical_warning_desc_bold">Verlassen Sie sich bei Gesundheitsentscheidungen nicht ausschließlich auf die Antworten dieser App.</string>
+    <string name="ok">OK</string>
+    <string name="search">Suchen</string>
+    <string name="cd_search">Klicken Sie auf dieses Element, um im Chat-Verlauf nach Text zu suchen</string>
+    <string name="search_messages_hint">Nachrichten durchsuchen...</string>
+    <string name="cd_next_search_result">Zum nächsten Suchergebnis gehen</string>
+    <string name="cd_previous_search_result">Zum vorherigen Suchergebnis gehen</string>
+    <string name="no_results">Keine Ergebnisse</string>
+    <string name="display_msg_with_credit">Sie haben %1$s Guthaben verfügbar. Sie können hier klicken, um die Nachricht mit 1 Guthaben anzuzeigen.</string>
+</resources>

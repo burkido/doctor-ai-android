@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="me">我</string>
+    <string name="now">现在</string>
+    <string name="credit_over_title">积分用尽</string>
+    <string name="credit_over_description">如果您想查看回复，可以点击下方按钮观看广告。此外，获取会员资格可以让您随心聊天并移除广告。</string>
+    <string name="primary_text_credit_over_label">观看广告获得3个积分</string>
+    <string name="secondary_text_credit_over_label">获取会员资格</string>
+    <string name="thinking">思考中</string>
+    <string name="message_saving_error">保存消息时发生未知错误。</string>
+    <string name="today">今天</string>
+    <string name="cd_click_to_display_the_message_it_will_show_you_an_ad_and_add_credit">点击显示消息。这将向您展示广告并添加积分。</string>
+    <string name="blur_message_ad_title">解锁您的消息并提升您的积分 — 只需观看一个简短的广告！</string>
+    <string name="cd_rename_chat_title">重命名聊天标题</string>
+    <string name="rename">重命名</string>
+    <string name="delete_chat">删除聊天</string>
+    <string name="new_chat">新聊天</string>
+    <string name="new_title">新标题</string>
+    <string name="cd_delete_chat">删除聊天</string>
+    <string name="cd_new_chat">开始新的聊天</string>
+    <string name="jump_to_bottom">跳至底部</string>
+    <string name="sending_message_failed">消息发送失败。点击重试。</string>
+    <string name="cd_user_profile_icon">用户资料图标</string>
+    <string name="cd_retry">重试图标以重新发送消息</string>
+    <string name="sources">来源</string>
+    <string name="user_input_hint">问任何问题</string>
+    <string name="medical_warning_desc">此应用提供的信息是由人工智能生成的，仅供参考。它不应被视为医疗建议或替代专业咨询、诊断或治疗。对于您可能有的任何健康问题，请始终寻求合格的医疗专业人员的指导。如果您正在经历医疗紧急情况或严重症状，请立即联系医生或医疗服务。</string>
+    <string name="medical_warning_desc_bold">不要仅依靠此应用的回答做出健康决策。</string>
+    <string name="ok">确定</string>
+    <string name="search">搜索</string>
+    <string name="cd_search">点击此项在聊天历史中搜索文本</string>
+    <string name="search_messages_hint">搜索消息...</string>
+    <string name="cd_next_search_result">转到下一个搜索结果</string>
+    <string name="cd_previous_search_result">转到上一个搜索结果</string>
+    <string name="no_results">无结果</string>
+    <string name="display_msg_with_credit">您有 %1$s 积分可用。您可以点击此处使用 1 个积分显示消息。</string>
+</resources>

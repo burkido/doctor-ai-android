@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="me">أنا</string>
+    <string name="now">الآن</string>
+    <string name="credit_over_title">انتهى الرصيد</string>
+    <string name="credit_over_description">إذا كنت ترغب في رؤية الرد، يمكنك مشاهدة إعلان بالنقر على الزر أدناه. أيضًا، الحصول على عضوية يتيح لك الدردشة كما تشاء وإزالة الإعلانات.</string>
+    <string name="primary_text_credit_over_label">شاهد الإعلانات لكسب 3 رصيد</string>
+    <string name="secondary_text_credit_over_label">احصل على عضوية</string>
+    <string name="thinking">جاري التفكير</string>
+    <string name="message_saving_error">حدث خطأ غير معروف أثناء حفظ الرسالة.</string>
+    <string name="today">اليوم</string>
+    <string name="cd_click_to_display_the_message_it_will_show_you_an_ad_and_add_credit">انقر لعرض الرسالة. سيعرض لك إعلانًا ويضيف رصيدًا.</string>
+    <string name="blur_message_ad_title">افتح رسالتك وعزز رصيدك — فقط شاهد إعلانًا سريعًا!</string>
+    <string name="cd_rename_chat_title">إعادة تسمية عنوان الدردشة</string>
+    <string name="rename">إعادة تسمية</string>
+    <string name="delete_chat">حذف الدردشة</string>
+    <string name="new_chat">دردشة جديدة</string>
+    <string name="new_title">عنوان جديد</string>
+    <string name="cd_delete_chat">حذف الدردشة</string>
+    <string name="cd_new_chat">بدء دردشة جديدة</string>
+    <string name="jump_to_bottom">انتقل إلى الأسفل</string>
+    <string name="sending_message_failed">فشل إرسال الرسالة. انقر للمحاولة مرة أخرى.</string>
+    <string name="cd_user_profile_icon">أيقونة الملف الشخصي للمستخدم</string>
+    <string name="cd_retry">أيقونة إعادة المحاولة لإعادة إرسال الرسالة</string>
+    <string name="sources">المصادر</string>
+    <string name="user_input_hint">اسأل أي شيء</string>
+    <string name="medical_warning_desc">المعلومات المقدمة من هذا التطبيق تم إنشاؤها بواسطة الذكاء الاصطناعي وهي مخصصة لأغراض إعلامية فقط. لا ينبغي اعتبارها نصيحة طبية أو بديلاً عن الاستشارة المهنية، أو التشخيص، أو العلاج. احرص دائمًا على طلب إرشادات من متخصص رعاية صحية مؤهل بشأن أية أسئلة قد تكون لديك بخصوص صحتك. إذا كنت تواجه حالة طبية طارئة أو أعراضًا خطيرة، فيرجى الاتصال بطبيب أو خدمة طبية فورًا.</string>
+    <string name="medical_warning_desc_bold">لا تعتمد فقط على إجابات هذا التطبيق في اتخاذ قرارات صحية.</string>
+    <string name="ok">موافق</string>
+    <string name="search">بحث</string>
+    <string name="cd_search">انقر على هذا العنصر للبحث عن نص في سجل هذه الدردشة</string>
+    <string name="search_messages_hint">بحث في الرسائل...</string>
+    <string name="cd_next_search_result">انتقل إلى نتيجة البحث التالية</string>
+    <string name="cd_previous_search_result">انتقل إلى نتيجة البحث السابقة</string>
+    <string name="no_results">لا توجد نتائج</string>
+    <string name="display_msg_with_credit">لديك %1$s رصيد متاح. يمكنك النقر هنا لعرض الرسالة باستخدام 1 رصيد.</string>
+</resources>

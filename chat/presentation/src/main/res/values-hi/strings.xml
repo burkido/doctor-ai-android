@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="me">मैं</string>
+    <string name="now">अभी</string>
+    <string name="credit_over_title">क्रेडिट समाप्त</string>
+    <string name="credit_over_description">यदि आप प्रतिक्रिया देखना चाहते हैं, तो नीचे दिए गए बटन पर क्लिक करके विज्ञापन देख सकते हैं। साथ ही, सदस्यता लेने से आप जैसे चाहें वैसे चैट कर सकते हैं और विज्ञापनों को हटा सकते हैं।</string>
+    <string name="primary_text_credit_over_label">3 क्रेडिट अर्जित करने के लिए विज्ञापन देखें</string>
+    <string name="secondary_text_credit_over_label">सदस्यता प्राप्त करें</string>
+    <string name="thinking">सोच रहा है</string>
+    <string name="message_saving_error">संदेश सहेजने के दौरान एक अज्ञात त्रुटि हुई।</string>
+    <string name="today">आज</string>
+    <string name="cd_click_to_display_the_message_it_will_show_you_an_ad_and_add_credit">संदेश प्रदर्शित करने के लिए क्लिक करें। यह आपको एक विज्ञापन दिखाएगा और क्रेडिट जोड़ेगा।</string>
+    <string name="blur_message_ad_title">अपना संदेश अनलॉक करें और अपना क्रेडिट बढ़ाएं — बस एक त्वरित विज्ञापन देखें!</string>
+    <string name="cd_rename_chat_title">चैट शीर्षक का नाम बदलें</string>
+    <string name="rename">नाम बदलें</string>
+    <string name="delete_chat">चैट हटाएं</string>
+    <string name="new_chat">नई चैट</string>
+    <string name="new_title">नया शीर्षक</string>
+    <string name="cd_delete_chat">चैट हटाएं</string>
+    <string name="cd_new_chat">नई चैट शुरू करें</string>
+    <string name="jump_to_bottom">नीचे जाएं</string>
+    <string name="sending_message_failed">संदेश भेजना विफल रहा। पुन: प्रयास करने के लिए टैप करें।</string>
+    <string name="cd_user_profile_icon">उपयोगकर्ता प्रोफ़ाइल आइकन</string>
+    <string name="cd_retry">संदेश पुनः भेजने के लिए पुन: प्रयास आइकन</string>
+    <string name="sources">स्रोत</string>
+    <string name="user_input_hint">कुछ भी पूछें</string>
+    <string name="medical_warning_desc">इस ऐप द्वारा प्रदान की गई जानकारी एआई द्वारा उत्पन्न की गई है और केवल सूचनात्मक उद्देश्यों के लिए है। इसे चिकित्सा सलाह या पेशेवर परामर्श, निदान या उपचार के विकल्प के रूप में नहीं माना जाना चाहिए। अपने स्वास्थ्य के बारे में कोई भी प्रश्न होने पर हमेशा योग्य स्वास्थ्य देखभाल पेशेवर की सलाह लें। यदि आप चिकित्सकीय आपातकाल या गंभीर लक्षणों का अनुभव कर रहे हैं, तो कृपया तुरंत डॉक्टर या चिकित्सा सेवा से संपर्क करें।</string>
+    <string name="medical_warning_desc_bold">स्वास्थ्य निर्णयों के लिए इस ऐप से मिलने वाली प्रतिक्रियाओं पर पूरी तरह से निर्भर न करें।</string>
+    <string name="ok">ठीक है</string>
+    <string name="search">खोजें</string>
+    <string name="cd_search">इस चैट इतिहास में पाठ खोजने के लिए इस आइटम पर क्लिक करें</string>
+    <string name="search_messages_hint">संदेश खोजें...</string>
+    <string name="cd_next_search_result">अगले खोज परिणाम पर जाएं</string>
+    <string name="cd_previous_search_result">पिछले खोज परिणाम पर जाएं</string>
+    <string name="no_results">कोई परिणाम नहीं</string>
+    <string name="display_msg_with_credit">आपके पास %1$s क्रेडिट उपलब्ध हैं। 1 क्रेडिट का उपयोग करके संदेश प्रदर्शित करने के लिए आप यहां क्लिक कर सकते हैं।</string>
+</resources>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="me">나</string>
+    <string name="now">지금</string>
+    <string name="credit_over_title">크레딧 소진</string>
+    <string name="credit_over_description">응답을 보려면 아래 버튼을 클릭하여 광고를 시청할 수 있습니다. 또한, 멤버십을 구독하면 원하는 대로 채팅하고 광고를 제거할 수 있습니다.</string>
+    <string name="primary_text_credit_over_label">광고를 시청하여 3 크레딧 얻기</string>
+    <string name="secondary_text_credit_over_label">멤버십 구독하기</string>
+    <string name="thinking">생각 중</string>
+    <string name="message_saving_error">메시지 저장 중 알 수 없는 오류가 발생했습니다.</string>
+    <string name="today">오늘</string>
+    <string name="cd_click_to_display_the_message_it_will_show_you_an_ad_and_add_credit">메시지를 표시하려면 클릭하세요. 광고가 표시되고 크레딧이 추가됩니다.</string>
+    <string name="blur_message_ad_title">메시지를 잠금 해제하고 크레딧을 늘리세요 — 짧은 광고만 시청하세요!</string>
+    <string name="cd_rename_chat_title">채팅 제목 변경</string>
+    <string name="rename">이름 변경</string>
+    <string name="delete_chat">채팅 삭제</string>
+    <string name="new_chat">새 채팅</string>
+    <string name="new_title">새 제목</string>
+    <string name="cd_delete_chat">채팅 삭제</string>
+    <string name="cd_new_chat">새 채팅 시작</string>
+    <string name="jump_to_bottom">맨 아래로 이동</string>
+    <string name="sending_message_failed">메시지 전송에 실패했습니다. 탭하여 다시 시도하세요.</string>
+    <string name="cd_user_profile_icon">사용자 프로필 아이콘</string>
+    <string name="cd_retry">메시지를 다시 보내기 위한 재시도 아이콘</string>
+    <string name="sources">출처</string>
+    <string name="user_input_hint">질문하기</string>
+    <string name="medical_warning_desc">이 앱에서 제공하는 정보는 AI에 의해 생성되었으며 정보 제공 목적으로만 사용됩니다. 이는 의학적 조언이나 전문 상담, 진단 또는 치료를 대체할 수 없습니다. 건강과 관련된 질문이 있으면 항상 자격을 갖춘 의료 전문가의 지도를 구하십시오. 의학적 응급 상황이나 심각한 증상이 있는 경우 즉시 의사나 의료 서비스에 연락하십시오.</string>
+    <string name="medical_warning_desc_bold">건강 결정을 위해 이 앱의 응답에만 의존하지 마십시오.</string>
+    <string name="ok">확인</string>
+    <string name="search">검색</string>
+    <string name="cd_search">이 채팅 기록에서 텍스트를 검색하려면 이 항목을 클릭하세요</string>
+    <string name="search_messages_hint">메시지 검색...</string>
+    <string name="cd_next_search_result">다음 검색 결과로 이동</string>
+    <string name="cd_previous_search_result">이전 검색 결과로 이동</string>
+    <string name="no_results">결과 없음</string>
+    <string name="display_msg_with_credit">사용 가능한 크레딧이 %1$s개 있습니다. 1 크레딧을 사용하여 메시지를 표시하려면 여기를 클릭하세요.</string>
+</resources>

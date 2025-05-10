@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="me">Yo</string>
+    <string name="now">Ahora</string>
+    <string name="credit_over_title">Crédito agotado</string>
+    <string name="credit_over_description">Si desea ver la respuesta, puede ver un anuncio haciendo clic en el botón de abajo. Además, obtener una membresía le permite chatear como desee y eliminar los anuncios.</string>
+    <string name="primary_text_credit_over_label">Ver anuncios para ganar 3 créditos</string>
+    <string name="secondary_text_credit_over_label">Obtener una membresía</string>
+    <string name="thinking">Pensando</string>
+    <string name="message_saving_error">Ocurrió un error desconocido al guardar el mensaje.</string>
+    <string name="today">Hoy</string>
+    <string name="cd_click_to_display_the_message_it_will_show_you_an_ad_and_add_credit">Haga clic para mostrar el mensaje. Le mostrará un anuncio y añadirá crédito.</string>
+    <string name="blur_message_ad_title">Desbloquee su mensaje y aumente su crédito — ¡solo vea un anuncio rápido!</string>
+    <string name="cd_rename_chat_title">Renombrar título del chat</string>
+    <string name="rename">Renombrar</string>
+    <string name="delete_chat">Eliminar chat</string>
+    <string name="new_chat">Nuevo chat</string>
+    <string name="new_title">Nuevo título</string>
+    <string name="cd_delete_chat">Eliminar chat</string>
+    <string name="cd_new_chat">Iniciar un nuevo chat</string>
+    <string name="jump_to_bottom">Ir al final</string>
+    <string name="sending_message_failed">El mensaje no se pudo enviar. Toque para reintentar.</string>
+    <string name="cd_user_profile_icon">Icono de perfil de usuario</string>
+    <string name="cd_retry">Icono de reintento para reenviar el mensaje</string>
+    <string name="sources">Fuentes</string>
+    <string name="user_input_hint">Pregunta lo que quieras</string>
+    <string name="medical_warning_desc">La información proporcionada por esta aplicación es generada por una IA y está destinada únicamente con fines informativos. No debe considerarse como consejo médico o un sustituto de consulta profesional, diagnóstico o tratamiento. Siempre busque la orientación de un profesional de la salud calificado para cualquier pregunta que pueda tener sobre su salud. Si está experimentando una emergencia médica o síntomas graves, comuníquese con un médico o servicio médico de inmediato.</string>
+    <string name="medical_warning_desc_bold">No confíe únicamente en las respuestas de esta aplicación para decisiones de salud.</string>
+    <string name="ok">Aceptar</string>
+    <string name="search">Buscar</string>
+    <string name="cd_search">Haga clic en este elemento para buscar texto en el historial de este chat</string>
+    <string name="search_messages_hint">Buscar mensajes...</string>
+    <string name="cd_next_search_result">Ir al siguiente resultado de búsqueda</string>
+    <string name="cd_previous_search_result">Ir al resultado de búsqueda anterior</string>
+    <string name="no_results">Sin resultados</string>
+    <string name="display_msg_with_credit">Tiene %1$s créditos disponibles. Puede hacer clic aquí para mostrar el mensaje usando 1 crédito.</string>
+</resources>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="me">自分</string>
+    <string name="now">今</string>
+    <string name="credit_over_title">クレジット終了</string>
+    <string name="credit_over_description">応答を見たい場合は、下のボタンをクリックして広告を視聴できます。また、メンバーシップを取得すると、自由にチャットができ、広告を削除できます。</string>
+    <string name="primary_text_credit_over_label">広告を視聴して3クレジットを獲得</string>
+    <string name="secondary_text_credit_over_label">メンバーシップを取得</string>
+    <string name="thinking">考え中</string>
+    <string name="message_saving_error">メッセージの保存中に不明なエラーが発生しました。</string>
+    <string name="today">今日</string>
+    <string name="cd_click_to_display_the_message_it_will_show_you_an_ad_and_add_credit">クリックしてメッセージを表示します。広告が表示され、クレジットが追加されます。</string>
+    <string name="blur_message_ad_title">メッセージのロックを解除してクレジットを増やそう—短い広告を視聴するだけ！</string>
+    <string name="cd_rename_chat_title">チャットタイトルの名前を変更</string>
+    <string name="rename">名前を変更</string>
+    <string name="delete_chat">チャットを削除</string>
+    <string name="new_chat">新しいチャット</string>
+    <string name="new_title">新しいタイトル</string>
+    <string name="cd_delete_chat">チャットを削除</string>
+    <string name="cd_new_chat">新しいチャットを開始</string>
+    <string name="jump_to_bottom">下部へジャンプ</string>
+    <string name="sending_message_failed">メッセージの送信に失敗しました。タップして再試行します。</string>
+    <string name="cd_user_profile_icon">ユーザープロフィールアイコン</string>
+    <string name="cd_retry">メッセージを再送信するための再試行アイコン</string>
+    <string name="sources">ソース</string>
+    <string name="user_input_hint">質問を入力</string>
+    <string name="medical_warning_desc">このアプリによって提供される情報はAIによって生成されており、情報提供のみを目的としています。これは医学的アドバイスや専門的な相談、診断、治療の代わりとして考えるべきではありません。健康に関する質問がある場合は、常に資格のある医療専門家の指導を求めてください。医療緊急事態や深刻な症状がある場合は、すぐに医師または医療サービスに連絡してください。</string>
+    <string name="medical_warning_desc_bold">健康に関する決断をする際は、このアプリの回答のみに頼らないでください。</string>
+    <string name="ok">OK</string>
+    <string name="search">検索</string>
+    <string name="cd_search">このアイテムをクリックしてこのチャット履歴内のテキストを検索</string>
+    <string name="search_messages_hint">メッセージを検索...</string>
+    <string name="cd_next_search_result">次の検索結果へ</string>
+    <string name="cd_previous_search_result">前の検索結果へ</string>
+    <string name="no_results">結果なし</string>
+    <string name="display_msg_with_credit">%1$sクレジットが利用可能です。1クレジットを使ってメッセージを表示するにはここをクリックできます。</string>
+</resources>

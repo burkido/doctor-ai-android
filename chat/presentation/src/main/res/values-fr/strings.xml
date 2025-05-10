@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="me">Moi</string>
+    <string name="now">Maintenant</string>
+    <string name="credit_over_title">Crédit épuisé</string>
+    <string name="credit_over_description">Si vous souhaitez voir la réponse, vous pouvez regarder une publicité en cliquant sur le bouton ci-dessous. De plus, obtenir un abonnement vous permet de discuter comme vous le souhaitez et de supprimer les publicités.</string>
+    <string name="primary_text_credit_over_label">Regarder des publicités pour gagner 3 crédits</string>
+    <string name="secondary_text_credit_over_label">Obtenir un abonnement</string>
+    <string name="thinking">Réflexion</string>
+    <string name="message_saving_error">Une erreur inconnue s\'est produite lors de l\'enregistrement du message.</string>
+    <string name="today">Aujourd\'hui</string>
+    <string name="cd_click_to_display_the_message_it_will_show_you_an_ad_and_add_credit">Cliquez pour afficher le message. Cela vous montrera une publicité et ajoutera du crédit.</string>
+    <string name="blur_message_ad_title">Déverrouillez votre message et augmentez votre crédit — regardez simplement une publicité rapide !</string>
+    <string name="cd_rename_chat_title">Renommer le titre du chat</string>
+    <string name="rename">Renommer</string>
+    <string name="delete_chat">Supprimer la conversation</string>
+    <string name="new_chat">Nouvelle conversation</string>
+    <string name="new_title">Nouveau titre</string>
+    <string name="cd_delete_chat">Supprimer la conversation</string>
+    <string name="cd_new_chat">Commencer une nouvelle conversation</string>
+    <string name="jump_to_bottom">Aller en bas</string>
+    <string name="sending_message_failed">Échec de l\'envoi du message. Appuyez pour réessayer.</string>
+    <string name="cd_user_profile_icon">Icône de profil utilisateur</string>
+    <string name="cd_retry">Icône de réessai pour renvoyer le message</string>
+    <string name="sources">Sources</string>
+    <string name="user_input_hint">Demandez n\'importe quoi</string>
+    <string name="medical_warning_desc">Les informations fournies par cette application sont générées par une IA et sont destinées uniquement à des fins d\'information. Elles ne doivent pas être considérées comme un avis médical ou un substitut à une consultation, un diagnostic ou un traitement professionnel. Consultez toujours un professionnel de la santé qualifié pour toute question concernant votre santé. Si vous êtes confronté à une urgence médicale ou à des symptômes graves, veuillez contacter immédiatement un médecin ou un service médical.</string>
+    <string name="medical_warning_desc_bold">Ne vous fiez pas uniquement aux réponses de cette application pour les décisions de santé.</string>
+    <string name="ok">OK</string>
+    <string name="search">Rechercher</string>
+    <string name="cd_search">Cliquez sur cet élément pour rechercher du texte dans l\'historique de ce chat</string>
+    <string name="search_messages_hint">Rechercher des messages...</string>
+    <string name="cd_next_search_result">Aller au résultat de recherche suivant</string>
+    <string name="cd_previous_search_result">Aller au résultat de recherche précédent</string>
+    <string name="no_results">Aucun résultat</string>
+    <string name="display_msg_with_credit">Vous avez %1$s crédits disponibles. Vous pouvez cliquer ici pour afficher le message en utilisant 1 crédit.</string>
+</resources>
