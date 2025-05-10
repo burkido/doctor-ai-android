@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="skip">跳过</string>
+    <string name="done">完成</string>
+    <string name="next">下一步</string>
+
+    <!-- Onboarding Title -->
+    <string name="onboarding_title_first">向AI医生询问您和医学相关问题</string>
+    <string name="onboarding_title_second">学术医学见解</string>
+    <string name="onboarding_title_third">使用任何语言提问</string>
+    <string name="onboarding_title_fourth">安全消息</string>
+
+    <!-- Onboarding Description -->
+    <string name="onboarding_desc_first">提出问题，并从我们的AI驱动医生获取个性化建议。</string>
+    <string name="onboarding_desc_second">提出问题，通过我们AI医生的专家回答扩展您的医学知识。</string>
+    <string name="onboarding_desc_third">我们的聊天机器人理解多种语言，让您可以用母语舒适地提出医疗问题并获得有用的回答。</string>
+    <string name="onboarding_desc_fourth">自由提问—您的消息永远不会被存储，确保完全的隐私和安全。</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="skip">छोड़ें</string>
+    <string name="done">पूर्ण</string>
+    <string name="next">अगला</string>
+
+    <!-- Onboarding Title -->
+    <string name="onboarding_title_first">एआई डॉक्टर से आप और चिकित्सा के बारे में पूछें</string>
+    <string name="onboarding_title_second">अकादमिक चिकित्सा अंतर्दृष्टि</string>
+    <string name="onboarding_title_third">किसी भी भाषा में पूछें</string>
+    <string name="onboarding_title_fourth">सुरक्षित संदेश</string>
+
+    <!-- Onboarding Description -->
+    <string name="onboarding_desc_first">प्रश्न पूछें और हमारे एआई-संचालित डॉक्टर से व्यक्तिगत सुझाव प्राप्त करें।</string>
+    <string name="onboarding_desc_second">प्रश्न पूछें और हमारे एआई डॉक्टर से विशेषज्ञ उत्तर के साथ अपने चिकित्सा ज्ञान का विस्तार करें।</string>
+    <string name="onboarding_desc_third">हमारा चैटबॉट कई भाषाएं समझता है, जिससे आप अपनी मातृभाषा में आरामदायक तरीके से चिकित्सा संबंधी प्रश्न पूछ सकते हैं और उपयोगी जवाब प्राप्त कर सकते हैं।</string>
+    <string name="onboarding_desc_fourth">बेझिझक प्रश्न पूछें—आपके संदेश कभी भी संग्रहित नहीं किए जाते हैं, जिससे पूरी गोपनीयता और सुरक्षा सुनिश्चित होती है।</string>
+</resources>

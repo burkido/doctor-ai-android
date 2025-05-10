@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="skip">Pular</string>
+    <string name="done">Concluído</string>
+    <string name="next">Próximo</string>
+
+    <!-- Onboarding Title -->
+    <string name="onboarding_title_first">Pergunte ao Médico IA sobre você e medicina</string>
+    <string name="onboarding_title_second">Insights Médicos Acadêmicos</string>
+    <string name="onboarding_title_third">Pergunte em Qualquer Idioma</string>
+    <string name="onboarding_title_fourth">Mensagens Seguras</string>
+
+    <!-- Onboarding Description -->
+    <string name="onboarding_desc_first">Faça perguntas e obtenha sugestões personalizadas do nosso médico com inteligência artificial.</string>
+    <string name="onboarding_desc_second">Faça perguntas e expanda seu conhecimento médico com respostas especializadas do nosso médico IA.</string>
+    <string name="onboarding_desc_third">Nosso chatbot entende vários idiomas, permitindo que você faça perguntas médicas confortavelmente em sua língua materna e receba respostas úteis.</string>
+    <string name="onboarding_desc_fourth">Faça perguntas livremente—suas mensagens nunca são armazenadas, garantindo total privacidade e segurança.</string>
+</resources>

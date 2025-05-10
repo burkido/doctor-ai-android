@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="skip">Geç</string>
+    <string name="done">Tamam</string>
+    <string name="next">İleri</string>
+
+    <!-- Onboarding Title -->
+    <string name="onboarding_title_first">AI Doktora kendiniz ve tıp hakkında sorun</string>
+    <string name="onboarding_title_second">Akademik Tıbbi Bilgiler</string>
+    <string name="onboarding_title_third">Herhangi Bir Dilde Sorun</string>
+    <string name="onboarding_title_fourth">Güvenli Mesajlar</string>
+
+    <!-- Onboarding Description -->
+    <string name="onboarding_desc_first">Sorular sorun ve yapay zeka destekli doktorumuzdan kişiselleştirilmiş öneriler alın.</string>
+    <string name="onboarding_desc_second">Sorular sorun ve AI doktorumuzdan uzman yanıtlarıyla tıbbi bilginizi genişletin.</string>
+    <string name="onboarding_desc_third">Sohbet botumuz birden fazla dili anlıyor, size ana dilinizde tıbbi sorular sorma ve yararlı yanıtlar alma imkanı sunuyor.</string>
+    <string name="onboarding_desc_fourth">Serbestçe soru sorun—mesajlarınız asla depolanmaz, tam gizlilik ve güvenlik sağlar.</string>
+</resources>

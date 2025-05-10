@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="skip">Пропустить</string>
+    <string name="done">Готово</string>
+    <string name="next">Далее</string>
+
+    <!-- Onboarding Title -->
+    <string name="onboarding_title_first">Спросите ИИ-доктора о вас и медицине</string>
+    <string name="onboarding_title_second">Академические медицинские знания</string>
+    <string name="onboarding_title_third">Спрашивайте на любом языке</string>
+    <string name="onboarding_title_fourth">Защищенные сообщения</string>
+
+    <!-- Onboarding Description -->
+    <string name="onboarding_desc_first">Задавайте вопросы и получайте персонализированные предложения от нашего ИИ-доктора.</string>
+    <string name="onboarding_desc_second">Задавайте вопросы и расширяйте свои медицинские знания с помощью экспертных ответов от нашего ИИ-доктора.</string>
+    <string name="onboarding_desc_third">Наш чат-бот понимает несколько языков, что позволяет вам комфортно задавать медицинские вопросы на родном языке и получать полезные ответы.</string>
+    <string name="onboarding_desc_fourth">Задавайте вопросы свободно—ваши сообщения никогда не сохраняются, обеспечивая полную конфиденциальность и безопасность.</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="skip">Überspringen</string>
+    <string name="done">Fertig</string>
+    <string name="next">Weiter</string>
+
+    <!-- Onboarding Title -->
+    <string name="onboarding_title_first">Fragen Sie den KI-Arzt zu Ihnen und zur Medizin</string>
+    <string name="onboarding_title_second">Akademische medizinische Einblicke</string>
+    <string name="onboarding_title_third">Fragen in jeder Sprache stellen</string>
+    <string name="onboarding_title_fourth">Gesicherte Nachrichten</string>
+
+    <!-- Onboarding Description -->
+    <string name="onboarding_desc_first">Stellen Sie Fragen und erhalten Sie personalisierte Vorschläge von unserem KI-gestützten Arzt.</string>
+    <string name="onboarding_desc_second">Stellen Sie Fragen und erweitern Sie Ihr medizinisches Wissen mit Expertenantworten von unserem KI-Arzt.</string>
+    <string name="onboarding_desc_third">Unser Chatbot versteht mehrere Sprachen und ermöglicht es Ihnen, medizinische Fragen bequem in Ihrer Muttersprache zu stellen und hilfreiche Antworten zu erhalten.</string>
+    <string name="onboarding_desc_fourth">Stellen Sie Fragen ohne Bedenken - Ihre Nachrichten werden niemals gespeichert, was vollständige Privatsphäre und Sicherheit gewährleistet.</string>
+</resources>
