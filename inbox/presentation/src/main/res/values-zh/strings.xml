@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="all">全部</string>
+    <string name="favorites">收藏</string>
+    <string name="new_chat_icon_cd">开始新聊天的图标</string>
+    <string name="chats">聊天</string>
+    <string name="app_icon_cd">应用图标</string>
+    <string name="cd_delete_selected">从收件箱中删除所选项目</string>
+    <string name="cd_cancel_selection">取消删除所选项目</string>
+    <string name="selected_item_cd">您已选择此项目进行删除。您可以再次点击取消选择。</string>
+    <string name="unselected_item_cd">您未选择此项目进行删除。您可以点击进行选择。</string>
+    <string name="cd_deselect_all">取消选择您已选择的所有收件箱项目</string>
+    <string name="cd_select_all">选择所有收件箱项目</string>
+</resources>

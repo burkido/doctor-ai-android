@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="all">الكل</string>
+    <string name="favorites">المفضلة</string>
+    <string name="new_chat_icon_cd">أيقونة لبدء محادثة جديدة</string>
+    <string name="chats">المحادثات</string>
+    <string name="app_icon_cd">أيقونة التطبيق</string>
+    <string name="cd_delete_selected">حذف العناصر المحددة من صندوق الوارد</string>
+    <string name="cd_cancel_selection">إلغاء حذف العناصر المحددة</string>
+    <string name="selected_item_cd">لقد حددت هذا العنصر للحذف. يمكنك النقر مرة أخرى لإلغاء التحديد.</string>
+    <string name="unselected_item_cd">لم تحدد هذا العنصر للحذف. يمكنك النقر للتحديد.</string>
+    <string name="cd_deselect_all">إلغاء تحديد جميع عناصر صندوق الوارد التي حددتها</string>
+    <string name="cd_select_all">تحديد جميع عناصر صندوق الوارد</string>
+</resources>
