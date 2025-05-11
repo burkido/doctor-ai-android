@@ -37,7 +37,6 @@ import com.burkido.presentation.ui.HandleOneTimeEvent
 import com.burkido.presentation.ui.HandleOneTimeEventContent
 import com.burkido.presentation.ui.LoadingContainer
 import com.burkido.presentation.ui.UiText
-import com.medicineai.core.analytics.LocalAnalyticsHelper
 import com.medicineai.core.analytics.TrackScreenViewEvent
 import com.medicineai.home.presentation.R
 
