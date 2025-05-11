@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="help_screen_title">Invia feedback</string>
-    <string name="help_feedback_hint">Dicci cosa pensi dell'app o segnala eventuali problemi…</string>
+    <string name="help_feedback_hint">Dicci cosa pensi dell\'app o segnala eventuali problemi…</string>
     <string name="help_send_button">Invia feedback</string>
     <string name="help_character_count">%1$d / %2$d</string>
     <string name="empty_feedback_error">Inserisci il tuo feedback</string>

@@ -12,7 +12,7 @@
     <string name="onboarding_title_fourth">Messaggi sicuri</string>
 
     <!-- Onboarding Description -->
-    <string name="onboarding_desc_first">Fai domande e ottieni suggerimenti personalizzati dal nostro medico basato sull'intelligenza artificiale.</string>
+    <string name="onboarding_desc_first">Fai domande e ottieni suggerimenti personalizzati dal nostro medico basato sull\'intelligenza artificiale.</string>
     <string name="onboarding_desc_second">Fai domande e amplia la tua conoscenza medica con risposte esperte dal nostro medico AI.</string>
     <string name="onboarding_desc_third">Il nostro chatbot comprende più lingue, consentendoti di porre domande mediche comodamente nella tua lingua madre e ricevere risposte utili.</string>
     <string name="onboarding_desc_fourth">Fai domande liberamente—i tuoi messaggi non vengono mai memorizzati, garantendo completa privacy e sicurezza.</string>

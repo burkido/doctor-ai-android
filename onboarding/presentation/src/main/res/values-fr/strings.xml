@@ -8,11 +8,11 @@
     <!-- Onboarding Title -->
     <string name="onboarding_title_first">Demandez au Docteur IA à propos de vous et de la médecine</string>
     <string name="onboarding_title_second">Connaissances médicales académiques</string>
-    <string name="onboarding_title_third">Posez des questions dans n'importe quelle langue</string>
+    <string name="onboarding_title_third">Posez des questions dans n\'importe quelle langue</string>
     <string name="onboarding_title_fourth">Messages sécurisés</string>
 
     <!-- Onboarding Description -->
-    <string name="onboarding_desc_first">Posez des questions et obtenez des suggestions personnalisées de notre médecin alimenté par l'IA.</string>
+    <string name="onboarding_desc_first">Posez des questions et obtenez des suggestions personnalisées de notre médecin alimenté par l\'IA.</string>
     <string name="onboarding_desc_second">Posez des questions et élargissez vos connaissances médicales avec les réponses expertes de notre médecin IA.</string>
     <string name="onboarding_desc_third">Notre chatbot comprend plusieurs langues, vous permettant de poser des questions médicales confortablement dans votre langue maternelle et de recevoir des réponses utiles.</string>
     <string name="onboarding_desc_fourth">Posez des questions librement—vos messages ne sont jamais stockés, garantissant une confidentialité et une sécurité totales.</string>

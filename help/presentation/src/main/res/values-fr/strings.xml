@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="help_screen_title">Envoyer des commentaires</string>
-    <string name="help_feedback_hint">Dites-nous ce que vous pensez de l'application ou signalez des problèmes…</string>
+    <string name="help_feedback_hint">Dites-nous ce que vous pensez de l\'application ou signalez des problèmes…</string>
     <string name="help_send_button">Envoyer des commentaires</string>
     <string name="help_character_count">%1$d / %2$d</string>
     <string name="empty_feedback_error">Veuillez saisir vos commentaires</string>
