@@ -1,6 +1,7 @@
 package com.burkido.medicineai
 
 import android.app.Application
+import android.util.Log
 import com.google.firebase.Firebase
 import com.google.firebase.crashlytics.crashlytics
 import dagger.hilt.android.HiltAndroidApp
@@ -12,9 +13,37 @@ class MedicineAIApplication : Application() {
     override fun onCreate() {
         super.onCreate()
 
+        initializeTimber()
+        configureCrashlytics()
+    }
+    
+    private fun initializeTimber() {
         if (BuildConfig.DEBUG) {
             Timber.plant(Timber.DebugTree())
+        } else {
+            Timber.plant(CrashlyticsTree())
         }
-        //Firebase.crashlytics.isCrashlyticsCollectionEnabled = true
+    }
+    
+    private fun configureCrashlytics() {
+        Firebase.crashlytics.isCrashlyticsCollectionEnabled = !BuildConfig.DEBUG
+        
+        Firebase.crashlytics.setCustomKey("app_version_name", BuildConfig.VERSION_NAME)
+        Firebase.crashlytics.setCustomKey("app_version_code", BuildConfig.VERSION_CODE)
+    }
+    
+    /**
+     * Custom Timber tree that forwards logs to Firebase Crashlytics
+     */
+    private class CrashlyticsTree : Timber.Tree() {
+        override fun log(priority: Int, tag: String?, message: String, t: Throwable?) {
+            if (priority >= Log.ERROR) {
+                if (t != null) {
+                    Firebase.crashlytics.recordException(t)
+                } else {
+                    Firebase.crashlytics.log("$tag: $message")
+                }
+            }
+        }
     }
 }

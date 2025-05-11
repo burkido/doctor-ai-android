@@ -1,3 +1,5 @@
+import com.google.firebase.crashlytics.buildtools.gradle.CrashlyticsExtension
+
 plugins {
     alias(libs.plugins.medicineai.android.application)
     alias(libs.plugins.medicineai.android.application.compose)
@@ -24,6 +26,9 @@ android {
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
+            configure<CrashlyticsExtension> {
+                mappingFileUploadEnabled = false
+            }
         }
         release {
             signingConfig = signingConfigs.getByName("release")
@@ -34,6 +39,9 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            configure<CrashlyticsExtension> {
+                mappingFileUploadEnabled = true
+            }
         }
     }
 
@@ -44,6 +52,7 @@ android {
         }
     }
 
+    @Suppress("UnstableApiUsage")
     androidResources {
         generateLocaleConfig = true
     }
