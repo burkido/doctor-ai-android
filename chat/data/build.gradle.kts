@@ -10,6 +10,7 @@ android {
 
 dependencies {
     implementation(libs.timber)
+    implementation(libs.mlkit.language.id)
 
     implementation(projects.core.data)
     implementation(projects.core.domain)
