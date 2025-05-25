@@ -65,6 +65,7 @@ class ChatRepositoryImpl @Inject constructor(
             message = message,
             topic = title,
             namespace = namespace,
+            assistantType = "doctor",
             language = language
         )
         return remoteChatDataSource

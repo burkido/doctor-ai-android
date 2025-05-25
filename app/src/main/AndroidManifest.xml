@@ -41,6 +41,10 @@
             android:value="ca-app-pub-5291885153292560~7493122456">
         </meta-data>
 
+        <meta-data
+            android:name="com.google.mlkit.vision.DEPENDENCIES"
+            android:value="langid"/>
+
     </application>
 
 </manifest>

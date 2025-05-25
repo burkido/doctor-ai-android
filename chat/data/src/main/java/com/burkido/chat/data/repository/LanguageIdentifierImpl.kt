@@ -3,6 +3,7 @@ package com.burkido.chat.data.repository
 import com.burkido.chat.domain.LanguageIdentifierRepository
 import com.google.mlkit.nl.languageid.LanguageIdentifier
 import kotlinx.coroutines.suspendCancellableCoroutine
+import timber.log.Timber
 import javax.inject.Inject
 import kotlin.coroutines.resume
 
@@ -27,15 +28,18 @@ class LanguageIdentifierImpl @Inject constructor(
             suspendCancellableCoroutine { continuation ->
                 languageIdentifier.identifyLanguage(input)
                     .addOnSuccessListener { languageCode ->
+                        Timber.d("[LANGUAGE] Identified language code: $languageCode")
                         val mappedLanguage = languageMapping[languageCode] ?: "en"
                         continuation.resume(mappedLanguage)
                     }
                     .addOnFailureListener { _ ->
+                        Timber.e("[LANGUAGE] Language identification failed, defaulting to English")
                         // On failure, default to English
                         continuation.resume("en")
                     }
             }
         } catch (e: Exception) {
+            Timber.e(e, "[LANGUAGE] Language identification failed")
             "en" // Default to English on any exception
         }
     }

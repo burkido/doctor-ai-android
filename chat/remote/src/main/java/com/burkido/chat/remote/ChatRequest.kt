@@ -10,6 +10,6 @@ data class ChatRequest(
     val topic: String,
     val namespace: String,
     @SerialName("assistant_type")
-    val assistantType: String = "doctor",
+    val assistantType: String,
     val language: String
 )

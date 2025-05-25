@@ -294,7 +294,7 @@ class ChatViewModel @Inject constructor(
                 history = history, 
                 message = content, 
                 title = topic, 
-                namespace = "doctor-",
+                namespace = "doctor-ai-test",
                 language = identifiedLanguage
             )
             if (apiResult is Result.Failure) {
@@ -400,10 +400,13 @@ class ChatViewModel @Inject constructor(
             // Identify language for the message being resent
             val identifiedLanguage = languageIdentifierRepository.identifyLanguage(message)
 
+            Timber.d("[LANGUAGE] Identified language for resend: $identifiedLanguage")
+
             val apiResult = chatRepository.postMessage(
                 history = history, 
                 message = message, 
                 title = topic, 
+                namespace = "doctor-ai-test",
                 language = identifiedLanguage
             )
             if (apiResult is Result.Failure) {
