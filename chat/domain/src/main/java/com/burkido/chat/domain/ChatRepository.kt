@@ -20,7 +20,8 @@ interface ChatRepository {
         history: List<HistoryItem>,
         message: String,
         title: String,
-        namespace: String
+        namespace: String,
+        language: String
     ): Result<AssistantAnswer, DataError.Network>
 
     suspend fun postAddCredit(

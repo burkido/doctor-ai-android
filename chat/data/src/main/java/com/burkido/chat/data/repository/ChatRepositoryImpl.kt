@@ -57,9 +57,16 @@ class ChatRepositoryImpl @Inject constructor(
         history: List<HistoryItem>,
         message: String,
         title: String,
-        namespace: String
+        namespace: String,
+        language: String
     ): Result<AssistantAnswer, DataError.Network> {
-        val request = ChatRequest(history.toRequest(), message, title, namespace)
+        val request = ChatRequest(
+            history = history.toRequest(),
+            message = message,
+            topic = title,
+            namespace = namespace,
+            language = language
+        )
         return remoteChatDataSource
             .postMessage(request)
             .map { response ->

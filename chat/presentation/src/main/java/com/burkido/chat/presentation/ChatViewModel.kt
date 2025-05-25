@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import com.burkido.chat.domain.ChatRepository
 import com.burkido.chat.domain.Inbox
+import com.burkido.chat.domain.LanguageIdentifierRepository
 import com.burkido.chat.domain.Message
 import com.burkido.chat.domain.toHistoryItem
 import com.burkido.chat.presentation.extension.logDeleteChatClick
@@ -42,6 +43,7 @@ import javax.inject.Inject
 @HiltViewModel
 class ChatViewModel @Inject constructor(
     private val chatRepository: ChatRepository,
+    private val languageIdentifierRepository: LanguageIdentifierRepository,
     private val secureAuthDataStoreProvider: SecureAuthDatastoreProvider,
     private val adRepository: AdRepository,
     private val logger: Logger,
@@ -286,8 +288,15 @@ class ChatViewModel @Inject constructor(
             val localMessageId = (localResult as Result.Success).data
             val history = _uiState.value.messages.map { it.toDomain().toHistoryItem() }
 
-            // Send the message to the server
-            val apiResult = chatRepository.postMessage(history, content, topic, "doctor-ai-test")
+            val identifiedLanguage = languageIdentifierRepository.identifyLanguage(content)
+            
+            val apiResult = chatRepository.postMessage(
+                history = history, 
+                message = content, 
+                title = topic, 
+                namespace = "doctor-",
+                language = identifiedLanguage
+            )
             if (apiResult is Result.Failure) {
                 _uiState.update {
                     it.copy(
@@ -388,8 +397,15 @@ class ChatViewModel @Inject constructor(
 
             val history = _uiState.value.messages.map { it.toDomain().toHistoryItem() }
 
-            val apiResult =
-                chatRepository.postMessage(history, message, topic, "doctor-ai-test")
+            // Identify language for the message being resent
+            val identifiedLanguage = languageIdentifierRepository.identifyLanguage(message)
+
+            val apiResult = chatRepository.postMessage(
+                history = history, 
+                message = message, 
+                title = topic, 
+                language = identifiedLanguage
+            )
             if (apiResult is Result.Failure) {
                 chatRepository.updateMessageFailure(resendMessageId, failed = true)
                 _uiState.update {
