@@ -44,4 +44,7 @@
     <string name="congratulations">Felicitaciones</string>
     <string name="redeem_code_hint">Ingrese su código de canje para ganar créditos</string>
     <string name="redeem_code_success_message">¡Su código ha sido canjeado con éxito! Se han agregado créditos adicionales a su cuenta.</string>
+    <string name="anonymous_user_info_msg">You\'re using the app anonymously. Sign up a free account with your email to unlock more features and earn extra credits!</string>
+    <string name="sign_up_from_anonymous">Sign Up to Unlock More</string>
+    <string name="app_name">DoctorAI</string>
 </resources>

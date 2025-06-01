@@ -52,4 +52,5 @@
     <string name="verification_info">Please check your email for the OTP code and enter it below</string>
     <string name="verification_success">Verification Successful</string>
     <string name="verification_success_message">Your account has been successfully verified!</string>
+    <string name="continue_anonymously">Continue Anonymously</string>
 </resources>

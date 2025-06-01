@@ -42,6 +42,7 @@ import com.burkido.home.presentation.components.icons.RateIcon
 import com.burkido.home.presentation.components.icons.RedeemIcon
 import com.burkido.home.presentation.components.icons.TermsOfServiceIcon
 import com.burkido.home.presentation.extension.logBottomSheetDisplayed
+import com.burkido.home.presentation.extension.logConvertToNormalUserClick
 import com.burkido.home.presentation.extension.logCopyUserId
 import com.burkido.home.presentation.extension.logDeleteAccountConfirm
 import com.burkido.home.presentation.extension.logProfileClick
@@ -58,8 +59,10 @@ fun ProfileBottomSheet(
     id: String,
     isExpanded: Boolean,
     isPremium: Boolean,
+    isAnonymous: Boolean,
     creditCount: Short,
     isRedeemCodeLoading: Boolean = false,
+    isDeletingAccount: Boolean = false,
     onDismiss: () -> Unit,
     onUpgradeClick: () -> Unit,
     onEnterRedeemCodeClick: (String) -> Unit,
@@ -68,7 +71,8 @@ fun ProfileBottomSheet(
     onPrivacyPolicyClick: () -> Unit,
     onTermsOfServiceClick: () -> Unit,
     onDeleteAccountClick: () -> Unit,
-    onSignOutClick: () -> Unit
+    onSignOutClick: () -> Unit,
+    onConvertToNormalUserClick: () -> Unit
 ) {
     val logger = LocalAnalyticsHelper.current
     val clipboardManager = LocalClipboardManager.current
@@ -82,6 +86,9 @@ fun ProfileBottomSheet(
 
     // DeleteAccount confirm state
     var showDeleteAccountConfirmation by remember { mutableStateOf(false) }
+    
+    // SignOut confirm state
+    var showSignOutConfirmation by remember { mutableStateOf(false) }
 
     if (isExpanded) {
         logger.logBottomSheetDisplayed("profile_sheet")
@@ -91,6 +98,7 @@ fun ProfileBottomSheet(
             ProfileContent(
                 id = id,
                 isPremium = isPremium,
+                isAnonymous = isAnonymous,
                 creditCount = creditCount,
                 onFreeCreditClick = {
                     isFreeMembershipExpanded = true
@@ -109,7 +117,14 @@ fun ProfileBottomSheet(
                 onDeleteAccountClick = {
                     showDeleteAccountConfirmation = true
                 },
-                onSignOutClick = onSignOutClick
+                onSignOutClick = {
+                    if (isAnonymous) {
+                        showSignOutConfirmation = true
+                    } else {
+                        onSignOutClick()
+                    }
+                },
+                onConvertToNormalUserClick = onConvertToNormalUserClick
             )
         }
     }
@@ -140,12 +155,22 @@ fun ProfileBottomSheet(
             onDeleteAccountClick()
         }
     )
+    
+    SignOutConfirmDialog(
+        display = showSignOutConfirmation,
+        onDismiss = { showSignOutConfirmation = false },
+        onConfirm = {
+            showSignOutConfirmation = false
+            onSignOutClick()
+        }
+    )
 }
 
 @Composable
 private fun ProfileContent(
     id: String,
     isPremium: Boolean,
+    isAnonymous: Boolean,
     creditCount: Short,
     onFreeCreditClick: () -> Unit,
     onRedeemCodeClick: () -> Unit,
@@ -155,7 +180,8 @@ private fun ProfileContent(
     onPrivacyPolicyClick: () -> Unit,
     onTermsOfServiceClick: () -> Unit,
     onDeleteAccountClick: () -> Unit,
-    onSignOutClick: () -> Unit
+    onSignOutClick: () -> Unit,
+    onConvertToNormalUserClick: () -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -198,6 +224,23 @@ private fun ProfileContent(
             enabled = true,
             onClick = onSignOutClick
         )
+        Spacer(modifier = Modifier.height(MaterialTheme.spacing.large))
+        if (isAnonymous) {
+            Text(
+                text = stringResource(R.string.anonymous_user_info_msg),
+                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.padding(MaterialTheme.spacing.medium)
+            )
+            Spacer(modifier = Modifier.height(MaterialTheme.spacing.extraSmall))
+            MedicineAIActionButton(
+                text = stringResource(R.string.sign_up_from_anonymous),
+                isLoading = false,
+                enabled = true,
+                onClick = onConvertToNormalUserClick,
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
     }
 }
 
@@ -364,6 +407,7 @@ private fun ProfileContentPreview() {
         ProfileContent(
             id = "123234234",
             isPremium = false,
+            isAnonymous = false,
             creditCount = 10,
             onFreeCreditClick = {},
             onRedeemCodeClick = {},
@@ -373,7 +417,8 @@ private fun ProfileContentPreview() {
             onPrivacyPolicyClick = {},
             onTermsOfServiceClick = {},
             onDeleteAccountClick = {},
-            onSignOutClick = {}
+            onSignOutClick = {},
+            onConvertToNormalUserClick = {}
         )
     }
 }
@@ -386,6 +431,7 @@ private fun ProfileBottomSheetPreview() {
             id = "123234234",
             isExpanded = true,
             isPremium = false,
+            isAnonymous = false,
             creditCount = 10,
             onDismiss = {},
             onUpgradeClick = {},
@@ -395,7 +441,8 @@ private fun ProfileBottomSheetPreview() {
             onPrivacyPolicyClick = {},
             onTermsOfServiceClick = {},
             onDeleteAccountClick = {},
-            onSignOutClick = {}
+            onSignOutClick = {},
+            onConvertToNormalUserClick = {}
         )
     }
 }

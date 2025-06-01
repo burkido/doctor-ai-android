@@ -188,13 +188,11 @@ class RegisterViewModel @Inject constructor(
             val inviterId = _uiState.value.inviterId
             val hasInviteCode = invitationCode.isNotEmpty()
             
-            // Log register attempt
             logger.logRegisterAttempt(hasInviteCode)
 
             when (val result =
                 authRepository.register(email, password, invitationCode, inviterId)) {
                 is Result.Success -> {
-                    // Log successful registration
                     logger.logRegisterSuccess(hasInviteCode)
                     _uiState.update {
                         it.copy(navigateToVerification = true, isRegistering = false)
@@ -202,7 +200,6 @@ class RegisterViewModel @Inject constructor(
                 }
 
                 is Result.Failure -> {
-                    // Log registration failure
                     val errorMessage = result.getServerErrorAsStringOrEmpty()
                     logger.logRegisterFailure(errorMessage, hasInviteCode)
                     _uiState.update {

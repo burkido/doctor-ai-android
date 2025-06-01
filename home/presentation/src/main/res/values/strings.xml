@@ -33,6 +33,9 @@
     <string name="enter_code">Enter redeem code</string>
     <string name="use_code">Use Code</string>
     <string name="sign_out">Sign Out</string>
+    <string name="sign_out_title">Sign Out</string>
+    <string name="sign_out_message">Are you sure you want to sign out?</string>
+    <string name="sign_out_anonymous_message">You are an anonymous user. When you sign out, your current session data will be lost and you won\'t be able to recover it.</string>
     <string name="free_account_description">DoctorAI uses artificial intelligence and database services to answer your medical questions based on medical books. If your question matches content from the books in our system with at least 51% similarity, 2 credits will be deducted. If there is no matching content, only 1 credit will be deducted.You can upgrade to a premium membership for unlimited access. Upcoming features include voice chat, MRI analysis, and support for other medical documents.</string>
     <string name="delete_account">Delete Account</string>
     <string name="delete_account_title">Delete Account</string>
@@ -44,4 +47,7 @@
     <string name="congratulations">Congratulations</string>
     <string name="redeem_code_hint">Enter your redeem code to earn credits</string>
     <string name="redeem_code_success_message">Your code has been successfully redeemed! Additional credits have been added to your account.</string>
+    <string name="anonymous_user_info_msg">You\'re using the app anonymously. Sign up a free account with your email to unlock more features and earn extra credits!</string>
+    <string name="sign_up_from_anonymous">Sign Up to Unlock More</string>
+    <string name="app_name">DoctorAI</string>
 </resources>
