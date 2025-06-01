@@ -5,6 +5,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.NavOptions
 import androidx.navigation.navigation
 import com.burkido.auth.presentation.login.navigation.navigateToLogin
+import com.burkido.auth.presentation.register.navigation.navigateToRegister
 import com.burkido.chat.presentation.navigation.chatScreen
 import com.burkido.chat.presentation.navigation.navigateToChatWithEmpty
 import com.burkido.chat.presentation.navigation.navigateToChatWithInboxAndTopic
@@ -26,7 +27,8 @@ fun NavGraphBuilder.homeGraph(navController: NavHostController) {
             onStartChatClick = navController::navigateToChatWithoutInbox,
             onSignOutClick = navController::navigateToLogin,
             onNavigateToLegal = navController::navigateToLegal,
-            onHelpClick = navController::navigateToHelp
+            onHelpClick = navController::navigateToHelp,
+            onConvertToNormalUser = navController::navigateToRegister
         )
         inboxScreen(
             onNewChatClick = navController::navigateToChatWithEmpty,

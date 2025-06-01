@@ -17,6 +17,7 @@ class SecureAuthDataSerializer(private val crypto: Crypto) : Serializer<AuthInfo
             refreshToken = "",
             userId = "",
             isPremium = false,
+            isAnonymous = false,
             remainingCredits = 0
         )
 

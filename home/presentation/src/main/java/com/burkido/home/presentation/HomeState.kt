@@ -9,6 +9,8 @@ import com.burkido.presentation.ui.UiText
  *
  * @property id The unique identifier for the user.
  * @property isPremium Indicates if the user has a Pro subscription.
+ * @property isLoading Indicates if the Home screen is currently loading.
+ * @property isAnonymous Indicates if the user is logged in anonymously.
  * @property remainingCreditCount The number of remaining credits the user has.
  * @property invitedFriendEmailState The state of the text field for inviting a friend via email.
  * @property redeemCodeState The state of the text field for redeeming a code.
@@ -32,6 +34,7 @@ data class HomeState(
     val id: String = "",
     val isLoading: Boolean = true,
     val isPremium: Boolean = false,
+    val isAnonymous: Boolean = false,
     val remainingCreditCount: Short = 0,
     val invitedFriendEmailState: TextFieldState = TextFieldState(),
     val redeemCodeState: TextFieldState = TextFieldState(),
@@ -50,7 +53,8 @@ data class HomeState(
     val navigateToRateUs: Boolean = false,
     val navigateToPrivacyPolicy: Boolean = false,
     val navigateToTermsOfService: Boolean = false,
-    val navigateToLogin: Boolean = false
+    val navigateToLogin: Boolean = false,
+    val navigateToRegister: Boolean = false
 )
 
 data class ClickedItem(

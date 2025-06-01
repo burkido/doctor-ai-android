@@ -25,14 +25,16 @@ fun NavGraphBuilder.homeScreen(
     onStartChatClick: (String, String, Int) -> Unit,
     onSignOutClick: () -> Unit,
     onNavigateToLegal: (String, String) -> Unit,
-    onHelpClick: () -> Unit
+    onHelpClick: () -> Unit,
+    onConvertToNormalUser: () -> Unit
 ) {
     composable<HomeRoute> {
         HomeRoute(
             onStartChatClick = onStartChatClick,
             onSignOutClick = onSignOutClick,
             onNavigateToLegal = onNavigateToLegal,
-            onHelpClick = onHelpClick
+            onHelpClick = onHelpClick,
+            onConvertToNormalUser = onConvertToNormalUser
         )
     }
 }

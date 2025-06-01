@@ -13,5 +13,7 @@ data class UserNetwork(
     val isSuperuser: Boolean,
     val credit: Int,
     @SerialName("is_premium")
-    val isPremium: Boolean
+    val isPremium: Boolean,
+    @SerialName("is_anonymous")
+    val isAnonymous: Boolean
 )

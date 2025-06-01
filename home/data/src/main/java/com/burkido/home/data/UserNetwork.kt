@@ -14,11 +14,14 @@ data class UserNetwork(
     val isSuperuser: Boolean,
     val credit: Short,
     @SerialName("is_premium")
-    val isPremium: Boolean
+    val isPremium: Boolean,
+    @SerialName("is_anonymous")
+    val isAnonymous: Boolean
 )
 
 fun UserNetwork.toDomain() = UserInfo(
     id = id,
     remainingCredits = credit,
-    isPremium = isPremium
+    isPremium = isPremium,
+    isAnonymous = isAnonymous
 )

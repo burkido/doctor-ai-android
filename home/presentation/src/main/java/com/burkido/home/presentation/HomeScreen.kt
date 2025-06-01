@@ -46,6 +46,7 @@ fun HomeRoute(
     onSignOutClick: () -> Unit,
     onNavigateToLegal: (String, String) -> Unit,
     onHelpClick: () -> Unit,
+    onConvertToNormalUser: () -> Unit,
     viewModel: HomeViewModel = hiltViewModel()
 ) {
     TrackScreenViewEvent(screenName = "Home")
@@ -91,7 +92,6 @@ fun HomeRoute(
         onClear = { viewModel.onAction(HomeAction.OnConsumeHelp) }
     )
 
-    // User message
     HandleOneTimeEventContent(
         state = state.userMessage,
         shouldRender = { it != UiText.Empty },
@@ -126,6 +126,13 @@ fun HomeRoute(
                 description = state.userMessage.asString(),
             )
         }
+    )
+
+    HandleOneTimeEvent(
+        state = state.navigateToRegister,
+        condition = { it },
+        onEvent = onConvertToNormalUser,
+        onClear = { viewModel.onAction(HomeAction.OnConsumeSubscription) }
     )
 
     HomeScreen(
@@ -224,8 +231,10 @@ private fun HomeScreen(
         isExpanded = isProfileExpanded,
         onDismiss = { isProfileExpanded = false },
         isPremium = state.isPremium,
+        isAnonymous = state.isAnonymous,
         creditCount = state.remainingCreditCount,
         isRedeemCodeLoading = state.isRedeemingCode,
+        isDeletingAccount = state.isDeletingAccount,
         onUpgradeClick = { onAction(HomeAction.OnFreeCreditClick) },
         onEnterRedeemCodeClick = { onAction(HomeAction.OnEnterRedeemCodeClick(it)) },
         onHelpClick = { onAction(HomeAction.OnHelpClick) },
@@ -233,7 +242,8 @@ private fun HomeScreen(
         onPrivacyPolicyClick = { onAction(HomeAction.OnPrivacyPolicyClick) },
         onTermsOfServiceClick = { onAction(HomeAction.OnTermsOfServiceClick) },
         onDeleteAccountClick = { onAction(HomeAction.OnDeleteAccountClick) },
-        onSignOutClick = { onAction(HomeAction.OnSignOutClick) }
+        onSignOutClick = { onAction(HomeAction.OnSignOutClick) },
+        onConvertToNormalUserClick = { onAction(HomeAction.OnConvertToNormalUserClick) }
     )
 }
 

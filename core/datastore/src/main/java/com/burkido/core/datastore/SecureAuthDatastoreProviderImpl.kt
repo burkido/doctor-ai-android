@@ -16,6 +16,7 @@ class SecureAuthDatastoreProviderImpl @Inject constructor(
                 refreshToken = value.refreshToken,
                 userId = value.userId,
                 isPremium = value.isPremium,
+                isAnonymous = value.isAnonymous,
                 remainingCredits = value.remainingCredits
             )
         }
@@ -26,6 +27,12 @@ class SecureAuthDatastoreProviderImpl @Inject constructor(
     override suspend fun setIsPremium(isPremium: Boolean) {
         dataStoreAuthInfo.updateData { authInfo ->
             authInfo.copy(isPremium = isPremium)
+        }
+    }
+
+    override suspend fun setIsAnonymous(isAnonymous: Boolean) {
+        dataStoreAuthInfo.updateData { authInfo ->
+            authInfo.copy(isAnonymous = isAnonymous)
         }
     }
 
@@ -42,6 +49,7 @@ class SecureAuthDatastoreProviderImpl @Inject constructor(
                 refreshToken = "",
                 userId = "",
                 isPremium = false,
+                isAnonymous = false,
                 remainingCredits = 0
             )
         }

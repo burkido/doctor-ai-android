@@ -9,6 +9,7 @@ import com.burkido.core.domain.result.Result
 import com.burkido.core.domain.result.getContentOrFallback
 import com.burkido.core.domain.result.getServerErrorAsStringOrEmpty
 import com.burkido.home.domain.HomeRepository
+import com.burkido.home.presentation.extension.logConvertToNormalUserClick
 import com.burkido.home.presentation.extension.logDeleteAccountClick
 import com.burkido.home.presentation.extension.logDeleteAccountConfirm
 import com.burkido.home.presentation.extension.logFreeCreditView
@@ -46,7 +47,7 @@ class HomeViewModel @Inject constructor(
 
     private val _uiState = MutableStateFlow(HomeState())
     val uiState = _uiState
-        .onStart { getHome() }
+        .onStart { fetchInitialData() }
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(stopTimeoutMillis = 5_000),
@@ -65,6 +66,7 @@ class HomeViewModel @Inject constructor(
             HomeAction.OnTermsOfServiceClick -> onTermsOfServiceClick()
             is HomeAction.OnDeleteAccountClick -> onDeleteAccountClick()
             HomeAction.OnSignOutClick -> onSignOutClick()
+            HomeAction.OnConvertToNormalUserClick -> onConvertToNormalUserClick()
             is HomeAction.OnStartChatClick -> onStartChatClick(
                 action.topicTitle,
                 action.namespace,
@@ -78,11 +80,14 @@ class HomeViewModel @Inject constructor(
             HomeAction.OnConsumePrivacyPolicy -> onConsumePrivacyPolicy()
             HomeAction.OnConsumeTermsOfService -> onConsumeTermsOfService()
             HomeAction.OnConsumeLogin -> onConsumeLogin()
+            HomeAction.OnConsumeConvertToNormalUser -> onConsumeConvertToNormalUser()
             HomeAction.OnConsumeAllUserRelatedEvents -> onConsumeAllUserRelatedEvents()
         }
     }
 
-    private fun getHome() {
+
+
+    private fun fetchInitialData() {
         viewModelScope.launch {
             val userInfoResultDeferred = async { homeRepository.fetchUserInfo() }
             val topicsResultDeferred = async { homeRepository.fetchAvailableTopics() }
@@ -99,6 +104,7 @@ class HomeViewModel @Inject constructor(
                         id = userInfoResult.data.id,
                         isLoading = false,
                         isPremium = userInfoResult.data.isPremium,
+                        isAnonymous = userInfoResult.data.isAnonymous,
                         remainingCreditCount = userInfoResult.data.remainingCredits,
                     )
                 }
@@ -217,10 +223,22 @@ class HomeViewModel @Inject constructor(
 
     private fun onSignOutClick() {
         logger.logSignOut()
+        if (_uiState.value.isAnonymous) {
+            viewModelScope.launch {
+                homeRepository.deleteAccount()
+                logger.logDeleteAccountConfirm()
+            }
+        }
+        
         _uiState.update { it.copy(navigateToLogin = true) }
         viewModelScope.launch {
             userPreferences.setStartDestination("LOGIN")
         }
+    }
+
+    private fun onConvertToNormalUserClick() {
+        logger.logConvertToNormalUserClick()
+        _uiState.update { it.copy(navigateToRegister = true) }
     }
 
     private fun onStartChatClick(topicTitle: String?, namespace: String, iconId: Int) {
@@ -272,6 +290,10 @@ class HomeViewModel @Inject constructor(
 
     private fun onConsumeLogin() {
         _uiState.update { it.copy(navigateToLogin = false) }
+    }
+
+    private fun onConsumeConvertToNormalUser() {
+        _uiState.update { it.copy(navigateToRegister = false) }
     }
 
     private fun onConsumeAllUserRelatedEvents() {
