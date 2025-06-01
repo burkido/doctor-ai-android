@@ -51,6 +51,14 @@ internal fun Logger.logProfileClick() =
         ),
     )
 
+internal fun Logger.logConvertToNormalUserClick() =
+    logEvent(
+        AnalyticsEvent(
+            type = "convert_to_normal_user_click",
+            extras = emptyList(),
+        ),
+    )
+
 internal fun Logger.logCopyUserId() =
     logEvent(
         AnalyticsEvent(

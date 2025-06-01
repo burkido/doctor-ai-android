@@ -73,6 +73,39 @@ internal fun Logger.logGoogleSignInFailure(errorMessage: String) =
         ),
     )
 
+internal fun Logger.logAnonymousSignInAttempt() =
+    logEvent(
+        AnalyticsEvent(
+            type = Types.LOGIN,
+            extras = listOf(
+                Param(key = ParamKeys.METHOD, value = "anonymous"),
+            ),
+        ),
+    )
+
+internal fun Logger.logAnonymousSignInSuccess() =
+    logEvent(
+        AnalyticsEvent(
+            type = Types.LOGIN,
+            extras = listOf(
+                Param(key = ParamKeys.METHOD, value = "anonymous"),
+                Param(key = ParamKeys.SUCCESS, value = "1"),
+            ),
+        ),
+    )
+
+internal fun Logger.logAnonymousSignInFailure(errorMessage: String) =
+    logEvent(
+        AnalyticsEvent(
+            type = Types.LOGIN,
+            extras = listOf(
+                Param(key = ParamKeys.METHOD, value = "anonymous"),
+                Param(key = ParamKeys.SUCCESS, value = "0"),
+                Param(key = ParamKeys.ERROR_MESSAGE, value = errorMessage),
+            ),
+        ),
+    )
+
 internal fun Logger.logForgotPasswordClick() =
     logEvent(
         AnalyticsEvent(
