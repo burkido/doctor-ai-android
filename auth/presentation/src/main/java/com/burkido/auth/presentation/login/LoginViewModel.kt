@@ -7,6 +7,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.burkido.auth.domain.AuthRepository
 import com.burkido.auth.domain.UserDataValidator
+import com.burkido.auth.presentation.extension.logAnonymousSignInAttempt
+import com.burkido.auth.presentation.extension.logAnonymousSignInFailure
+import com.burkido.auth.presentation.extension.logAnonymousSignInSuccess
 import com.burkido.auth.presentation.extension.logForgotPasswordClick
 import com.burkido.auth.presentation.extension.logGoogleSignInAttempt
 import com.burkido.auth.presentation.extension.logGoogleSignInFailure
@@ -50,6 +53,7 @@ class LoginViewModel @Inject constructor(
             LoginAction.StartInputCollect -> startInputCollect()
             LoginAction.OnLoginClick -> onLoginClick()
             LoginAction.OnGoogleClick -> onGoogleClick()
+            LoginAction.OnAnonymousClick -> onAnonymousClick()
             LoginAction.OnSignUpClick -> onSignUpClick()
             LoginAction.OnForgotPasswordClick -> onForgotPasswordClick()
             LoginAction.OnTogglePasswordVisibilityClick -> onTogglePasswordVisibilityClick()
@@ -85,19 +89,16 @@ class LoginViewModel @Inject constructor(
             val email = _uiState.value.emailState.text.toString().trim()
             val password = _uiState.value.passwordState.text.toString()
 
-            // Log login attempt
             logger.logLoginAttempt()
 
             when (val result = authRepository.login(email, password)) {
                 is Result.Success -> {
-                    // Log successful login
                     logger.logLoginSuccess()
                     userPreferences.setStartDestination("HOME")
                     _uiState.update { it.copy(isLoggingIn = false, navigateToHome = true) }
                 }
 
                 is Result.Failure -> {
-                    // Log login failure
                     val errorMessage = result.getServerErrorAsStringOrEmpty()
                     logger.logLoginFailure(errorMessage)
                     _uiState.update { it.copy(isLoggingIn = false, userMessage = UiText.DynamicString(errorMessage)) }
@@ -108,7 +109,6 @@ class LoginViewModel @Inject constructor(
 
     private fun onGoogleClick() {
         viewModelScope.launch {
-            // Log Google sign-in attempt
             logger.logGoogleSignInAttempt()
             
             val googleLoginResult = authRepository.googleSignIn()
@@ -119,27 +119,52 @@ class LoginViewModel @Inject constructor(
                 _uiState.update { it.copy(userMessage = UiText.DynamicString(errorMessage)) }
                 return@launch
             }
-            _uiState.update { it.copy(isLoggingIn = true) }
+            _uiState.update { it.copy(isGoogleLoading = true) }
 
             val googleLoginData = (googleLoginResult as Result.Success).data
             val loginResult = authRepository.loginOverGoogle(googleLoginData.id, googleLoginData.email, googleLoginData.username)
 
             if (loginResult is Result.Success) {
-                // Log Google sign-in success
                 logger.logGoogleSignInSuccess()
                 userPreferences.setStartDestination("HOME")
-                _uiState.update { it.copy(isLoggingIn = false, navigateToHome = true) }
+                _uiState.update { it.copy(isGoogleLoading = false, navigateToHome = true) }
                 return@launch
             }
             
-            // If we reach here, Google login failed at the second step
             val errorMessage = (loginResult as Result.Failure).getServerErrorAsStringOrEmpty()
             logger.logGoogleSignInFailure(errorMessage)
             _uiState.update { 
                 it.copy(
-                    isLoggingIn = false, 
+                    isGoogleLoading = false, 
                     userMessage = UiText.DynamicString(errorMessage)
                 ) 
+            }
+        }
+    }
+
+    private fun onAnonymousClick() {
+        viewModelScope.launch {
+            logger.logAnonymousSignInAttempt()
+            
+            _uiState.update { it.copy(isAnonymousLoading = true) }
+
+            when (val result = authRepository.anonymousLogin()) {
+                is Result.Success -> {
+                    logger.logAnonymousSignInSuccess()
+                    userPreferences.setStartDestination("HOME")
+                    _uiState.update { it.copy(isAnonymousLoading = false, navigateToHome = true) }
+                }
+
+                is Result.Failure -> {
+                    val errorMessage = result.getServerErrorAsStringOrEmpty()
+                    logger.logAnonymousSignInFailure(errorMessage)
+                    _uiState.update { 
+                        it.copy(
+                            isAnonymousLoading = false, 
+                            userMessage = UiText.DynamicString(errorMessage)
+                        ) 
+                    }
+                }
             }
         }
     }

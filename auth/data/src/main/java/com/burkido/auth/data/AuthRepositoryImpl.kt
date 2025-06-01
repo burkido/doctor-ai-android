@@ -4,6 +4,7 @@ import com.burkido.auth.di.GoogleAuthentication
 import com.burkido.auth.domain.AuthRepository
 import com.burkido.auth.domain.SocialAuthentication
 import com.burkido.auth.domain.model.SocialLoginResult
+import com.burkido.auth.domain.model.UserStatus
 import com.burkido.core.datastore.AuthInfo
 import com.burkido.core.datastore.SecureAuthDatastoreProvider
 import com.burkido.core.domain.result.DataError
@@ -23,27 +24,25 @@ class AuthRepositoryImpl @Inject constructor(
     private val secureAuthDataStoreProvider: SecureAuthDatastoreProvider
 ) : AuthRepository {
 
-    override suspend fun fetchMe(): Result<Boolean, DataError.Network> {
+    override suspend fun fetchMe(): Result<UserStatus, DataError.Network> {
         return httpClient
             .get<UserNetwork>("users/me")
-            .map { it.isPremium }
+            .map { UserStatus(isPremium = it.isPremium, isAnonymous = it.isAnonymous) }
     }
 
     override suspend fun login(
         email: String,
         password: String
     ): EmptyDataResult<DataError.Network> {
-        // Prepare form parameters
         val formParameters = mapOf(
             "grant_type" to "password",
-            "username" to email, // Match "username" field expected by OAuth2PasswordRequestForm
+            "username" to email,
             "password" to password,
-            "scope" to "", // Optional field
-            "client_id" to "", // Optional field
-            "client_secret" to "" // Optional field
+            "scope" to "",
+            "client_id" to "",
+            "client_secret" to ""
         )
 
-        // Make the form-encoded request
         val result = httpClient.postFormUrlEncoded<LoginResponse>(
             route = "auth/login",
             formParameters = formParameters
@@ -56,6 +55,7 @@ class AuthRepositoryImpl @Inject constructor(
                     refreshToken = result.data.refreshToken,
                     userId = result.data.userId,
                     isPremium = result.data.isPremium,
+                    isAnonymous = result.data.isAnonymous,
                     remainingCredits = result.data.remainingCredits
                 )
             )
@@ -76,6 +76,7 @@ class AuthRepositoryImpl @Inject constructor(
                     refreshToken = result.data.refreshToken,
                     userId = result.data.userId,
                     isPremium = result.data.isPremium,
+                    isAnonymous = result.data.isAnonymous,
                     remainingCredits = result.data.remainingCredits
                 )
             )
@@ -90,10 +91,31 @@ class AuthRepositoryImpl @Inject constructor(
             } ?: run {
                 Result.Failure(DataError.Network.Unknown)
             }
-            //Result.Failure(DataError.Network.Unknown)
         } catch (e: Exception) {
             Result.Failure(DataError.Network.Unknown)
         }
+    }
+
+    override suspend fun anonymousLogin(): EmptyDataResult<DataError.Network> {
+        val result = httpClient.post<Unit, LoginResponse>(
+            route = "auth/register-anonymous",
+            body = Unit
+        )
+        
+        if (result is Result.Success) {
+            secureAuthDataStoreProvider.setValue(
+                AuthInfo(
+                    accessToken = result.data.accessToken,
+                    refreshToken = result.data.refreshToken,
+                    userId = result.data.userId,
+                    isPremium = result.data.isPremium,
+                    isAnonymous = result.data.isAnonymous,
+                    remainingCredits = result.data.remainingCredits
+                )
+            )
+        }
+        
+        return result.asEmptyDataResult()
     }
 
     override suspend fun register(
@@ -118,6 +140,7 @@ class AuthRepositoryImpl @Inject constructor(
                     refreshToken = "",
                     userId = result.data.id,
                     isPremium = false,
+                    isAnonymous = false,
                     remainingCredits = 0
                 )
             )
@@ -149,6 +172,7 @@ class AuthRepositoryImpl @Inject constructor(
                     refreshToken = result.data.refreshToken,
                     userId = result.data.userId,
                     isPremium = result.data.isPremium,
+                    isAnonymous = result.data.isAnonymous,
                     remainingCredits = result.data.remainingCredits
                 )
             )

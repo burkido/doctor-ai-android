@@ -32,3 +32,7 @@ val BlockIcon: ImageVector
 val VerifiedIcon: ImageVector
     @Composable
     get() = ImageVector.vectorResource(id = R.drawable.ic_baseline_verified_24)
+
+val AnonymousIcon: ImageVector
+    @Composable
+    get() = ImageVector.vectorResource(id = R.drawable.ic_domino_mask_24)

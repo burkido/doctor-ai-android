@@ -34,6 +34,7 @@ import com.burkido.auth.presentation.components.MedicineAIPasswordTextField
 import com.burkido.auth.presentation.extension.logForgotPasswordClick
 import com.burkido.auth.presentation.extension.logSignUpClick
 import com.burkido.auth.presentation.icons.EmailIcon
+import com.burkido.auth.presentation.login.components.AnonymousAuthenticationButton
 import com.burkido.auth.presentation.register.components.GoogleAuthenticationButton
 import com.burkido.presentation.designsystem.components.MedicineAIActionButton
 import com.burkido.presentation.designsystem.components.MedicineAIDialog
@@ -178,17 +179,28 @@ private fun LoginScreen(
             MedicineAIActionButton(
                 text = stringResource(id = R.string.login),
                 isLoading = state.isLoggingIn,
-                enabled = state.isLoginEnabled,
+                enabled = state.isLoginEnabled && !state.isAnyButtonLoading,
                 onClick = { onLoginExplicitlyTriggered() },
             )
             Spacer(modifier = Modifier.height(MaterialTheme.spacing.xlarge))
             GoogleAuthenticationButton(
                 text = stringResource(id = R.string.sign_up_with_google),
-                enabled = !state.isLoggingIn,
+                enabled = !state.isAnyButtonLoading,
+                isLoading = state.isGoogleLoading,
                 onClick = { onAction(LoginAction.OnGoogleClick) },
                 modifier = Modifier
                     .padding(top = MaterialTheme.spacing.medium)
                     .fillMaxWidth()
+            )
+            
+            Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
+            
+            AnonymousAuthenticationButton(
+                text = stringResource(id = R.string.continue_anonymously),
+                enabled = !state.isAnyButtonLoading,
+                isLoading = state.isAnonymousLoading,
+                onClick = { onAction(LoginAction.OnAnonymousClick) },
+                modifier = Modifier.fillMaxWidth()
             )
 
             val annotatedString = buildAnnotatedString {
