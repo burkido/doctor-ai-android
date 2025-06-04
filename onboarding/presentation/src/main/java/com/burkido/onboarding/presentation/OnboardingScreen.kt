@@ -63,9 +63,15 @@ fun OnboardingRoute(
 
     HandleOneTimeEvent(
         state = state,
-        condition = { it.navigateToLogin },
-        onEvent = onOnboardingCompleted,
-        onClear = { } // do not need reset because this page will be cleared from backstack
+        condition = { it.isCompleted },
+        onEvent = {
+            when (state.screenToNavigate) {
+                "LOGIN" -> onOnboardingCompleted()
+                "HOME" -> onOnboardingCompleted()
+                else -> Unit
+            }
+        },
+        onClear = { }
     )
 
     OnboardingScreen(onAction = viewModel::onAction)

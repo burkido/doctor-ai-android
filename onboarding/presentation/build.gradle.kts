@@ -15,4 +15,6 @@ dependencies {
     implementation(libs.lottie.compose)
 
     implementation(projects.core.domain)
+    implementation(projects.core.datastore)
+    implementation(projects.auth.domain)
 }

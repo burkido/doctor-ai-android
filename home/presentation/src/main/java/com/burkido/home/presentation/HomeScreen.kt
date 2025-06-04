@@ -132,7 +132,7 @@ fun HomeRoute(
         state = state.navigateToRegister,
         condition = { it },
         onEvent = onConvertToNormalUser,
-        onClear = { viewModel.onAction(HomeAction.OnConsumeSubscription) }
+        onClear = { viewModel.onAction(HomeAction.OnConsumeConvertToNormalUser) }
     )
 
     HomeScreen(

@@ -3,6 +3,8 @@ package com.burkido.medicineai
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.burkido.auth.domain.AuthRepository
+import com.burkido.core.datastore.DatastoreKeys
+import com.burkido.core.datastore.DatastoreProvider
 import com.burkido.core.datastore.SecureAuthDatastoreProvider
 import com.burkido.core.domain.UserPreferences
 import com.burkido.core.domain.result.Result
@@ -18,8 +20,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class MainViewModel @Inject constructor(
-    private val userPreferences: UserPreferences,
     private val authRepository: AuthRepository,
+    private val dataStoreProvider: DatastoreProvider,
     private val secureDataStore: SecureAuthDatastoreProvider
 ) : ViewModel() {
 
@@ -34,22 +36,43 @@ class MainViewModel @Inject constructor(
 
     private fun fetchInitialData() {
         viewModelScope.launch {
-
-            val startDestinationDeferred = async { userPreferences.getStartDestination() }
-            val meDeferred = async { authRepository.fetchMe() }
-
-            val startDestination = startDestinationDeferred.await()
-
-            _uiState.update {
-                it.copy(
-                    startDestination = startDestination,
-                    isCheckingAuth = false
+            val onboardingDeferred = async {
+                dataStoreProvider.readBooleanValue(
+                    key = DatastoreKeys.IS_ONBOARDING_COMPLETED,
+                    defaultValue = false
                 )
             }
+            val meDeferred = async { authRepository.fetchMe() }
 
-            when (val me = meDeferred.await()) {
-                is Result.Failure -> Unit
-                is Result.Success -> { secureDataStore.setIsPremium(me.data) }
+            val isOnboardingCompleted = onboardingDeferred.await()
+
+            if (!isOnboardingCompleted) {
+                _uiState.update {
+                    it.copy(startDestination = "ONBOARDING", isCheckingAuth = false)
+                }
+                return@launch
+            }
+
+            when (val meResult = meDeferred.await()) {
+                is Result.Success -> {
+                    secureDataStore.setIsPremium(meResult.data.isPremium)
+                    secureDataStore.setIsAnonymous(meResult.data.isAnonymous)
+
+                    _uiState.update {
+                        it.copy(startDestination = "HOME", isCheckingAuth = false)
+                    }
+                }
+
+                is Result.Failure -> {
+                    val anonLoginResult = authRepository.anonymousLogin()
+
+                    _uiState.update {
+                        it.copy(
+                            startDestination = if (anonLoginResult is Result.Success) "HOME" else "LOGIN",
+                            isCheckingAuth = false
+                        )
+                    }
+                }
             }
         }
     }
