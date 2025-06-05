@@ -294,7 +294,7 @@ class ChatViewModel @Inject constructor(
                 history = history, 
                 message = content, 
                 title = topic, 
-                namespace = "doctor-ai-test",
+                namespace = "doctor-ai",
                 language = identifiedLanguage
             )
             if (apiResult is Result.Failure) {
@@ -406,7 +406,7 @@ class ChatViewModel @Inject constructor(
                 history = history, 
                 message = message, 
                 title = topic, 
-                namespace = "doctor-ai-test",
+                namespace = "doctor-ai",
                 language = identifiedLanguage
             )
             if (apiResult is Result.Failure) {
