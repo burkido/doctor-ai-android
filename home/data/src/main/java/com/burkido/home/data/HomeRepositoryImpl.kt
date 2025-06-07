@@ -33,6 +33,7 @@ class HomeRepositoryImpl @Inject constructor(
         when (result) {
             is Result.Success -> {
                 secureAuthDatastoreProvider.setRemainingCredits(result.data.remainingCredits)
+                secureAuthDatastoreProvider.setIsAnonymous(result.data.isAnonymous)
             }
 
             is Result.Failure -> Unit
