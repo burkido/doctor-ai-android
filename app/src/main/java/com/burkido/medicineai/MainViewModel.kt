@@ -6,7 +6,6 @@ import com.burkido.auth.domain.AuthRepository
 import com.burkido.core.datastore.DatastoreKeys
 import com.burkido.core.datastore.DatastoreProvider
 import com.burkido.core.datastore.SecureAuthDatastoreProvider
-import com.burkido.core.domain.UserPreferences
 import com.burkido.core.domain.result.Result
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.async
@@ -36,15 +35,15 @@ class MainViewModel @Inject constructor(
 
     private fun fetchInitialData() {
         viewModelScope.launch {
-            val onboardingDeferred = async {
+            val isOnboardingCompletedDeferred = async {
                 dataStoreProvider.readBooleanValue(
                     key = DatastoreKeys.IS_ONBOARDING_COMPLETED,
                     defaultValue = false
                 )
             }
-            val meDeferred = async { authRepository.fetchMe() }
+            val hasAccessTokenDeferred = async { secureDataStore.readValue().accessToken.isNotEmpty() }
 
-            val isOnboardingCompleted = onboardingDeferred.await()
+            val isOnboardingCompleted = isOnboardingCompletedDeferred.await()
 
             if (!isOnboardingCompleted) {
                 _uiState.update {
@@ -53,25 +52,20 @@ class MainViewModel @Inject constructor(
                 return@launch
             }
 
-            when (val meResult = meDeferred.await()) {
-                is Result.Success -> {
-                    secureDataStore.setIsPremium(meResult.data.isPremium)
-                    secureDataStore.setIsAnonymous(meResult.data.isAnonymous)
+            val hasAccessToken = hasAccessTokenDeferred.await()
 
-                    _uiState.update {
-                        it.copy(startDestination = "HOME", isCheckingAuth = false)
-                    }
+            if (hasAccessToken) {
+                _uiState.update {
+                    it.copy(startDestination = "HOME", isCheckingAuth = false)
                 }
+            } else {
+                val anonLoginResult = authRepository.anonymousLogin()
 
-                is Result.Failure -> {
-                    val anonLoginResult = authRepository.anonymousLogin()
-
-                    _uiState.update {
-                        it.copy(
-                            startDestination = if (anonLoginResult is Result.Success) "HOME" else "LOGIN",
-                            isCheckingAuth = false
-                        )
-                    }
+                _uiState.update {
+                    it.copy(
+                        startDestination = if (anonLoginResult is Result.Success) "HOME" else "LOGIN",
+                        isCheckingAuth = false
+                    )
                 }
             }
         }
