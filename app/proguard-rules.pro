@@ -21,3 +21,5 @@
 
 # Keep custom exceptions (critical for readable crash reports)
 -keep public class * extends java.lang.Exception
+
+-keep class com.adapty.** { *; }

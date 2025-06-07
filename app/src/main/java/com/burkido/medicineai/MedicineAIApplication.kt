@@ -2,6 +2,8 @@ package com.burkido.medicineai
 
 import android.app.Application
 import android.util.Log
+import com.adapty.Adapty
+import com.adapty.models.AdaptyConfig
 import com.google.firebase.Firebase
 import com.google.firebase.crashlytics.crashlytics
 import dagger.hilt.android.HiltAndroidApp
@@ -15,8 +17,9 @@ class MedicineAIApplication : Application() {
 
         initializeTimber()
         configureCrashlytics()
+        configureAdapty()
     }
-    
+
     private fun initializeTimber() {
         if (BuildConfig.DEBUG) {
             Timber.plant(Timber.DebugTree())
@@ -30,6 +33,14 @@ class MedicineAIApplication : Application() {
         
         Firebase.crashlytics.setCustomKey("app_version_name", BuildConfig.VERSION_NAME)
         Firebase.crashlytics.setCustomKey("app_version_code", BuildConfig.VERSION_CODE)
+    }
+
+    private fun configureAdapty() {
+        Adapty.activate(
+            applicationContext,
+            AdaptyConfig.Builder("YOUR_ADAPTY_KEY_HERE")
+                .build()
+        )
     }
     
     /**

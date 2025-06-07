@@ -125,6 +125,10 @@ dependencies {
     // Mobile Ads
     implementation(libs.play.services.ads)
 
+    // Adapty
+    implementation(libs.adapty)
+    implementation(libs.adapty.ui)
+
     // Timber
     implementation(libs.timber)
 
