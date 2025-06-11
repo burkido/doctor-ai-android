@@ -182,7 +182,6 @@ class ChatViewModel @Inject constructor(
 
             if (idsResult is Result.Success) {
                 val messageIds = idsResult.data
-                Timber.d("[FTS] Message IDs: $messageIds")
 
                 _uiState.update {
                     it.copy(
@@ -559,7 +558,7 @@ class ChatViewModel @Inject constructor(
             combine(
                 chatRepository.getMessagesStream(inboxId),
                 secureAuthDataStoreProvider.readValueStream(),
-                adRepository.fetchAdUnitIdStream("reward-message-display")
+                adRepository.fetchAdUnitIdStream("reward-message-display-test")
             ) { messages, authInfo, ad ->
                 val isCreditSufficient = messages
                     .firstOrNull { it.role == "assistant" }

@@ -191,7 +191,7 @@ class InboxViewModel @Inject constructor(
             combine(
                 inboxRepository.getInboxStream(),
                 secureAuthDataStoreProvider.readValueStream().map { it.isPremium },
-                adRepository.fetchAdUnitIdStream("native-ad-inbox-item")
+                adRepository.fetchAdUnitIdStream("native-ad-inbox-item-test")
             ) { inboxItems, isPremium, ad ->
                 adUnitId = ad
                 val transformedItems = inboxItems
