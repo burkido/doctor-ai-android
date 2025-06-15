@@ -77,7 +77,7 @@ import java.time.ZoneId
  * @param selectedMessageIds Set of selected message IDs for multi-selection mode
  * @param listState State object for the lazy list
  * @param searchQuery Current search query to highlight in messages
- * @param searchResults List of messages that match the search query
+ * @param searchResultIds List of messages that match the search query
  * @param currentSearchResultIndex Index of the currently selected search result
  * @param onToggleSelection Callback when a message selection is toggled
  * @param onAssistantMessageAnimationIsOver Callback when typing animation completes
@@ -410,7 +410,7 @@ fun SourceCard(
     onClick: () -> Unit
 ) {
     val cardWidth by animateDpAsState(
-        targetValue = if (isExpanded) 240.dp else 160.dp,
+        targetValue = if (isExpanded) 280.dp else 160.dp,
         label = "cardWidth"
     )
 
@@ -454,20 +454,17 @@ private fun SourceCardContent(source: SourceUi, isExpanded: Boolean) {
             label = "progressAnimation"
         )
 
-        // Similarity progress bar
         SimilarityProgressBar(progressAnimation, source.similarityPercentage)
 
         Spacer(modifier = Modifier.height(MaterialTheme.spacing.small))
 
-        // Title
         Text(
             text = source.bookTitle,
             style = MaterialTheme.typography.titleSmall,
-            maxLines = if (isExpanded) 3 else 1,
+            maxLines = if (isExpanded) 5 else 1,
             overflow = TextOverflow.Ellipsis
         )
 
-        // Display authors and similarity badge differently depending on expanded state
         if (isExpanded) {
             ExpandedSourceDetails(source)
         } else {
