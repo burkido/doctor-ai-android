@@ -33,6 +33,7 @@ class AdRepositoryImpl @Inject constructor(
     }
 
     override fun fetchAdUnitIdStream(adName: String): Flow<String> = flow {
+        emit("1")
         val localAd = localAdDataSource.getAllAds().firstOrNull { it.name == adName }
 
         if (isAdOutdated(adName)) {

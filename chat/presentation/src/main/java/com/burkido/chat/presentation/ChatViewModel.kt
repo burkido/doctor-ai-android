@@ -288,11 +288,11 @@ class ChatViewModel @Inject constructor(
             val history = _uiState.value.messages.map { it.toDomain().toHistoryItem() }
 
             val identifiedLanguage = languageIdentifierRepository.identifyLanguage(content)
-            
+
             val apiResult = chatRepository.postMessage(
-                history = history, 
-                message = content, 
-                title = topic, 
+                history = history,
+                message = content,
+                title = topic,
                 namespace = "doctor-ai",
                 language = identifiedLanguage
             )
@@ -402,9 +402,9 @@ class ChatViewModel @Inject constructor(
             Timber.d("[LANGUAGE] Identified language for resend: $identifiedLanguage")
 
             val apiResult = chatRepository.postMessage(
-                history = history, 
-                message = message, 
-                title = topic, 
+                history = history,
+                message = message,
+                title = topic,
                 namespace = "doctor-ai",
                 language = identifiedLanguage
             )
@@ -546,10 +546,9 @@ class ChatViewModel @Inject constructor(
     private fun handleParameters() {
         viewModelScope.launch {
             _uiState.update { it.copy(chatTitle = title.ifEmpty { topic }) }
-            
-            // Load ad unit ID asynchronously
+
             launch { loadAdUnitId() }
-            
+
             if (inboxId != -1L) {
                 // Only load existing chat history if we have a valid inbox ID
                 getChatHistory()
@@ -559,6 +558,7 @@ class ChatViewModel @Inject constructor(
 
     private fun getChatHistory() {
         viewModelScope.launch {
+            // combine requires all flows to emit at least once to return the first value. So fetch adUnitId out of the combine
             combine(
                 chatRepository.getMessagesStream(inboxId),
                 secureAuthDataStoreProvider.readValueStream()
@@ -580,16 +580,13 @@ class ChatViewModel @Inject constructor(
     }
 
     private suspend fun loadAdUnitId() {
-        adRepository.fetchAdUnitIdStream("reward-message-display-test")
-            .collectLatest { adUnitId ->
-                _uiState.update { state ->
-                    state.copy(adUnitId = adUnitId)
-                }
-            }
+        val adUnitId = adRepository.fetchAdUnitId("reward-message-display-test")
+        _uiState.update { state ->
+            state.copy(adUnitId = adUnitId)
+        }
     }
 
     private fun updateSearchResultIndex(newIndex: Int) {
-        Timber.d(" [THREAD] Current thread is: ${Thread.currentThread().name}")
         val resultId = _uiState.value.searchResultIds.getOrNull(newIndex)
         val messageIndex = _uiState.value.messages.indexOfFirst { it.id == resultId }
 
