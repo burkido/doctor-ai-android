@@ -3,7 +3,9 @@ package com.burkido.home.presentation.components
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -20,6 +22,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.burkido.home.presentation.model.ExploreTopicItemUi
@@ -65,40 +68,49 @@ fun ExploreTopicItem(
         loadingPrimaryColor = MaterialTheme.colorScheme.surface,
         loadingContainerColor = MaterialTheme.colorScheme.surfaceContainer,
         modifier = Modifier
-            .padding(MaterialTheme.spacing.medium)
+            .padding(MaterialTheme.spacing.small)
             .clip(MaterialTheme.shapes.medium)
     ) {
         Column(
             modifier = Modifier
+                .fillMaxWidth()
+                .height(140.dp)
                 .background(MaterialTheme.colorScheme.surfaceContainer)
                 .clickable { onClick() }
-                .padding(MaterialTheme.spacing.medium)
+                .padding(MaterialTheme.spacing.medium),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Icon(
                 imageVector = ImageVector.vectorResource(id = item.icon),
                 contentDescription = item.title,
                 tint = MaterialTheme.colorScheme.onBackground,
-                modifier = Modifier
-                    .size(40.dp)
-                    .align(Alignment.CenterHorizontally)
+                modifier = Modifier.size(32.dp)
             )
+            
+            Spacer(modifier = Modifier.height(MaterialTheme.spacing.small))
+            
             Text(
                 text = item.title,
                 color = MaterialTheme.colorScheme.onBackground,
                 textAlign = TextAlign.Center,
                 style = MaterialTheme.typography.titleSmall,
-                modifier = Modifier
-                    .padding(top = MaterialTheme.spacing.small)
-                    .align(Alignment.CenterHorizontally)
+                modifier = Modifier.fillMaxWidth(),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
+            
+            Spacer(modifier = Modifier.height(MaterialTheme.spacing.extraSmall))
+            
             Text(
-                text = item.description,
+                text = stringResource(item.description),
                 color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f),
                 textAlign = TextAlign.Center,
                 style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier
-                    .padding(top = MaterialTheme.spacing.extraSmall)
-                    .align(Alignment.CenterHorizontally)
+                    .fillMaxWidth()
+                    .weight(1f), // Takes remaining space
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis
             )
         }
     }
@@ -109,21 +121,21 @@ fun ExploreTopicItem(
 fun ExploreTopicsPreview() {
     val sampleItems = listOf(
         ExploreTopicItemUi(
-            title = "Infectious Diseases",
-            topic = "Infectious Diseases",
-            description = "Learn about infectious diseases.",
+            title = "Biochemistry",
+            topic = "Biochemistry",
+            description = R.string.biochemistry_description,
             icon = R.drawable.ic_outline_bolt_24
         ),
         ExploreTopicItemUi(
-            title = "Autoimmune & Chronic Diseases",
-            topic = "Autoimmune & Chronic Diseases",
-            description = "Learn about autoimmune and chronic diseases.",
+            title = "Neurology",
+            topic = "Neurology",
+            description = R.string.neurology_description,
             icon = R.drawable.ic_outline_bolt_24
         ),
         ExploreTopicItemUi(
-            title = "Public Health & Preventive Medicine",
-            topic = "Public Health & Preventive Medicine",
-            description = "Learn about public health and preventive medicine.",
+            title = "Pathology",
+            topic = "Pathology",
+            description = R.string.pathology_description,
             icon = R.drawable.ic_outline_bolt_24
         )
     )

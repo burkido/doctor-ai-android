@@ -154,8 +154,9 @@ private fun HomeScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.surface),
+        horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small),
+        verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small),
         columns = GridCells.Fixed(2),
-        horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium),
     ) {
         item(span = { GridItemSpan(maxLineSpan) }) {
             UserRelatedTopBar(
@@ -167,7 +168,9 @@ private fun HomeScreen(
                 onProfileClick = { isProfileExpanded = true }
             )
         }
-        item { Spacer(modifier = Modifier.height(100.dp)) }
+        item(span = { GridItemSpan(maxLineSpan) }) { 
+            Spacer(modifier = Modifier.height(16.dp)) 
+        }
         item(span = { GridItemSpan(maxLineSpan) }) {
             MessageWriter(
                 onVoiceInputClick = { /* Not yet implemented */ },
@@ -252,15 +255,15 @@ private fun HomeScreen(
 fun HomePreview() {
     val topicItems = listOf(
         ExploreTopicItemUi(
-            title = "Cardiology",
-            topic = "cardiology",
-            description = "Cardiology is the study of the heart and its functions in health and disease.",
+            title = "Anatomy",
+            topic = "Anatomy",
+            description = R.string.anatomy_description,
             icon = R.drawable.ic_outline_help_24
         ),
         ExploreTopicItemUi(
-            title = "Neurology",
-            topic = "neurology",
-            description = "Neurology is the branch of medicine dealing with disorders of the nervous system.",
+            title = "Gynecology",
+            topic = "Gynecology",
+            description = R.string.gynecology_description,
             icon = R.drawable.ic_outline_help_24
         )
     )

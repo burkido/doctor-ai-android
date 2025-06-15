@@ -32,7 +32,7 @@ import com.burkido.presentation.ui.UiText
  */
 data class HomeState(
     val id: String = "",
-    val isLoading: Boolean = true,
+    val isLoading: Boolean = false,
     val isPremium: Boolean = false,
     val isAnonymous: Boolean = false,
     val remainingCreditCount: Short = 0,
