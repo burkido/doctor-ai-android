@@ -25,6 +25,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.burkido.chat.domain.Chat
 import com.burkido.chat.presentation.components.AdHandler
 import com.burkido.chat.presentation.components.AnimatedBlurryText
 import com.burkido.chat.presentation.components.BottomSheetHandler
@@ -76,6 +77,7 @@ fun ChatScreen(
                     viewModel.onAction(action)
                     onNewChatClick()
                 }
+
                 else -> viewModel.onAction(action)
             }
         }
@@ -100,11 +102,11 @@ private fun ChatScreen(
             bottomSheetHandler.showCreditBottomSheet()
         }
     }
-    
+
     LaunchedEffect(state.isPremium, adHandler.rewardedAd, adHandler.isAdLoading) {
         adHandler.loadRewardedAd()
     }
-    
+
     LaunchedEffect(adHandler.showAdTrigger) {
         if (adHandler.showAdTrigger) {
             bottomSheetHandler.hideCreditBottomSheet()
@@ -116,8 +118,12 @@ private fun ChatScreen(
         topBar = {
             ChatTopAppBar(
                 state = state,
-                onAction = onAction,
-                onRenameClick = { bottomSheetHandler.showChatRenameBottomSheet() }
+                onAction = {
+                    when (it) {
+                        ChatAction.OnRenameClick -> bottomSheetHandler.showChatRenameBottomSheet()
+                        else -> onAction(it)
+                    }
+                },
             )
         },
         contentWindowInsets = ScaffoldDefaults
@@ -142,18 +148,13 @@ private fun ChatScreen(
 private fun ChatTopAppBar(
     state: ChatState,
     onAction: (ChatAction) -> Unit,
-    onRenameClick: () -> Unit
 ) {
     ChatTopBar(
         topicTitle = state.chatTitle,
         selectedCount = state.selectedMessageIds.size,
         topBarState = state.topBarState,
         onBackClick = { onAction(ChatAction.OnBackClick) },
-        onRenameClick = { 
-            // Log rename click before showing the bottom sheet
-            onAction(ChatAction.OnRenameClick)
-            onRenameClick() 
-        },
+        onRenameClick = { onAction(ChatAction.OnRenameClick) },
         onDeleteChatClick = { onAction(ChatAction.OnDeleteChatClick) },
         onNewChatClick = { onAction(ChatAction.OnNewChatClick) },
         onSearchClick = { onAction(ChatAction.OnSearchClick) },
@@ -165,8 +166,8 @@ private fun ChatTopAppBar(
         searchResultCount = state.searchResultCount,
         currentSearchResultIndex = state.currentSearchResultIndex,
         isSearchActive = state.isSearchActive,
-        onDeleteSelectedMessages = { 
-            onAction(ChatAction.OnDeleteSelectedMessages(state.selectedMessageIds)) 
+        onDeleteSelectedMessages = {
+            onAction(ChatAction.OnDeleteSelectedMessages(state.selectedMessageIds))
         },
         onClearSelection = { onAction(ChatAction.OnClearSelections) }
     )
@@ -210,7 +211,7 @@ private fun ChatContent(
                 .imePadding(),
             userInputState = state.messageState,
             onClickSendMessage = {
-                onAction(ChatAction.OnSendMessage(state.messageState.text.toString())) 
+                onAction(ChatAction.OnSendMessage(state.messageState.text.toString()))
             },
         )
 
@@ -235,7 +236,7 @@ private fun MessagesList(
             listState.animateScrollToItem(0)
         }
     }
-    
+
     ChatMessages(
         modifier = Modifier.fillMaxSize(),
         isCreditSufficient = state.isCreditSufficient,
@@ -297,7 +298,7 @@ private fun BottomSheets(
         isExpanded = bottomSheetHandler.isChatRenameBottomSheetExpanded,
         onDismiss = { bottomSheetHandler.hideChatRenameBottomSheet() },
         onRenameClick = {
-            onAction(ChatAction.OnChatRenamed)
+            onAction(ChatAction.OnChatRenamed(it))
             bottomSheetHandler.hideChatRenameBottomSheet()
         },
         renameInputState = state.updatableChatTitleState

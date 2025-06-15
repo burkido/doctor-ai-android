@@ -26,9 +26,10 @@ fun ChatRenameBottomSheet(
     isExpanded: Boolean,
     renameInputState: String,
     onDismiss: () -> Unit,
-    onRenameClick: () -> Unit
+    onRenameClick: (String) -> Unit
 ) {
     if (isExpanded) {
+        val textFieldState = rememberTextFieldState(initialText = renameInputState)
         MedicineAIBottomModalSheet(onDismissRequest = onDismiss) {
             Column(
                 modifier = Modifier
@@ -42,10 +43,8 @@ fun ChatRenameBottomSheet(
                     modifier = Modifier.align(Alignment.CenterHorizontally)
                 )
                 Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
-                
-                // Create a temporary TextFieldState from the String
-                val textFieldState = rememberTextFieldState(initialText = renameInputState)
-                
+
+
                 MedicineAITextField(
                     state = textFieldState,
                     startIcon = Icons.Outlined.Edit,
@@ -60,7 +59,7 @@ fun ChatRenameBottomSheet(
                     text = stringResource(id = R.string.rename),
                     isLoading = false,
                     enabled = textFieldState.text.isNotEmpty(),
-                    onClick = onRenameClick
+                    onClick = { onRenameClick(textFieldState.text.toString()) }
                 )
             }
         }

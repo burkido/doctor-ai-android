@@ -2,7 +2,7 @@ package com.burkido.chat.presentation
 
 sealed interface ChatAction {
     data object OnBackClick : ChatAction
-    data object OnChatRenamed : ChatAction
+    data class OnChatRenamed(val updatedChatTitle: String) : ChatAction
     data object OnDeleteChatClick : ChatAction
     data object OnNewChatClick : ChatAction
     data object OnRenameClick : ChatAction

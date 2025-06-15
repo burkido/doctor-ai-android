@@ -67,7 +67,7 @@ class ChatViewModel @Inject constructor(
     fun onAction(action: ChatAction) {
         when (action) {
             ChatAction.OnBackClick -> onBackClick()
-            ChatAction.OnChatRenamed -> onChatRenamed()
+            is ChatAction.OnChatRenamed -> onChatRenamed(action.updatedChatTitle)
             ChatAction.OnDeleteChatClick -> onClearChat()
             ChatAction.OnRenameClick -> onRenameClick()
             ChatAction.OnSearchClick -> onSearchClick()
@@ -108,16 +108,15 @@ class ChatViewModel @Inject constructor(
         }
     }
 
-    private fun onChatRenamed() {
+    private fun onChatRenamed(updatedChatTitle: String) {
         viewModelScope.launch {
             val oldTitle = _uiState.value.chatTitle
-            val updatedTitle = _uiState.value.updatableChatTitleState
-            _uiState.update { it.copy(chatTitle = updatedTitle) }
-            chatRepository.updateChatTitle(inboxId, updatedTitle)
+            _uiState.update { it.copy(chatTitle = updatedChatTitle) }
+            chatRepository.updateChatTitle(inboxId, updatedChatTitle)
 
             logger.logRenameChatSubmit(
                 oldTitle = oldTitle,
-                newTitle = updatedTitle,
+                newTitle = updatedChatTitle,
                 chatId = inboxId
             )
         }
