@@ -50,4 +50,17 @@
     <string name="anonymous_user_info_msg">You\'re using the app anonymously. Sign up a free account with your email to unlock more features and earn extra credits!</string>
     <string name="sign_up_from_anonymous">Sign Up to Unlock More</string>
     <string name="app_name">DoctorAI</string>
+    <string name="anatomy_description">Detailed study of the body structure</string>
+    <string name="physiology_description">Core principles of body function</string>
+    <string name="biochemistry_description">Illustrated guide to biochemical processes</string>
+    <string name="cell_biology_description">Fundamentals of cellular and molecular biology</string>
+    <string name="pathology_description">Detailed explanation of disease mechanisms</string>
+    <string name="pharmacology_description">Drug mechanisms and clinical uses</string>
+    <string name="immunology_description">Core concepts of the immune system</string>
+    <string name="internal_medicine_description">Essential internal medicine reference</string>
+    <string name="neurology_description">Clinical guide to neurological disorders</string>
+    <string name="gynecology_description">Comprehensive gynecologic conditions and care</string>
+    <string name="pediatrics_description">Complete care guide for children</string>
+    <string name="quiz_description">USMLE Preperation</string>
+    <string name="default_description">General medical content and concepts</string>
 </resources>
