@@ -546,6 +546,10 @@ class ChatViewModel @Inject constructor(
     private fun handleParameters() {
         viewModelScope.launch {
             _uiState.update { it.copy(chatTitle = title.ifEmpty { topic }) }
+            
+            // Load ad unit ID asynchronously
+            launch { loadAdUnitId() }
+            
             if (inboxId != -1L) {
                 // Only load existing chat history if we have a valid inbox ID
                 getChatHistory()
@@ -557,9 +561,8 @@ class ChatViewModel @Inject constructor(
         viewModelScope.launch {
             combine(
                 chatRepository.getMessagesStream(inboxId),
-                secureAuthDataStoreProvider.readValueStream(),
-                adRepository.fetchAdUnitIdStream("reward-message-display-test")
-            ) { messages, authInfo, ad ->
+                secureAuthDataStoreProvider.readValueStream()
+            ) { messages, authInfo ->
                 val isCreditSufficient = messages
                     .firstOrNull { it.role == "assistant" }
                     ?.hasSufficientCredit ?: true
@@ -569,12 +572,20 @@ class ChatViewModel @Inject constructor(
                         messages = messages.map { it.toUi() },
                         isPremium = authInfo.isPremium,
                         isCreditSufficient = isCreditSufficient,
-                        remainingCredit = authInfo.remainingCredits,
-                        adUnitId = ad
+                        remainingCredit = authInfo.remainingCredits
                     )
                 }
             }.collectLatest { /* No-op, just collect the flow */ }
         }
+    }
+
+    private suspend fun loadAdUnitId() {
+        adRepository.fetchAdUnitIdStream("reward-message-display-test")
+            .collectLatest { adUnitId ->
+                _uiState.update { state ->
+                    state.copy(adUnitId = adUnitId)
+                }
+            }
     }
 
     private fun updateSearchResultIndex(newIndex: Int) {

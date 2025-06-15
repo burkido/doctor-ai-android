@@ -20,6 +20,7 @@ import com.burkido.core.domain.result.Result
 import com.burkido.core.domain.result.map
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
@@ -32,16 +33,20 @@ class ChatRepositoryImpl @Inject constructor(
 
     override fun getMessagesStream(inboxId: Long): Flow<List<Message>> {
         return secureAuthDatastoreProvider.readValueStream()
-            .flatMapLatest { authInfo ->
-                localChatDataSource.getChatStream(inboxId, authInfo.userId)
+            .map { it.userId } // Only map to userId to avoid unnecessary emissions
+            .distinctUntilChanged() // Only emit when userId actually changes
+            .flatMapLatest { userId ->
+                localChatDataSource.getChatStream(inboxId, userId)
                     .map { messages -> messages.map { it.toDomain() } }
             }
     }
     
     override fun getInboxesStream(): Flow<List<Inbox>> {
         return secureAuthDatastoreProvider.readValueStream()
-            .flatMapLatest { authInfo ->
-                localChatDataSource.getInboxesByUserId(authInfo.userId)
+            .map { it.userId } // Only map to userId to avoid unnecessary emissions
+            .distinctUntilChanged() // Only emit when userId actually changes
+            .flatMapLatest { userId ->
+                localChatDataSource.getInboxesByUserId(userId)
                     .map { inboxes -> inboxes.map { it.toDomain() } }
             }
     }

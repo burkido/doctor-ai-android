@@ -188,12 +188,13 @@ class InboxViewModel @Inject constructor(
 
     private fun collectInbox() {
         viewModelScope.launch {
+            // Load ad unit ID asynchronously
+            launch { loadAdUnitId() }
+            
             combine(
                 inboxRepository.getInboxStream(),
-                secureAuthDataStoreProvider.readValueStream().map { it.isPremium },
-                adRepository.fetchAdUnitIdStream("native-ad-inbox-item-test")
-            ) { inboxItems, isPremium, ad ->
-                adUnitId = ad
+                secureAuthDataStoreProvider.readValueStream().map { it.isPremium }
+            ) { inboxItems, isPremium ->
                 val transformedItems = inboxItems
                     .map { it.toUi(isPremium) }
                     .transformToListWithAds(isPremium)
@@ -292,6 +293,11 @@ class InboxViewModel @Inject constructor(
             continuation.invokeOnCancellation {
             }
         }
+
+    private suspend fun loadAdUnitId() {
+        adRepository.fetchAdUnitIdStream("native-ad-inbox-item-test")
+            .collect { adUnitId = it }
+    }
 
     override fun onCleared() {
         super.onCleared()
