@@ -15,8 +15,8 @@ enum class TopLevelDestination(
     val route: KClass<*>
 ) {
     HOME(
-        selectedIcon = com.medicineai.core.presentation.designsystem.R.drawable.ic_outline_bolt_24,
-        unselectedIcon = com.medicineai.home.presentation.R.drawable.ic_outline_bolt_24,
+        selectedIcon = R.drawable.ic_home_health_24,
+        unselectedIcon = R.drawable.ic_home_health_24,
         iconTextId = R.string.app_name,
         titleTextId = R.string.home,
         route = HomeRoute::class

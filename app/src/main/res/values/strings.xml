@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">MedicineAI</string>
+    <string name="app_name">DoctorAI</string>
     <string name="home">Home</string>
     <string name="inbox">Inbox</string>
 </resources>

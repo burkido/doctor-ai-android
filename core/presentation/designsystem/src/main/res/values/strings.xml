@@ -4,7 +4,7 @@
     <string name="hide_password">Hide password</string>
     <string name="go_back">Go back</string>
     <string name="open_menu">Open menu</string>
-    <string name="app_name">MedicineAI</string>
+    <string name="app_name">DoctorAI</string>
 
     <!-- Preview -->
     <string name="timer_button_enabled_send">Resend in</string>

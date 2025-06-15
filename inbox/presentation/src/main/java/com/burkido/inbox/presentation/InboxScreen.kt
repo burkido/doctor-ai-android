@@ -32,7 +32,7 @@ fun InboxRoute(
     HandleOneTimeEvent(
         state = state.navigateToChat,
         condition = { it },
-        onEvent = { onChatClick(state.clickedInboxId, state.clickedInboxTopic, state.clickedInboxTitle, state.clickedInboxIcon) },
+        onEvent = { onChatClick(state.clickedInboxId, state.clickedInboxTitle, state.clickedInboxTopic, state.clickedInboxIcon) },
         onClear = { viewModel.onAction(InboxAction.OnConsumeNavigateToChat) }
     )
 
