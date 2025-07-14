@@ -1,6 +1,6 @@
 [versions]
 activityCompose = "1.10.1"
-adapty = "3.8.0"
+adaptyBom = "3.8.0"
 agp = "8.6.1"
 androidTools = "31.9.0"
 androidxHiltNavigationCompose = "1.2.0"
@@ -59,8 +59,9 @@ uiTextGoogleFonts = "1.7.8"
 firebaseAuthKtx = "23.2.0"
 
 [libraries]
-adapty = { group = "io.adapty", name = "android-sdk", version.ref = "adapty" }
-adapty-ui = { group = "io.adapty", name = "android-ui", version.ref = "adapty" }
+adapty-bom = { module = "io.adapty:adapty-bom", version.ref = "adaptyBom" }
+adapty = { module = "io.adapty:android-sdk" }
+adapty-ui = { module = "io.adapty:android-ui" }
 androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
 androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
 androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3-android", version.ref = "material3" }
