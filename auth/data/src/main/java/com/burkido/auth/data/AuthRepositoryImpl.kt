@@ -89,10 +89,10 @@ class AuthRepositoryImpl @Inject constructor(
             googleAuthClient.connectSocialAccount()?.let { socialLoginResult ->
                 Result.Success(socialLoginResult)
             } ?: run {
-                Result.Failure(DataError.Network.Unknown)
+                Result.Failure(DataError.Network.Server(message = "Google sign-in failed: No result returned"))
             }
         } catch (e: Exception) {
-            Result.Failure(DataError.Network.Unknown)
+            Result.Failure(DataError.Network.Server(message = e.message ?: "Unknown error during Google sign-in"))
         }
     }
 

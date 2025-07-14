@@ -42,6 +42,9 @@ android {
             configure<CrashlyticsExtension> {
                 mappingFileUploadEnabled = true
             }
+            ndk {
+                debugSymbolLevel = "FULL"
+            }
         }
     }
 
