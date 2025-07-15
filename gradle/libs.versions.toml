@@ -1,6 +1,6 @@
 [versions]
 activityCompose = "1.10.1"
-adaptyBom = "3.8.0"
+adaptyBom = "3.8.4"
 agp = "8.6.1"
 androidTools = "31.9.0"
 androidxHiltNavigationCompose = "1.2.0"

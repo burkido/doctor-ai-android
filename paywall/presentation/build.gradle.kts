@@ -11,8 +11,9 @@ android {
 dependencies {
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.timber)
-
     implementation(platform(libs.adapty.bom))
     implementation(libs.adapty)
     implementation(libs.adapty.ui)
+
+    implementation(projects.paywall.domain)
 }

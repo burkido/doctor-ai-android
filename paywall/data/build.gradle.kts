@@ -11,5 +11,10 @@ android {
 dependencies {
     implementation(libs.timber)
 
+    implementation(platform(libs.adapty.bom))
+    implementation(libs.adapty)
+
     implementation(projects.paywall.domain)
+    implementation(projects.core.common)
+    implementation(projects.core.domain)
 }

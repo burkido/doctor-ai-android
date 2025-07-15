@@ -25,7 +25,7 @@ android {
 
     buildTypes {
         debug {
-            applicationIdSuffix = ".debug"
+            //applicationIdSuffix = ".debug"
             configure<CrashlyticsExtension> {
                 mappingFileUploadEnabled = false
             }
@@ -91,6 +91,9 @@ dependencies {
 
     implementation(projects.home.presentation)
     implementation(projects.home.data)
+
+    implementation(projects.paywall.presentation)
+    implementation(projects.paywall.data)
 
     implementation(projects.inbox.presentation)
     implementation(projects.inbox.data)

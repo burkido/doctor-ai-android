@@ -35,39 +35,45 @@ class MainViewModel @Inject constructor(
 
     private fun fetchInitialData() {
         viewModelScope.launch {
-            val isOnboardingCompletedDeferred = async {
-                dataStoreProvider.readBooleanValue(
-                    key = DatastoreKeys.IS_ONBOARDING_COMPLETED,
-                    defaultValue = false
-                )
-            }
-            val hasAccessTokenDeferred = async { secureDataStore.readValue().accessToken.isNotEmpty() }
-
-            val isOnboardingCompleted = isOnboardingCompletedDeferred.await()
-
-            if (!isOnboardingCompleted) {
-                _uiState.update {
-                    it.copy(startDestination = "ONBOARDING", isCheckingAuth = false)
-                }
-                return@launch
-            }
-
-            val hasAccessToken = hasAccessTokenDeferred.await()
-
-            if (hasAccessToken) {
-                _uiState.update {
-                    it.copy(startDestination = "HOME", isCheckingAuth = false)
-                }
-            } else {
-                val anonLoginResult = authRepository.anonymousLogin()
-
-                _uiState.update {
-                    it.copy(
-                        startDestination = if (anonLoginResult is Result.Success) "HOME" else "LOGIN",
-                        isCheckingAuth = false
-                    )
-                }
-            }
+            _uiState.update { it.copy(isCheckingAuth = false, startDestination = "PAYWALL") }
         }
     }
+
+//    private fun fetchInitialData() {
+//        viewModelScope.launch {
+//            val isOnboardingCompletedDeferred = async {
+//                dataStoreProvider.readBooleanValue(
+//                    key = DatastoreKeys.IS_ONBOARDING_COMPLETED,
+//                    defaultValue = false
+//                )
+//            }
+//            val hasAccessTokenDeferred = async { secureDataStore.readValue().accessToken.isNotEmpty() }
+//
+//            val isOnboardingCompleted = isOnboardingCompletedDeferred.await()
+//
+//            if (!isOnboardingCompleted) {
+//                _uiState.update {
+//                    it.copy(startDestination = "ONBOARDING", isCheckingAuth = false)
+//                }
+//                return@launch
+//            }
+//
+//            val hasAccessToken = hasAccessTokenDeferred.await()
+//
+//            if (hasAccessToken) {
+//                _uiState.update {
+//                    it.copy(startDestination = "HOME", isCheckingAuth = false)
+//                }
+//            } else {
+//                val anonLoginResult = authRepository.anonymousLogin()
+//
+//                _uiState.update {
+//                    it.copy(
+//                        startDestination = if (anonLoginResult is Result.Success) "HOME" else "LOGIN",
+//                        isCheckingAuth = false
+//                    )
+//                }
+//            }
+//        }
+//    }
 }

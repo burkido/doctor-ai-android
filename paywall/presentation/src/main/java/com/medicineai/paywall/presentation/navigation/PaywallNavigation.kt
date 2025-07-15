@@ -4,6 +4,7 @@ import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavOptions
 import androidx.navigation.compose.composable
+import com.medicineai.paywall.presentation.PaywallRoute
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -16,9 +17,11 @@ fun NavController.navigateToPaywall(
 }
 
 fun NavGraphBuilder.paywallScreen(
-    onBackClick: () -> Unit
+    onBackClick: () -> Unit,
 ) {
     composable<PaywallRoute> {
-
+        PaywallRoute(
+            onBackClick = onBackClick
+        )
     }
 }
