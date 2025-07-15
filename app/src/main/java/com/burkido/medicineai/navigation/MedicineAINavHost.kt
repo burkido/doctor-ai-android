@@ -23,5 +23,6 @@ fun MedicineAINavHost(
         onboardingGraph(appState.navController)
         authGraph(appState.navController)
         homeGraph(appState.navController)
+        paywallGraph(appState.navController)
     }
 }

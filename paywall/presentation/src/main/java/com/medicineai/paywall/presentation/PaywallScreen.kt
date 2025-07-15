@@ -1,30 +1,39 @@
 package com.medicineai.paywall.presentation
 
-import android.app.Activity
-import androidx.activity.compose.LocalActivity
-import androidx.compose.foundation.layout.*
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import android.content.Context
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ElevatedButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.viewinterop.AndroidView
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.adapty.models.AdaptyPaywall
 import com.adapty.models.AdaptyPaywallProduct
 import com.adapty.models.AdaptyProfile
 import com.adapty.ui.AdaptyPaywallScreen
-import com.adapty.ui.AdaptyPaywallView
 import com.adapty.ui.AdaptyUI
 import com.adapty.ui.listeners.AdaptyUiDefaultEventListener
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
+import timber.log.Timber
 
 @Composable
 fun PaywallRoute(
-    onBackClick: (() -> Unit)? = null,
+    onCloseClick: () -> Unit,
     viewModel: PaywallViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -37,7 +46,7 @@ fun PaywallRoute(
 
     PaywallScreen(
         state = state,
-        onBackClick = onBackClick,
+        onCloseClick = onCloseClick,
         onRetry = { viewModel.loadPaywall(placementId) }
     )
 }
@@ -45,9 +54,11 @@ fun PaywallRoute(
 @Composable
 private fun PaywallScreen(
     state: PaywallState,
-    onBackClick: (() -> Unit)? = null,
+    onCloseClick: () -> Unit,
     onRetry: () -> Unit = {}
 ) {
+    var showPaywall by remember { mutableStateOf(true) }
+
     Box(
         modifier = Modifier.fillMaxSize()
     ) {
@@ -57,7 +68,7 @@ private fun PaywallScreen(
                     modifier = Modifier.align(Alignment.Center)
                 )
             }
-            
+
             state.error != null -> {
                 ErrorContent(
                     error = state.error,
@@ -65,27 +76,35 @@ private fun PaywallScreen(
                     modifier = Modifier.align(Alignment.Center)
                 )
             }
-            
+
             state.paywall != null && state.products.isNotEmpty() -> {
                 if (state.viewConfiguration != null) {
-                    AdaptyPaywallContent(
-                        paywall = state.paywall,
-                        products = state.products,
-                        viewConfiguration = state.viewConfiguration,
-                        onBackClick = onBackClick
-                    )
+                    if (showPaywall) {
+                        AdaptyPaywallContent(
+                            products = state.products,
+                            viewConfiguration = state.viewConfiguration,
+                            //onCloseClick = onCloseClick
+                            onCloseClick = { showPaywall = false }
+                        )
+                    } else {
+                        Box(
+                            modifier = Modifier.fillMaxSize(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            ElevatedButton(
+                                onClick = { showPaywall = !showPaywall },
+                                modifier = Modifier.padding(16.dp)
+                            ) {
+                                Text("Trigger Paywall")
+                            }
+                        }
+                    }
                 } else {
-                    // Show loading while waiting for view configuration
-                    Column(
-                        modifier = Modifier.align(Alignment.Center),
-                        horizontalAlignment = Alignment.CenterHorizontally
+                    Box(
+                        modifier = Modifier,
+                        contentAlignment = Alignment.Center
                     ) {
                         CircularProgressIndicator()
-                        Spacer(modifier = Modifier.height(16.dp))
-                        Text(
-                            text = "Loading paywall...",
-                            style = MaterialTheme.typography.bodyMedium
-                        )
                     }
                 }
             }
@@ -95,53 +114,38 @@ private fun PaywallScreen(
 
 @Composable
 private fun AdaptyPaywallContent(
-    paywall: AdaptyPaywall,
     products: List<AdaptyPaywallProduct>,
     viewConfiguration: AdaptyUI.LocalizedViewConfiguration?,
-    onBackClick: (() -> Unit)?
+    onCloseClick: () -> Unit
 ) {
     if (viewConfiguration != null) {
-        AndroidView(
-            factory = { context ->
-                AdaptyPaywallView(context).apply {
-                    val eventListener = object : AdaptyUiDefaultEventListener() {
-
-                        override fun onRestoreSuccess(
-                            profile: AdaptyProfile,
-                            context: android.content.Context
-                        ) {
-                            // Check if user has premium access
-                            if (profile.accessLevels["premium"]?.isActive == true) {
-                                onBackClick?.invoke()
-                            }
+        AdaptyPaywallScreen(
+            viewConfiguration = viewConfiguration,
+            products = products,
+            eventListener = object : AdaptyUiDefaultEventListener() {
+                override fun onActionPerformed(action: AdaptyUI.Action, context: Context) {
+                    //super.onActionPerformed(action, context)
+                    when (action) {
+                        AdaptyUI.Action.Close -> {
+                            Timber.d("Paywall closed by user")
+                            onCloseClick()
                         }
-                        
-
+                        else -> Unit
                     }
+                }
 
-                    // Custom tags for personalization
-                    val customTags = mapOf(
-                        "USERNAME" to "User",
-                        "CITY" to "Unknown"
-                    )
-
-                    showPaywall(
-                        viewConfiguration,
-                        products,
-                        eventListener,
-                        tagResolver = { tag -> customTags[tag] }
-                    )
+                override fun onRestoreSuccess(
+                    profile: AdaptyProfile,
+                    context: Context
+                ) {
+                    // Check if user has premium access
+                    if (profile.accessLevels["premium"]?.isActive == true) {
+                        onCloseClick.invoke()
+                    }
                 }
             },
-            modifier = Modifier.fillMaxSize()
-        )
-    } else {
-        // Fallback UI when view configuration is not available
-        ErrorContent(
-            error = "Paywall view configuration not available",
-            onRetry = {},
-            modifier = Modifier.fillMaxSize()
-        )
+
+            )
     }
 }
 
@@ -177,7 +181,9 @@ fun PaywallPreview() {
                 error = null,
                 paywall = null,
                 products = emptyList()
-            )
+            ),
+
+            onCloseClick = {},
         )
     }
 }

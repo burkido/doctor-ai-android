@@ -35,45 +35,52 @@ class MainViewModel @Inject constructor(
 
     private fun fetchInitialData() {
         viewModelScope.launch {
-            _uiState.update { it.copy(isCheckingAuth = false, startDestination = "PAYWALL") }
+            val isOnboardingCompletedDeferred = async {
+                dataStoreProvider.readBooleanValue(
+                    key = DatastoreKeys.IS_ONBOARDING_COMPLETED,
+                    defaultValue = false
+                )
+            }
+            val authInfoDeferred = async { secureDataStore.readValue() }
+
+            val isOnboardingCompleted = isOnboardingCompletedDeferred.await()
+
+            if (!isOnboardingCompleted) {
+                _uiState.update {
+                    it.copy(startDestination = "ONBOARDING", isCheckingAuth = false)
+                }
+                return@launch
+            }
+
+            val authInfo = authInfoDeferred.await()
+            val hasAccessToken = authInfo.accessToken.isNotEmpty()
+
+            // Check if user is premium, if not show paywall
+            if (hasAccessToken && !authInfo.isPremium) {
+                _uiState.update {
+                    it.copy(startDestination = "PAYWALL", isCheckingAuth = false)
+                }
+                return@launch
+            }
+
+            if (hasAccessToken) {
+                _uiState.update {
+                    it.copy(startDestination = "HOME", isCheckingAuth = false)
+                }
+            } else {
+                val anonLoginResult = authRepository.anonymousLogin()
+
+                _uiState.update {
+                    it.copy(
+                        startDestination = if (anonLoginResult is Result.Success) {
+                            // After anonymous login, check if user is premium
+                            val updatedAuthInfo = secureDataStore.readValue()
+                            if (updatedAuthInfo.isPremium) "HOME" else "PAYWALL"
+                        } else "LOGIN",
+                        isCheckingAuth = false
+                    )
+                }
+            }
         }
     }
-
-//    private fun fetchInitialData() {
-//        viewModelScope.launch {
-//            val isOnboardingCompletedDeferred = async {
-//                dataStoreProvider.readBooleanValue(
-//                    key = DatastoreKeys.IS_ONBOARDING_COMPLETED,
-//                    defaultValue = false
-//                )
-//            }
-//            val hasAccessTokenDeferred = async { secureDataStore.readValue().accessToken.isNotEmpty() }
-//
-//            val isOnboardingCompleted = isOnboardingCompletedDeferred.await()
-//
-//            if (!isOnboardingCompleted) {
-//                _uiState.update {
-//                    it.copy(startDestination = "ONBOARDING", isCheckingAuth = false)
-//                }
-//                return@launch
-//            }
-//
-//            val hasAccessToken = hasAccessTokenDeferred.await()
-//
-//            if (hasAccessToken) {
-//                _uiState.update {
-//                    it.copy(startDestination = "HOME", isCheckingAuth = false)
-//                }
-//            } else {
-//                val anonLoginResult = authRepository.anonymousLogin()
-//
-//                _uiState.update {
-//                    it.copy(
-//                        startDestination = if (anonLoginResult is Result.Success) "HOME" else "LOGIN",
-//                        isCheckingAuth = false
-//                    )
-//                }
-//            }
-//        }
-//    }
 }

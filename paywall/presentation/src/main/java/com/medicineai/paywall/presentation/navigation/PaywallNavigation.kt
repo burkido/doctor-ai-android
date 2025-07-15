@@ -17,11 +17,11 @@ fun NavController.navigateToPaywall(
 }
 
 fun NavGraphBuilder.paywallScreen(
-    onBackClick: () -> Unit,
+    onCloseClick: () -> Unit,
 ) {
     composable<PaywallRoute> {
         PaywallRoute(
-            onBackClick = onBackClick
+            onCloseClick = onCloseClick
         )
     }
 }
