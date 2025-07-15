@@ -129,6 +129,7 @@ dependencies {
     implementation(libs.play.services.ads)
 
     // Adapty
+    implementation(platform(libs.adapty.bom))
     implementation(libs.adapty)
     implementation(libs.adapty.ui)
 

@@ -43,9 +43,6 @@ class MedicineAIApplication : Application() {
         )
     }
     
-    /**
-     * Custom Timber tree that forwards logs to Firebase Crashlytics
-     */
     private class CrashlyticsTree : Timber.Tree() {
         override fun log(priority: Int, tag: String?, message: String, t: Throwable?) {
             if (priority >= Log.ERROR) {
