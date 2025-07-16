@@ -26,10 +26,6 @@ class PaywallViewModel @Inject constructor() : ViewModel() {
     private val _uiState = MutableStateFlow(PaywallState())
     val uiState: StateFlow<PaywallState> = _uiState.asStateFlow()
 
-    init {
-        Timber.d("[PAYWALL] PaywallViewModel initialized")
-    }
-
     fun loadPaywall(placementId: String) {
         Timber.d("[PAYWALL] Starting to load paywall with placementId: $placementId")
         _uiState.value = _uiState.value.copy(isLoading = true, error = null)
@@ -37,12 +33,12 @@ class PaywallViewModel @Inject constructor() : ViewModel() {
         viewModelScope.launch {
             try {
                 Timber.d("[PAYWALL] Calling getPaywall for placementId: $placementId")
-                val paywall = getPaywall(placementId)
+                val paywall = fetchPaywall(placementId)
                 if (paywall != null) {
                     Timber.d("[PAYWALL] Paywall loaded successfully: ${paywall.placement.id}, hasViewConfiguration: ${paywall.hasViewConfiguration}")
 
                     Timber.d("[PAYWALL] Loading paywall products...")
-                    val products = getPaywallProducts(paywall)
+                    val products = fetchPaywallProducts(paywall)
                     Timber.d("[PAYWALL] Products loaded: ${products.size} products found")
                     products.forEachIndexed { index, product ->
                         Timber.d("[PAYWALL] Product $index: vendorProductId=${product.vendorProductId}, localizedTitle=${product.localizedTitle}")
@@ -74,33 +70,6 @@ class PaywallViewModel @Inject constructor() : ViewModel() {
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
                     error = e.message ?: "Unknown error occurred"
-                )
-            }
-        }
-    }
-
-    fun loadViewConfiguration() {
-        val paywall = _uiState.value.paywall ?: return
-        Timber.d("[PAYWALL] Loading view configuration for paywall: ${paywall.placement.id}")
-
-        viewModelScope.launch {
-            try {
-                val viewConfig = getViewConfiguration(paywall)
-                if (viewConfig != null) {
-                    Timber.d("[PAYWALL] View configuration loaded successfully")
-                    _uiState.value = _uiState.value.copy(
-                        viewConfiguration = viewConfig
-                    )
-                } else {
-                    Timber.w("[PAYWALL] View configuration is null")
-                    _uiState.value = _uiState.value.copy(
-                        viewConfiguration = null
-                    )
-                }
-            } catch (e: Exception) {
-                Timber.e(e, "[PAYWALL] Exception occurred while loading view configuration")
-                _uiState.value = _uiState.value.copy(
-                    error = "Failed to load view configuration: ${e.message}"
                 )
             }
         }
@@ -232,16 +201,34 @@ class PaywallViewModel @Inject constructor() : ViewModel() {
         }
     }
 
-    fun clearMessages() {
-        Timber.d("[PAYWALL] Clearing all messages")
-        _uiState.value = _uiState.value.copy(
-            purchaseResult = null,
-            restoreResult = null,
-            error = null
-        )
+    private fun loadViewConfiguration() {
+        val paywall = _uiState.value.paywall ?: return
+        Timber.d("[PAYWALL] Loading view configuration for paywall: ${paywall.placement.id}")
+
+        viewModelScope.launch {
+            try {
+                val viewConfig = fetchViewConfiguration(paywall)
+                if (viewConfig != null) {
+                    Timber.d("[PAYWALL] View configuration loaded successfully")
+                    _uiState.value = _uiState.value.copy(
+                        viewConfiguration = viewConfig
+                    )
+                } else {
+                    Timber.w("[PAYWALL] View configuration is null")
+                    _uiState.value = _uiState.value.copy(
+                        viewConfiguration = null
+                    )
+                }
+            } catch (e: Exception) {
+                Timber.e(e, "[PAYWALL] Exception occurred while loading view configuration")
+                _uiState.value = _uiState.value.copy(
+                    error = "Failed to load view configuration: ${e.message}"
+                )
+            }
+        }
     }
 
-    private suspend fun getPaywall(placementId: String): AdaptyPaywall? =
+    private suspend fun fetchPaywall(placementId: String): AdaptyPaywall? =
         suspendCancellableCoroutine { continuation ->
             Timber.d("[PAYWALL] Requesting paywall from Adapty SDK for placementId: $placementId")
             Adapty.getPaywall(placementId) { result ->
@@ -258,7 +245,7 @@ class PaywallViewModel @Inject constructor() : ViewModel() {
             }
         }
 
-    private suspend fun getPaywallProducts(paywall: AdaptyPaywall): List<AdaptyPaywallProduct> =
+    private suspend fun fetchPaywallProducts(paywall: AdaptyPaywall): List<AdaptyPaywallProduct> =
         suspendCancellableCoroutine { continuation ->
             Timber.d("[PAYWALL] Requesting paywall products from Adapty SDK for paywall: ${paywall.placement.id}")
             Adapty.getPaywallProducts(paywall) { result ->
@@ -275,7 +262,7 @@ class PaywallViewModel @Inject constructor() : ViewModel() {
             }
         }
 
-    private suspend fun getViewConfiguration(paywall: AdaptyPaywall): AdaptyUI.LocalizedViewConfiguration? =
+    private suspend fun fetchViewConfiguration(paywall: AdaptyPaywall): AdaptyUI.LocalizedViewConfiguration? =
         suspendCancellableCoroutine { continuation ->
             Timber.d("[PAYWALL] Requesting view configuration from AdaptyUI for paywall: ${paywall.placement.id}")
             AdaptyUI.getViewConfiguration(paywall) { result ->
@@ -321,16 +308,3 @@ class PaywallViewModel @Inject constructor() : ViewModel() {
             }
         }
 }
-
-data class PaywallState(
-    val isLoading: Boolean = false,
-    val isPurchasing: Boolean = false,
-    val isRestoring: Boolean = false,
-    val error: String? = null,
-    val paywall: AdaptyPaywall? = null,
-    val products: List<AdaptyPaywallProduct> = emptyList(),
-    val hasViewConfiguration: Boolean = false,
-    val viewConfiguration: AdaptyUI.LocalizedViewConfiguration? = null,
-    val purchaseResult: String? = null,
-    val restoreResult: String? = null
-)

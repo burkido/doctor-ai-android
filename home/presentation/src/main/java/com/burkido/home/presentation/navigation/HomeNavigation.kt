@@ -26,7 +26,8 @@ fun NavGraphBuilder.homeScreen(
     onSignOutClick: () -> Unit,
     onNavigateToLegal: (String, String) -> Unit,
     onHelpClick: () -> Unit,
-    onConvertToNormalUser: () -> Unit
+    onConvertToNormalUser: () -> Unit,
+    onShowPaywall: () -> Unit = {}
 ) {
     composable<HomeRoute> {
         HomeRoute(
@@ -34,7 +35,8 @@ fun NavGraphBuilder.homeScreen(
             onSignOutClick = onSignOutClick,
             onNavigateToLegal = onNavigateToLegal,
             onHelpClick = onHelpClick,
-            onConvertToNormalUser = onConvertToNormalUser
+            onConvertToNormalUser = onConvertToNormalUser,
+            onShowPaywall = onShowPaywall
         )
     }
 }

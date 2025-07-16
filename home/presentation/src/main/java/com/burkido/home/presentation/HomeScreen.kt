@@ -2,6 +2,7 @@ package com.burkido.home.presentation
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
@@ -47,6 +48,7 @@ fun HomeRoute(
     onNavigateToLegal: (String, String) -> Unit,
     onHelpClick: () -> Unit,
     onConvertToNormalUser: () -> Unit,
+    onShowPaywall: () -> Unit = {},
     viewModel: HomeViewModel = hiltViewModel()
 ) {
     TrackScreenViewEvent(screenName = "Home")
@@ -135,6 +137,17 @@ fun HomeRoute(
         onClear = { viewModel.onAction(HomeAction.OnConsumeConvertToNormalUser) }
     )
 
+    HandleOneTimeEvent(
+        state = state.navigateToSubscription,
+        condition = { it },
+        onEvent = {
+            onShowPaywall()
+        },
+        onClear = {
+            viewModel.onAction(HomeAction.OnConsumeSubscription)
+        }
+    )
+
     HomeScreen(
         state = state,
         onAction = viewModel::onAction
@@ -149,105 +162,105 @@ private fun HomeScreen(
     var isRemainingCreditExpanded by remember { mutableStateOf(false) }
     var isInviteFriendExpanded by remember { mutableStateOf(false) }
     var isProfileExpanded by remember { mutableStateOf(false) }
-    
-    LazyVerticalGrid(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.surface),
-        horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small),
-        verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small),
-        columns = GridCells.Fixed(2),
-    ) {
-        item(span = { GridItemSpan(maxLineSpan) }) {
-            UserRelatedTopBar(
-                isLoading = state.isLoading,
-                isPremium = state.isPremium,
-                remainingCredit = state.remainingCreditCount.toString(),
-                onRemainingCreditClick = { isRemainingCreditExpanded = true },
-                onInviteFriendClick = { isInviteFriendExpanded = true },
-                onProfileClick = { isProfileExpanded = true }
-            )
-        }
-        item(span = { GridItemSpan(maxLineSpan) }) { 
-            Spacer(modifier = Modifier.height(16.dp)) 
-        }
-        item(span = { GridItemSpan(maxLineSpan) }) {
-            MessageWriter(
-                onVoiceInputClick = { /* Not yet implemented */ },
-                onStartChatClick = {
-                    state.clickedItem?.let {
-                        onAction(HomeAction.OnStartChatClick(it.title, it.topic, it.iconId))
+
+    Box(modifier = Modifier.fillMaxSize()) {
+        LazyVerticalGrid(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.surface),
+            horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small),
+            verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small),
+            columns = GridCells.Fixed(2),
+        ) {
+            item(span = { GridItemSpan(maxLineSpan) }) {
+                UserRelatedTopBar(
+                    isLoading = state.isLoading,
+                    isPremium = state.isPremium,
+                    remainingCredit = state.remainingCreditCount.toString(),
+                    onRemainingCreditClick = { isRemainingCreditExpanded = true },
+                    onInviteFriendClick = { isInviteFriendExpanded = true },
+                    onProfileClick = { isProfileExpanded = true }
+                )
+            }
+            item(span = { GridItemSpan(maxLineSpan) }) {
+                Spacer(modifier = Modifier.height(16.dp))
+            }
+            item(span = { GridItemSpan(maxLineSpan) }) {
+                MessageWriter(
+                    onVoiceInputClick = { /* Not yet implemented */ },
+                    onStartChatClick = {
+                        onAction(HomeAction.OnStartChatClick())
                     }
+                )
+            }
+            item(span = { GridItemSpan(maxLineSpan) }) {
+                LoadingContainer(
+                    isLoading = state.isLoading,
+                    backgroundModifier = Modifier,
+                    loadingPrimaryColor = MaterialTheme.colorScheme.surface,
+                    loadingContainerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    modifier = Modifier.padding(MaterialTheme.spacing.medium)
+                ) {
+                    Text(
+                        text = stringResource(R.string.explore),
+                        color = MaterialTheme.colorScheme.onBackground,
+                        style = MaterialTheme.typography.titleMedium
+                    )
                 }
-            )
-        }
-        item(span = { GridItemSpan(maxLineSpan) }) {
-            LoadingContainer(
-                isLoading = state.isLoading,
-                backgroundModifier = Modifier,
-                loadingPrimaryColor = MaterialTheme.colorScheme.surface,
-                loadingContainerColor = MaterialTheme.colorScheme.surfaceContainer,
-                modifier = Modifier.padding(MaterialTheme.spacing.medium)
-            ) {
-                Text(
-                    text = stringResource(R.string.explore),
-                    color = MaterialTheme.colorScheme.onBackground,
-                    style = MaterialTheme.typography.titleMedium
+            }
+            items(
+                items = state.topicItems,
+                key = { item -> item.title },
+            ) { item ->
+                ExploreTopicItem(
+                    item = item,
+                    isLoading = state.isLoading,
+                    onClick = {
+                        onAction(
+                            HomeAction.OnStartChatClick(
+                                item.title,
+                                item.topic,
+                                item.icon
+                            )
+                        )
+                    }
                 )
             }
         }
-        items(
-            items = state.topicItems,
-            key = { item -> item.title },
-        ) { item ->
-            ExploreTopicItem(
-                item = item,
-                isLoading = state.isLoading,
-                onClick = {
-                    onAction(
-                        HomeAction.OnStartChatClick(
-                            item.title,
-                            item.topic,
-                            item.icon
-                        )
-                    )
-                }
-            )
-        }
-    }
 
-    RemainingCreditsBottomSheet(
-        isPremium = state.isPremium,
-        isExpanded = isRemainingCreditExpanded,
-        onDismiss = { isRemainingCreditExpanded = false },
-        onUpgradeClick = { onAction(HomeAction.OnUpgradeClick) }
-    )
-    InviteFriendBottomSheet(
-        emailState = state.invitedFriendEmailState,
-        isInviteEmailSending = state.isInvitationEmailSending,
-        isExpanded = isInviteFriendExpanded,
-        onDismiss = { isInviteFriendExpanded = false },
-        onInviteClick = { onAction(HomeAction.OnInviteFriendClick(state.invitedFriendEmailState.text.toString())) }
-    )
-    ProfileBottomSheet(
-        id = state.id,
-        isExpanded = isProfileExpanded,
-        onDismiss = { isProfileExpanded = false },
-        isPremium = state.isPremium,
-        isAnonymous = state.isAnonymous,
-        creditCount = state.remainingCreditCount,
-        isRedeemCodeLoading = state.isRedeemingCode,
-        isDeletingAccount = state.isDeletingAccount,
-        onUpgradeClick = { onAction(HomeAction.OnFreeCreditClick) },
-        onEnterRedeemCodeClick = { onAction(HomeAction.OnEnterRedeemCodeClick(it)) },
-        onHelpClick = { onAction(HomeAction.OnHelpClick) },
-        onRateUsClick = { onAction(HomeAction.OnRateUsClick) },
-        onPrivacyPolicyClick = { onAction(HomeAction.OnPrivacyPolicyClick) },
-        onTermsOfServiceClick = { onAction(HomeAction.OnTermsOfServiceClick) },
-        onDeleteAccountClick = { onAction(HomeAction.OnDeleteAccountClick) },
-        onSignOutClick = { onAction(HomeAction.OnSignOutClick) },
-        onConvertToNormalUserClick = { onAction(HomeAction.OnConvertToNormalUserClick) }
-    )
+        RemainingCreditsBottomSheet(
+            isPremium = state.isPremium,
+            isExpanded = isRemainingCreditExpanded,
+            onDismiss = { isRemainingCreditExpanded = false },
+            onUpgradeClick = { onAction(HomeAction.OnUpgradeClick) }
+        )
+        InviteFriendBottomSheet(
+            emailState = state.invitedFriendEmailState,
+            isInviteEmailSending = state.isInvitationEmailSending,
+            isExpanded = isInviteFriendExpanded,
+            onDismiss = { isInviteFriendExpanded = false },
+            onInviteClick = { onAction(HomeAction.OnInviteFriendClick(state.invitedFriendEmailState.text.toString())) }
+        )
+        ProfileBottomSheet(
+            id = state.id,
+            isExpanded = isProfileExpanded,
+            onDismiss = { isProfileExpanded = false },
+            isPremium = state.isPremium,
+            isAnonymous = state.isAnonymous,
+            creditCount = state.remainingCreditCount,
+            isRedeemCodeLoading = state.isRedeemingCode,
+            isDeletingAccount = state.isDeletingAccount,
+            onUpgradeClick = { onAction(HomeAction.OnFreeCreditClick) },
+            onEnterRedeemCodeClick = { onAction(HomeAction.OnEnterRedeemCodeClick(it)) },
+            onHelpClick = { onAction(HomeAction.OnHelpClick) },
+            onRateUsClick = { onAction(HomeAction.OnRateUsClick) },
+            onPrivacyPolicyClick = { onAction(HomeAction.OnPrivacyPolicyClick) },
+            onTermsOfServiceClick = { onAction(HomeAction.OnTermsOfServiceClick) },
+            onDeleteAccountClick = { onAction(HomeAction.OnDeleteAccountClick) },
+            onSignOutClick = { onAction(HomeAction.OnSignOutClick) },
+            onConvertToNormalUserClick = { onAction(HomeAction.OnConvertToNormalUserClick) }
+        )
+    }
 }
 
 @PreviewLightDark
@@ -271,7 +284,7 @@ fun HomePreview() {
     MedicineAITheme {
         HomeScreen(
             state = HomeState(
-                topicItems = topicItems
+                topicItems = topicItems,
             ),
             onAction = {}
         )

@@ -13,7 +13,7 @@ sealed interface HomeAction {
     data object OnDeleteAccountClick : HomeAction
     data object OnSignOutClick : HomeAction
     data object OnConvertToNormalUserClick : HomeAction
-    data class OnStartChatClick(val topicTitle: String?, val namespace: String, val iconId: Int) : HomeAction
+    data class OnStartChatClick(val topicTitle: String = "", val namespace: String = "", val iconId: Int = 0) : HomeAction
     data object OnConsumeSubscription : HomeAction
     data object OnConsumeChat : HomeAction
     data object OnConsumeHelp : HomeAction

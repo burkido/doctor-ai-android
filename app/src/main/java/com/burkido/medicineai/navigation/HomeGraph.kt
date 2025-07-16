@@ -17,6 +17,8 @@ import com.medicineai.help.presentation.navigation.helpScreen
 import com.medicineai.help.presentation.navigation.navigateToHelp
 import com.medicineai.legal.presentation.legalScreen
 import com.medicineai.legal.presentation.navigateToLegal
+import com.medicineai.paywall.presentation.navigation.navigateToPaywall
+import com.medicineai.paywall.presentation.navigation.paywallScreen
 import kotlinx.serialization.Serializable
 
 @Serializable data object HomeGraph
@@ -28,7 +30,8 @@ fun NavGraphBuilder.homeGraph(navController: NavHostController) {
             onSignOutClick = navController::navigateToLogin,
             onNavigateToLegal = navController::navigateToLegal,
             onHelpClick = navController::navigateToHelp,
-            onConvertToNormalUser = navController::navigateToRegister
+            onConvertToNormalUser = navController::navigateToRegister,
+            onShowPaywall = { navController.navigateToPaywall("HOME") }
         )
         inboxScreen(
             onNewChatClick = navController::navigateToChatWithEmpty,

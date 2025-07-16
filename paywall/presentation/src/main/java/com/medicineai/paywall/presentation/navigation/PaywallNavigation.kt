@@ -4,24 +4,29 @@ import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavOptions
 import androidx.navigation.compose.composable
+import androidx.navigation.toRoute
 import com.medicineai.paywall.presentation.PaywallRoute
 import kotlinx.serialization.Serializable
 
 @Serializable
-data object PaywallRoute
+data class PaywallRoute(
+    val screenCode: String = "MAIN"
+)
 
 fun NavController.navigateToPaywall(
+    screenCode: String = "MAIN",
     navOptions: NavOptions? = null
 ) {
-    navigate(route = PaywallRoute, navOptions = navOptions)
+    navigate(route = PaywallRoute(screenCode = screenCode), navOptions = navOptions)
 }
 
 fun NavGraphBuilder.paywallScreen(
-    onCloseClick: () -> Unit,
+    onCloseClick: (String) -> Unit,
 ) {
-    composable<PaywallRoute> {
+    composable<PaywallRoute> { backStackEntry ->
+        val paywallRoute = backStackEntry.toRoute<PaywallRoute>()
         PaywallRoute(
-            onCloseClick = onCloseClick
+            onCloseClick = { onCloseClick(paywallRoute.screenCode) }
         )
     }
 }

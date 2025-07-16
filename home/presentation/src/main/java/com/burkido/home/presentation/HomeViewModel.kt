@@ -67,12 +67,7 @@ class HomeViewModel @Inject constructor(
             is HomeAction.OnDeleteAccountClick -> onDeleteAccountClick()
             HomeAction.OnSignOutClick -> onSignOutClick()
             HomeAction.OnConvertToNormalUserClick -> onConvertToNormalUserClick()
-            is HomeAction.OnStartChatClick -> onStartChatClick(
-                action.topicTitle,
-                action.namespace,
-                action.iconId
-            )
-
+            is HomeAction.OnStartChatClick -> onStartChatClick(action.topicTitle, action.namespace, action.iconId)
             HomeAction.OnConsumeSubscription -> onConsumeSubscription()
             HomeAction.OnConsumeChat -> onConsumeChat()
             HomeAction.OnConsumeHelp -> onConsumeHelp()
@@ -85,36 +80,11 @@ class HomeViewModel @Inject constructor(
         }
     }
 
-
-
-    private fun fetchInitialData() {
-        viewModelScope.launch {
-            val userInfoResultDeferred = async { homeRepository.fetchUserInfo() }
-            val topicsResultDeferred = async { homeRepository.fetchAvailableTopics() }
-
-            val userInfoResult = userInfoResultDeferred.await()
-            val topicsResult = topicsResultDeferred.await()
-
-            val topicItems = topicsResult.getContentOrFallback(emptyList()).map { it.toUi() }
-            _uiState.update { it.copy(topicItems = topicItems) }
-
-            if (userInfoResult is Result.Success) {
-                _uiState.update {
-                    it.copy(
-                        id = userInfoResult.data.id,
-                        isLoading = false,
-                        isPremium = userInfoResult.data.isPremium,
-                        isAnonymous = userInfoResult.data.isAnonymous,
-                        remainingCreditCount = userInfoResult.data.remainingCredits,
-                    )
-                }
-            }
-        }
-    }
-
     private fun onUpgradeClick() {
         logger.logUpgradeClick()
-        _uiState.update { it.copy(navigateToSubscription = true) }
+        if (!_uiState.value.isPremium) {
+            _uiState.update { it.copy(navigateToSubscription = true) }
+        }
     }
 
     private fun onInviteFriendClick(invitedFriendEmail: String) {
@@ -298,5 +268,32 @@ class HomeViewModel @Inject constructor(
 
     private fun onConsumeAllUserRelatedEvents() {
         _uiState.update { it.copy(userMessage = UiText.Empty, isInvitationEmailSent = false) }
+    }
+
+    private fun fetchInitialData() {
+        viewModelScope.launch {
+            val userInfoResultDeferred = async { homeRepository.fetchUserInfo() }
+            val topicsResultDeferred = async { homeRepository.fetchAvailableTopics() }
+
+            val userInfoResult = userInfoResultDeferred.await()
+            val topicsResult = topicsResultDeferred.await()
+
+            val topicItems = topicsResult.getContentOrFallback(emptyList()).map { it.toUi() }
+            _uiState.update { it.copy(topicItems = topicItems) }
+
+            if (userInfoResult is Result.Success) {
+                _uiState.update { currentState ->
+                    currentState.copy(
+                        id = userInfoResult.data.id,
+                        isLoading = false,
+                        isPremium = userInfoResult.data.isPremium,
+                        isAnonymous = userInfoResult.data.isAnonymous,
+                        remainingCreditCount = userInfoResult.data.remainingCredits,
+                    )
+                }
+            } else {
+                _uiState.update { it.copy(isLoading = false) }
+            }
+        }
     }
 }

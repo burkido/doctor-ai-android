@@ -8,7 +8,8 @@ import kotlin.reflect.KClass
 
 data class MainState(
     val startDestination: String = "",
-    val isCheckingAuth: Boolean = true
+    val isCheckingAuth: Boolean = true,
+    val paywallScreenCode: String = "MAIN"
 )
 
 fun String.toKClassRoute(): KClass<*> {
