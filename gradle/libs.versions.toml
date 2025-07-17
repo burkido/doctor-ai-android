@@ -54,7 +54,7 @@ projectVersionName = "1.0.0-alpha01"
 projectMinSdkVersion = "24"
 projectTargetSdkVersion = "35"
 projectCompileSdkVersion = "35"
-projectVersionCode = "2"
+projectVersionCode = "4"
 uiTextGoogleFonts = "1.7.8"
 firebaseAuthKtx = "23.2.0"
 
