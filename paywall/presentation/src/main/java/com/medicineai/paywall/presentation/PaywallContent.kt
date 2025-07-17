@@ -16,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.adapty.models.AdaptyPaywallProduct
 import com.adapty.models.AdaptyProfile
+import com.adapty.models.AdaptyPurchaseResult
 import com.adapty.ui.AdaptyPaywallScreen
 import com.adapty.ui.AdaptyUI
 import com.adapty.ui.listeners.AdaptyUiDefaultEventListener
@@ -26,10 +27,11 @@ import timber.log.Timber
  */
 @Composable
 fun PaywallContent(
-    state: PaywallState,
-    onCloseClick: () -> Unit,
     modifier: Modifier = Modifier,
-    onRetry: () -> Unit = {},
+    state: PaywallState,
+    onPurchaseSuccess: () -> Unit,
+    onCloseClick: () -> Unit,
+    onRetry: () -> Unit,
 ) {
     Box(
         modifier = modifier.fillMaxSize()
@@ -54,6 +56,10 @@ fun PaywallContent(
                     AdaptyPaywallContent(
                         products = state.products,
                         viewConfiguration = state.viewConfiguration,
+                        onPurchaseSuccess = {
+                            Timber.d("[PAYWALL-SCREEN] Purchase successful")
+                            onPurchaseSuccess()
+                        },
                         onCloseClick = onCloseClick
                     )
                 } else {
@@ -73,16 +79,28 @@ fun PaywallContent(
 private fun AdaptyPaywallContent(
     products: List<AdaptyPaywallProduct>,
     viewConfiguration: AdaptyUI.LocalizedViewConfiguration,
+    onPurchaseSuccess: () -> Unit,
     onCloseClick: () -> Unit
 ) {
     AdaptyPaywallScreen(
         viewConfiguration = viewConfiguration,
         products = products,
         eventListener = object : AdaptyUiDefaultEventListener() {
+            override fun onPurchaseFinished(
+                purchaseResult: AdaptyPurchaseResult,
+                product: AdaptyPaywallProduct,
+                context: Context
+            ) {
+                when (purchaseResult) {
+                    AdaptyPurchaseResult.Pending -> Unit
+                    is AdaptyPurchaseResult.Success -> onPurchaseSuccess()
+                    AdaptyPurchaseResult.UserCanceled -> onCloseClick()
+                }
+            }
+
             override fun onActionPerformed(action: AdaptyUI.Action, context: Context) {
                 when (action) {
                     AdaptyUI.Action.Close -> {
-                        Timber.d("Paywall closed by user")
                         onCloseClick()
                     }
                     else -> Unit
@@ -93,7 +111,6 @@ private fun AdaptyPaywallContent(
                 profile: AdaptyProfile,
                 context: Context
             ) {
-                // Check if user has premium access
                 if (profile.accessLevels["premium"]?.isActive == true) {
                     onCloseClick.invoke()
                 }

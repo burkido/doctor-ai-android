@@ -6,14 +6,21 @@ import com.adapty.models.AdaptyPaywallProduct
 import com.adapty.models.AdaptyPurchaseParameters
 import com.adapty.ui.AdaptyUI
 import com.adapty.utils.AdaptyResult
+import com.burkido.core.domain.result.DataError
+import com.burkido.core.domain.result.EmptyDataResult
+import com.burkido.core.domain.result.asEmptyDataResult
+import com.burkido.core.network.post
 import com.medicineai.paywall.domain.PaywallRepository
+import io.ktor.client.HttpClient
 import kotlinx.coroutines.suspendCancellableCoroutine
 import javax.inject.Inject
 import kotlin.coroutines.resume
 
-class PaywallRepositoryImpl @Inject constructor() : PaywallRepository {
+class PaywallRepositoryImpl @Inject constructor(
+    private val httpClient: HttpClient
+) : PaywallRepository {
 
-    override suspend fun getPaywall(placementId: String): AdaptyPaywall? =
+    override suspend fun fetchPaywall(placementId: String): AdaptyPaywall? =
         suspendCancellableCoroutine { continuation ->
             Adapty.getPaywall(placementId) { result ->
                 when (result) {
@@ -23,7 +30,7 @@ class PaywallRepositoryImpl @Inject constructor() : PaywallRepository {
             }
         }
 
-    override suspend fun getPaywallProducts(paywall: AdaptyPaywall): List<AdaptyPaywallProduct> =
+    override suspend fun fetchPaywallProducts(paywall: AdaptyPaywall): List<AdaptyPaywallProduct> =
         suspendCancellableCoroutine { continuation ->
             Adapty.getPaywallProducts(paywall) { result ->
                 when (result) {
@@ -33,7 +40,7 @@ class PaywallRepositoryImpl @Inject constructor() : PaywallRepository {
             }
         }
 
-    override suspend fun getViewConfiguration(paywall: AdaptyPaywall): AdaptyUI.LocalizedViewConfiguration? =
+    override suspend fun fetchViewConfiguration(paywall: AdaptyPaywall): AdaptyUI.LocalizedViewConfiguration? =
         suspendCancellableCoroutine { continuation ->
             AdaptyUI.getViewConfiguration(paywall) { result ->
                 when (result) {
@@ -60,4 +67,10 @@ class PaywallRepositoryImpl @Inject constructor() : PaywallRepository {
                 continuation.resume(result)
             }
         }
+
+    override suspend fun notifyUserSubscriptionStatus(): EmptyDataResult<DataError.Network> {
+        return httpClient
+            .post<Unit, Unit>("users/check-subscription", Unit)
+            .asEmptyDataResult()
+    }
 }

@@ -9,12 +9,13 @@ android {
 }
 
 dependencies {
-    //implementation(libs.androidx.credentials)
-    //implementation(libs.androidx.credentials.play.services.auth)
     implementation(libs.googleid)
     implementation(libs.firebase.auth.ktx)
     implementation(libs.timber)
+    implementation(platform(libs.adapty.bom))
+    implementation(libs.adapty)
 
+    implementation(projects.core.analytics)
     implementation(projects.auth.domain)
     implementation(projects.core.domain)
     implementation(projects.core.data)

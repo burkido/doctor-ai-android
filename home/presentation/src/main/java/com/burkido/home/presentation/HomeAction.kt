@@ -2,6 +2,7 @@ package com.burkido.home.presentation
 
 // TODO: Think to handle consume actions with a key
 sealed interface HomeAction {
+    data object OnSubscriptionActionTaken : HomeAction
     data object OnUpgradeClick : HomeAction
     data class OnInviteFriendClick(val invitedFriendEmail: String) : HomeAction
     data object OnFreeCreditClick : HomeAction

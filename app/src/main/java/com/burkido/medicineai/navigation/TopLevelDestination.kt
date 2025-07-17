@@ -19,7 +19,7 @@ enum class TopLevelDestination(
         unselectedIcon = R.drawable.ic_home_health_24,
         iconTextId = R.string.app_name,
         titleTextId = R.string.home,
-        route = HomeRoute::class
+        route = HomeRoute()::class
     ),
     INBOX(
         selectedIcon = R.drawable.ic_baseline_inbox_24,

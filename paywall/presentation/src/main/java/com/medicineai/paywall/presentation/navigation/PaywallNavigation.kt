@@ -21,12 +21,14 @@ fun NavController.navigateToPaywall(
 }
 
 fun NavGraphBuilder.paywallScreen(
-    onCloseClick: (String) -> Unit,
+    onCloseClick: (String, Boolean) -> Unit,
 ) {
     composable<PaywallRoute> { backStackEntry ->
         val paywallRoute = backStackEntry.toRoute<PaywallRoute>()
         PaywallRoute(
-            onCloseClick = { onCloseClick(paywallRoute.screenCode) }
+            onCloseClick = { hasPurchased -> 
+                onCloseClick(paywallRoute.screenCode, hasPurchased) 
+            }
         )
     }
 }

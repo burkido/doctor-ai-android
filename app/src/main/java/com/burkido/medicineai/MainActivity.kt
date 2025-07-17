@@ -27,7 +27,6 @@ import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.google.android.gms.ads.MobileAds
 import com.medicineai.core.analytics.LocalAnalyticsHelper
 import com.medicineai.core.analytics.Logger
-import com.medicineai.paywall.presentation.PaywallRoute
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

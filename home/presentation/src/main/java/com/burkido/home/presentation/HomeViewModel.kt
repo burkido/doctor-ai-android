@@ -56,6 +56,7 @@ class HomeViewModel @Inject constructor(
 
     fun onAction(action: HomeAction) {
         when (action) {
+            HomeAction.OnSubscriptionActionTaken -> fetchInitialData()
             HomeAction.OnUpgradeClick -> onUpgradeClick()
             is HomeAction.OnInviteFriendClick -> onInviteFriendClick(action.invitedFriendEmail)
             HomeAction.OnFreeCreditClick -> onFreeCreditClick()

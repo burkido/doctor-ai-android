@@ -1,5 +1,6 @@
 package com.burkido.home.presentation
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -14,6 +15,7 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -43,6 +45,7 @@ import com.medicineai.home.presentation.R
 
 @Composable
 fun HomeRoute(
+    subscriptionPurchased: Boolean = false,
     onStartChatClick: (String, String, Int) -> Unit,
     onSignOutClick: () -> Unit,
     onNavigateToLegal: (String, String) -> Unit,
@@ -54,6 +57,13 @@ fun HomeRoute(
     TrackScreenViewEvent(screenName = "Home")
 
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+
+    Log.d("HomeRoute", "Subscription purchased: $subscriptionPurchased")
+    LaunchedEffect(subscriptionPurchased) {
+        if (subscriptionPurchased) {
+            viewModel.onAction(HomeAction.OnSubscriptionActionTaken)
+        }
+    }
 
     HandleOneTimeEvent(
         state = state.navigateToChat,

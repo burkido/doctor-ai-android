@@ -13,6 +13,8 @@ data class AnalyticsEvent(
             const val LOGIN = FirebaseAnalytics.Event.LOGIN
             const val SIGN_UP = FirebaseAnalytics.Event.SIGN_UP
 
+            const val REGISTER_ADAPTY: String = "register_adapty"
+
             const val FORGOT_PASSWORD_CLICK = "forgot_password_click"
             const val SIGN_UP_CLICK = "sign_up_click"
             const val TOGGLE_PASSWORD_VISIBILITY = "toggle_password_visibility"
@@ -48,6 +50,7 @@ data class AnalyticsEvent(
 
     class ParamKeys {
         companion object {
+            const val USER_ID = "user_id"
             const val SCREEN_NAME = FirebaseAnalytics.Param.SCREEN_NAME
             const val METHOD = FirebaseAnalytics.Param.METHOD
             const val SUCCESS = FirebaseAnalytics.Param.SUCCESS

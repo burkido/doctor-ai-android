@@ -1,5 +1,6 @@
 package com.burkido.auth.data
 
+import com.adapty.Adapty
 import com.burkido.auth.di.GoogleAuthentication
 import com.burkido.auth.domain.AuthRepository
 import com.burkido.auth.domain.SocialAuthentication
@@ -15,13 +16,16 @@ import com.burkido.core.domain.result.map
 import com.burkido.core.network.get
 import com.burkido.core.network.post
 import com.burkido.core.network.postFormUrlEncoded
+import com.medicineai.core.analytics.Logger
 import io.ktor.client.HttpClient
+import timber.log.Timber
 import javax.inject.Inject
 
 class AuthRepositoryImpl @Inject constructor(
     private val httpClient: HttpClient,
     @GoogleAuthentication private val googleAuthClient: SocialAuthentication,
-    private val secureAuthDataStoreProvider: SecureAuthDatastoreProvider
+    private val secureAuthDataStoreProvider: SecureAuthDatastoreProvider,
+    private val logger: Logger
 ) : AuthRepository {
 
     override suspend fun fetchMe(): Result<UserStatus, DataError.Network> {
@@ -49,7 +53,8 @@ class AuthRepositoryImpl @Inject constructor(
         )
 
         if (result is Result.Success) {
-            secureAuthDataStoreProvider.setValue(
+            handleAdaptyIdentify(result.data.userId, "Login successful, Adapty identify failed.")
+            saveAuthInfo(
                 AuthInfo(
                     accessToken = result.data.accessToken,
                     refreshToken = result.data.refreshToken,
@@ -70,7 +75,8 @@ class AuthRepositoryImpl @Inject constructor(
             body = LoginOverGoogleRequest(googleId = googleId, email = email, username = username)
         )
         if (result is Result.Success) {
-            secureAuthDataStoreProvider.setValue(
+            handleAdaptyIdentify(result.data.userId, "Login successful, Adapty identify failed.")
+            saveAuthInfo(
                 AuthInfo(
                     accessToken = result.data.accessToken,
                     refreshToken = result.data.refreshToken,
@@ -103,7 +109,9 @@ class AuthRepositoryImpl @Inject constructor(
         )
         
         if (result is Result.Success) {
-            secureAuthDataStoreProvider.setValue(
+            handleAdaptyIdentify(result.data.userId, "Anonymous login successful, Adapty identify failed.")
+            Timber.d("[AUTH] Anonymous login successful, userId: ${result.data.userId} accessToken: ${result.data.accessToken}")
+            saveAuthInfo(
                 AuthInfo(
                     accessToken = result.data.accessToken,
                     refreshToken = result.data.refreshToken,
@@ -134,7 +142,8 @@ class AuthRepositoryImpl @Inject constructor(
             )
         )
         if (result is Result.Success) {
-            secureAuthDataStoreProvider.setValue(
+            handleAdaptyIdentify(result.data.id, "Registration successful, Adapty identify failed.")
+            saveAuthInfo(
                 AuthInfo(
                     accessToken = "",
                     refreshToken = "",
@@ -166,7 +175,8 @@ class AuthRepositoryImpl @Inject constructor(
             )
         )
         if (result is Result.Success) {
-            secureAuthDataStoreProvider.setValue(
+            handleAdaptyIdentify(result.data.userId, "Google registration successful, Adapty identify failed.")
+            saveAuthInfo(
                 AuthInfo(
                     accessToken = result.data.accessToken,
                     refreshToken = result.data.refreshToken,
@@ -223,5 +233,20 @@ class AuthRepositoryImpl @Inject constructor(
             body = ResendVerificationCodeRequest(userId = userId)
         )
         return result.asEmptyDataResult()
+    }
+
+    private fun handleAdaptyIdentify(userId: String, errorMessage: String) {
+        Adapty.identify(userId) { error ->
+            if (error != null) {
+                logger.logAdaptyRegisterFailure(
+                    userId = userId,
+                    errorMessage = "$errorMessage The error from adapty is $error"
+                )
+            }
+        }
+    }
+
+    private suspend fun saveAuthInfo(authInfo: AuthInfo) {
+        secureAuthDataStoreProvider.setValue(authInfo)
     }
 }

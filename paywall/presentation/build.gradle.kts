@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.medicineai.android.feature.ui)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.compose.compiler)
+    alias(libs.plugins.medicineai.jvm.ktor)
 }
 
 android {
@@ -15,5 +16,8 @@ dependencies {
     implementation(libs.adapty)
     implementation(libs.adapty.ui)
 
+    implementation(projects.core.datastore)
+    implementation(projects.core.domain)
+    implementation(projects.core.network)
     implementation(projects.paywall.domain)
 }

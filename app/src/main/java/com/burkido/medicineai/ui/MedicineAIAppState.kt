@@ -59,7 +59,7 @@ class MedicineAIAppState(val navController: NavHostController) {
         }
 
         when (topLevelDestination) {
-            TopLevelDestination.HOME -> navController.navigateToHome(topLevelNavOptions)
+            TopLevelDestination.HOME -> navController.navigateToHome(navOptions = topLevelNavOptions)
             TopLevelDestination.INBOX -> navController.navigateToInbox(topLevelNavOptions)
         }
     }

@@ -24,7 +24,7 @@ import kotlinx.serialization.Serializable
 @Serializable data object HomeGraph
 
 fun NavGraphBuilder.homeGraph(navController: NavHostController) {
-    navigation<HomeGraph>(startDestination = HomeRoute) {
+    navigation<HomeGraph>(startDestination = HomeRoute()) {
         homeScreen(
             onStartChatClick = navController::navigateToChatWithoutInbox,
             onSignOutClick = navController::navigateToLogin,
