@@ -60,4 +60,8 @@
     <string name="pediatrics_description">Complete care guide for children</string>
     <string name="quiz_description">USMLE Preperation</string>
     <string name="default_description">General medical content and concepts</string>
+    <string name="sign_out_title">Выйти</string>
+    <string name="sign_out_message">Вы уверены, что хотите выйти?</string>
+    <string name="sign_out_anonymous_message">Вы используете приложение анонимно. После выхода ваши данные не будут сохранены. Продолжить?</string>
+    <string name="invalid_email_format">Неверный формат электронной почты</string>
 </resources>

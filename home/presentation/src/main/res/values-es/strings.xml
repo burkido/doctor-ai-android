@@ -49,6 +49,10 @@
     <string name="app_name">DoctorAI</string>
     <string name="anatomy_description">Detailed study of the body structure</string>
     <string name="physiology_description">Core principles of body function</string>
+    <string name="sign_out_title">Cerrar sesión</string>
+    <string name="sign_out_message">¿Está seguro de que desea cerrar sesión?</string>
+    <string name="sign_out_anonymous_message">Está usando la aplicación de forma anónima. Al cerrar sesión, sus datos no se guardarán. ¿Desea continuar?</string>
+    <string name="invalid_email_format">Formato de correo electrónico no válido</string>
     <string name="biochemistry_description">Illustrated guide to biochemical processes</string>
     <string name="cell_biology_description">Fundamentals of cellular and molecular biology</string>
     <string name="pathology_description">Detailed explanation of disease mechanisms</string>

@@ -35,6 +35,10 @@
     <string name="sign_out">Sair</string>
     <string name="free_account_description">O DoctorAI usa inteligência artificial e serviços de banco de dados para responder às suas perguntas médicas com base em livros médicos. Se a sua pergunta corresponder ao conteúdo dos livros em nosso sistema com pelo menos 51% de similaridade, 2 créditos serão deduzidos. Se não houver conteúdo correspondente, apenas 1 crédito será deduzido. Você pode fazer upgrade para uma assinatura premium para acesso ilimitado. Os recursos futuros incluem chat por voz, análise de ressonância magnética e suporte para outros documentos médicos.</string>
     <string name="delete_account">Excluir conta</string>
+    <string name="sign_out_title">Sair</string>
+    <string name="sign_out_message">Tem certeza de que deseja sair?</string>
+    <string name="sign_out_anonymous_message">Você está usando o aplicativo anonimamente. Ao sair, seus dados não serão salvos. Deseja continuar?</string>
+    <string name="invalid_email_format">Formato de e-mail inválido</string>
     <string name="delete_account_title">Excluir conta</string>
     <string name="delete_account_message">Você está prestes a excluir sua conta. Este processo não pode ser desfeito. Todos os seus dados serão excluídos permanentemente.</string>
     <string name="confirm">Confirmar</string>

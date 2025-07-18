@@ -50,6 +50,10 @@
     <string name="anatomy_description">Detailed study of the body structure</string>
     <string name="physiology_description">Core principles of body function</string>
     <string name="biochemistry_description">Illustrated guide to biochemical processes</string>
+    <string name="sign_out_title">Déconnexion</string>
+    <string name="sign_out_message">Êtes-vous sûr de vouloir vous déconnecter ?</string>
+    <string name="sign_out_anonymous_message">Vous utilisez l'application de manière anonyme. Après la déconnexion, vos données ne seront pas enregistrées. Voulez-vous continuer ?</string>
+    <string name="invalid_email_format">Format d'e-mail invalide</string>
     <string name="cell_biology_description">Fundamentals of cellular and molecular biology</string>
     <string name="pathology_description">Detailed explanation of disease mechanisms</string>
     <string name="pharmacology_description">Drug mechanisms and clinical uses</string>

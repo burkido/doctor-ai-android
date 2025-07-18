@@ -60,4 +60,8 @@
     <string name="pediatrics_description">Complete care guide for children</string>
     <string name="quiz_description">USMLE Preperation</string>
     <string name="default_description">General medical content and concepts</string>
+    <string name="sign_out_title">退出登录</string>
+    <string name="sign_out_message">您确定要退出登录吗？</string>
+    <string name="sign_out_anonymous_message">您以匿名身份使用应用。退出后，您的数据将不会被保存。确定要继续吗？</string>
+    <string name="invalid_email_format">无效的电子邮件格式</string>
 </resources>

@@ -60,4 +60,8 @@
     <string name="pediatrics_description">Complete care guide for children</string>
     <string name="quiz_description">USMLE Preperation</string>
     <string name="default_description">General medical content and concepts</string>
+    <string name="sign_out_title">Disconnetti</string>
+    <string name="sign_out_message">Sei sicuro di voler uscire?</string>
+    <string name="sign_out_anonymous_message">Stai utilizzando l'app come utente anonimo. Disconnettendoti, i dati della sessione corrente andranno persi. Vuoi continuare?</string>
+    <string name="invalid_email_format">Inserisci un indirizzo email valido</string>
 </resources>
