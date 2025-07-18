@@ -6,8 +6,10 @@ import com.adapty.models.AdaptyPaywallProduct
 import com.adapty.models.AdaptyPurchaseParameters
 import com.adapty.ui.AdaptyUI
 import com.adapty.utils.AdaptyResult
+import com.burkido.core.datastore.SecureAuthDatastoreProvider
 import com.burkido.core.domain.result.DataError
 import com.burkido.core.domain.result.EmptyDataResult
+import com.burkido.core.domain.result.Result
 import com.burkido.core.domain.result.asEmptyDataResult
 import com.burkido.core.network.post
 import com.medicineai.paywall.domain.PaywallRepository
@@ -17,7 +19,8 @@ import javax.inject.Inject
 import kotlin.coroutines.resume
 
 class PaywallRepositoryImpl @Inject constructor(
-    private val httpClient: HttpClient
+    private val httpClient: HttpClient,
+    private val secureAuthDatastoreProvider: SecureAuthDatastoreProvider
 ) : PaywallRepository {
 
     override suspend fun fetchPaywall(placementId: String): AdaptyPaywall? =
@@ -69,8 +72,13 @@ class PaywallRepositoryImpl @Inject constructor(
         }
 
     override suspend fun notifyUserSubscriptionStatus(): EmptyDataResult<DataError.Network> {
-        return httpClient
-            .post<Unit, Unit>("users/check-subscription", Unit)
-            .asEmptyDataResult()
+        val response = httpClient
+            .post<Unit, UserSubscriptionStatusNetwork>("users/check-subscription", Unit)
+
+        if (response is Result.Success) {
+            secureAuthDatastoreProvider.setIsPremium(response.data.isPremium)
+        }
+
+        return response.asEmptyDataResult()
     }
 }

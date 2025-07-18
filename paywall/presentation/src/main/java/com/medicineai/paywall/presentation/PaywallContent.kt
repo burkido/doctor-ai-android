@@ -59,11 +59,11 @@ fun PaywallContent(
                         products = state.products,
                         viewConfiguration = state.viewConfiguration,
                         onPurchaseSuccess = { productId ->
-                            Timber.d("[PAYWALL-PURCHASE] Purchase successful for product: $productId")
+                            Timber.d("[PaywallContent] Purchase successful for product: $productId")
                             onPurchaseSuccess(productId)
                         },
                         onPurchaseFailure = { errorMessage ->
-                            Timber.e("[PAYWALL-PURCHASE] Purchase failed: $errorMessage")
+                            Timber.e("[PaywallContent] Purchase failed: $errorMessage")
                             onPurchaseFailure(errorMessage)
                         },
                         onCloseClick = onCloseClick
@@ -101,7 +101,9 @@ private fun AdaptyPaywallContent(
                 when (purchaseResult) {
                     AdaptyPurchaseResult.Pending -> Unit
                     is AdaptyPurchaseResult.Success -> onPurchaseSuccess(product.vendorProductId)
-                    AdaptyPurchaseResult.UserCanceled -> onCloseClick()
+                    AdaptyPurchaseResult.UserCanceled -> {
+                        Timber.d("[PaywallContent] User canceled purchase for product: ${product.vendorProductId}")
+                    }
                 }
             }
 
@@ -110,7 +112,7 @@ private fun AdaptyPaywallContent(
                 product: AdaptyPaywallProduct,
                 context: Context
             ) {
-                Timber.e("[PAYWALL-PURCHASE] Purchase failed: ${error.message}")
+                Timber.e("[PaywallContent] Purchase failed: ${error.message}")
                 onPurchaseFailure(error.message ?: "Unknown error")
             }
 
