@@ -63,4 +63,5 @@
     <string name="pediatrics_description">Complete care guide for children</string>
     <string name="quiz_description">USMLE Preperation</string>
     <string name="default_description">General medical content and concepts</string>
+    <string name="invalid_email_format">Please enter a valid email address</string>
 </resources>

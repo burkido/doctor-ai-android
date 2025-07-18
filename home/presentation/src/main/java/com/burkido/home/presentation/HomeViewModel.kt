@@ -1,5 +1,6 @@
 package com.burkido.home.presentation
 
+import android.util.Patterns
 import androidx.compose.foundation.text.input.clearText
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -90,6 +91,14 @@ class HomeViewModel @Inject constructor(
 
     private fun onInviteFriendClick(invitedFriendEmail: String) {
         logger.logInviteFriendClick()
+        
+        if (!isValidEmail(invitedFriendEmail)) {
+            _uiState.update { 
+                it.copy(userMessage = UiText.StringResource(R.string.invalid_email_format))
+            }
+            return
+        }
+        
         _uiState.update { it.copy(isInvitationEmailSending = true) }
         viewModelScope.launch {
             when (val result = homeRepository.postInviteFriend(invitedFriendEmail)) {
@@ -296,5 +305,9 @@ class HomeViewModel @Inject constructor(
                 _uiState.update { it.copy(isLoading = false) }
             }
         }
+    }
+
+    private fun isValidEmail(email: String): Boolean {
+        return email.isNotBlank() && Patterns.EMAIL_ADDRESS.matcher(email).matches()
     }
 }
