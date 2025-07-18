@@ -33,22 +33,13 @@ class PaywallViewModel @Inject constructor(
     val uiState: StateFlow<PaywallState> = _uiState.asStateFlow()
 
     fun loadPaywall(placementId: String) {
-        Timber.d("[PAYWALL] Starting to load paywall with placementId: $placementId")
         _uiState.value = _uiState.value.copy(isLoading = true, error = null)
 
         viewModelScope.launch {
             try {
-                Timber.d("[PAYWALL] Calling getPaywall for placementId: $placementId")
                 val paywall = fetchPaywall(placementId)
                 if (paywall != null) {
-                    Timber.d("[PAYWALL] Paywall loaded successfully: ${paywall.placement.id}, hasViewConfiguration: ${paywall.hasViewConfiguration}")
-
-                    Timber.d("[PAYWALL] Loading paywall products...")
                     val products = fetchPaywallProducts(paywall)
-                    Timber.d("[PAYWALL] Products loaded: ${products.size} products found")
-                    products.forEachIndexed { index, product ->
-                        Timber.d("[PAYWALL] Product $index: vendorProductId=${product.vendorProductId}, localizedTitle=${product.localizedTitle}")
-                    }
 
                     _uiState.value = _uiState.value.copy(
                         isLoading = false,
@@ -56,23 +47,17 @@ class PaywallViewModel @Inject constructor(
                         products = products,
                         hasViewConfiguration = paywall.hasViewConfiguration
                     )
-                    Timber.d("[PAYWALL] UI State updated with paywall data")
 
                     if (paywall.hasViewConfiguration) {
-                        Timber.d("[PAYWALL] Paywall has view configuration, loading it...")
                         loadViewConfiguration()
-                    } else {
-                        Timber.d("[PAYWALL] Paywall does not have view configuration")
                     }
                 } else {
-                    Timber.e("[PAYWALL] Failed to load paywall - paywall is null")
                     _uiState.value = _uiState.value.copy(
                         isLoading = false,
                         error = "Failed to load paywall"
                     )
                 }
             } catch (e: Exception) {
-                Timber.e(e, "[PAYWALL] Exception occurred while loading paywall")
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
                     error = e.message ?: "Unknown error occurred"
@@ -109,7 +94,6 @@ class PaywallViewModel @Inject constructor(
                     productId = productId,
                     placementId = placementId
                 )
-                Timber.d("[PaywallViewModel] Logged purchase success for productId: $productId, customerUserId: $customerUserId")
             } catch (e: Exception) {
                 Timber.e(e, "[PaywallViewModel] Failed to log purchase success for productId: $productId, customerUserId: $customerUserId")
             }
@@ -127,7 +111,6 @@ class PaywallViewModel @Inject constructor(
                     placementId = placementId,
                     errorMessage = errorMessage
                 )
-                Timber.d("[PaywallViewModel] Logged purchase failure for customerUserId: $customerUserId, error: $errorMessage")
             } catch (e: Exception) {
                 Timber.e(e, "[PaywallViewModel] Failed to log purchase failure for customerUserId: $customerUserId, error: $errorMessage")
             }
@@ -144,7 +127,6 @@ class PaywallViewModel @Inject constructor(
                     productId = null,
                     placementId = placementId
                 )
-                Timber.d("[PaywallViewModel] Logged paywall closed for customerUserId: $customerUserId")
             } catch (e: Exception) {
                 Timber.e(e, "[PaywallViewModel] Failed to log paywall closed")
             }
@@ -166,7 +148,7 @@ class PaywallViewModel @Inject constructor(
             when (result) {
                 is AdaptyResult.Success -> continuation.resume(result.value)
                 is AdaptyResult.Error -> {
-                    Timber.e("[PAYWALL] Failed to get Adapty profile: ${result.error.message}")
+                    Timber.e("[PaywallViewModel] Failed to get Adapty profile: ${result.error.message}")
                     continuation.resume(null)
                 }
             }
@@ -202,11 +184,9 @@ class PaywallViewModel @Inject constructor(
 
     private suspend fun fetchPaywall(placementId: String): AdaptyPaywall? =
         suspendCancellableCoroutine { continuation ->
-            Timber.d("[PAYWALL] Requesting paywall from Adapty SDK for placementId: $placementId")
             Adapty.getPaywall(placementId) { result ->
                 when (result) {
                     is AdaptyResult.Success -> {
-                        Timber.d("[PAYWALL] Adapty.getPaywall SUCCESS - received paywall: ${result.value.placement.id}")
                         continuation.resume(result.value)
                     }
 
@@ -220,7 +200,6 @@ class PaywallViewModel @Inject constructor(
 
     private suspend fun fetchPaywallProducts(paywall: AdaptyPaywall): List<AdaptyPaywallProduct> =
         suspendCancellableCoroutine { continuation ->
-            Timber.d("[PAYWALL] Requesting paywall products from Adapty SDK for paywall: ${paywall.placement.id}")
             Adapty.getPaywallProducts(paywall) { result ->
                 when (result) {
                     is AdaptyResult.Success -> {
@@ -229,7 +208,6 @@ class PaywallViewModel @Inject constructor(
                     }
 
                     is AdaptyResult.Error -> {
-                        Timber.e("[PAYWALL] Adapty.getPaywallProducts ERROR - message: ${result.error.message}, original error: ${result.error.originalError}, code: ${result.error.adaptyErrorCode}")
                         continuation.resume(emptyList())
                     }
                 }
@@ -238,16 +216,13 @@ class PaywallViewModel @Inject constructor(
 
     private suspend fun fetchViewConfiguration(paywall: AdaptyPaywall): AdaptyUI.LocalizedViewConfiguration? =
         suspendCancellableCoroutine { continuation ->
-            Timber.d("[PAYWALL] Requesting view configuration from AdaptyUI for paywall: ${paywall.placement.id}")
             AdaptyUI.getViewConfiguration(paywall) { result ->
                 when (result) {
                     is AdaptyResult.Success -> {
-                        Timber.d("[PAYWALL] AdaptyUI.getViewConfiguration SUCCESS - view configuration received")
                         continuation.resume(result.value)
                     }
 
                     is AdaptyResult.Error -> {
-                        Timber.e("[PAYWALL] AdaptyUI.getViewConfiguration ERROR - ${result.error.message}")
                         continuation.resume(null)
                     }
                 }
