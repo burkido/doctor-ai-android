@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">MedicineAI</string>
+    <string name="app_name">DoctorAI</string>
     <string name="home">Главная</string>
     <string name="inbox">Чаты</string>
 </resources>
