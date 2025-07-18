@@ -14,5 +14,6 @@ data class PaywallState(
     val hasViewConfiguration: Boolean = false,
     val viewConfiguration: AdaptyUI.LocalizedViewConfiguration? = null,
     val purchaseResult: String? = null,
-    val restoreResult: String? = null
+    val restoreResult: String? = null,
+    val serverNotifiedSuccess: Boolean = false,
 )

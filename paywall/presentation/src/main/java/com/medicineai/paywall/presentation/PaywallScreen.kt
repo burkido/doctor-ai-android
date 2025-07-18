@@ -7,6 +7,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
+import com.burkido.presentation.ui.HandleOneTimeEvent
 import timber.log.Timber
 
 @Composable
@@ -22,13 +23,28 @@ fun PaywallRoute(
         viewModel.loadPaywall(placementId)
     }
 
+    HandleOneTimeEvent(
+        state = state,
+        condition = { it.serverNotifiedSuccess },
+        onEvent = {
+            onCloseClick(true)
+        },
+        onClear = {
+            viewModel.clearServerNotification()
+        }
+    )
+
     PaywallScreen(
         state = state,
-        onPurchaseSuccess = {
+        onPurchaseSuccess = { productId ->
             viewModel.notifyServerForSuccessfulPurchase()
-            onCloseClick(true) // User purchased subscription
+            viewModel.logPurchaseSuccess(productId, placementId)
+        },
+        onPurchaseFailure = { errorMessage ->
+            viewModel.logPurchaseFailure(errorMessage, placementId)
         },
         onCloseClick = {
+            viewModel.logPaywallClosed(placementId)
             onCloseClick(false) // User closed without purchasing
         },
         onRetry = { viewModel.loadPaywall(placementId) }
@@ -38,13 +54,15 @@ fun PaywallRoute(
 @Composable
 private fun PaywallScreen(
     state: PaywallState,
-    onPurchaseSuccess: () -> Unit,
+    onPurchaseSuccess: (String?) -> Unit,
+    onPurchaseFailure: (String) -> Unit,
     onCloseClick: () -> Unit,
     onRetry: () -> Unit = {}
 ) {
     PaywallContent(
         state = state,
         onPurchaseSuccess = onPurchaseSuccess,
+        onPurchaseFailure = onPurchaseFailure,
         onCloseClick = onCloseClick,
         onRetry = onRetry
     )
@@ -61,7 +79,8 @@ fun PaywallPreview() {
                 paywall = null,
                 products = emptyList()
             ),
-            onPurchaseSuccess = {},
+            onPurchaseSuccess = { _ -> },
+            onPurchaseFailure = { _ -> },
             onCloseClick = {},
         )
     }

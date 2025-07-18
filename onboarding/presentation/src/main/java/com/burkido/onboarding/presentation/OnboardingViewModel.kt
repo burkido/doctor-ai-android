@@ -54,7 +54,7 @@ class OnboardingViewModel @Inject constructor(
                 }
 
                 is Result.Success -> {
-                    _uiState.update { it.copy(screenToNavigate = "HOME") }
+                    _uiState.update { it.copy(screenToNavigate = "PAYWALL") }
                 }
             }
         }

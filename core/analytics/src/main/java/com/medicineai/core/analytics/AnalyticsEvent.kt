@@ -14,6 +14,7 @@ data class AnalyticsEvent(
             const val SIGN_UP = FirebaseAnalytics.Event.SIGN_UP
 
             const val REGISTER_ADAPTY: String = "register_adapty"
+            const val ADAPTY_PURCHASE = "adapty_purchase"
 
             const val FORGOT_PASSWORD_CLICK = "forgot_password_click"
             const val SIGN_UP_CLICK = "sign_up_click"

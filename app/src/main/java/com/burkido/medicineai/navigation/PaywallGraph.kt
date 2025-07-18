@@ -30,6 +30,16 @@ fun NavGraphBuilder.paywallGraph(navHostController: NavHostController) {
                         )
                     }
 
+                    "ONBOARDING" -> {
+                        val navOptions = NavOptions.Builder()
+                            .setPopUpTo(navHostController.currentDestination?.id ?: -1, true)
+                            .build()
+                        navHostController.navigateToHome(
+                            subscriptionPurchased = hasPurchased,
+                            navOptions = navOptions
+                        )
+                    }
+
                     "HOME" -> {
                         navHostController.previousBackStackEntry
                             ?.savedStateHandle

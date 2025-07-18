@@ -50,7 +50,7 @@ timber = "5.0.1"
 
 # Project versions
 projectApplicationId = "com.burkido.medicineai"
-projectVersionName = "1.0.0-alpha01"
+projectVersionName = "1.0.0-alpha02"
 projectMinSdkVersion = "24"
 projectTargetSdkVersion = "35"
 projectCompileSdkVersion = "35"

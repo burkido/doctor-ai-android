@@ -67,7 +67,7 @@ fun OnboardingRoute(
         onEvent = {
             when (state.screenToNavigate) {
                 "LOGIN" -> onOnboardingCompleted()
-                "HOME" -> onOnboardingCompleted()
+                "PAYWALL" -> onOnboardingCompleted()
                 else -> Unit
             }
         },

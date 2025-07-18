@@ -14,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.adapty.errors.AdaptyError
 import com.adapty.models.AdaptyPaywallProduct
 import com.adapty.models.AdaptyProfile
 import com.adapty.models.AdaptyPurchaseResult
@@ -29,7 +30,8 @@ import timber.log.Timber
 fun PaywallContent(
     modifier: Modifier = Modifier,
     state: PaywallState,
-    onPurchaseSuccess: () -> Unit,
+    onPurchaseSuccess: (String?) -> Unit,
+    onPurchaseFailure: (String) -> Unit,
     onCloseClick: () -> Unit,
     onRetry: () -> Unit,
 ) {
@@ -56,9 +58,13 @@ fun PaywallContent(
                     AdaptyPaywallContent(
                         products = state.products,
                         viewConfiguration = state.viewConfiguration,
-                        onPurchaseSuccess = {
-                            Timber.d("[PAYWALL-SCREEN] Purchase successful")
-                            onPurchaseSuccess()
+                        onPurchaseSuccess = { productId ->
+                            Timber.d("[PAYWALL-PURCHASE] Purchase successful for product: $productId")
+                            onPurchaseSuccess(productId)
+                        },
+                        onPurchaseFailure = { errorMessage ->
+                            Timber.e("[PAYWALL-PURCHASE] Purchase failed: $errorMessage")
+                            onPurchaseFailure(errorMessage)
                         },
                         onCloseClick = onCloseClick
                     )
@@ -79,7 +85,8 @@ fun PaywallContent(
 private fun AdaptyPaywallContent(
     products: List<AdaptyPaywallProduct>,
     viewConfiguration: AdaptyUI.LocalizedViewConfiguration,
-    onPurchaseSuccess: () -> Unit,
+    onPurchaseSuccess: (String?) -> Unit,
+    onPurchaseFailure: (String) -> Unit,
     onCloseClick: () -> Unit
 ) {
     AdaptyPaywallScreen(
@@ -93,9 +100,18 @@ private fun AdaptyPaywallContent(
             ) {
                 when (purchaseResult) {
                     AdaptyPurchaseResult.Pending -> Unit
-                    is AdaptyPurchaseResult.Success -> onPurchaseSuccess()
+                    is AdaptyPurchaseResult.Success -> onPurchaseSuccess(product.vendorProductId)
                     AdaptyPurchaseResult.UserCanceled -> onCloseClick()
                 }
+            }
+
+            override fun onPurchaseFailure(
+                error: AdaptyError,
+                product: AdaptyPaywallProduct,
+                context: Context
+            ) {
+                Timber.e("[PAYWALL-PURCHASE] Purchase failed: ${error.message}")
+                onPurchaseFailure(error.message ?: "Unknown error")
             }
 
             override fun onActionPerformed(action: AdaptyUI.Action, context: Context) {

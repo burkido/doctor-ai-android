@@ -16,6 +16,7 @@ dependencies {
     implementation(libs.adapty)
     implementation(libs.adapty.ui)
 
+    implementation(projects.core.analytics)
     implementation(projects.core.datastore)
     implementation(projects.core.domain)
     implementation(projects.core.network)

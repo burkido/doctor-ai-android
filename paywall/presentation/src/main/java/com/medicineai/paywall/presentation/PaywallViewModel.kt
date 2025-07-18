@@ -8,6 +8,9 @@ import com.adapty.models.AdaptyPaywallProduct
 import com.adapty.ui.AdaptyUI
 import com.adapty.utils.AdaptyResult
 import com.burkido.core.datastore.SecureAuthDatastoreProvider
+import com.burkido.core.domain.result.Result
+import com.medicineai.core.analytics.Logger
+import com.medicineai.paywall.data.logAdaptyPurchaseEvent
 import com.medicineai.paywall.domain.PaywallRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -22,7 +25,8 @@ import kotlin.coroutines.resume
 @HiltViewModel
 class PaywallViewModel @Inject constructor(
     private val paywallRepository: PaywallRepository,
-    private val secureAuthDatastoreProvider: SecureAuthDatastoreProvider
+    private val secureAuthDatastoreProvider: SecureAuthDatastoreProvider,
+    private val logger: Logger
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(PaywallState())
@@ -31,7 +35,7 @@ class PaywallViewModel @Inject constructor(
     fun loadPaywall(placementId: String) {
         Timber.d("[PAYWALL] Starting to load paywall with placementId: $placementId")
         _uiState.value = _uiState.value.copy(isLoading = true, error = null)
-        
+
         viewModelScope.launch {
             try {
                 Timber.d("[PAYWALL] Calling getPaywall for placementId: $placementId")
@@ -45,7 +49,7 @@ class PaywallViewModel @Inject constructor(
                     products.forEachIndexed { index, product ->
                         Timber.d("[PAYWALL] Product $index: vendorProductId=${product.vendorProductId}, localizedTitle=${product.localizedTitle}")
                     }
-                    
+
                     _uiState.value = _uiState.value.copy(
                         isLoading = false,
                         paywall = paywall,
@@ -81,8 +85,91 @@ class PaywallViewModel @Inject constructor(
         viewModelScope.launch {
             val userId = secureAuthDatastoreProvider.readValue().userId
 
-            val result = paywallRepository.notifyUserSubscriptionStatus()
-            Timber.d("[PAYWALL] Notifying server for successful purchase for userId: $userId, result: $result")
+            when (val result = paywallRepository.notifyUserSubscriptionStatus()) {
+                is Result.Failure -> Timber.e("[PaywallViewModel] Failed to notify server for successful purchase: ${result.error}")
+                is Result.Success -> {
+                    Timber.d("[PaywallViewModel] Successfully notified server for successful purchase for userId: $userId")
+                    _uiState.value = _uiState.value.copy(serverNotifiedSuccess = true)
+                }
+            }
+        }
+    }
+
+    fun clearServerNotification() {
+        _uiState.value = _uiState.value.copy(serverNotifiedSuccess = false)
+    }
+
+    fun logPurchaseSuccess(productId: String?, placementId: String?) {
+        viewModelScope.launch {
+            val customerUserId = getCustomerUserId()
+            try {
+                logger.logAdaptyPurchaseEvent(
+                    customerUserId = customerUserId,
+                    purchaseStatus = "purchased",
+                    productId = productId,
+                    placementId = placementId
+                )
+                Timber.d("[PaywallViewModel] Logged purchase success for productId: $productId, customerUserId: $customerUserId")
+            } catch (e: Exception) {
+                Timber.e(e, "[PaywallViewModel] Failed to log purchase success for productId: $productId, customerUserId: $customerUserId")
+            }
+        }
+    }
+
+    fun logPurchaseFailure(errorMessage: String, placementId: String) {
+        viewModelScope.launch {
+            val customerUserId = getCustomerUserId()
+            try {
+                logger.logAdaptyPurchaseEvent(
+                    customerUserId = customerUserId,
+                    purchaseStatus = "failed",
+                    productId = null,
+                    placementId = placementId,
+                    errorMessage = errorMessage
+                )
+                Timber.d("[PaywallViewModel] Logged purchase failure for customerUserId: $customerUserId, error: $errorMessage")
+            } catch (e: Exception) {
+                Timber.e(e, "[PaywallViewModel] Failed to log purchase failure for customerUserId: $customerUserId, error: $errorMessage")
+            }
+        }
+    }
+
+    fun logPaywallClosed(placementId: String?) {
+        viewModelScope.launch {
+            try {
+                val customerUserId = getCustomerUserId()
+                logger.logAdaptyPurchaseEvent(
+                    customerUserId = customerUserId,
+                    purchaseStatus = "closed_without_purchase",
+                    productId = null,
+                    placementId = placementId
+                )
+                Timber.d("[PaywallViewModel] Logged paywall closed for customerUserId: $customerUserId")
+            } catch (e: Exception) {
+                Timber.e(e, "[PaywallViewModel] Failed to log paywall closed")
+            }
+        }
+    }
+
+    private suspend fun getCustomerUserId(): String? {
+        return try {
+            val profile = fetchAdaptyProfile()
+            profile?.customerUserId
+        } catch (e: Exception) {
+            Timber.e(e, "[PaywallViewModel] Failed to get customer user ID")
+            null
+        }
+    }
+
+    private suspend fun fetchAdaptyProfile() = suspendCancellableCoroutine { continuation ->
+        Adapty.getProfile { result ->
+            when (result) {
+                is AdaptyResult.Success -> continuation.resume(result.value)
+                is AdaptyResult.Error -> {
+                    Timber.e("[PAYWALL] Failed to get Adapty profile: ${result.error.message}")
+                    continuation.resume(null)
+                }
+            }
         }
     }
 
@@ -122,6 +209,7 @@ class PaywallViewModel @Inject constructor(
                         Timber.d("[PAYWALL] Adapty.getPaywall SUCCESS - received paywall: ${result.value.placement.id}")
                         continuation.resume(result.value)
                     }
+
                     is AdaptyResult.Error -> {
                         Timber.e("[PAYWALL] Adapty.getPaywall ERROR - ${result.error.message}")
                         continuation.resume(null)
@@ -139,8 +227,9 @@ class PaywallViewModel @Inject constructor(
                         Timber.d("[PAYWALL] Adapty.getPaywallProducts SUCCESS - received ${result.value.size} products")
                         continuation.resume(result.value)
                     }
+
                     is AdaptyResult.Error -> {
-                        Timber.e("[PAYWALL] Adapty.getPaywallProducts ERROR - message: ${result.error. message}, original error: ${result.error.originalError}, code: ${result.error.adaptyErrorCode}")
+                        Timber.e("[PAYWALL] Adapty.getPaywallProducts ERROR - message: ${result.error.message}, original error: ${result.error.originalError}, code: ${result.error.adaptyErrorCode}")
                         continuation.resume(emptyList())
                     }
                 }
@@ -156,6 +245,7 @@ class PaywallViewModel @Inject constructor(
                         Timber.d("[PAYWALL] AdaptyUI.getViewConfiguration SUCCESS - view configuration received")
                         continuation.resume(result.value)
                     }
+
                     is AdaptyResult.Error -> {
                         Timber.e("[PAYWALL] AdaptyUI.getViewConfiguration ERROR - ${result.error.message}")
                         continuation.resume(null)
@@ -163,4 +253,6 @@ class PaywallViewModel @Inject constructor(
                 }
             }
         }
+
+
 }
