@@ -29,7 +29,12 @@ internal fun Logger.logSelectMessage(messageId: Long, messageType: String) =
         ),
     )
 
-internal fun Logger.logDeleteMessage(messageId: Long, messageType: String, chatTopic: String, chatId: Long) =
+internal fun Logger.logDeleteMessage(
+    messageId: Long,
+    messageType: String,
+    chatTopic: String,
+    chatId: Long
+) =
     logEvent(
         AnalyticsEvent(
             type = Types.CHAT_DELETE_MESSAGE,
@@ -104,4 +109,11 @@ internal fun Logger.logNewChatClick(currentChatId: Long) =
                 Param(key = "current_chat_id", value = currentChatId.toString()),
             ),
         ),
+    )
+
+internal fun Logger.logClickUpgrade() =
+    logEvent(
+        AnalyticsEvent(
+            type = Types.CHAT_CLICK_UPGRADE,
+        )
     )

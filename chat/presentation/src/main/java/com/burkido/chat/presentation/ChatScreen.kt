@@ -25,7 +25,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.burkido.chat.domain.Chat
 import com.burkido.chat.presentation.components.AdHandler
 import com.burkido.chat.presentation.components.AnimatedBlurryText
 import com.burkido.chat.presentation.components.BottomSheetHandler
@@ -43,11 +42,14 @@ import com.burkido.presentation.ui.HandleOneTimeEvent
 import com.burkido.presentation.ui.HandleOneTimeEventContent
 import com.medicineai.chat.presentation.R
 import com.medicineai.core.analytics.TrackScreenViewEvent
+import timber.log.Timber
 
 @Composable
 fun ChatScreen(
+    hasPurchased: Boolean,
     onBackClick: () -> Unit,
     onNewChatClick: () -> Unit,
+    onNavigateToPaywall: () -> Unit,
     viewModel: ChatViewModel = hiltViewModel()
 ) {
     TrackScreenViewEvent(screenName = "Chat")
@@ -68,6 +70,19 @@ fun ChatScreen(
             ImportantMedicalWarningDialog(onDismiss = { viewModel.onAction(ChatAction.OnConsumeMedicalWarning) })
         }
     )
+
+    HandleOneTimeEvent(
+        state = state,
+        condition = { it.navigateToUpgrade },
+        onEvent = onNavigateToPaywall,
+        onClear = { viewModel.onAction(ChatAction.OnConsumeNavigateToUpgrade) }
+    )
+
+    LaunchedEffect(hasPurchased) {
+        if (hasPurchased) {
+            viewModel.onAction(ChatAction.OnSubscriptionPurchased)
+        }
+    }
 
     ChatScreen(
         state = state,

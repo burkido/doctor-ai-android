@@ -45,10 +45,6 @@ fun NavGraphBuilder.homeScreen(
         val subscriptionFromSavedState = backStackEntry.savedStateHandle.get<Boolean>("subscription_purchased")
         val finalSubscriptionPurchased = subscriptionFromSavedState ?: homeRoute.subscriptionPurchased
         
-        Log.d("HomeNavigation", "Subscription purchased from route: ${homeRoute.subscriptionPurchased}")
-        Log.d("HomeNavigation", "Subscription purchased from savedState: $subscriptionFromSavedState")
-        Log.d("HomeNavigation", "Final subscription purchased: $finalSubscriptionPurchased")
-        
         HomeRoute(
             subscriptionPurchased = finalSubscriptionPurchased,
             onStartChatClick = onStartChatClick,

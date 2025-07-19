@@ -48,6 +48,9 @@ fun NavGraphBuilder.paywallGraph(navHostController: NavHostController) {
                     }
 
                     "CHAT" -> {
+                        navHostController.previousBackStackEntry
+                            ?.savedStateHandle
+                            ?.set("subscription_purchased", hasPurchased)
                         navHostController.navigateUp()
                     }
 

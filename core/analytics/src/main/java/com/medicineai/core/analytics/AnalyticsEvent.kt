@@ -44,6 +44,7 @@ data class AnalyticsEvent(
             const val CHAT_RENAME_SUBMIT = "chat_rename_submit"
             const val CHAT_DELETE_CLICK = "chat_delete_click"
             const val CHAT_NEW_CLICK = "chat_new_click"
+            const val CHAT_CLICK_UPGRADE = "chat_click_upgrade"
         }
     }
 

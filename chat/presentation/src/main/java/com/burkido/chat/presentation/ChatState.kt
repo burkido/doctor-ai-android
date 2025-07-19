@@ -49,6 +49,7 @@ data class ChatState(
     val searchResultCount: Int = 0,
     val currentSearchResultIndex: Int = -1,
     val currentSearchResultMessageIndex: Int = -1,
+    val navigateToUpgrade: Boolean = false,
 )
 
 sealed interface MessageUi {

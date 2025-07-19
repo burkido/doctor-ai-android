@@ -10,6 +10,7 @@ import com.burkido.chat.domain.Inbox
 import com.burkido.chat.domain.LanguageIdentifierRepository
 import com.burkido.chat.domain.Message
 import com.burkido.chat.domain.toHistoryItem
+import com.burkido.chat.presentation.extension.logClickUpgrade
 import com.burkido.chat.presentation.extension.logDeleteChatClick
 import com.burkido.chat.presentation.extension.logDeleteMessages
 import com.burkido.chat.presentation.extension.logJumpToBottom
@@ -47,7 +48,7 @@ class ChatViewModel @Inject constructor(
     private val secureAuthDataStoreProvider: SecureAuthDatastoreProvider,
     private val adRepository: AdRepository,
     private val logger: Logger,
-    savedStateHandle: SavedStateHandle
+    private val savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
     private var inboxId: Long = savedStateHandle.toRoute<ChatRoute>().inboxId
@@ -91,6 +92,8 @@ class ChatViewModel @Inject constructor(
             ChatAction.OnConsumeMedicalWarning -> onConsumeMedicalWarning()
             ChatAction.OnJumpToBottomClick -> onJumpToBottomClick()
             ChatAction.OnNewChatClick -> onNewChatClick()
+            ChatAction.OnConsumeNavigateToUpgrade -> onConsumeNavigateToUpgrade()
+            ChatAction.OnSubscriptionPurchased -> onSubscriptionPurchased()
         }
     }
 
@@ -521,7 +524,8 @@ class ChatViewModel @Inject constructor(
     }
 
     private fun onClickUpgrade() {
-        TODO("Not yet implemented")
+        _uiState.update { it.copy(navigateToUpgrade = true) }
+        logger.logClickUpgrade()
     }
 
     private fun onConsumeBackClick() {
@@ -538,6 +542,22 @@ class ChatViewModel @Inject constructor(
 
     private fun onNewChatClick() {
         logger.logNewChatClick(currentChatId = inboxId)
+    }
+
+    private fun onConsumeNavigateToUpgrade() {
+        _uiState.update { it.copy(navigateToUpgrade = false) }
+    }
+
+    private fun onSubscriptionPurchased() {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isCreditSufficient = true) }
+            secureAuthDataStoreProvider.setIsPremium(true)
+
+            val latestAssistantMessageId = _uiState.value.messages
+                .firstOrNull { it.role == MessageType.ASSISTANT }
+                ?.id ?: 0L
+            chatRepository.updateMessageCreditSufficiency(latestAssistantMessageId, true)
+        }
     }
 
     // NON USER ACTION RELATED FUNCTIONS

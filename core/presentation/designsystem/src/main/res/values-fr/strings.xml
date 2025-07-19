@@ -9,11 +9,11 @@
     <!-- Preview -->
     <string name="timer_button_enabled_send">Renvoyer dans</string>
     <string name="resend">Renvoyer</string>
-    <string name="app_logo_icon">Icône du logo de l'application</string>
+    <string name="app_logo_icon">Icône du logo de l\'application</string>
     <string name="send_message">Envoyer le message</string>
     <string name="enter_message_placeholder">Vous pouvez entrer votre message ici</string>
-    <string name="today">Aujourd'hui</string>
+    <string name="today">Aujourd\'hui</string>
     <string name="yesterday">Hier</string>
-    <string name="common_error_description">Une erreur s'est produite. Veuillez réessayer plus tard.</string>
+    <string name="common_error_description">Une erreur s\'est produite. Veuillez réessayer plus tard.</string>
     <!-- Preview -->
 </resources>

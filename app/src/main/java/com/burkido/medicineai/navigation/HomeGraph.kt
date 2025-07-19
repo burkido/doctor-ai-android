@@ -44,7 +44,8 @@ fun NavGraphBuilder.homeGraph(navController: NavHostController) {
                     .setPopUpTo(navController.currentDestination?.id ?: -1, true)
                     .build()
                 navController.navigateToChatWithEmpty(navOptions)
-            }
+            },
+            onNavigateToPaywall = { navController.navigateToPaywall("CHAT") }
         )
         legalScreen(onBackClick = navController::popBackStack)
         helpScreen(onBackClick = navController::popBackStack)

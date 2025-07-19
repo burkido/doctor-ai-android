@@ -23,4 +23,6 @@ sealed interface ChatAction {
     data object OnConsumeBackClick : ChatAction
     data object OnConsumeMedicalWarning : ChatAction
     data object OnJumpToBottomClick : ChatAction
+    data object OnConsumeNavigateToUpgrade : ChatAction
+    data object OnSubscriptionPurchased : ChatAction
 }
