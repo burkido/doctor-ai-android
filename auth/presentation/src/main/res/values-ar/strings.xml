@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="continue_anonymously">المتابعة كضيف</string>
+    <string name="home">الرئيسية</string>
+    <string name="inbox">صندوق الوارد</string>
     <string name="app_name">MedicineAI</string>
     <string name="home">الرئيسية</string>
     <string name="inbox">صندوق الوارد</string>
@@ -46,7 +49,7 @@
     <string name="verify">تحقق</string>
     <string name="resend_verification_code">إعادة إرسال رمز التحقق</string>
     <string name="resend">إعادة الإرسال</string>
-    <string name="error_user_not_found"></string>
+    <string name="continue_anonymously">المتابعة كضيف</string>
     <string name="error_account_already_verified">الحساب تم التحقق منه بالفعل</string>
     <string name="error_wrong_verification_code">رمز التحقق غير صالح</string>
     <string name="error_unknown">حدث خطأ غير معروف. يرجى المحاولة مرة أخرى لاحقًا. نأسف على ذلك :(</string>

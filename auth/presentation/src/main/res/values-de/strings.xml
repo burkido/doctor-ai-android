@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">MedicineAI</string>
+    <string name="continue_anonymously">DoctorAI</string>
+    <string name="home">Startseite</string>
+    <string name="inbox">Posteingang</string>
+    <string name="app_name">DoctorAI</string>
     <string name="home">Startseite</string>
     <string name="inbox">Posteingang</string>
     <string name="password">Passwort</string>
@@ -46,7 +49,6 @@
     <string name="verify">Verifizieren</string>
     <string name="resend_verification_code">Bestätigungscode erneut senden</string>
     <string name="resend">Erneut senden</string>
-    <string name="error_user_not_found"></string>
     <string name="error_account_already_verified">Konto ist bereits verifiziert</string>
     <string name="error_wrong_verification_code">Ungültiger Bestätigungscode</string>
     <string name="error_unknown">Unbekannter Fehler aufgetreten. Bitte versuchen Sie es später erneut. Entschuldigung dafür :(</string>

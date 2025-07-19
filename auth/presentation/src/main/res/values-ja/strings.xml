@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">MedicineAI</string>
+    <string name="continue_anonymously">DoctorAI</string>
+    <string name="home">ホーム</string>
+    <string name="inbox">受信トレイ</string>
+    <string name="app_name">DoctorAI</string>
     <string name="home">ホーム</string>
     <string name="inbox">受信トレイ</string>
     <string name="password">パスワード</string>
@@ -46,7 +49,7 @@
     <string name="verify">検証</string>
     <string name="resend_verification_code">認証コードを再送信</string>
     <string name="resend">再送信</string>
-    <string name="error_user_not_found"></string>
+    <string name="continue_anonymously">匿名で続行</string>
     <string name="error_account_already_verified">アカウントはすでに認証されています</string>
     <string name="error_wrong_verification_code">無効な認証コード</string>
     <string name="error_unknown">不明なエラーが発生しました。後でもう一度お試しください。申し訳ありません :(</string>

@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="continue_anonymously">Misafir Olarak Devam Et</string>
+    <string name="home">Ana Sayfa</string>
+    <string name="inbox">Gelen Kutusu</string>
     <string name="password">Şifre</string>
     <string name="login">Giriş</string>
     <string name="dont_have_an_account">Hesabınız yok mu?</string>
@@ -33,7 +36,7 @@
     <string name="check_your_email">E-postanızı Kontrol Edin</string>
     <string name="resend_email">E-postayı yeniden gönder</string>
     <string name="resend_email_with_time">Yeniden gönder</string>
-    <string name="sign_up_with_google">Google ile Kayıt</string>
+    <string name="sign_up_with_google">Google ile Giriş Yap</string>
     <string name="google_login_failure">Google ile giriş yaparken bir hata oluştu</string>
     <string name="invite_code">Davet Kodu</string>
     <string name="example_invite_code">123456</string>
@@ -43,7 +46,6 @@
     <string name="verify">Doğrula</string>
     <string name="resend_verification_code">Doğrulama kodunu yeniden gönder</string>
     <string name="resend">Yeniden Gönder</string>
-    <string name="error_user_not_found"></string>
     <string name="error_account_already_verified">Hesap zaten doğrulanmış</string>
     <string name="error_wrong_verification_code">Geçersiz doğrulama kodu</string>
     <string name="error_unknown">Bilinmeyen bir hata oluştu. Lütfen daha sonra tekrar deneyin. Bunun için özür dileriz :(</string>
@@ -52,4 +54,5 @@
     <string name="verification_info">Lütfen OTP kodu için e-postanızı kontrol edin ve aşağıya girin</string>
     <string name="verification_success">Doğrulama Başarılı</string>
     <string name="verification_success_message">Hesabınız başarıyla doğrulandı!</string>
+    <string name="app_name">DoctorAI</string>
 </resources>

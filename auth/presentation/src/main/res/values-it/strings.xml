@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">MedicineAI</string>
+    <string name="continue_anonymously">DoctorAI</string>
+    <string name="home">Home</string>
+    <string name="inbox">Posta in arrivo</string>
+    <string name="app_name">DoctorAI</string>
     <string name="home">Home</string>
     <string name="inbox">Posta in arrivo</string>
     <string name="password">Password</string>
@@ -46,7 +49,7 @@
     <string name="verify">Verifica</string>
     <string name="resend_verification_code">Reinvia codice di verifica</string>
     <string name="resend">Reinvia</string>
-    <string name="error_user_not_found"></string>
+    <string name="continue_anonymously">Continua come ospite</string>
     <string name="error_account_already_verified">L\'account è già verificato</string>
     <string name="error_wrong_verification_code">Codice di verifica non valido</string>
     <string name="error_unknown">Si è verificato un errore sconosciuto. Riprova più tardi. Ci scusiamo per il disagio :(</string>

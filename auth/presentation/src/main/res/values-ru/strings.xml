@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">MedicineAI</string>
+    <string name="continue_anonymously">DoctorAI</string>
+    <string name="home">Главная</string>
+    <string name="inbox">Входящие</string>
+    <string name="app_name">DoctorAI</string>
     <string name="home">Главная</string>
     <string name="inbox">Входящие</string>
     <string name="password">Пароль</string>
@@ -46,7 +49,6 @@
     <string name="verify">Подтвердить</string>
     <string name="resend_verification_code">Отправить код подтверждения повторно</string>
     <string name="resend">Отправить повторно</string>
-    <string name="error_user_not_found"></string>
     <string name="error_account_already_verified">Аккаунт уже подтвержден</string>
     <string name="error_wrong_verification_code">Неверный код подтверждения</string>
     <string name="error_unknown">Произошла неизвестная ошибка. Пожалуйста, попробуйте позже. Извините за это :(</string>

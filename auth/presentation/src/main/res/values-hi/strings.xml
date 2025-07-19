@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">MedicineAI</string>
+    <string name="continue_anonymously">DoctorAI</string>
+    <string name="home">होम</string>
+    <string name="inbox">इनबॉक्स</string>
+    <string name="app_name">DoctorAI</string>
     <string name="home">होम</string>
     <string name="inbox">इनबॉक्स</string>
     <string name="password">पासवर्ड</string>
@@ -46,7 +49,7 @@
     <string name="verify">सत्यापित करें</string>
     <string name="resend_verification_code">सत्यापन कोड पुनः भेजें</string>
     <string name="resend">पुनः भेजें</string>
-    <string name="error_user_not_found"></string>
+    <string name="continue_anonymously">गुमनाम रूप से जारी रखें</string>
     <string name="error_account_already_verified">खाता पहले से ही सत्यापित है</string>
     <string name="error_wrong_verification_code">अमान्य सत्यापन कोड</string>
     <string name="error_unknown">अज्ञात त्रुटि हुई। कृपया बाद में पुनः प्रयास करें। इसके लिए माफी :(</string>

@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="continue_anonymously">Continuer en tant qu’invité</string>
+    <string name="app_name">DoctorAI</string>
+    <string name="home">Accueil</string>
+    <string name="inbox">Boîte de réception</string>
     <string name="password">Mot de passe</string>
     <string name="login">Connexion</string>
     <string name="dont_have_an_account">Vous n\'avez pas de compte ?</string>
@@ -43,7 +47,7 @@
     <string name="verify">Vérifier</string>
     <string name="resend_verification_code">Renvoyer le code de vérification</string>
     <string name="resend">Renvoyer</string>
-    <string name="error_user_not_found"></string>
+    <string name="continue_anonymously">Continuer en tant qu’invité</string>
     <string name="error_account_already_verified">Le compte est déjà vérifié</string>
     <string name="error_wrong_verification_code">Code de vérification invalide</string>
     <string name="error_unknown">Une erreur inconnue s\'est produite. Veuillez réessayer plus tard. Désolé pour cela :(</string>
