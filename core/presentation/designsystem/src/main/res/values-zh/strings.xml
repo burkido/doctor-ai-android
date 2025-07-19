@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="show_password">显示密码</string>
+    <string name="hide_password">隐藏密码</string>
+    <string name="go_back">返回</string>
+    <string name="open_menu">打开菜单</string>
+    <string name="app_name">DoctorAI</string>
+
+    <!-- Preview -->
+    <string name="timer_button_enabled_send">重新发送于</string>
+    <string name="resend">重新发送</string>
+    <string name="app_logo_icon">应用徽标图标</string>
+    <string name="send_message">发送消息</string>
+    <string name="enter_message_placeholder">您可以在此输入您的消息</string>
+    <string name="today">今天</string>
+    <string name="yesterday">昨天</string>
+    <string name="common_error_description">出了点问题。请稍后再试。</string>
+    <!-- Preview -->
+</resources>

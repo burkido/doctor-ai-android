@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="show_password">إظهار كلمة المرور</string>
+    <string name="hide_password">إخفاء كلمة المرور</string>
+    <string name="go_back">العودة</string>
+    <string name="open_menu">فتح القائمة</string>
+    <string name="app_name">دكتورAI</string>
+
+    <!-- Preview -->
+    <string name="timer_button_enabled_send">إعادة الإرسال خلال</string>
+    <string name="resend">إعادة الإرسال</string>
+    <string name="app_logo_icon">أيقونة شعار التطبيق</string>
+    <string name="send_message">إرسال الرسالة</string>
+    <string name="enter_message_placeholder">يمكنك إدخال رسالتك هنا</string>
+    <string name="today">اليوم</string>
+    <string name="yesterday">أمس</string>
+    <string name="common_error_description">حدث خطأ ما. يرجى المحاولة مرة أخرى لاحقًا.</string>
+    <!-- Preview -->
+</resources>

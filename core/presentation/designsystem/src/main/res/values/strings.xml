@@ -14,5 +14,6 @@
     <string name="enter_message_placeholder">You can enter your message here</string>
     <string name="today">Today</string>
     <string name="yesterday">Yesterday</string>
+    <string name="common_error_description">Something went wrong. Please try again later.</string>
     <!-- Preview -->
 </resources>

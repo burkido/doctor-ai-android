@@ -13,6 +13,7 @@
     <string name="remaining_credits_info">Using large language models requires computational power and third-party LLM providers require money for it.</string>
     <string name="upgrade_to_pro">You can upgrade your account to Pro plan to send unlimited messages.</string>
     <string name="upgrade">Upgrade</string>
+    <string name="watch_ad_to_earn_credit">Watch Ad to Earn Credit</string>
     <string name="ask_a_question">Ask a question</string>
     <string name="language_info_msg">This update will just change the interface of the application. You can still talk any language you want to DoctorAI</string>
     <string name="notifications">Notifications</string>
@@ -47,6 +48,7 @@
     <string name="congratulations">Congratulations</string>
     <string name="redeem_code_hint">Enter your redeem code to earn credits</string>
     <string name="redeem_code_success_message">Your code has been successfully redeemed! Additional credits have been added to your account.</string>
+    <string name="credit_earned_successfully">Congratulations! You earned %d credit(s) by watching the ad.</string>
     <string name="anonymous_user_info_msg">You\'re using the app anonymously. Sign up a free account with your email to unlock more features and earn extra credits!</string>
     <string name="sign_up_from_anonymous">Sign Up to Unlock More</string>
     <string name="app_name">DoctorAI</string>

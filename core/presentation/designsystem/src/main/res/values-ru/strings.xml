@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="show_password">Показать пароль</string>
+    <string name="hide_password">Скрыть пароль</string>
+    <string name="go_back">Назад</string>
+    <string name="open_menu">Открыть меню</string>
+    <string name="app_name">DoctorAI</string>
+
+    <!-- Preview -->
+    <string name="timer_button_enabled_send">Отправить повторно через</string>
+    <string name="resend">Отправить повторно</string>
+    <string name="app_logo_icon">Значок логотипа приложения</string>
+    <string name="send_message">Отправить сообщение</string>
+    <string name="enter_message_placeholder">Вы можете ввести свое сообщение здесь</string>
+    <string name="today">Сегодня</string>
+    <string name="yesterday">Вчера</string>
+    <string name="common_error_description">Что-то пошло не так. Пожалуйста, попробуйте позже.</string>
+    <!-- Preview -->
+</resources>
