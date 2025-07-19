@@ -7,19 +7,23 @@ import com.burkido.core.datastore.DatastoreKeys
 import com.burkido.core.datastore.DatastoreProvider
 import com.burkido.core.datastore.SecureAuthDatastoreProvider
 import com.burkido.core.domain.result.Result
+import com.medicineai.paywall.domain.PaywallRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.async
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import timber.log.Timber
 import javax.inject.Inject
 
 @HiltViewModel
 class MainViewModel @Inject constructor(
     private val authRepository: AuthRepository,
+    private val paywallRepository: PaywallRepository,
     private val dataStoreProvider: DatastoreProvider,
     private val secureDataStore: SecureAuthDatastoreProvider
 ) : ViewModel() {
@@ -35,6 +39,8 @@ class MainViewModel @Inject constructor(
 
     private fun fetchInitialData() {
         viewModelScope.launch {
+            launch { paywallRepository.notifyUserSubscriptionStatus() }
+
             val isOnboardingCompletedDeferred = async {
                 dataStoreProvider.readBooleanValue(
                     key = DatastoreKeys.IS_ONBOARDING_COMPLETED,
