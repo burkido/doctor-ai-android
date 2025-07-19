@@ -15,4 +15,6 @@ interface HomeRepository {
     suspend fun postRedeemCode(redeemCode: String): EmptyDataResult<DataError.Network>
 
     suspend fun deleteAccount(): EmptyDataResult<DataError.Network>
+
+    suspend fun postAddCredit(amount: Int): Result<Int, DataError.Network>
 }

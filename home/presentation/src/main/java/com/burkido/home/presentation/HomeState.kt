@@ -13,6 +13,7 @@ import com.burkido.presentation.ui.UiText
  * @property isLoading Indicates if the Home screen is currently loading.
  * @property isAnonymous Indicates if the user is logged in anonymously.
  * @property remainingCreditCount The number of remaining credits the user has.
+ * @property adUnitId The ad unit ID for rewarded ads.
  * @property invitedFriendEmailState The state of the text field for inviting a friend via email.
  * @property redeemCodeState The state of the text field for redeeming a code.
  * @property topicItems A list of topics to be explored on the Home screen.
@@ -37,6 +38,7 @@ data class HomeState(
     val isPremium: Boolean = false,
     val isAnonymous: Boolean = false,
     val remainingCreditCount: Short = 0,
+    val adUnitId: String = "",
     val invitedFriendEmailState: TextFieldState = TextFieldState(),
     val redeemCodeState: TextFieldState = TextFieldState(),
     val topicItems: List<ExploreTopicItemUi> = emptyList(),

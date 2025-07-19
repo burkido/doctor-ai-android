@@ -10,8 +10,10 @@ import com.burkido.core.domain.result.map
 import com.burkido.core.network.delete
 import com.burkido.core.network.get
 import com.burkido.core.network.post
+import com.burkido.home.data.model.request.AddCreditRequest
 import com.burkido.home.data.model.request.InviteFriendRequest
 import com.burkido.home.data.model.request.RedeemCodeRequest
+import com.burkido.home.data.model.response.AddCreditResponse
 import com.burkido.home.data.model.response.ExploreTopicItemNetwork
 import com.burkido.home.data.model.response.toDomain
 import com.burkido.home.domain.ExploreTopicItem
@@ -85,6 +87,15 @@ class HomeRepositoryImpl @Inject constructor(
             ?.run { secureAuthDatastoreProvider.clear() }
 
         return result.asEmptyDataResult()
+    }
+
+    override suspend fun postAddCredit(amount: Int): Result<Int, DataError.Network> {
+        return httpClient
+            .post<AddCreditRequest, AddCreditResponse>(
+                route = "users/add-credit/ad",
+                body = AddCreditRequest(amount)
+            )
+            .map { it.credit.toInt() }
     }
 
     companion object {

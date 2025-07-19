@@ -32,6 +32,7 @@ import com.burkido.home.presentation.components.MessageWriter
 import com.burkido.home.presentation.components.ProfileBottomSheet
 import com.burkido.home.presentation.components.RemainingCreditsBottomSheet
 import com.burkido.home.presentation.components.UserRelatedTopBar
+import com.burkido.home.presentation.components.rememberAdHandler
 import com.burkido.home.presentation.model.ExploreTopicItemUi
 import com.burkido.presentation.designsystem.components.MedicineAIDialog
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
@@ -173,6 +174,26 @@ private fun HomeScreen(
     var isInviteFriendExpanded by remember { mutableStateOf(false) }
     var isProfileExpanded by remember { mutableStateOf(false) }
 
+    val adHandler = rememberAdHandler(
+        adUnitId = state.adUnitId,
+        isPremium = state.isPremium,
+        onRewardEarned = { rewardAmount -> onAction(HomeAction.OnRewardEarned(rewardAmount)) }
+    )
+
+    LaunchedEffect(state.adUnitId) {
+        if (state.adUnitId.isNotEmpty()) {
+            adHandler.loadRewardedAd()
+        }
+    }
+
+    LaunchedEffect(adHandler.showAdTrigger) {
+        Log.d("HomeScreen", "[AD HANDLER HOME] Ad show trigger: ${adHandler.showAdTrigger}")
+        if (adHandler.showAdTrigger) {
+            Log.d("HomeScreen", "[AD HANDLER HOME] Handling ad show")
+            adHandler.handleAdShow()
+        }
+    }
+
     Box(modifier = Modifier.fillMaxSize()) {
         LazyVerticalGrid(
             modifier = Modifier
@@ -242,7 +263,8 @@ private fun HomeScreen(
             isPremium = state.isPremium,
             isExpanded = isRemainingCreditExpanded,
             onDismiss = { isRemainingCreditExpanded = false },
-            onUpgradeClick = { onAction(HomeAction.OnUpgradeClick) }
+            onUpgradeClick = { onAction(HomeAction.OnUpgradeClick) },
+            onWatchAdClick = { adHandler.showAd() }
         )
         InviteFriendBottomSheet(
             emailState = state.invitedFriendEmailState,

@@ -1,5 +1,6 @@
 package com.burkido.home.presentation
 
+import android.util.Log
 import android.util.Patterns
 import androidx.compose.foundation.text.input.clearText
 import androidx.lifecycle.ViewModel
@@ -27,6 +28,7 @@ import com.burkido.home.presentation.extension.logUpgradeClick
 import com.burkido.home.presentation.mapper.toUi
 import com.burkido.presentation.ui.UiText
 import com.burkido.presentation.ui.toIconId
+import com.medicineai.ad.domain.AdRepository
 import com.medicineai.core.analytics.Logger
 import com.medicineai.home.presentation.R
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -43,6 +45,7 @@ import javax.inject.Inject
 class HomeViewModel @Inject constructor(
     private val homeRepository: HomeRepository,
     private val userPreferences: UserPreferences,
+    private val adRepository: AdRepository,
     private val logger: Logger
 ) : ViewModel() {
 
@@ -61,6 +64,7 @@ class HomeViewModel @Inject constructor(
             HomeAction.OnUpgradeClick -> onUpgradeClick()
             is HomeAction.OnInviteFriendClick -> onInviteFriendClick(action.invitedFriendEmail)
             HomeAction.OnFreeCreditClick -> onFreeCreditClick()
+            is HomeAction.OnRewardEarned -> onRewardEarned(action.earnedRewardValue)
             is HomeAction.OnEnterRedeemCodeClick -> onEnterRedeemCodeClick(action.redeemCode)
             HomeAction.OnHelpClick -> onHelpClick()
             HomeAction.OnRateUsClick -> onRateUsClick()
@@ -129,6 +133,27 @@ class HomeViewModel @Inject constructor(
     private fun onFreeCreditClick() {
         logger.logFreeCreditView()
         // TODO("Not yet implemented")
+    }
+
+    private fun onRewardEarned(amount: Int) {
+        viewModelScope.launch {
+            when (val result = homeRepository.postAddCredit(amount)) {
+                is Result.Success -> {
+                    val newCreditCount = (_uiState.value.remainingCreditCount + result.data).toShort()
+                    _uiState.update { 
+                        it.copy(
+                            remainingCreditCount = newCreditCount,
+                            userMessage = UiText.StringResource(R.string.credit_earned_successfully, arrayOf(result.data))
+                        )
+                    }
+                }
+                is Result.Failure -> {
+                    _uiState.update { 
+                        it.copy(userMessage = UiText.DynamicString(result.getServerErrorAsStringOrEmpty().orFallback("Failed to earn credit")))
+                    }
+                }
+            }
+        }
     }
 
     private fun onEnterRedeemCodeClick(redeemCode: String) {
@@ -284,9 +309,11 @@ class HomeViewModel @Inject constructor(
         viewModelScope.launch {
             val userInfoResultDeferred = async { homeRepository.fetchUserInfo() }
             val topicsResultDeferred = async { homeRepository.fetchAvailableTopics() }
+            val adUnitIdDeferred = async { loadAdUnitId() }
 
             val userInfoResult = userInfoResultDeferred.await()
             val topicsResult = topicsResultDeferred.await()
+            adUnitIdDeferred.await()
 
             val topicItems = topicsResult.getContentOrFallback(emptyList()).map { it.toUi() }
             _uiState.update { it.copy(topicItems = topicItems) }
@@ -304,6 +331,14 @@ class HomeViewModel @Inject constructor(
             } else {
                 _uiState.update { it.copy(isLoading = false) }
             }
+        }
+    }
+
+    private suspend fun loadAdUnitId() {
+        val adUnitId = adRepository.fetchAdUnitId("reward-home-display-test")
+        Log.d("HomeViewModel", "[AD HANDLER HOME] Ad Unit ID: $adUnitId")
+        _uiState.update { state ->
+            state.copy(adUnitId = adUnitId)
         }
     }
 

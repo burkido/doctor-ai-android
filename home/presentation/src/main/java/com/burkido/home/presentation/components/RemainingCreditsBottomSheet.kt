@@ -14,6 +14,7 @@ import com.burkido.home.presentation.extension.logBottomSheetDisplayed
 import com.burkido.home.presentation.extension.logRemainingCreditsView
 import com.burkido.presentation.designsystem.components.MedicineAIActionButton
 import com.burkido.presentation.designsystem.components.MedicineAIBottomModalSheet
+import com.burkido.presentation.designsystem.components.MedicineAIOutlinedActionButton
 import com.burkido.presentation.designsystem.theme.MedicineAILogo
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
@@ -25,24 +26,26 @@ fun RemainingCreditsBottomSheet(
     isPremium: Boolean,
     isExpanded: Boolean,
     onDismiss: () -> Unit,
-    onUpgradeClick: () -> Unit
+    onUpgradeClick: () -> Unit,
+    onWatchAdClick: () -> Unit
 ) {
     val logger = LocalAnalyticsHelper.current
 
     if (isExpanded) {
-        // Log that the bottom sheet is displayed
         logger.logBottomSheetDisplayed("remaining_credits_sheet")
         logger.logRemainingCreditsView(if (isPremium) -1 else 0)
         
         MedicineAIBottomModalSheet(onDismissRequest = onDismiss) {
             Column(
-                modifier = Modifier.fillMaxWidth().padding(MaterialTheme.spacing.medium),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    ,
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Image(
                     imageVector = MedicineAILogo,
                     contentDescription = stringResource(R.string.app_logo_cd),
-                    modifier = Modifier.size(64.dp)
+                    modifier = Modifier.size(100.dp)
                 )
                 if (!isPremium) {
                     Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
@@ -65,6 +68,13 @@ fun RemainingCreditsBottomSheet(
                         isLoading = false,
                         onClick = onUpgradeClick
                     )
+                    Spacer(modifier = Modifier.height(MaterialTheme.spacing.small))
+                    MedicineAIOutlinedActionButton(
+                        text = stringResource(R.string.watch_ad_to_earn_credit),
+                        isLoading = false,
+                        onClick = onWatchAdClick,
+                        modifier = Modifier.fillMaxWidth()
+                    )
                 } else {
                     Text(
                         text = "You have a premium membership",
@@ -86,7 +96,8 @@ fun RemainingCreditsBottomSheetPreview() {
             isPremium = false,
             isExpanded = true,
             onDismiss = {},
-            onUpgradeClick = {}
+            onUpgradeClick = {},
+            onWatchAdClick = {}
         )
     }
 }
