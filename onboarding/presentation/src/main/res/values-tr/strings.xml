@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <string name="skip">Geç</string>
+    <string name="skip">Atla</string>
     <string name="done">Tamam</string>
     <string name="next">İleri</string>
 
     <!-- Onboarding Title -->
-    <string name="onboarding_title_first">AI Doktora kendiniz ve tıp hakkında sorun</string>
-    <string name="onboarding_title_second">Akademik Tıbbi Bilgiler</string>
-    <string name="onboarding_title_third">Herhangi Bir Dilde Sorun</string>
-    <string name="onboarding_title_fourth">Güvenli Mesajlar</string>
+    <string name="onboarding_title_first">Sanal Doktorunuza Danışın</string>
+    <string name="onboarding_title_second">USMLE ve TUS\'a Hazırlanın</string>
+    <string name="onboarding_title_third">Ana Dilinizde Konuşun</string>
+    <string name="onboarding_title_fourth">Mesajlar Sadece Telefonunuzda Dursun</string>
 
     <!-- Onboarding Description -->
-    <string name="onboarding_desc_first">Sorular sorun ve yapay zeka destekli doktorumuzdan kişiselleştirilmiş öneriler alın.</string>
-    <string name="onboarding_desc_second">Sorular sorun ve AI doktorumuzdan uzman yanıtlarıyla tıbbi bilginizi genişletin.</string>
-    <string name="onboarding_desc_third">Sohbet botumuz birden fazla dili anlıyor, size ana dilinizde tıbbi sorular sorma ve yararlı yanıtlar alma imkanı sunuyor.</string>
-    <string name="onboarding_desc_fourth">Serbestçe soru sorun—mesajlarınız asla depolanmaz, tam gizlilik ve güvenlik sağlar.</string>
+    <string name="onboarding_desc_first">Sorular sorun ve yapay zeka destekli sanal doktorumuzdan kişiselleştirilmiş öneriler alın.</string>
+    <string name="onboarding_desc_second">15.000 Soru-Cevap ve 15\'ten Fazla Tıp Kitabı ile Sınavlarına Hazırlan.</string>
+    <string name="onboarding_desc_third">İstediğin dilde konuşarak bütün kaynaklara erişebilirsiniz.</string>
+    <string name="onboarding_desc_fourth">Sohbetler sadece sizin telefonunzda saklanır.</string>
 </resources>
