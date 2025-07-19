@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="continue_anonymously">DoctorAI</string>
-    <string name="home">होम</string>
-    <string name="inbox">इनबॉक्स</string>
     <string name="app_name">DoctorAI</string>
     <string name="home">होम</string>
     <string name="inbox">इनबॉक्स</string>

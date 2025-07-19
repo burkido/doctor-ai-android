@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="continue_anonymously">المتابعة كضيف</string>
-    <string name="home">الرئيسية</string>
-    <string name="inbox">صندوق الوارد</string>
     <string name="app_name">MedicineAI</string>
     <string name="home">الرئيسية</string>
     <string name="inbox">صندوق الوارد</string>

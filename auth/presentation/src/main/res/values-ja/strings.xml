@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="continue_anonymously">DoctorAI</string>
-    <string name="home">ホーム</string>
-    <string name="inbox">受信トレイ</string>
     <string name="app_name">DoctorAI</string>
     <string name="home">ホーム</string>
     <string name="inbox">受信トレイ</string>

@@ -29,7 +29,7 @@
     <string name="ok">OK</string>
     <string name="search">Rechercher</string>
     <string name="cd_search">Cliquez sur cet élément pour rechercher du texte dans l\'historique de ce chat</string>
-    <string name="search_messages_hint">Rechercher des messages...</string>
+    <string name="search_messages_hint">Rechercher des messages…</string>
     <string name="cd_next_search_result">Aller au résultat de recherche suivant</string>
     <string name="cd_previous_search_result">Aller au résultat de recherche précédent</string>
     <string name="no_results">Aucun résultat</string>

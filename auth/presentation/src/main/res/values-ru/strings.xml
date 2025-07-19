@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="continue_anonymously">DoctorAI</string>
     <string name="home">Главная</string>
     <string name="inbox">Входящие</string>
     <string name="app_name">DoctorAI</string>
-    <string name="home">Главная</string>
-    <string name="inbox">Входящие</string>
+    <string name="continue_anonymously">DoctorAI</string>
     <string name="password">Пароль</string>
     <string name="login">Войти</string>
     <string name="dont_have_an_account">Нет учетной записи?</string>
