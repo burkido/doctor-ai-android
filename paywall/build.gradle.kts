@@ -20,5 +20,4 @@ dependencies {
     implementation(projects.core.datastore)
     implementation(projects.core.domain)
     implementation(projects.core.network)
-    implementation(projects.paywall.domain)
 }

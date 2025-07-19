@@ -13,7 +13,7 @@ dependencies {
 
     implementation(projects.core.domain)
 
-    api(projects.paywall.presentation)
+    implementation(projects.paywall)
 
     implementation(projects.home.domain)
 }

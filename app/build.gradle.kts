@@ -92,8 +92,7 @@ dependencies {
     implementation(projects.home.presentation)
     implementation(projects.home.data)
 
-    implementation(projects.paywall.presentation)
-    implementation(projects.paywall.data)
+    implementation(projects.paywall)
 
     implementation(projects.inbox.presentation)
     implementation(projects.inbox.data)

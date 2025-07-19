@@ -1,4 +1,4 @@
-package com.medicineai.paywall.data
+package com.medicineai.paywall
 
 import org.junit.Test
 
