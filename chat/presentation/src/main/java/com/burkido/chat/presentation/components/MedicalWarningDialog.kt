@@ -72,7 +72,7 @@ fun ImportantMedicalWarningDialog(
             Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
 
             Text(
-                text = "Important Notice",
+                text = stringResource(R.string.important_notice),
                 color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Center,
                 style = MaterialTheme.typography.headlineSmall

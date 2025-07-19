@@ -34,4 +34,5 @@
     <string name="cd_previous_search_result">Перейти к предыдущему результату поиска</string>
     <string name="no_results">Нет результатов</string>
     <string name="display_msg_with_credit">У вас есть %1$s доступных кредитов. Вы можете нажать здесь, чтобы отобразить сообщение, используя 1 кредит.</string>
+    <string name="important_notice">Important Notice</string>
 </resources>

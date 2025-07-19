@@ -34,4 +34,5 @@
     <string name="cd_previous_search_result">前の検索結果へ</string>
     <string name="no_results">結果なし</string>
     <string name="display_msg_with_credit">%1$sクレジットが利用可能です。1クレジットを使ってメッセージを表示するにはここをクリックできます。</string>
+    <string name="important_notice">Important Notice</string>
 </resources>

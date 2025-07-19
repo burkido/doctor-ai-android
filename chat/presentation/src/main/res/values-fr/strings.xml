@@ -34,4 +34,5 @@
     <string name="cd_previous_search_result">Aller au résultat de recherche précédent</string>
     <string name="no_results">Aucun résultat</string>
     <string name="display_msg_with_credit">Vous avez %1$s crédits disponibles. Vous pouvez cliquer ici pour afficher le message en utilisant 1 crédit.</string>
+    <string name="important_notice">Important Notice</string>
 </resources>

@@ -34,4 +34,5 @@
     <string name="cd_previous_search_result">转到上一个搜索结果</string>
     <string name="no_results">无结果</string>
     <string name="display_msg_with_credit">您有 %1$s 积分可用。您可以点击此处使用 1 个积分显示消息。</string>
+    <string name="important_notice">Important Notice</string>
 </resources>

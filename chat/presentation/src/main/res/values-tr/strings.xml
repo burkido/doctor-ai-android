@@ -29,9 +29,10 @@
     <string name="ok">Tamam</string>
     <string name="search">Ara</string>
     <string name="cd_search">Bu sohbet geçmişinde metin aramak için bu öğeye tıklayın</string>
-    <string name="search_messages_hint">Mesajları ara...</string>
+    <string name="search_messages_hint">Mesajları ara…</string>
     <string name="cd_next_search_result">Sonraki arama sonucuna git</string>
     <string name="cd_previous_search_result">Önceki arama sonucuna git</string>
     <string name="no_results">Sonuç yok</string>
     <string name="display_msg_with_credit">%1$s krediniz var. 1 kredi kullanarak mesajı görüntülemek için buraya tıklayabilirsiniz.</string>
+    <string name="important_notice">Önemli Uyarı</string>
 </resources>

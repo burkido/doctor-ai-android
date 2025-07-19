@@ -34,4 +34,5 @@
     <string name="cd_previous_search_result">انتقل إلى نتيجة البحث السابقة</string>
     <string name="no_results">لا توجد نتائج</string>
     <string name="display_msg_with_credit">لديك %1$s رصيد متاح. يمكنك النقر هنا لعرض الرسالة باستخدام 1 رصيد.</string>
+    <string name="important_notice">Important Notice</string>
 </resources>

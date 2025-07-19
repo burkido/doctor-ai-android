@@ -34,4 +34,5 @@
     <string name="cd_previous_search_result">Zum vorherigen Suchergebnis gehen</string>
     <string name="no_results">Keine Ergebnisse</string>
     <string name="display_msg_with_credit">Sie haben %1$s Guthaben verfügbar. Sie können hier klicken, um die Nachricht mit 1 Guthaben anzuzeigen.</string>
+    <string name="important_notice">Important Notice</string>
 </resources>
