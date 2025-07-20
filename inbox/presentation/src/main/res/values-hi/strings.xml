@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="all">सभी</string>
+    <string name="favorites">पसंदीदा</string>
+    <string name="new_chat_icon_cd">नई चैट शुरू करने के लिए एक आइकन</string>
+    <string name="chats">चैट्स</string>
+    <string name="app_icon_cd">ऐप आइकन</string>
+    <string name="cd_delete_selected">आपके इनबॉक्स से चयनित आइटम हटाएं</string>
+    <string name="cd_cancel_selection">चयनित आइटम को हटाने को रद्द करें</string>
+    <string name="selected_item_cd">आपने इस आइटम को हटाने के लिए चुना है। आप अचयनित करने के लिए फिर से क्लिक कर सकते हैं।</string>
+    <string name="unselected_item_cd">आपने इस आइटम को हटाने के लिए नहीं चुना है। आप चयन करने के लिए क्लिक कर सकते हैं।</string>
+    <string name="cd_deselect_all">आपके द्वारा चुने गए सभी इनबॉक्स आइटम को अचयनित करें</string>
+    <string name="cd_select_all">सभी इनबॉक्स आइटम चुनें</string>
+</resources>

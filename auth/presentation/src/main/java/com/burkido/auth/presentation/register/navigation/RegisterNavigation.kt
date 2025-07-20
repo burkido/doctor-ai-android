@@ -5,35 +5,36 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavOptions
 import androidx.navigation.compose.composable
 import androidx.navigation.navDeepLink
-import com.burkido.auth.presentation.register.RegisterRoute
+import com.burkido.auth.presentation.register.RegisterRoute as RegisterScreen
 import kotlinx.serialization.Serializable
 
 @Serializable
 data class RegisterRoute(val inviterId: String? = null, val inviteCode: String? = null)
 
 fun NavController.navigateToRegister(
-    userId: String? = null,
+    inviterId: String? = null,
     inviteCode: String? = null,
     navOptions: NavOptions? = null
 ) {
-    navigate(route = RegisterRoute(userId, inviteCode), navOptions = navOptions)
+    navigate(route = RegisterRoute(inviterId, inviteCode), navOptions = navOptions)
 }
 
 fun NavGraphBuilder.registerScreen(
-    onNavigateToLogin: () -> Unit,
+    onRegisterCompleted: () -> Unit,
     onNavigateToHome: () -> Unit
 ) {
     composable<RegisterRoute>(
-        deepLinks = listOf(navDeepLink {
-            uriPattern = "assistant://doctor/register/{inviterId}/{inviteCode}"
-        })
-    ) {
-        RegisterRoute(
-            onNavigateToLogin = onNavigateToLogin,
+        deepLinks = listOf(
+            navDeepLink {
+                uriPattern = "https://$DEEPLINK_DOMAIN/doctor/register/{inviterId}/{inviteCode}"
+            }
+        )
+    ) { _ ->
+        RegisterScreen(
+            onNavigateToLogin = onRegisterCompleted,
             onNavigateToHome = onNavigateToHome
         )
     }
 }
 
-
-private const val DEEPLINK_DOMAIN = "assistant.ai"
+private const val DEEPLINK_DOMAIN = "assistlyai.space"

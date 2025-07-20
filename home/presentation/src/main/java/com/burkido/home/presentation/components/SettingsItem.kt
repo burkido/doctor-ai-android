@@ -2,7 +2,13 @@ package com.burkido.home.presentation.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
@@ -15,6 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.burkido.presentation.designsystem.theme.BoltIcon
@@ -23,7 +30,7 @@ import com.burkido.presentation.designsystem.theme.spacing
 
 @Composable
 fun SettingItem(
-    languageName: String,
+    itemName: String,
     icon: ImageVector,
     isList: Boolean = false,
     optionalText: String? = null,
@@ -37,6 +44,7 @@ fun SettingItem(
                 color = if (isList) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.tertiaryContainer,
                 shape = if (isList) RoundedCornerShape(0.dp) else MaterialTheme.shapes.large
             )
+            .clip(MaterialTheme.shapes.large)
             .clickable(onClick = onClick)
             .padding(MaterialTheme.spacing.medium),
         verticalAlignment = Alignment.CenterVertically
@@ -47,20 +55,30 @@ fun SettingItem(
             tint = MaterialTheme.colorScheme.onTertiaryContainer,
             modifier = Modifier.padding(end = MaterialTheme.spacing.small)
         )
-        Text(
-            text = languageName,
-            color = MaterialTheme.colorScheme.onTertiaryContainer,
-            style = MaterialTheme.typography.bodyMedium,
-            modifier = Modifier.weight(1f)
-        )
-        optionalText?.let {
+        Row(
+            modifier = Modifier.weight(1f),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
             Text(
-                text = it,
+                text = itemName,
                 color = MaterialTheme.colorScheme.onTertiaryContainer,
                 style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier.padding(start = MaterialTheme.spacing.small)
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
+
+            optionalText?.let {
+                Spacer(modifier = Modifier.width(MaterialTheme.spacing.extraSmall))
+                Text(
+                    text = it,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodyMedium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
         }
+
         Icon(
             imageVector = endIcon,
             contentDescription = null,
@@ -89,7 +107,7 @@ fun SettingsList(content: @Composable ColumnScope.() -> Unit) {
 private fun SettingItemPreview() {
     MedicineAITheme {
         SettingItem(
-            languageName = "English",
+            itemName = "English",
             icon = BoltIcon,
             onClick = {}
         )
@@ -102,19 +120,19 @@ private fun SettingsListPreview() {
     MedicineAITheme {
         SettingsList {
             SettingItem(
-                languageName = "English",
+                itemName = "English",
                 icon = BoltIcon,
                 onClick = {}
             )
             HorizontalDivider()
             SettingItem(
-                languageName = "Spanish",
+                itemName = "Spanish",
                 icon = BoltIcon,
                 onClick = {}
             )
             HorizontalDivider()
             SettingItem(
-                languageName = "French",
+                itemName = "French",
                 icon = BoltIcon,
                 onClick = {}
             )

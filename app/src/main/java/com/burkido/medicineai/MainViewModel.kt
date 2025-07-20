@@ -3,24 +3,29 @@ package com.burkido.medicineai
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.burkido.auth.domain.AuthRepository
-import com.burkido.core.datastore.SecureDatastoreProvider
-import com.burkido.core.domain.UserPreferences
+import com.burkido.core.datastore.DatastoreKeys
+import com.burkido.core.datastore.DatastoreProvider
+import com.burkido.core.datastore.SecureAuthDatastoreProvider
 import com.burkido.core.domain.result.Result
+import com.medicineai.paywall.domain.PaywallRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.async
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import timber.log.Timber
 import javax.inject.Inject
 
 @HiltViewModel
 class MainViewModel @Inject constructor(
-    private val userPreferences: UserPreferences,
     private val authRepository: AuthRepository,
-    private val secureDataStore: SecureDatastoreProvider
+    private val paywallRepository: PaywallRepository,
+    private val dataStoreProvider: DatastoreProvider,
+    private val secureDataStore: SecureAuthDatastoreProvider
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(MainState())
@@ -34,22 +39,53 @@ class MainViewModel @Inject constructor(
 
     private fun fetchInitialData() {
         viewModelScope.launch {
-            _uiState.update { it.copy(isCheckingAuth = true) }
+            launch { paywallRepository.notifyUserSubscriptionStatus() }
 
-            val startDestinationDeferred = async { userPreferences.getStartDestination() }
-            val meDeferred = async { authRepository.fetchMe() }
+            val isOnboardingCompletedDeferred = async {
+                dataStoreProvider.readBooleanValue(
+                    key = DatastoreKeys.IS_ONBOARDING_COMPLETED,
+                    defaultValue = false
+                )
+            }
+            val authInfoDeferred = async { secureDataStore.readValue() }
 
-            when (val me = meDeferred.await()) {
-                is Result.Failure -> Unit
-                is Result.Success -> { secureDataStore.setIsPremium(me.data) }
+            val isOnboardingCompleted = isOnboardingCompletedDeferred.await()
+
+            if (!isOnboardingCompleted) {
+                _uiState.update {
+                    it.copy(startDestination = "ONBOARDING", isCheckingAuth = false)
+                }
+                return@launch
             }
 
-            _uiState.update {
-                it.copy(
-                    //startDestination = startDestinationDeferred.await(),
-                    startDestination = "HOME",
-                    isCheckingAuth = false
-                )
+            val authInfo = authInfoDeferred.await()
+            val hasAccessToken = authInfo.accessToken.isNotEmpty()
+
+            // Check if user is premium, if not show paywall
+            if (hasAccessToken && !authInfo.isPremium) {
+                _uiState.update {
+                    it.copy(startDestination = "PAYWALL", isCheckingAuth = false)
+                }
+                return@launch
+            }
+
+            if (hasAccessToken) {
+                _uiState.update {
+                    it.copy(startDestination = "HOME", isCheckingAuth = false)
+                }
+            } else {
+                val anonLoginResult = authRepository.anonymousLogin()
+
+                _uiState.update {
+                    it.copy(
+                        startDestination = if (anonLoginResult is Result.Success) {
+                            // After anonymous login, check if user is premium
+                            val updatedAuthInfo = secureDataStore.readValue()
+                            if (updatedAuthInfo.isPremium) "HOME" else "PAYWALL"
+                        } else "LOGIN",
+                        isCheckingAuth = false
+                    )
+                }
             }
         }
     }

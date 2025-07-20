@@ -1,20 +1,27 @@
 package com.burkido.home.data
 
 import com.burkido.home.domain.UserInfo
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class UserNetwork(
+    val id: String,
     val email: String,
+    @SerialName("is_active")
     val isActive: Boolean,
+    @SerialName("is_superuser")
     val isSuperuser: Boolean,
-    val fullName: String,
-    val credit: Int,
-    val googleId: String?,
+    val credit: Short,
+    @SerialName("is_premium")
     val isPremium: Boolean,
-    val id: String
+    @SerialName("is_anonymous")
+    val isAnonymous: Boolean
 )
 
 fun UserNetwork.toDomain() = UserInfo(
     id = id,
     remainingCredits = credit,
-    isPremium = isPremium
+    isPremium = isPremium,
+    isAnonymous = isAnonymous
 )

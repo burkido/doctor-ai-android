@@ -43,38 +43,38 @@ class DatastoreProviderImpl @Inject constructor(
     }
 
     override fun readBooleanValueStream(key: String, defaultValue: Boolean): Flow<Boolean> {
-        val preferenceKey = stringPreferencesKey(key)
+        val preferenceKey = booleanPreferencesKey(key)
         return dataStore.data
             .catch { if (it is IOException) emit(emptyPreferences()) else throw it }
-            .map { it[preferenceKey]?.toBoolean() ?: defaultValue }
+            .map { it[preferenceKey] ?: defaultValue }
     }
 
     override fun readDoubleValueStream(key: String, defaultValue: Double): Flow<Double> {
-        val preferenceKey = stringPreferencesKey(key)
+        val preferenceKey = doublePreferencesKey(key)
         return dataStore.data
             .catch { if (it is IOException) emit(emptyPreferences()) else throw it }
-            .map { it[preferenceKey]?.toDouble() ?: defaultValue }
+            .map { it[preferenceKey] ?: defaultValue }
     }
 
     override fun readIntValueStream(key: String, defaultValue: Int): Flow<Int> {
-        val preferenceKey = stringPreferencesKey(key)
+        val preferenceKey = intPreferencesKey(key)
         return dataStore.data
             .catch { if (it is IOException) emit(emptyPreferences()) else throw it }
-            .map { it[preferenceKey]?.toInt() ?: defaultValue }
+            .map { it[preferenceKey] ?: defaultValue }
     }
 
     override fun readFloatValueStream(key: String, defaultValue: Float): Flow<Float> {
-        val preferenceKey = stringPreferencesKey(key)
+        val preferenceKey = floatPreferencesKey(key)
         return dataStore.data
             .catch { if (it is IOException) emit(emptyPreferences()) else throw it }
-            .map { it[preferenceKey]?.toFloat() ?: defaultValue }
+            .map { it[preferenceKey] ?: defaultValue }
     }
 
     override fun readLongValueStream(key: String, defaultValue: Long): Flow<Long> {
-        val preferenceKey = stringPreferencesKey(key)
+        val preferenceKey = longPreferencesKey(key)
         return dataStore.data
             .catch { if (it is IOException) emit(emptyPreferences()) else throw it }
-            .map { it[preferenceKey]?.toLong() ?: defaultValue }
+            .map { it[preferenceKey] ?: defaultValue }
     }
 
     override suspend fun readStringValue(key: String, defaultValue: String): String {
@@ -86,42 +86,42 @@ class DatastoreProviderImpl @Inject constructor(
     }
 
     override suspend fun readBooleanValue(key: String, defaultValue: Boolean): Boolean {
-        val preferenceKey = stringPreferencesKey(key)
+        val preferenceKey = booleanPreferencesKey(key)
         return dataStore.data
             .catch { if (it is IOException) emit(emptyPreferences()) else throw it }
-            .map { it[preferenceKey]?.toBoolean() ?: defaultValue }
+            .map { it[preferenceKey] ?: defaultValue }
             .first()
     }
 
     override suspend fun readDoubleValue(key: String, defaultValue: Double): Double {
-        val preferenceKey = stringPreferencesKey(key)
+        val preferenceKey = doublePreferencesKey(key)
         return dataStore.data
             .catch { if (it is IOException) emit(emptyPreferences()) else throw it }
-            .map { it[preferenceKey]?.toDouble() ?: defaultValue }
+            .map { it[preferenceKey] ?: defaultValue }
             .first()
     }
 
     override suspend fun readIntValue(key: String, defaultValue: Int): Int {
-        val preferenceKey = stringPreferencesKey(key)
+        val preferenceKey = intPreferencesKey(key)
         return dataStore.data
             .catch { if (it is IOException) emit(emptyPreferences()) else throw it }
-            .map { it[preferenceKey]?.toInt() ?: defaultValue }
+            .map { it[preferenceKey] ?: defaultValue }
             .first()
     }
 
     override suspend fun readFloatValue(key: String, defaultValue: Float): Float {
-        val preferenceKey = stringPreferencesKey(key)
+        val preferenceKey = floatPreferencesKey(key)
         return dataStore.data
             .catch { if (it is IOException) emit(emptyPreferences()) else throw it }
-            .map { it[preferenceKey]?.toFloat() ?: defaultValue }
+            .map { it[preferenceKey] ?: defaultValue }
             .first()
     }
 
     override suspend fun readLongValue(key: String, defaultValue: Long): Long {
-        val preferenceKey = stringPreferencesKey(key)
+        val preferenceKey = longPreferencesKey(key)
         return dataStore.data
             .catch { if (it is IOException) emit(emptyPreferences()) else throw it }
-            .map { it[preferenceKey]?.toLong() ?: defaultValue }
+            .map { it[preferenceKey] ?: defaultValue }
             .first()
     }
 

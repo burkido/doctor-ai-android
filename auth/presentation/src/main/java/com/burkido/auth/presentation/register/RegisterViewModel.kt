@@ -10,13 +10,21 @@ import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import com.burkido.auth.domain.AuthRepository
 import com.burkido.auth.domain.UserDataValidator
+import com.burkido.auth.presentation.extension.logGoogleRegisterAttempt
+import com.burkido.auth.presentation.extension.logGoogleRegisterFailure
+import com.burkido.auth.presentation.extension.logGoogleRegisterSuccess
+import com.burkido.auth.presentation.extension.logLoginFromRegisterClick
+import com.burkido.auth.presentation.extension.logRegisterAttempt
+import com.burkido.auth.presentation.extension.logRegisterFailure
+import com.burkido.auth.presentation.extension.logRegisterSuccess
+import com.burkido.auth.presentation.extension.logTogglePasswordVisibility
 import com.burkido.auth.presentation.register.navigation.RegisterRoute
 import com.burkido.core.domain.UserPreferences
-import com.burkido.core.domain.result.DataError
 import com.burkido.core.domain.result.Result
+import com.burkido.core.domain.result.getServerErrorAsStringOrEmpty
 import com.burkido.presentation.ui.UiText
-import com.burkido.presentation.ui.asUiText
 import com.medicineai.auth.presentation.R
+import com.medicineai.core.analytics.Logger
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -34,6 +42,7 @@ class RegisterViewModel @Inject constructor(
     private val authRepository: AuthRepository,
     private val userDataValidator: UserDataValidator,
     private val userPreferences: UserPreferences,
+    private val logger: Logger,
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
@@ -79,10 +88,12 @@ class RegisterViewModel @Inject constructor(
                         password.toString(),
                         confirmPassword.toString()
                     )
+                    
+                    val isRegisterEnabled = isValidEmail && passwordValidation.isValidPassword && passwordsMatch
 
                     _uiState.update {
                         it.copy(
-                            isRegisterEnabled = isValidEmail && passwordValidation.isValidPassword && passwordsMatch,
+                            isRegisterEnabled = isRegisterEnabled,
                             passwordValidationState = passwordValidation,
                             validEmail = isValidEmail,
                             passwordMatch = passwordsMatch
@@ -93,16 +104,22 @@ class RegisterViewModel @Inject constructor(
     }
 
     private fun onLoginClick() {
-        _uiState.update { it.copy(navigateToLogin = true) }
+        logger.logLoginFromRegisterClick()
+        _uiState.update { it.copy(navigateToVerification = true) }
     }
 
     private fun onGoogleClick() {
+        val hasInviteCode = _uiState.value.invitationCodeState.text.toString().trim().isNotEmpty()
+        logger.logGoogleRegisterAttempt(hasInviteCode)
+        
         viewModelScope.launch {
             val googleRegisterResult = authRepository.googleSignIn()
 
             // when can't get the account from google
             if (googleRegisterResult is Result.Failure) {
-                _uiState.update { it.copy(userMessage = googleRegisterResult.error.asUiText()) }
+                val errorMessage = googleRegisterResult.getServerErrorAsStringOrEmpty()
+                logger.logGoogleRegisterFailure(errorMessage, hasInviteCode)
+                _uiState.update { it.copy(userMessage = UiText.DynamicString(errorMessage)) }
                 return@launch
             }
 
@@ -117,20 +134,23 @@ class RegisterViewModel @Inject constructor(
             )
 
             // when register failed somehow and user hasn't an account
-            if (registerOverGoogleResult is Result.Failure && registerOverGoogleResult.error != DataError.Network.CONFLICT) {
+            if (registerOverGoogleResult is Result.Failure) {
+                val errorMessage = registerOverGoogleResult.getServerErrorAsStringOrEmpty()
+                logger.logGoogleRegisterFailure(errorMessage, hasInviteCode)
                 _uiState.update {
                     it.copy(
                         isRegistering = false,
-                        userMessage = registerOverGoogleResult.error.asUiText()
+                        userMessage = UiText.DynamicString(errorMessage)
                     )
                 }
                 return@launch
             }
 
-            val loginOverGoogleResult =
-                authRepository.loginOverGoogle(email = googleRegisterResult.data.email)
+            val loginOverGoogleResult = authRepository.loginOverGoogle(googleRegisterResult.data.id, googleRegisterResult.data.email, googleRegisterResult.data.username)
 
             if (loginOverGoogleResult is Result.Failure) {
+                val errorMessage = loginOverGoogleResult.getServerErrorAsStringOrEmpty()
+                logger.logGoogleRegisterFailure(errorMessage, hasInviteCode)
                 _uiState.update {
                     it.copy(
                         isRegistering = false,
@@ -140,17 +160,23 @@ class RegisterViewModel @Inject constructor(
                 return@launch
             }
 
-            userPreferences.setStartDestination("home")
+            // Registration and login successful
+            logger.logGoogleRegisterSuccess(hasInviteCode)
+            userPreferences.setStartDestination("HOME")
             _uiState.update { it.copy(isRegistering = false, navigateToHome = true) }
         }
     }
 
     private fun onTogglePasswordVisibilityClick() {
-        _uiState.update { it.copy(isPasswordVisible = !it.isPasswordVisible) }
+        val newVisibility = !_uiState.value.isPasswordVisible
+        logger.logTogglePasswordVisibility(newVisibility)
+        _uiState.update { it.copy(isPasswordVisible = newVisibility) }
     }
 
     private fun onToggleConfirmPasswordVisibilityClick() {
-        _uiState.update { it.copy(isConfirmPasswordVisible = !it.isConfirmPasswordVisible) }
+        val newVisibility = !_uiState.value.isConfirmPasswordVisible
+        logger.logTogglePasswordVisibility(newVisibility)
+        _uiState.update { it.copy(isConfirmPasswordVisible = newVisibility) }
     }
 
     private fun onRegisterClick() {
@@ -160,20 +186,28 @@ class RegisterViewModel @Inject constructor(
             val password = _uiState.value.passwordState.text.toString()
             val invitationCode = _uiState.value.invitationCodeState.text.toString().trim()
             val inviterId = _uiState.value.inviterId
+            val hasInviteCode = invitationCode.isNotEmpty()
+            
+            logger.logRegisterAttempt(hasInviteCode)
 
             when (val result =
                 authRepository.register(email, password, invitationCode, inviterId)) {
-                is Result.Success -> _uiState.update {
-                    it.copy(navigateToLogin = true, isRegistering = false)
+                is Result.Success -> {
+                    logger.logRegisterSuccess(hasInviteCode)
+                    _uiState.update {
+                        it.copy(navigateToVerification = true, isRegistering = false)
+                    }
                 }
 
-                is Result.Failure -> _uiState.update {
-                    val message = if (result.error == DataError.Network.CONFLICT) {
-                        UiText.StringResource(R.string.email_already_regisered)
-                    } else {
-                        result.error.asUiText()
+                is Result.Failure -> {
+                    val errorMessage = result.getServerErrorAsStringOrEmpty()
+                    logger.logRegisterFailure(errorMessage, hasInviteCode)
+                    _uiState.update {
+                        it.copy(
+                            isRegistering = false,
+                            userMessage = UiText.DynamicString(errorMessage)
+                        )
                     }
-                    it.copy(userMessage = message, isRegistering = false)
                 }
             }
         }
@@ -184,7 +218,7 @@ class RegisterViewModel @Inject constructor(
     }
 
     private fun onConsumeLoginNavigationEvent() {
-        _uiState.update { it.copy(navigateToLogin = false) }
+        _uiState.update { it.copy(navigateToVerification = false) }
     }
 
     private fun onConsumeHomeNavigationEvent() {

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="all">すべて</string>
+    <string name="favorites">お気に入り</string>
+    <string name="new_chat_icon_cd">新しいチャットを開始するためのアイコン</string>
+    <string name="chats">チャット</string>
+    <string name="app_icon_cd">アプリのアイコン</string>
+    <string name="cd_delete_selected">受信トレイから選択したアイテムを削除する</string>
+    <string name="cd_cancel_selection">選択したアイテムの削除をキャンセルする</string>
+    <string name="selected_item_cd">このアイテムを削除するために選択しました。もう一度クリックして選択を解除できます。</string>
+    <string name="unselected_item_cd">このアイテムを削除するために選択していません。クリックして選択できます。</string>
+    <string name="cd_deselect_all">選択した受信トレイのアイテムをすべて選択解除する</string>
+    <string name="cd_select_all">受信トレイのアイテムをすべて選択する</string>
+</resources>

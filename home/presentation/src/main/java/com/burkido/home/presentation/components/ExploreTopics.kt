@@ -3,7 +3,9 @@ package com.burkido.home.presentation.components
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -20,18 +22,20 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.burkido.home.presentation.model.ExploreTopicItemUi
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
+import com.burkido.presentation.ui.LoadingContainer
 import com.medicineai.home.presentation.R
-import com.medicineai.core.presentation.designsystem.R as DesignSystemR
 
 @Composable
 fun ExploreTopics(
     modifier: Modifier = Modifier,
     items: List<ExploreTopicItemUi>,
+    isLoading: Boolean,
     onClick: (String) -> Unit
 ) {
     Column(
@@ -47,7 +51,7 @@ fun ExploreTopics(
             columns = GridCells.Adaptive(minSize = 128.dp),
         ) {
             items(items) { item ->
-                ExploreTopicItem(item, onClick = { onClick(item.title) })
+                ExploreTopicItem(item, isLoading, onClick = { onClick(item.title) })
             }
         }
     }
@@ -56,40 +60,59 @@ fun ExploreTopics(
 @Composable
 fun ExploreTopicItem(
     item: ExploreTopicItemUi,
+    isLoading: Boolean,
     onClick: () -> Unit
 ) {
-    Column(
+    LoadingContainer(
+        isLoading = isLoading,
+        loadingPrimaryColor = MaterialTheme.colorScheme.surface,
+        loadingContainerColor = MaterialTheme.colorScheme.surfaceContainer,
         modifier = Modifier
-            .padding(MaterialTheme.spacing.medium)
+            .padding(MaterialTheme.spacing.small)
             .clip(MaterialTheme.shapes.medium)
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-            .clickable { onClick() }
     ) {
-        Icon(
-            imageVector = ImageVector.vectorResource(id = item.icon),
-            contentDescription = item.title,
-            tint = MaterialTheme.colorScheme.onBackground,
+        Column(
             modifier = Modifier
-                .size(48.dp)
-                .align(Alignment.CenterHorizontally)
-        )
-        Text(
-            text = item.title,
-            style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.onBackground,
-            modifier = Modifier
-                .padding(top = MaterialTheme.spacing.small)
-                .align(Alignment.CenterHorizontally)
-        )
-        Text(
-            text = item.description,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f),
-            textAlign = TextAlign.Center,
-            modifier = Modifier
-                .padding(top = MaterialTheme.spacing.extraSmall)
-                .align(Alignment.CenterHorizontally)
-        )
+                .fillMaxWidth()
+                .height(140.dp)
+                .background(MaterialTheme.colorScheme.surfaceContainer)
+                .clickable { onClick() }
+                .padding(MaterialTheme.spacing.medium),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Icon(
+                imageVector = ImageVector.vectorResource(id = item.icon),
+                contentDescription = item.title,
+                tint = MaterialTheme.colorScheme.onBackground,
+                modifier = Modifier.size(32.dp)
+            )
+            
+            Spacer(modifier = Modifier.height(MaterialTheme.spacing.small))
+            
+            Text(
+                text = item.title,
+                color = MaterialTheme.colorScheme.onBackground,
+                textAlign = TextAlign.Center,
+                style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier.fillMaxWidth(),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            
+            Spacer(modifier = Modifier.height(MaterialTheme.spacing.extraSmall))
+            
+            Text(
+                text = stringResource(item.description),
+                color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f),
+                textAlign = TextAlign.Center,
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f), // Takes remaining space
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
     }
 }
 
@@ -98,27 +121,28 @@ fun ExploreTopicItem(
 fun ExploreTopicsPreview() {
     val sampleItems = listOf(
         ExploreTopicItemUi(
-            icon = DesignSystemR.drawable.ic_outline_bolt_24,
-            "Title 1",
-            "Description 1",
-            "namespace"
+            title = "Biochemistry",
+            topic = "Biochemistry",
+            description = R.string.biochemistry_description,
+            icon = R.drawable.ic_outline_bolt_24
         ),
         ExploreTopicItemUi(
-            icon = DesignSystemR.drawable.ic_outline_bolt_24,
-            "Title 2",
-            "Description 2",
-            "namespace"
+            title = "Neurology",
+            topic = "Neurology",
+            description = R.string.neurology_description,
+            icon = R.drawable.ic_outline_bolt_24
         ),
         ExploreTopicItemUi(
-            icon = DesignSystemR.drawable.ic_outline_bolt_24,
-            "Title 3",
-            "Description 3",
-            "namespace"
-        ),
+            title = "Pathology",
+            topic = "Pathology",
+            description = R.string.pathology_description,
+            icon = R.drawable.ic_outline_bolt_24
+        )
     )
     MedicineAITheme {
         ExploreTopics(
             items = sampleItems,
+            isLoading = false,
             onClick = {}
         )
     }

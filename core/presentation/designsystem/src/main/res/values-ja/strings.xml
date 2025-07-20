@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="show_password">パスワードを表示</string>
+    <string name="hide_password">パスワードを非表示</string>
+    <string name="go_back">戻る</string>
+    <string name="open_menu">メニューを開く</string>
+    <string name="app_name">DoctorAI</string>
+
+    <!-- Preview -->
+    <string name="timer_button_enabled_send">再送信まで</string>
+    <string name="resend">再送信</string>
+    <string name="app_logo_icon">アプリアイコン</string>
+    <string name="send_message">メッセージを送信</string>
+    <string name="enter_message_placeholder">ここにメッセージを入力できます</string>
+    <string name="today">今日</string>
+    <string name="yesterday">昨日</string>
+    <string name="common_error_description">問題が発生しました。後でもう一度お試しください。</string>
+    <!-- Preview -->
+</resources>

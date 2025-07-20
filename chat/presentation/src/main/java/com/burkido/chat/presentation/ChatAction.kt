@@ -2,17 +2,27 @@ package com.burkido.chat.presentation
 
 sealed interface ChatAction {
     data object OnBackClick : ChatAction
-    data object OnChatRenamed : ChatAction
+    data class OnChatRenamed(val updatedChatTitle: String) : ChatAction
     data object OnDeleteChatClick : ChatAction
     data object OnNewChatClick : ChatAction
+    data object OnRenameClick : ChatAction
+    data object OnSearchClick : ChatAction
+    data object OnSearchClosed : ChatAction
+    data object OnNextSearchResult : ChatAction
+    data object OnPreviousSearchResult : ChatAction
+    data class OnSearchQueryChanged(val query: String) : ChatAction
     data class OnSendMessage(val message: String) : ChatAction
+    data class OnRefreshMessage(val id: Long, val message: String) : ChatAction
     data class OnAssistantMessageAnimationIsOver(val messageId: Long) : ChatAction
-    data class OnRewardEarned(val reward: Int) : ChatAction
-    data class OnDeleteMessage(val messageId: Long) : ChatAction
-    data class OnDeleteSelectedMessages(val selectedMessageIds: List<Long>) : ChatAction
+    data class OnToggleMessageSelection(val messageId: Long) : ChatAction
+    data class OnDeleteSelectedMessages(val selectedMessageIds: Set<Long>) : ChatAction
+    data object OnClearSelections : ChatAction
     data object OnClickUpgrade : ChatAction
-    // Consume Events
+    data class OnRewardEarned(val amount: Int) : ChatAction
+    data class OnUseCreditToDisplayTheMessage(val messageId: Long) : ChatAction
     data object OnConsumeBackClick : ChatAction
-    data object OnConsumeNavigateToInboxScreen : ChatAction
-    data object OnConsumeNavigateToNewChatScreen : ChatAction
+    data object OnConsumeMedicalWarning : ChatAction
+    data object OnJumpToBottomClick : ChatAction
+    data object OnConsumeNavigateToUpgrade : ChatAction
+    data object OnSubscriptionPurchased : ChatAction
 }

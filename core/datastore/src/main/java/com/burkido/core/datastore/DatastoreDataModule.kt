@@ -13,6 +13,6 @@ abstract class DatastoreDataModule {
     abstract fun bindDatastoreProvider(impl: DatastoreProviderImpl): DatastoreProvider
 
     @Binds
-    abstract fun bindSecureDatastoreProvider(impl: SecureDatastoreProviderImpl): SecureDatastoreProvider
+    abstract fun bindSecureDatastoreProvider(impl: SecureAuthDatastoreProviderImpl): SecureAuthDatastoreProvider
 
 }

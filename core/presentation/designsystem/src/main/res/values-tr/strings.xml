@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="show_password">Şifreyi göster</string>
+    <string name="hide_password">Şifreyi gizle</string>
+    <string name="go_back">Geri dön</string>
+    <string name="open_menu">Menüyü aç</string>
+    <string name="app_name">DoctorAI</string>
+
+    <!-- Preview -->
+    <string name="timer_button_enabled_send">Yeniden gönder için</string>
+    <string name="resend">Yeniden gönder</string>
+    <string name="app_logo_icon">Uygulama Logo Simgesi</string>
+    <string name="send_message">Mesaj gönder</string>
+    <string name="enter_message_placeholder">Mesajınızı buraya yazabilirsiniz</string>
+    <string name="today">Bugün</string>
+    <string name="yesterday">Dün</string>
+    <string name="common_error_description">Bir hata oluştu. Lütfen daha sonra tekrar deneyin.</string>
+    <!-- Preview -->
+</resources>

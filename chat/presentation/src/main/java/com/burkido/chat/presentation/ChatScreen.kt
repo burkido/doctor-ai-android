@@ -1,49 +1,59 @@
 package com.burkido.chat.presentation
 
-import android.app.Activity
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.exclude
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.burkido.chat.domain.Message
+import com.burkido.chat.presentation.components.AdHandler
 import com.burkido.chat.presentation.components.AnimatedBlurryText
+import com.burkido.chat.presentation.components.BottomSheetHandler
 import com.burkido.chat.presentation.components.ChatMessages
 import com.burkido.chat.presentation.components.ChatRenameBottomSheet
 import com.burkido.chat.presentation.components.ChatTopBar
 import com.burkido.chat.presentation.components.CreditOverBottomSheet
+import com.burkido.chat.presentation.components.ImportantMedicalWarningDialog
 import com.burkido.chat.presentation.components.UserInput
+import com.burkido.chat.presentation.components.rememberAdHandler
+import com.burkido.chat.presentation.components.rememberBottomSheetHandler
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.burkido.presentation.ui.HandleOneTimeEvent
-import com.google.android.gms.ads.AdRequest
-import com.google.android.gms.ads.LoadAdError
-import com.google.android.gms.ads.rewarded.RewardedAd
-import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
+import com.burkido.presentation.ui.HandleOneTimeEventContent
 import com.medicineai.chat.presentation.R
+import com.medicineai.core.analytics.TrackScreenViewEvent
+import timber.log.Timber
 
 @Composable
 fun ChatScreen(
+    hasPurchased: Boolean,
     onBackClick: () -> Unit,
-    onChatCleared: () -> Unit,
     onNewChatClick: () -> Unit,
+    onNavigateToPaywall: () -> Unit,
     viewModel: ChatViewModel = hiltViewModel()
 ) {
+    TrackScreenViewEvent(screenName = "Chat")
+
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
     HandleOneTimeEvent(
@@ -53,214 +63,318 @@ fun ChatScreen(
         onClear = { viewModel.onAction(ChatAction.OnConsumeBackClick) }
     )
 
-    HandleOneTimeEvent(
-        state = state.navigateToInboxScreen,
-        condition = { it },
-        onEvent = onChatCleared,
-        onClear = { viewModel.onAction(ChatAction.OnConsumeNavigateToInboxScreen) }
+    HandleOneTimeEventContent(
+        state = state,
+        shouldRender = { it.showMedicalWarning },
+        content = {
+            ImportantMedicalWarningDialog(onDismiss = { viewModel.onAction(ChatAction.OnConsumeMedicalWarning) })
+        }
     )
 
     HandleOneTimeEvent(
-        state = state.navigateToNewChatScreen,
-        condition = { it },
-        onEvent = onNewChatClick,
-        onClear = { viewModel.onAction(ChatAction.OnConsumeNavigateToNewChatScreen) }
+        state = state,
+        condition = { it.navigateToUpgrade },
+        onEvent = onNavigateToPaywall,
+        onClear = { viewModel.onAction(ChatAction.OnConsumeNavigateToUpgrade) }
     )
+
+    LaunchedEffect(hasPurchased) {
+        if (hasPurchased) {
+            viewModel.onAction(ChatAction.OnSubscriptionPurchased)
+        }
+    }
 
     ChatScreen(
         state = state,
-        onAction = viewModel::onAction
+        onAction = { action ->
+            when (action) {
+                is ChatAction.OnNewChatClick -> {
+                    viewModel.onAction(action)
+                    onNewChatClick()
+                }
+
+                else -> viewModel.onAction(action)
+            }
+        }
     )
 }
 
 @Composable
-fun ChatScreen(
+private fun ChatScreen(
     state: ChatState,
     onAction: (ChatAction) -> Unit
 ) {
-    val context = LocalContext.current
+    val listState = rememberLazyListState()
+    val bottomSheetHandler = rememberBottomSheetHandler()
+    val adHandler = rememberAdHandler(
+        adUnitId = state.adUnitId,
+        isPremium = state.isPremium,
+        onRewardEarned = { rewardAmount -> onAction(ChatAction.OnRewardEarned(rewardAmount)) }
+    )
 
-    var isCreditBottomSheetExpanded by remember { mutableStateOf(false) }
-    var isChatRenameBottomSheetExpanded by remember { mutableStateOf(false) }
-
-    var watchAdClicked by remember { mutableStateOf(false) }
-    var rewardedAd by remember { mutableStateOf<RewardedAd?>(null) }
-
-    LaunchedEffect(state.isCreditOver) {
-        if (state.isCreditOver) {
-            isCreditBottomSheetExpanded = true
+    LaunchedEffect(state.isCreditSufficient) {
+        if (!state.isCreditSufficient) {
+            bottomSheetHandler.showCreditBottomSheet()
         }
     }
 
-    if (!state.isPremium) {
-        LaunchedEffect(true) {
-            val adRequest = AdRequest.Builder().build()
+    LaunchedEffect(state.isPremium, adHandler.rewardedAd, adHandler.isAdLoading) {
+        adHandler.loadRewardedAd()
+    }
 
-            RewardedAd.load(
-                context,
-                "ca-app-pub-3940256099942544/5224354917",
-                adRequest,
-                object : RewardedAdLoadCallback() {
-                    override fun onAdFailedToLoad(adError: LoadAdError) {
-                        rewardedAd = null
-                    }
-
-                    override fun onAdLoaded(ad: RewardedAd) {
-                        rewardedAd = ad
-                    }
-                })
+    LaunchedEffect(adHandler.showAdTrigger) {
+        if (adHandler.showAdTrigger) {
+            bottomSheetHandler.hideCreditBottomSheet()
+            adHandler.handleAdShow()
         }
     }
 
+    Scaffold(
+        topBar = {
+            ChatTopAppBar(
+                state = state,
+                onAction = {
+                    when (it) {
+                        ChatAction.OnRenameClick -> bottomSheetHandler.showChatRenameBottomSheet()
+                        else -> onAction(it)
+                    }
+                },
+            )
+        },
+        contentWindowInsets = ScaffoldDefaults
+            .contentWindowInsets
+            .exclude(WindowInsets.navigationBars)
+            .exclude(WindowInsets.ime),
+    ) { innerPadding ->
+        ChatContent(
+            modifier = Modifier.padding(innerPadding),
+            state = state,
+            listState = listState,
+            onAction = onAction,
+            bottomSheetHandler = bottomSheetHandler,
+            adHandler = adHandler
+        )
+    }
+
+    BackHandler { onAction(ChatAction.OnBackClick) }
+}
+
+@Composable
+private fun ChatTopAppBar(
+    state: ChatState,
+    onAction: (ChatAction) -> Unit,
+) {
+    ChatTopBar(
+        topicTitle = state.chatTitle,
+        selectedCount = state.selectedMessageIds.size,
+        topBarState = state.topBarState,
+        onBackClick = { onAction(ChatAction.OnBackClick) },
+        onRenameClick = { onAction(ChatAction.OnRenameClick) },
+        onDeleteChatClick = { onAction(ChatAction.OnDeleteChatClick) },
+        onNewChatClick = { onAction(ChatAction.OnNewChatClick) },
+        onSearchClick = { onAction(ChatAction.OnSearchClick) },
+        onSearchQueryChanged = { query -> onAction(ChatAction.OnSearchQueryChanged(query)) },
+        onNextSearchResult = { onAction(ChatAction.OnNextSearchResult) },
+        onPreviousSearchResult = { onAction(ChatAction.OnPreviousSearchResult) },
+        onSearchClosed = { onAction(ChatAction.OnSearchClosed) },
+        searchQuery = state.searchQuery,
+        searchResultCount = state.searchResultCount,
+        currentSearchResultIndex = state.currentSearchResultIndex,
+        isSearchActive = state.isSearchActive,
+        onDeleteSelectedMessages = {
+            onAction(ChatAction.OnDeleteSelectedMessages(state.selectedMessageIds))
+        },
+        onClearSelection = { onAction(ChatAction.OnClearSelections) }
+    )
+}
+
+@Composable
+private fun ChatContent(
+    modifier: Modifier,
+    state: ChatState,
+    listState: androidx.compose.foundation.lazy.LazyListState,
+    onAction: (ChatAction) -> Unit,
+    bottomSheetHandler: BottomSheetHandler,
+    adHandler: AdHandler
+) {
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.surfaceContainer)
     ) {
-        ChatTopBar(
-            topicTitle = state.topicTitle,
-            onBackClick = { onAction(ChatAction.OnBackClick) },
-            onRenameClick = { isChatRenameBottomSheetExpanded = true },
-            onDeleteChatClick = { onAction(ChatAction.OnDeleteChatClick) },
-            onNewChatClick = { onAction(ChatAction.OnNewChatClick) }
-        )
-
-        Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
-
-        if (state.messages.isNotEmpty()) {
-            ChatMessages(
-                modifier = Modifier.weight(1f),
-                messages = state.messages,
-                isCreditOver = state.isCreditOver,
-                onAssistantMessageAnimationIsOver = { messageId ->
-                    onAction(
-                        ChatAction.OnAssistantMessageAnimationIsOver(
-                            messageId
-                        )
-                    )
-                },
-                onWatchAdsClick = { watchAdClicked = true },
-                onRefreshClick = { }
-            )
+        Box(modifier = Modifier.weight(1f)) {
+            if (state.messages.isNotEmpty()) {
+                MessagesList(
+                    state = state,
+                    listState = listState,
+                    onAction = onAction,
+                    onWatchAdsClick = { adHandler.showAd() }
+                )
+            } else {
+                // TODO: Display sample messages
+            }
         }
 
         if (state.isLoading) {
-            AnimatedBlurryText(
-                text = stringResource(R.string.thinking),
-                modifier = Modifier.padding(MaterialTheme.spacing.medium)
-            )
+            LoadingIndicator()
         }
 
         UserInput(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .navigationBarsPadding()
+                .imePadding(),
             userInputState = state.messageState,
-            onClickSendMessage = { onAction(ChatAction.OnSendMessage(state.messageState.text.toString())) }
+            onClickSendMessage = {
+                onAction(ChatAction.OnSendMessage(state.messageState.text.toString()))
+            },
+        )
+
+        BottomSheets(
+            state = state,
+            bottomSheetHandler = bottomSheetHandler,
+            onAction = onAction,
+            onWatchAdsClick = { adHandler.showAd() }
         )
     }
+}
 
+@Composable
+private fun MessagesList(
+    state: ChatState,
+    listState: androidx.compose.foundation.lazy.LazyListState,
+    onAction: (ChatAction) -> Unit,
+    onWatchAdsClick: (Long) -> Unit
+) {
+    LaunchedEffect(state.messages.size) {
+        if (state.messages.isNotEmpty()) {
+            listState.animateScrollToItem(0)
+        }
+    }
+
+    ChatMessages(
+        modifier = Modifier.fillMaxSize(),
+        isCreditSufficient = state.isCreditSufficient,
+        remainingCredit = state.remainingCredit,
+        messages = state.messages,
+        selectedMessageIds = state.selectedMessageIds,
+        listState = listState,
+        searchQuery = state.searchQuery,
+        searchResultIds = state.searchResultIds,
+        currentSearchResultIndex = state.currentSearchResultIndex,
+        onToggleSelection = { messageId ->
+            onAction(ChatAction.OnToggleMessageSelection(messageId))
+        },
+        onAssistantMessageAnimationIsOver = { messageId ->
+            onAction(ChatAction.OnAssistantMessageAnimationIsOver(messageId))
+        },
+        onRefreshClick = { messageId, content ->
+            onAction(ChatAction.OnRefreshMessage(messageId, content))
+        },
+        onWatchAdsClick = onWatchAdsClick,
+        onUseCreditToDisplayMessageClick = { messageId ->
+            onAction(ChatAction.OnUseCreditToDisplayTheMessage(messageId))
+        },
+        onJumpToBottomClick = {
+            onAction(ChatAction.OnJumpToBottomClick)
+        }
+    )
+}
+
+@Composable
+private fun LoadingIndicator() {
+    AnimatedBlurryText(
+        text = stringResource(R.string.thinking),
+        modifier = Modifier.padding(
+            horizontal = MaterialTheme.spacing.medium,
+            vertical = MaterialTheme.spacing.small
+        )
+    )
+}
+
+@Composable
+private fun BottomSheets(
+    state: ChatState,
+    bottomSheetHandler: BottomSheetHandler,
+    onAction: (ChatAction) -> Unit,
+    onWatchAdsClick: () -> Unit
+) {
     CreditOverBottomSheet(
-        isExpanded = isCreditBottomSheetExpanded,
-        onDismiss = { isCreditBottomSheetExpanded = false },
-        onWatchAdsClick = { watchAdClicked = true },
-        onUpgradeClick = { onAction(ChatAction.OnClickUpgrade) }
+        isExpanded = bottomSheetHandler.isCreditBottomSheetExpanded,
+        onDismiss = { bottomSheetHandler.hideCreditBottomSheet() },
+        onWatchAdsClick = onWatchAdsClick,
+        onUpgradeClick = {
+            onAction(ChatAction.OnClickUpgrade)
+            bottomSheetHandler.hideCreditBottomSheet()
+        }
     )
 
     ChatRenameBottomSheet(
-        isExpanded = isChatRenameBottomSheetExpanded,
-        onDismiss = { isChatRenameBottomSheetExpanded = false },
-        onRenameClick = { onAction(ChatAction.OnChatRenamed) },
+        isExpanded = bottomSheetHandler.isChatRenameBottomSheetExpanded,
+        onDismiss = { bottomSheetHandler.hideChatRenameBottomSheet() },
+        onRenameClick = {
+            onAction(ChatAction.OnChatRenamed(it))
+            bottomSheetHandler.hideChatRenameBottomSheet()
+        },
         renameInputState = state.updatableChatTitleState
     )
-
-    if (watchAdClicked) {
-        rewardedAd?.show(context as Activity) { rewardItem ->
-            val rewardAmount = rewardItem.amount
-            onAction(ChatAction.OnRewardEarned(rewardAmount))
-        }
-    }
 }
 
 @PreviewLightDark
 @Composable
 fun ChatScreenPreview() {
     MedicineAITheme {
-        val sampleMessages = listOf(
-            Message(
+        val sampleSources = listOf(
+            SourceUi(
+                authors = "John Doe",
+                bookTitle = "AI in Medicine",
+                source = "PubMed",
+                score = 0.98,
+                similarityPercentage = 95.0
+            )
+        )
+
+        val sampleMessages: List<MessageUi> = listOf(
+            UserMessageUi(
+                id = 1,
                 content = "Hello!",
-                timestamp = 1633036800000,
-                role = "user",
+                date = "1633036800000",
+                icon = R.drawable.ic_baseline_person_24,
                 failed = false,
-                isRead = true
+                read = true
             ),
-            Message(
+            AssistantMessageUi(
+                id = 2,
                 content = "Hi there! How can I help you today?",
-                timestamp = 1633036860001,
-                role = "assistant",
+                date = "1633036860001",
+                icon = com.medicineai.core.presentation.ui.R.drawable.ic_anatomy_24,
                 failed = false,
-                isRead = true
+                read = true,
+                sources = sampleSources
             ),
-            Message(
+            UserMessageUi(
+                id = 3,
                 content = "I need some information about your services.",
-                timestamp = 1633036920002,
-                role = "user",
+                date = "1633036920002",
+                icon = R.drawable.ic_baseline_person_24,
                 failed = false,
-                isRead = true
+                read = true
             ),
-            Message(
+            AssistantMessageUi(
+                id = 4,
                 content = "Sure, we offer a variety of services including consultations, prescriptions, and more. How can I assist you further?",
-                timestamp = 1633036980003,
-                role = "assistant",
+                date = "1633036980003",
+                icon = com.medicineai.core.presentation.ui.R.drawable.ic_anatomy_24,
                 failed = false,
-                isRead = false
-            ),
-            Message(
-                content = "I need some information about your services.",
-                timestamp = System.currentTimeMillis() - 5,
-                role = "user",
-                failed = false,
-                isRead = true
-            ),
-            Message(
-                content = "Sure, we offer a variety of services including consultations, prescriptions, and more. How can I assist you further?",
-                timestamp = System.currentTimeMillis() - 4,
-                role = "assistant",
-                failed = false,
-                isRead = false
-            ),
-            Message(
-                content = "Thanks",
-                timestamp = System.currentTimeMillis() - 3,
-                role = "user",
-                failed = false,
-                isRead = true
-            ),
-            Message(
-                content = "You're welcome! If you have any other questions, feel free to ask.",
-                timestamp = System.currentTimeMillis() - 2,
-                role = "assistant",
-                failed = false,
-                isRead = true
-            ),
-            Message(
-                content = "What should I do if I have an emergency? The story is that I have a severe headache and I don't know what to do. It's been going on for a few hours now.",
-                timestamp = System.currentTimeMillis() - 1,
-                role = "user",
-                failed = false,
-                isRead = true
-            ),
-            Message(
-                content = "I'm sorry to hear that. If you're experiencing a severe headache that's been going on for a few hours, it's important to seek medical attention immediately. You can call emergency services or go to the nearest hospital for help. It's better to be safe than sorry. I hope you feel better soon.",
-                timestamp = System.currentTimeMillis(),
-                role = "assistant",
-                failed = false,
-                isRead = false
+                read = false,
+                sources = sampleSources
             )
         )
 
         ChatScreen(
             state = ChatState(
                 messages = sampleMessages,
-                isCreditOver = true,
+                chatTitle = "Chat with AI",
             ),
             onAction = {}
         )

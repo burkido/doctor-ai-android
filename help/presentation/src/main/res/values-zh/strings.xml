@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="help_screen_title">发送反馈</string>
+    <string name="help_feedback_hint">告诉我们您对应用的看法或报告任何问题…</string>
+    <string name="help_send_button">发送反馈</string>
+    <string name="help_character_count">%1$d / %2$d</string>
+    <string name="empty_feedback_error">请输入您的反馈</string>
+    <string name="feedback_success_title">谢谢！</string>
+    <string name="feedback_success_message">您的反馈已成功发送。感谢您的意见！</string>
+    <string name="feedback_success_button">确定</string>
+    <string name="max_character_limit_reached">已达字符限制</string>
+</resources>

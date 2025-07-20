@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="all">Tous</string>
+    <string name="favorites">Favoris</string>
+    <string name="new_chat_icon_cd">Une icône pour démarrer une nouvelle conversation</string>
+    <string name="chats">Conversations</string>
+    <string name="app_icon_cd">Icône de l\'application</string>
+    <string name="cd_delete_selected">Supprimer les éléments sélectionnés de votre boîte de réception</string>
+    <string name="cd_cancel_selection">Annuler la suppression des éléments sélectionnés</string>
+    <string name="selected_item_cd">Vous avez sélectionné cet élément pour le supprimer. Vous pouvez cliquer à nouveau pour désélectionner.</string>
+    <string name="unselected_item_cd">Vous n\'avez pas sélectionné cet élément pour le supprimer. Vous pouvez cliquer pour sélectionner.</string>
+    <string name="cd_deselect_all">Désélectionner tous les éléments de la boîte de réception que vous avez sélectionnés</string>
+    <string name="cd_select_all">Sélectionner tous les éléments de la boîte de réception</string>
+</resources>

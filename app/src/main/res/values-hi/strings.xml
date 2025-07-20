@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DoctorAI</string>
+    <string name="home">होम</string>
+    <string name="inbox">चैट</string>
+</resources>

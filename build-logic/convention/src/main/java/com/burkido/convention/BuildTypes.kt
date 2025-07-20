@@ -17,48 +17,46 @@ internal fun Project.configureBuildTypes(
             buildConfig = true
         }
 
-        val apiKey = gradleLocalProperties(rootDir, providers).getProperty("API_KEY")
-        when (extensionType) {
-            ExtensionType.APPLICATION -> {
-                extensions.configure<ApplicationExtension> {
-                    buildTypes {
-                        debug {
-                            configureDebugBuildType(apiKey)
-                        }
-                        release {
-                            configureReleaseBuildType(commonExtension, apiKey)
-                        }
-                    }
-                }
-            }
-
-            ExtensionType.LIBRARY -> {
-                extensions.configure<LibraryExtension> {
-                    buildTypes {
-                        debug {
-                            configureDebugBuildType(apiKey)
-                        }
-                        release {
-                            configureReleaseBuildType(commonExtension, apiKey)
-                        }
-                    }
-                }
-            }
-        }
+//        when (extensionType) {
+//            ExtensionType.APPLICATION -> {
+//                extensions.configure<ApplicationExtension> {
+//                    buildTypes {
+//                        debug {
+//                            configureDebugBuildType()
+//                            applicationIdSuffix = ".debug"
+//                        }
+//                        release {
+//                            configureReleaseBuildType(commonExtension)
+//                            signingConfig = signingConfigs.getByName("release")
+//                        }
+//                    }
+//                }
+//            }
+//
+//            ExtensionType.LIBRARY -> {
+//                extensions.configure<LibraryExtension> {
+//                    buildTypes {
+//                        debug {
+//                            configureDebugBuildType()
+//                        }
+//                        release {
+//                            configureReleaseBuildType(commonExtension)
+//                        }
+//                    }
+//                }
+//            }
+//        }
     }
 }
 
-private fun BuildType.configureDebugBuildType(apiKey: String) {
-    buildConfigField("String", "API_KEY", "\"$apiKey\"")
-    buildConfigField("String", "BASE_URL", "\"http://10.0.2.2/api/v1/\"")
+private fun BuildType.configureDebugBuildType() {
+    buildConfigField("String", "BASE_URL", "\"https://***REMOVED***/api/v1/\"")
 }
 
 private fun BuildType.configureReleaseBuildType(
-    commonExtension: CommonExtension<*, *, *, *, *, *>,
-    apiKey: String
+    commonExtension: CommonExtension<*, *, *, *, *, *>
 ) {
-    buildConfigField("String", "API_KEY", "\"$apiKey\"")
-    buildConfigField("String", "BASE_URL", "\"UPDATE_HERE\"")
+    buildConfigField("String", "BASE_URL", "\"https://***REMOVED***/api/v1/\"")
 
     isMinifyEnabled = true
     proguardFiles(

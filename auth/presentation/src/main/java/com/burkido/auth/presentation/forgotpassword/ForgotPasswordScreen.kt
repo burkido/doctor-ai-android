@@ -7,41 +7,43 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.burkido.auth.presentation.icons.EmailIcon
 import com.burkido.presentation.designsystem.components.MedicineAIActionButton
 import com.burkido.presentation.designsystem.components.MedicineAILogo
 import com.burkido.presentation.designsystem.components.MedicineAITextField
 import com.burkido.presentation.designsystem.components.MedicineAITimerActionButton
 import com.burkido.presentation.designsystem.components.background.GradientBackground
-import com.burkido.presentation.designsystem.theme.BoltIcon
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.burkido.presentation.ui.HandleOneTimeEvent
 import com.medicineai.auth.presentation.R
+import com.medicineai.core.analytics.TrackScreenViewEvent
+import com.medicineai.core.analytics.LocalAnalyticsHelper
 
 @Composable
 fun ForgotPasswordRoute(
     onBackClick: () -> Unit,
     viewModel: ForgotPasswordViewModel = hiltViewModel()
 ) {
+    TrackScreenViewEvent(screenName = "ForgotPassword")
+
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
     HandleOneTimeEvent(
@@ -94,20 +96,32 @@ private fun EmailNotSent(
     state: ForgotPasswordState.EmailNotSent,
     onAction: (ForgotPasswordAction) -> Unit
 ) {
+    val keyboardController = LocalSoftwareKeyboardController.current
+
+    val onSendEmailExplicitlyTriggered = {
+        keyboardController?.hide()
+        onAction(ForgotPasswordAction.OnSendClick)
+    }
+
     Text(
         text = stringResource(id = R.string.forgot_password),
-        color = MaterialTheme.colorScheme.onSurface,
-        style = MaterialTheme.typography.titleLarge
+        style = MaterialTheme.typography.titleLarge,
+        color = MaterialTheme.colorScheme.onSurface
     )
-    Spacer(modifier = Modifier.height(48.dp))
+    Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
     MedicineAITextField(
         state = state.emailState,
-        startIcon = BoltIcon,
+        startIcon = EmailIcon,
         endIcon = null,
         hint = stringResource(id = R.string.example_email),
         title = stringResource(id = R.string.email),
         modifier = Modifier.fillMaxWidth(),
-        keyboardType = KeyboardType.Email
+        keyboardType = KeyboardType.Email,
+        imeAction = ImeAction.Done,
+        onKeyboardAction = {
+            keyboardController?.hide()
+            onAction(ForgotPasswordAction.OnSendClick)
+        },
     )
     Spacer(modifier = Modifier.height(MaterialTheme.spacing.xlarge))
     MedicineAIActionButton(
@@ -115,11 +129,10 @@ private fun EmailNotSent(
         isLoading = state.isSending,
         enabled = state.validEmail,
         modifier = Modifier.fillMaxWidth(),
-        onClick = { onAction(ForgotPasswordAction.OnSendClick) }
+        onClick = { onSendEmailExplicitlyTriggered() },
     )
 }
 
-// TODO: Convert page to chat gpt forgot password screen
 @Composable
 private fun EmailSent(
     onAction: (ForgotPasswordAction) -> Unit
@@ -129,9 +142,7 @@ private fun EmailSent(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        MedicineAILogo(
-            iconSize = 80.dp,
-        )
+        MedicineAILogo(iconSize = 100.dp)
         Spacer(modifier = Modifier.height(MaterialTheme.spacing.xlarge))
         Text(
             text = stringResource(id = R.string.check_your_email),

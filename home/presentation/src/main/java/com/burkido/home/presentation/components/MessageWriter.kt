@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -16,10 +15,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import com.burkido.presentation.designsystem.theme.BoltIcon
+import com.burkido.home.presentation.components.icons.ChatIcon
+import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.medicineai.home.presentation.R
 
@@ -36,7 +36,7 @@ fun MessageWriter(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            text = "MedicineAI",
+            text = stringResource(R.string.app_name),
             color = MaterialTheme.colorScheme.onBackground,
             style = MaterialTheme.typography.headlineLarge,
             modifier = Modifier.padding(bottom = MaterialTheme.spacing.small)
@@ -46,7 +46,7 @@ fun MessageWriter(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(56.dp)
-                .clip(RoundedCornerShape(28.dp))
+                .clip(MaterialTheme.shapes.large)
                 .background(MaterialTheme.colorScheme.surfaceContainerHigh)
                 .clickable { onStartChatClick() }
                 .padding(horizontal = MaterialTheme.spacing.medium)
@@ -56,13 +56,25 @@ fun MessageWriter(
                 color = MaterialTheme.colorScheme.onBackground,
                 modifier = Modifier.weight(1f)
             )
-            IconButton(onClick = onVoiceInputClick) {
+            IconButton(onClick = onStartChatClick) {
                 Icon(
-                    imageVector = BoltIcon,
-                    contentDescription = "Voice Input",
-                    tint = Color.White
+                    imageVector = ChatIcon,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onBackground
                 )
             }
         }
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun MessageWriterPreview() {
+    MedicineAITheme {
+        MessageWriter(
+            onVoiceInputClick = {},
+            onStartChatClick = {},
+            modifier = Modifier.padding(MaterialTheme.spacing.medium)
+        )
     }
 }

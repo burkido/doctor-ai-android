@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="show_password">Mostrar senha</string>
+    <string name="hide_password">Ocultar senha</string>
+    <string name="go_back">Voltar</string>
+    <string name="open_menu">Abrir menu</string>
+    <string name="app_name">DoctorAI</string>
+
+    <!-- Preview -->
+    <string name="timer_button_enabled_send">Reenviar em</string>
+    <string name="resend">Reenviar</string>
+    <string name="app_logo_icon">Ícone do logotipo do aplicativo</string>
+    <string name="send_message">Enviar mensagem</string>
+    <string name="enter_message_placeholder">Você pode digitar sua mensagem aqui</string>
+    <string name="today">Hoje</string>
+    <string name="yesterday">Ontem</string>
+    <string name="common_error_description">Algo deu errado. Por favor, tente novamente mais tarde.</string>
+    <!-- Preview -->
+</resources>

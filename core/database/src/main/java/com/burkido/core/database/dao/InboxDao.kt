@@ -10,27 +10,27 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface InboxDao {
 
-    @Query("SELECT * FROM inbox ORDER BY timestamp DESC")
-    fun getAllInboxItems(): Flow<List<InboxEntity>>
-
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertInbox(inboxEntity: InboxEntity): Long
 
-    @Query("UPDATE inbox SET lastMessage = :content, timestamp = :timestamp WHERE id = :inboxId")
-    suspend fun updateLastMessage(inboxId: Long, content: String, timestamp: Long)
+    @Query("SELECT * FROM inbox WHERE userId = :userId ORDER BY id DESC")
+    fun getInboxesByUserId(userId: String): Flow<List<InboxEntity>>
 
-    @Query("UPDATE inbox SET chatTitle = :chatTitle WHERE id = :inboxId")
-    suspend fun updateChatTitle(inboxId: Long, chatTitle: String)
+    @Query("UPDATE inbox SET chatTitle = :chatTitle WHERE id = :inboxId AND userId = :userId")
+    suspend fun updateChatTitle(inboxId: Long, chatTitle: String, userId: String)
 
-    @Query("UPDATE inbox SET isFavorite = :isFavorite WHERE id = :inboxId")
-    suspend fun updateFavorite(inboxId: Long, isFavorite: Boolean)
+    @Query("UPDATE inbox SET isFavorite = :isFavorite WHERE id = :inboxId AND userId = :userId")
+    suspend fun updateFavorite(inboxId: Long, isFavorite: Boolean, userId: String)
 
-    @Query("DELETE FROM inbox WHERE id = :inboxId")
-    suspend fun deleteInbox(inboxId: Long)
+    @Query("DELETE FROM inbox WHERE id = :inboxId AND userId = :userId")
+    suspend fun deleteInbox(inboxId: Long, userId: String)
 
-    @Query("DELETE FROM inbox WHERE id IN (:ids)")
-    suspend fun deleteInboxes(ids: List<Long>)
+    @Query("DELETE FROM inbox WHERE id IN (:ids) AND userId = :userId")
+    suspend fun deleteInboxes(ids: Set<Long>, userId: String)
 
+    @Query("DELETE FROM inbox WHERE userId = :userId")
+    suspend fun deleteAllInboxItemsForUser(userId: String)
+    
     @Query("DELETE FROM inbox")
     suspend fun deleteAllInboxItems()
 }

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="help_screen_title">إرسال ملاحظات</string>
+    <string name="help_feedback_hint">أخبرنا برأيك حول التطبيق أو أبلغ عن أي مشاكل…</string>
+    <string name="help_send_button">إرسال الملاحظات</string>
+    <string name="help_character_count">%1$d / %2$d</string>
+    <string name="empty_feedback_error">يرجى إدخال ملاحظاتك</string>
+    <string name="feedback_success_title">شكرًا لك!</string>
+    <string name="feedback_success_message">تم إرسال ملاحظاتك بنجاح. نقدر مساهمتك!</string>
+    <string name="feedback_success_button">موافق</string>
+    <string name="max_character_limit_reached">تم الوصول إلى الحد الأقصى للأحرف</string>
+</resources>

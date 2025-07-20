@@ -5,4 +5,10 @@
     <string name="new_chat_icon_cd">An icon to start new chat</string>
     <string name="chats">Chats</string>
     <string name="app_icon_cd">App icon</string>
+    <string name="cd_delete_selected">Delete selected items from your inbox</string>
+    <string name="cd_cancel_selection">Cancel to delete selected items</string>
+    <string name="selected_item_cd">You selected this item to delete. You can click again to unselect.</string>
+    <string name="unselected_item_cd">You did not select this item to delete. You can click to select.</string>
+    <string name="cd_deselect_all">Deselect all the inbox items that you selected</string>
+    <string name="cd_select_all">Select the all inbox items</string>
 </resources>

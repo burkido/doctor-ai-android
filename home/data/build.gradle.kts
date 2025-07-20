@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.medicineai.android.library)
     alias(libs.plugins.medicineai.jvm.ktor)
     alias(libs.plugins.medicineai.hilt)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {

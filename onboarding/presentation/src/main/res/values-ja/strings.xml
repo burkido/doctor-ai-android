@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="skip">スキップ</string>
+    <string name="done">完了</string>
+    <string name="next">次へ</string>
+
+    <!-- Onboarding Title -->
+    <string name="onboarding_title_first">AIドクターにあなたと医学について質問する</string>
+    <string name="onboarding_title_second">学術的な医学知識</string>
+    <string name="onboarding_title_third">どんな言語でも質問できる</string>
+    <string name="onboarding_title_fourth">安全なメッセージ</string>
+
+    <!-- Onboarding Description -->
+    <string name="onboarding_desc_first">質問をして、AI駆動の医師から個別のアドバイスを受け取りましょう。</string>
+    <string name="onboarding_desc_second">質問をして、AIドクターからの専門家の回答で医学知識を深めましょう。</string>
+    <string name="onboarding_desc_third">当社のチャットボットは複数の言語を理解し、母国語で医学的な質問を快適に行い、役立つ回答を得ることができます。</string>
+    <string name="onboarding_desc_fourth">自由に質問してください—あなたのメッセージは決して保存されず、完全なプライバシーとセキュリティを保証します。</string>
+</resources>

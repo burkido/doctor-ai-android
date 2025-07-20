@@ -15,6 +15,8 @@ data class LoginResponse(
     val userId: String,
     @SerialName("is_premium")
     val isPremium: Boolean,
+    @SerialName("is_anonymous")
+    val isAnonymous: Boolean = false,
     @SerialName("remaining_credits")
-    val remainingCredits: Int
+    val remainingCredits: Short = 10
 )

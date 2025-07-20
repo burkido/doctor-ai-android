@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="me">Eu</string>
+    <string name="now">Agora</string>
+    <string name="credit_over_title">Crédito Esgotado</string>
+    <string name="credit_over_description">Se você deseja ver a resposta, pode assistir a um anúncio clicando no botão abaixo. Além disso, ter uma assinatura permite que você converse como quiser e remove os anúncios.</string>
+    <string name="primary_text_credit_over_label">Assista a anúncios para ganhar 3 créditos</string>
+    <string name="secondary_text_credit_over_label">Obter uma assinatura</string>
+    <string name="thinking">Pensando</string>
+    <string name="message_saving_error">Ocorreu um erro desconhecido ao salvar a mensagem.</string>
+    <string name="today">Hoje</string>
+    <string name="cd_click_to_display_the_message_it_will_show_you_an_ad_and_add_credit">Clique para exibir a mensagem. Isso mostrará um anúncio e adicionará crédito.</string>
+    <string name="blur_message_ad_title">Desbloqueie sua mensagem e aumente seu crédito — apenas assista a um anúncio rápido!</string>
+    <string name="cd_rename_chat_title">Renomear título do chat</string>
+    <string name="rename">Renomear</string>
+    <string name="delete_chat">Excluir conversa</string>
+    <string name="new_chat">Nova conversa</string>
+    <string name="new_title">Novo título</string>
+    <string name="cd_delete_chat">Excluir conversa</string>
+    <string name="cd_new_chat">Iniciar uma nova conversa</string>
+    <string name="jump_to_bottom">Ir para o final</string>
+    <string name="sending_message_failed">Falha ao enviar mensagem. Toque para tentar novamente.</string>
+    <string name="cd_user_profile_icon">Ícone do perfil do usuário</string>
+    <string name="cd_retry">Ícone de repetição para reenviar a mensagem</string>
+    <string name="sources">Fontes</string>
+    <string name="user_input_hint">Pergunte qualquer coisa</string>
+    <string name="medical_warning_desc">As informações fornecidas por este aplicativo são geradas por uma IA e destinam-se apenas a fins informativos. Não devem ser consideradas como aconselhamento médico ou um substituto para consulta, diagnóstico ou tratamento profissional. Sempre procure a orientação de um profissional de saúde qualificado para quaisquer perguntas que possa ter sobre sua saúde. Se estiver enfrentando uma emergência médica ou sintomas graves, entre em contato com um médico ou serviço médico imediatamente.</string>
+    <string name="medical_warning_desc_bold">Não confie apenas nas respostas deste aplicativo para decisões de saúde.</string>
+    <string name="ok">OK</string>
+    <string name="search">Buscar</string>
+    <string name="cd_search">Clique neste item para buscar texto no histórico deste chat</string>
+    <string name="search_messages_hint">Buscar mensagens...</string>
+    <string name="cd_next_search_result">Ir para o próximo resultado da busca</string>
+    <string name="cd_previous_search_result">Ir para o resultado anterior da busca</string>
+    <string name="no_results">Sem resultados</string>
+    <string name="display_msg_with_credit">Você tem %1$s créditos disponíveis. Você pode clicar aqui para exibir a mensagem usando 1 crédito.</string>
+    <string name="important_notice">Important Notice</string>
+</resources>

@@ -20,6 +20,11 @@ fun <T, E : Error> Result<T, E>.getContentOrNull(): T? = when (this) {
     is Result.Failure -> null
 }
 
+fun <T, E : Error> Result<T, E>.getServerErrorAsStringOrEmpty(): String = when (this) {
+    is Result.Success -> ""
+    is Result.Failure -> (error as? DataError.Network.Server)?.message.orEmpty()
+}
+
 fun <T, E: Error> Result<T, E>.asEmptyDataResult(): EmptyDataResult<E> = map {  }
 
 typealias EmptyDataResult<E> = Result<Unit, E>

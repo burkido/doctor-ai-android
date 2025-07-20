@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="skip">تخطي</string>
+    <string name="done">تم</string>
+    <string name="next">التالي</string>
+
+    <!-- Onboarding Title -->
+    <string name="onboarding_title_first">اسأل الطبيب الذكاء الاصطناعي عنك وعن الطب</string>
+    <string name="onboarding_title_second">رؤى طبية أكاديمية</string>
+    <string name="onboarding_title_third">اسأل بأي لغة</string>
+    <string name="onboarding_title_fourth">رسائل مؤمنة</string>
+
+    <!-- Onboarding Description -->
+    <string name="onboarding_desc_first">اطرح الأسئلة واحصل على اقتراحات مخصصة من طبيبنا المدعوم بالذكاء الاصطناعي.</string>
+    <string name="onboarding_desc_second">اطرح الأسئلة ووسع معرفتك الطبية من خلال إجابات الخبراء من طبيبنا الذكي.</string>
+    <string name="onboarding_desc_third">يفهم روبوت المحادثة لدينا لغات متعددة، مما يتيح لك طرح أسئلة طبية بارتياح بلغتك الأم والحصول على إجابات مفيدة.</string>
+    <string name="onboarding_desc_fourth">اطرح الأسئلة بحرية - لا يتم تخزين رسائلك أبدًا، مما يضمن الخصوصية والأمان الكاملين.</string>
+</resources>

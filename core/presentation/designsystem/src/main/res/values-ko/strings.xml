@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="show_password">비밀번호 표시</string>
+    <string name="hide_password">비밀번호 숨기기</string>
+    <string name="go_back">뒤로 가기</string>
+    <string name="open_menu">메뉴 열기</string>
+    <string name="app_name">DoctorAI</string>
+
+    <!-- Preview -->
+    <string name="timer_button_enabled_send">다시 보내기까지</string>
+    <string name="resend">다시 보내기</string>
+    <string name="app_logo_icon">앱 로고 아이콘</string>
+    <string name="send_message">메시지 보내기</string>
+    <string name="enter_message_placeholder">여기에 메시지를 입력할 수 있습니다</string>
+    <string name="today">오늘</string>
+    <string name="yesterday">어제</string>
+    <string name="common_error_description">문제가 발생했습니다. 나중에 다시 시도해 주세요.</string>
+    <!-- Preview -->
+</resources>

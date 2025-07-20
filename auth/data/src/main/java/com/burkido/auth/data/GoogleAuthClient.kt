@@ -15,7 +15,6 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.tasks.await
-import timber.log.Timber
 import javax.inject.Inject
 import kotlin.coroutines.cancellation.CancellationException
 
@@ -42,19 +41,17 @@ class GoogleAuthClient @Inject constructor(
                 val tokenCredential = GoogleIdTokenCredential.createFrom(credential.data)
                 val authCredential = GoogleAuthProvider.getCredential(tokenCredential.idToken, null)
                 val authResult = firebaseAuth.signInWithCredential(authCredential).await()
-                Timber.d("signInWithCredential: ${authResult.user}")
                 SocialLoginResult(
                     id = authResult.user?.uid.orEmpty(),
                     email = authResult.user?.email.orEmpty(),
                     username = authResult.user?.displayName.orEmpty()
                 )
             } catch (e: GoogleIdTokenParsingException) {
-                Timber.e(e, "GoogleIdTokenParsingException: ${e.message}")
                 null
             }
+        } else {
+            return null
         }
-        Timber.e("credential is not GoogleIdTokenCredential")
-        return null
     }
 
     private suspend fun buildCredentialRequest(): GetCredentialResponse {
@@ -63,16 +60,21 @@ class GoogleAuthClient @Inject constructor(
                 GetGoogleIdOption.Builder()
                     .setFilterByAuthorizedAccounts(false)
                     .setServerClientId("864174315591-sboh0knmr9bib0jb6r7a9rn07anh44s1.apps.googleusercontent.com")
-                    .setAutoSelectEnabled(false)
+                    .setAutoSelectEnabled(true)
                     .build()
             )
             .build()
 
-        return credentialManager.getCredential(request = request, context = context)
+        val response = credentialManager.getCredential(request = request, context = context)
+        return response
     }
 
     suspend fun signOut() {
-        credentialManager.clearCredentialState(ClearCredentialStateRequest())
-        firebaseAuth.signOut()
+        try {
+            credentialManager.clearCredentialState(ClearCredentialStateRequest())
+            firebaseAuth.signOut()
+        } catch (e: Exception) {
+            throw e
+        }
     }
 }

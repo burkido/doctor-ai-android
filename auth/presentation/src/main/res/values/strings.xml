@@ -38,4 +38,21 @@
     <string name="invite_code">Invite Code</string>
     <string name="example_invite_code">123456</string>
     <string name="invited_title">You\'ve been invited to the Doctor Assistant AI app! Enter your code to sign up and kickstart with 50 bonus credits.</string>
+    <string name="invalid_otp_digit">OTP must be 6 digit</string>
+    <string name="error_generic">Cannot validate verification code</string>
+    <string name="verify">Verify</string>
+    <string name="resend_verification_code">Resend verification code</string>
+    <string name="resend">Resend</string>
+    <string name="error_account_already_verified">Account is already verified</string>
+    <string name="error_wrong_verification_code">Invalid verification code</string>
+    <string name="error_unknown">Unknown erorr occured. Please try again later. Sorry for that :(</string>
+    <string name="cd_password">Password icon. You can enter your password here.</string>
+    <string name="verification">Verification</string>
+    <string name="verification_info">Please check your email for the OTP code and enter it below</string>
+    <string name="verification_success">Verification Successful</string>
+    <string name="verification_success_message">Your account has been successfully verified!</string>
+    <string name="continue_anonymously">Continue Anonymously</string>
+    <string name="app_name">DoctorAI</string>
+    <string name="home">Home</string>
+    <string name="inbox">Inbox</string>
 </resources>

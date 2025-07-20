@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="all">Tümü</string>
+    <string name="favorites">Favoriler</string>
+    <string name="new_chat_icon_cd">Yeni sohbet başlatmak için bir simge</string>
+    <string name="chats">Sohbetler</string>
+    <string name="app_icon_cd">Uygulama simgesi</string>
+    <string name="cd_delete_selected">Seçilen öğeleri gelen kutunuzdan silin</string>
+    <string name="cd_cancel_selection">Seçilen öğeleri silmeyi iptal et</string>
+    <string name="selected_item_cd">Bu öğeyi silmek için seçtiniz. Seçimi kaldırmak için tekrar tıklayabilirsiniz.</string>
+    <string name="unselected_item_cd">Bu öğeyi silmek için seçmediniz. Seçmek için tıklayabilirsiniz.</string>
+    <string name="cd_deselect_all">Seçtiğiniz tüm gelen kutusu öğelerinin seçimini kaldır</string>
+    <string name="cd_select_all">Tüm gelen kutusu öğelerini seç</string>
+</resources>

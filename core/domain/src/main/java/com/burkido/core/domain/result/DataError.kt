@@ -1,23 +1,15 @@
 package com.burkido.core.domain.result
 
-sealed interface DataError : Error {
+sealed class DataError : Error {
 
-    enum class Network : DataError {
-        UNAUTHORIZED,
-        NO_INTERNET_CONNECTION,
-        REQUEST_TIMEOUT,
-        CONFLICT,
-        PAYLOAD_TOO_LARGE,
-        TOO_MANY_REQUESTS,
-        SERVER_ERROR,
-        SERIALIZATION,
-        NOT_FOUND,
-        UNKNOWN
+    sealed class Network : DataError() {
+        data object NoInternetConnection : Network()
+        data class Server(val message: String) : Network()
+        data object Unknown : Network()
     }
 
-    enum class Local : DataError {
-        DISK_FULL,
-        UNKNOWN
+    sealed class Local : DataError() {
+        data object DiskFull : Local()
+        data object Unknown : Local()
     }
-
 }

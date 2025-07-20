@@ -18,29 +18,36 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.burkido.auth.presentation.components.MedicineAIPasswordTextField
+import com.burkido.auth.presentation.extension.logForgotPasswordClick
+import com.burkido.auth.presentation.extension.logSignUpClick
+import com.burkido.auth.presentation.icons.EmailIcon
+import com.burkido.auth.presentation.login.components.AnonymousAuthenticationButton
 import com.burkido.auth.presentation.register.components.GoogleAuthenticationButton
 import com.burkido.presentation.designsystem.components.MedicineAIActionButton
 import com.burkido.presentation.designsystem.components.MedicineAIDialog
-import com.burkido.presentation.designsystem.components.MedicineAIPasswordTextField
 import com.burkido.presentation.designsystem.components.MedicineAITextField
 import com.burkido.presentation.designsystem.components.background.GradientBackground
-import com.burkido.presentation.designsystem.theme.BoltIcon
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.burkido.presentation.ui.HandleOneTimeEvent
 import com.burkido.presentation.ui.HandleOneTimeEventContent
 import com.burkido.presentation.ui.UiText
 import com.medicineai.auth.presentation.R
+import com.medicineai.core.analytics.LocalAnalyticsHelper
+import com.medicineai.core.analytics.TrackScreenViewEvent
 
 @Composable
 fun LoginRoute(
@@ -49,6 +56,8 @@ fun LoginRoute(
     onSuccessfullyLoggedIn: () -> Unit,
     viewModel: LoginViewModel = hiltViewModel(),
 ) {
+    TrackScreenViewEvent(screenName = "Login")
+
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
     LaunchedEffect(Unit) {
@@ -98,6 +107,14 @@ private fun LoginScreen(
     state: LoginState,
     onAction: (action: LoginAction) -> Unit
 ) {
+    val logger = LocalAnalyticsHelper.current
+    val keyboardController = LocalSoftwareKeyboardController.current
+
+    val onLoginExplicitlyTriggered = {
+        keyboardController?.hide()
+        onAction(LoginAction.OnLoginClick)
+    }
+
     GradientBackground {
         Column(
             modifier = Modifier
@@ -123,9 +140,10 @@ private fun LoginScreen(
             Spacer(modifier = Modifier.height(48.dp))
             MedicineAITextField(
                 state = state.emailState,
-                startIcon = BoltIcon,
+                startIcon = EmailIcon,
                 endIcon = null,
                 keyboardType = KeyboardType.Email,
+                imeAction = ImeAction.Next,
                 hint = stringResource(R.string.example_email),
                 title = stringResource(R.string.email),
                 modifier = Modifier.fillMaxWidth()
@@ -137,7 +155,12 @@ private fun LoginScreen(
                 onTogglePasswordVisibility = { onAction(LoginAction.OnTogglePasswordVisibilityClick) },
                 hint = stringResource(id = R.string.enter_your_password),
                 title = stringResource(id = R.string.password),
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                onKeyboardAction = {
+                    if (state.isLoginEnabled) {
+                        onLoginExplicitlyTriggered()
+                    }
+                }
             )
             Spacer(modifier = Modifier.height(MaterialTheme.spacing.xlarge))
             Text(
@@ -147,22 +170,37 @@ private fun LoginScreen(
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier
                     .align(Alignment.CenterHorizontally)
-                    .clickable { onAction(LoginAction.OnForgotPasswordClick) }
+                    .clickable {
+                        logger.logForgotPasswordClick()
+                        onAction(LoginAction.OnForgotPasswordClick)
+                    }
             )
             Spacer(modifier = Modifier.height(MaterialTheme.spacing.xlarge))
             MedicineAIActionButton(
                 text = stringResource(id = R.string.login),
-                isLoading = false,
-                enabled = state.isLoginEnabled,
-                onClick = { onAction(LoginAction.OnLoginClick) },
+                isLoading = state.isLoggingIn,
+                enabled = state.isLoginEnabled && !state.isAnyButtonLoading,
+                onClick = { onLoginExplicitlyTriggered() },
             )
             Spacer(modifier = Modifier.height(MaterialTheme.spacing.xlarge))
             GoogleAuthenticationButton(
                 text = stringResource(id = R.string.sign_up_with_google),
+                enabled = !state.isAnyButtonLoading,
+                isLoading = state.isGoogleLoading,
                 onClick = { onAction(LoginAction.OnGoogleClick) },
                 modifier = Modifier
                     .padding(top = MaterialTheme.spacing.medium)
                     .fillMaxWidth()
+            )
+            
+            Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
+            
+            AnonymousAuthenticationButton(
+                text = stringResource(id = R.string.continue_anonymously),
+                enabled = !state.isAnyButtonLoading,
+                isLoading = state.isAnonymousLoading,
+                onClick = { onAction(LoginAction.OnAnonymousClick) },
+                modifier = Modifier.fillMaxWidth()
             )
 
             val annotatedString = buildAnnotatedString {
@@ -194,12 +232,14 @@ private fun LoginScreen(
             ) {
                 ClickableText(
                     text = annotatedString,
+                    style = MaterialTheme.typography.bodyMedium,
                     onClick = { offset ->
                         annotatedString.getStringAnnotations(
                             tag = "clickable_text",
                             start = offset,
                             end = offset
                         ).firstOrNull()?.let {
+                            logger.logSignUpClick()
                             onAction(LoginAction.OnSignUpClick)
                         }
                     }

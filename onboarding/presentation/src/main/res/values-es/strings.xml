@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="skip">Omitir</string>
+    <string name="done">Listo</string>
+    <string name="next">Siguiente</string>
+
+    <!-- Onboarding Title -->
+    <string name="onboarding_title_first">Pregunta al Doctor IA sobre ti y la medicina</string>
+    <string name="onboarding_title_second">Conocimientos médicos académicos</string>
+    <string name="onboarding_title_third">Pregunta en cualquier idioma</string>
+    <string name="onboarding_title_fourth">Mensajes seguros</string>
+
+    <!-- Onboarding Description -->
+    <string name="onboarding_desc_first">Haz preguntas y obtén sugerencias personalizadas de nuestro médico impulsado por IA.</string>
+    <string name="onboarding_desc_second">Haz preguntas y amplía tus conocimientos médicos con respuestas expertas de nuestro médico con IA.</string>
+    <string name="onboarding_desc_third">Nuestro chatbot entiende múltiples idiomas, permitiéndote hacer preguntas médicas cómodamente en tu lengua materna y recibir respuestas útiles.</string>
+    <string name="onboarding_desc_fourth">Haz preguntas libremente—tus mensajes nunca se almacenan, garantizando total privacidad y seguridad.</string>
+</resources>

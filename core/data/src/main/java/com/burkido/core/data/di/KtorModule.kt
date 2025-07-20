@@ -1,6 +1,7 @@
 package com.burkido.core.data.di
 
-import com.burkido.core.domain.SessionStorage
+import com.burkido.core.datastore.DatastoreProvider
+import com.burkido.core.datastore.SecureAuthDatastoreProvider
 import com.burkido.core.network.HttpClientFactory
 import dagger.Module
 import dagger.Provides
@@ -15,8 +16,11 @@ object ApiModule {
 
     @Singleton
     @Provides
-    fun provideHttpClientFactory(sessionStorage: SessionStorage): HttpClientFactory {
-        return HttpClientFactory(sessionStorage)
+    fun provideHttpClientFactory(
+        secureAuthDatastoreProvider: SecureAuthDatastoreProvider,
+        datastoreProvider: DatastoreProvider
+    ): HttpClientFactory {
+        return HttpClientFactory(secureAuthDatastoreProvider, datastoreProvider)
     }
 
     @Singleton

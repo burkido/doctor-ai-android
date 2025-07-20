@@ -18,6 +18,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
@@ -29,12 +30,21 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import coil.compose.rememberAsyncImagePainter
+import com.burkido.inbox.presentation.extension.logAdImpression
 import com.burkido.presentation.designsystem.theme.spacing
 import com.google.android.gms.ads.nativead.NativeAd
 import com.google.android.gms.ads.nativead.NativeAdView
+import com.medicineai.core.analytics.LocalAnalyticsHelper
 
 @Composable
 fun CallNativeAd(nativeAd: NativeAd) {
+    val logger = LocalAnalyticsHelper.current
+    
+    // Log impression when ad is displayed
+    LaunchedEffect(nativeAd) {
+        logger.logAdImpression(nativeAd.hashCode())
+    }
+    
     NativeAdView(ad = nativeAd) { ad, view ->
         LoadAdContent(ad, view)
     }

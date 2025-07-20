@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="all">Tutti</string>
+    <string name="favorites">Preferiti</string>
+    <string name="new_chat_icon_cd">Un\'icona per iniziare una nuova chat</string>
+    <string name="chats">Chat</string>
+    <string name="app_icon_cd">Icona dell\'app</string>
+    <string name="cd_delete_selected">Elimina gli elementi selezionati dalla tua casella di posta</string>
+    <string name="cd_cancel_selection">Annulla l\'eliminazione degli elementi selezionati</string>
+    <string name="selected_item_cd">Hai selezionato questo elemento da eliminare. Puoi fare clic di nuovo per deselezionarlo.</string>
+    <string name="unselected_item_cd">Non hai selezionato questo elemento da eliminare. Puoi fare clic per selezionarlo.</string>
+    <string name="cd_deselect_all">Deseleziona tutti gli elementi della casella di posta che hai selezionato</string>
+    <string name="cd_select_all">Seleziona tutti gli elementi della casella di posta</string>
+</resources>

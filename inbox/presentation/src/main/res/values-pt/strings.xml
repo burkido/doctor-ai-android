@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="all">Todos</string>
+    <string name="favorites">Favoritos</string>
+    <string name="new_chat_icon_cd">Um ícone para iniciar um novo chat</string>
+    <string name="chats">Chats</string>
+    <string name="app_icon_cd">Ícone do aplicativo</string>
+    <string name="cd_delete_selected">Excluir itens selecionados da sua caixa de entrada</string>
+    <string name="cd_cancel_selection">Cancelar a exclusão de itens selecionados</string>
+    <string name="selected_item_cd">Você selecionou este item para excluir. Você pode clicar novamente para desmarcar.</string>
+    <string name="unselected_item_cd">Você não selecionou este item para excluir. Você pode clicar para selecionar.</string>
+    <string name="cd_deselect_all">Desmarcar todos os itens da caixa de entrada que você selecionou</string>
+    <string name="cd_select_all">Selecionar todos os itens da caixa de entrada</string>
+</resources>

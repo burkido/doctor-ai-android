@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="me">Ben</string>
+    <string name="now">Şimdi</string>
+    <string name="credit_over_title">Kredi Bitti</string>
+    <string name="credit_over_description">Yanıtı görmek istiyorsanız, aşağıdaki düğmeye tıklayarak reklam izleyebilirsiniz. Ayrıca, üyelik almak istediğiniz gibi sohbet etmenizi sağlar ve reklamları kaldırır.</string>
+    <string name="primary_text_credit_over_label">3 kredi kazanmak için reklam izle</string>
+    <string name="secondary_text_credit_over_label">Üyelik Al</string>
+    <string name="thinking">Düşünüyor</string>
+    <string name="message_saving_error">Mesaj kaydedilirken bilinmeyen bir hata oluştu.</string>
+    <string name="today">Bugün</string>
+    <string name="cd_click_to_display_the_message_it_will_show_you_an_ad_and_add_credit">Mesajı görüntülemek için tıklayın. Size bir reklam gösterecek ve kredi ekleyecek.</string>
+    <string name="blur_message_ad_title">Mesajınızın kilidini açın ve kredinizi artırın — sadece kısa bir reklam izleyin!</string>
+    <string name="cd_rename_chat_title">Sohbet başlığını yeniden adlandır</string>
+    <string name="rename">Yeniden adlandır</string>
+    <string name="delete_chat">Sohbeti Sil</string>
+    <string name="new_chat">Yeni Sohbet</string>
+    <string name="new_title">Yeni Başlık</string>
+    <string name="cd_delete_chat">Sohbeti Sil</string>
+    <string name="cd_new_chat">Yeni bir sohbet başlat</string>
+    <string name="jump_to_bottom">Alta atla</string>
+    <string name="sending_message_failed">Mesaj gönderilemedi. Yeniden denemek için dokunun.</string>
+    <string name="cd_user_profile_icon">Kullanıcı profil simgesi</string>
+    <string name="cd_retry">Mesajı yeniden göndermek için yeniden deneme simgesi</string>
+    <string name="sources">Kaynaklar</string>
+    <string name="user_input_hint">Herhangi bir şey sor</string>
+    <string name="medical_warning_desc">Bu uygulama tarafından sağlanan bilgiler bir yapay zeka tarafından oluşturulmuştur ve sadece bilgilendirme amaçlıdır. Bu bilgiler, tıbbi tavsiye olarak değerlendirilmemeli veya profesyonel bir danışma, tanı ya da tedavi yerine geçmemelidir. Sağlığınızla ilgili herhangi bir sorunuz varsa her zaman kalifiye bir sağlık uzmanının rehberliğine başvurun. Bir tıbbi acil durum veya ciddi belirtiler yaşıyorsanız, lütfen hemen bir doktor veya tıbbi hizmet ile iletişime geçin.</string>
+    <string name="medical_warning_desc_bold">Sağlık kararları için yalnızca bu uygulamanın yanıtlarına güvenmeyin.</string>
+    <string name="ok">Tamam</string>
+    <string name="search">Ara</string>
+    <string name="cd_search">Bu sohbet geçmişinde metin aramak için bu öğeye tıklayın</string>
+    <string name="search_messages_hint">Mesajları ara…</string>
+    <string name="cd_next_search_result">Sonraki arama sonucuna git</string>
+    <string name="cd_previous_search_result">Önceki arama sonucuna git</string>
+    <string name="no_results">Sonuç yok</string>
+    <string name="display_msg_with_credit">%1$s krediniz var. 1 kredi kullanarak mesajı görüntülemek için buraya tıklayabilirsiniz.</string>
+    <string name="important_notice">Önemli Uyarı</string>
+</resources>

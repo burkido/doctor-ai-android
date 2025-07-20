@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="help_screen_title">Send Feedback</string>
+    <string name="help_feedback_hint">Tell us what you think about the app or report any issues…</string>
+    <string name="help_send_button">Send Feedback</string>
+    <string name="help_character_count">%1$d / %2$d</string>
+    <string name="empty_feedback_error">Please enter your feedback</string>
+    <string name="feedback_success_title">Thank You!</string>
+    <string name="feedback_success_message">Your feedback has been successfully sent. We appreciate your input!</string>
+    <string name="feedback_success_button">OK</string>
+    <string name="max_character_limit_reached">Character limit reached</string>
+</resources>

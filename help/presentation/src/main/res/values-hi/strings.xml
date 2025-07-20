@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="help_screen_title">प्रतिक्रिया भेजें</string>
+    <string name="help_feedback_hint">हमें बताएं कि आप ऐप के बारे में क्या सोचते हैं या किसी समस्या की रिपोर्ट करें…</string>
+    <string name="help_send_button">प्रतिक्रिया भेजें</string>
+    <string name="help_character_count">%1$d / %2$d</string>
+    <string name="empty_feedback_error">कृपया अपनी प्रतिक्रिया दर्ज करें</string>
+    <string name="feedback_success_title">धन्यवाद!</string>
+    <string name="feedback_success_message">आपकी प्रतिक्रिया सफलतापूर्वक भेजी गई है। हम आपके योगदान की सराहना करते हैं!</string>
+    <string name="feedback_success_button">ठीक है</string>
+    <string name="max_character_limit_reached">अक्षर सीमा तक पहुंच गया</string>
+</resources>

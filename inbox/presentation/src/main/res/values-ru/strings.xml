@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="all">Все</string>
+    <string name="favorites">Избранное</string>
+    <string name="new_chat_icon_cd">Значок для начала нового чата</string>
+    <string name="chats">Чаты</string>
+    <string name="app_icon_cd">Иконка приложения</string>
+    <string name="cd_delete_selected">Удалить выбранные элементы из вашего входящего</string>
+    <string name="cd_cancel_selection">Отменить удаление выбранных элементов</string>
+    <string name="selected_item_cd">Вы выбрали этот элемент для удаления. Вы можете нажать еще раз, чтобы отменить выбор.</string>
+    <string name="unselected_item_cd">Вы не выбрали этот элемент для удаления. Вы можете нажать, чтобы выбрать.</string>
+    <string name="cd_deselect_all">Отменить выбор всех элементов входящих, которые вы выбрали</string>
+    <string name="cd_select_all">Выбрать все элементы входящих</string>
+</resources>

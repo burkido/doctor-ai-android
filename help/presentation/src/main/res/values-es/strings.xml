@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="help_screen_title">Enviar comentarios</string>
+    <string name="help_feedback_hint">Cuéntanos qué piensas sobre la aplicación o informa de cualquier problema…</string>
+    <string name="help_send_button">Enviar comentarios</string>
+    <string name="help_character_count">%1$d / %2$d</string>
+    <string name="empty_feedback_error">Por favor, introduce tus comentarios</string>
+    <string name="feedback_success_title">¡Gracias!</string>
+    <string name="feedback_success_message">Tus comentarios se han enviado correctamente. ¡Agradecemos tu aportación!</string>
+    <string name="feedback_success_button">Aceptar</string>
+    <string name="max_character_limit_reached">Límite de caracteres alcanzado</string>
+</resources>

@@ -7,34 +7,37 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
+import com.medicineai.core.presentation.designsystem.R
 
 @Composable
 fun MedicineAIDialog(
-    title: String,
-    onDismiss: () -> Unit,
-    description: String,
     modifier: Modifier = Modifier,
+    title: String,
+    description: String = stringResource(R.string.common_error_description),
+    properties: DialogProperties = DialogProperties(),
+    onDismiss: () -> Unit,
     primaryButton: @Composable RowScope.() -> Unit = {},
     secondaryButton: @Composable RowScope.() -> Unit = {}
 ) {
-    Dialog(onDismissRequest = onDismiss) {
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = properties
+    ) {
         Column(
             modifier = modifier
-                .clip(RoundedCornerShape(15.dp))
+                .clip(MaterialTheme.shapes.medium)
                 .background(MaterialTheme.colorScheme.surface)
                 .padding(MaterialTheme.spacing.medium),
             verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium),
@@ -62,18 +65,16 @@ fun MedicineAIDialog(
     }
 }
 
-@Preview
+@PreviewLightDark
 @Composable
 fun MedicineAIDialogPreview() {
-    MedicineAIDialog(
-        title = "Title",
-        onDismiss = {},
-        description = "Description",
-        primaryButton = {
-            Text("Primary")
-        },
-        secondaryButton = {
-            Text("Secondary")
-        }
-    )
+    MedicineAITheme {
+        MedicineAIDialog(
+            title = "Title",
+            onDismiss = {},
+            description = "Description",
+            primaryButton = {},
+            secondaryButton = {}
+        )
+    }
 }

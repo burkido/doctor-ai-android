@@ -4,7 +4,7 @@
     <string name="hide_password">Hide password</string>
     <string name="go_back">Go back</string>
     <string name="open_menu">Open menu</string>
-    <string name="app_name">MedicineAI</string>
+    <string name="app_name">DoctorAI</string>
 
     <!-- Preview -->
     <string name="timer_button_enabled_send">Resend in</string>
@@ -14,5 +14,6 @@
     <string name="enter_message_placeholder">You can enter your message here</string>
     <string name="today">Today</string>
     <string name="yesterday">Yesterday</string>
+    <string name="common_error_description">Something went wrong. Please try again later.</string>
     <!-- Preview -->
 </resources>

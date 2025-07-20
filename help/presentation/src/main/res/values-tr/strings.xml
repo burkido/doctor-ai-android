@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="help_screen_title">Geri Bildirim Gönder</string>
+    <string name="help_feedback_hint">Uygulama hakkında düşüncelerinizi paylaşın veya sorunları bildirin…</string>
+    <string name="help_send_button">Geri Bildirim Gönder</string>
+    <string name="help_character_count">%1$d / %2$d</string>
+    <string name="empty_feedback_error">Lütfen geri bildiriminizi girin</string>
+    <string name="feedback_success_title">Teşekkürler!</string>
+    <string name="feedback_success_message">Geri bildiriminiz başarıyla gönderildi. Katkınız için teşekkür ederiz!</string>
+    <string name="feedback_success_button">Tamam</string>
+    <string name="max_character_limit_reached">Karakter sınırına ulaşıldı</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="all">Alle</string>
+    <string name="favorites">Favoriten</string>
+    <string name="new_chat_icon_cd">Ein Symbol zum Starten eines neuen Chats</string>
+    <string name="chats">Chats</string>
+    <string name="app_icon_cd">App-Symbol</string>
+    <string name="cd_delete_selected">Ausgewählte Elemente aus Ihrem Posteingang löschen</string>
+    <string name="cd_cancel_selection">Löschen der ausgewählten Elemente abbrechen</string>
+    <string name="selected_item_cd">Sie haben dieses Element zum Löschen ausgewählt. Sie können erneut klicken, um die Auswahl aufzuheben.</string>
+    <string name="unselected_item_cd">Sie haben dieses Element nicht zum Löschen ausgewählt. Sie können klicken, um es auszuwählen.</string>
+    <string name="cd_deselect_all">Die Auswahl aller ausgewählten Posteingangseinträge aufheben</string>
+    <string name="cd_select_all">Alle Posteingangseinträge auswählen</string>
+</resources>

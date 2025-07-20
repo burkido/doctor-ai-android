@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.medicineai.android.library)
     alias(libs.plugins.medicineai.android.room)
     alias(libs.plugins.medicineai.hilt)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -9,5 +10,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.kotlinx.serialization.json)
+
     implementation(projects.core.domain)
 }

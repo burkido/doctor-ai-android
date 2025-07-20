@@ -1,5 +1,8 @@
 package com.burkido.presentation.designsystem.components
 
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -33,6 +36,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
@@ -53,14 +57,12 @@ fun MedicineAIChatMessageInputTextField(
     Column(modifier = modifier) {
         BasicTextField(
             state = state,
-            lineLimits = TextFieldLineLimits.MultiLine(maxHeightInLines = 5),
+            lineLimits = TextFieldLineLimits.MultiLine(maxHeightInLines = 10),
             textStyle = LocalTextStyle.current.copy(color = MaterialTheme.colorScheme.onBackground),
             cursorBrush = SolidColor(MaterialTheme.colorScheme.onBackground),
             modifier = Modifier
                 .clip(RoundedCornerShape(MaterialTheme.spacing.medium))
-                .background(
-                    if (isFocused) MaterialTheme.colorScheme.primary.copy(alpha = 0.05f) else MaterialTheme.colorScheme.surface
-                )
+                .background(if (isFocused) MaterialTheme.colorScheme.primary.copy(alpha = 0.05f) else MaterialTheme.colorScheme.surface)
                 .border(
                     width = 1.dp,
                     color = if (isFocused) {
@@ -70,9 +72,15 @@ fun MedicineAIChatMessageInputTextField(
                     },
                     shape = RoundedCornerShape(MaterialTheme.spacing.medium)
                 )
-                .padding(horizontal = MaterialTheme.spacing.smedium)
-                .onFocusChanged { isFocused = it.isFocused },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
+                .padding(horizontal = MaterialTheme.spacing.smedium, vertical = MaterialTheme.spacing.extraSmall)
+                .onFocusChanged { isFocused = it.isFocused }
+                .animateContentSize(
+                    animationSpec = spring(
+                        dampingRatio = Spring.DampingRatioLowBouncy,
+                        stiffness = Spring.StiffnessLow
+                    )
+                ),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text, capitalization = KeyboardCapitalization.Sentences),
             onKeyboardAction = { onSendMessage() },
             decorator = { innerBox ->
                 Row(
@@ -84,7 +92,7 @@ fun MedicineAIChatMessageInputTextField(
                             Text(
                                 text = hint,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
-                                style = MaterialTheme.typography.bodyMedium
+                                style = MaterialTheme.typography.bodyMedium,
                             )
                         }
                         innerBox()

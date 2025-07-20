@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="show_password">Passwort anzeigen</string>
+    <string name="hide_password">Passwort verbergen</string>
+    <string name="go_back">Zurück</string>
+    <string name="open_menu">Menü öffnen</string>
+    <string name="app_name">DoctorAI</string>
+
+    <!-- Preview -->
+    <string name="timer_button_enabled_send">Erneut senden in</string>
+    <string name="resend">Erneut senden</string>
+    <string name="app_logo_icon">App-Logo-Symbol</string>
+    <string name="send_message">Nachricht senden</string>
+    <string name="enter_message_placeholder">Sie können Ihre Nachricht hier eingeben</string>
+    <string name="today">Heute</string>
+    <string name="yesterday">Gestern</string>
+    <string name="common_error_description">Etwas ist schief gelaufen. Bitte versuchen Sie es später erneut.</string>
+    <!-- Preview -->
+</resources>

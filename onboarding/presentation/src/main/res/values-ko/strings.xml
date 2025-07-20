@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="skip">건너뛰기</string>
+    <string name="done">완료</string>
+    <string name="next">다음</string>
+
+    <!-- Onboarding Title -->
+    <string name="onboarding_title_first">AI 의사에게 당신과 의학에 관해 물어보세요</string>
+    <string name="onboarding_title_second">학술적 의학 통찰력</string>
+    <string name="onboarding_title_third">어떤 언어로도 질문하세요</string>
+    <string name="onboarding_title_fourth">안전한 메시지</string>
+
+    <!-- Onboarding Description -->
+    <string name="onboarding_desc_first">질문하고 AI 기반 의사로부터 개인 맞춤형 제안을 받으세요.</string>
+    <string name="onboarding_desc_second">질문하고 AI 의사의 전문적인 답변으로 의학 지식을 확장하세요.</string>
+    <string name="onboarding_desc_third">우리의 챗봇은 다양한 언어를 이해하여 모국어로 편안하게 의학 질문을 할 수 있고 유용한 답변을 받을 수 있습니다.</string>
+    <string name="onboarding_desc_fourth">자유롭게 질문하세요—귀하의 메시지는 절대 저장되지 않아 완전한 개인 정보 보호와 보안을 보장합니다.</string>
+</resources>

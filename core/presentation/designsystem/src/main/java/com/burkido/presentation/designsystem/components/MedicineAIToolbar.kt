@@ -35,6 +35,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import com.burkido.presentation.designsystem.theme.ArrowBackIcon
 import com.burkido.presentation.designsystem.theme.BoltIcon
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
@@ -84,7 +85,7 @@ fun MedicineAIToolbar(
             if (showBackButton) {
                 IconButton(onClick = onBackClick) {
                     Icon(
-                        imageVector = BoltIcon,
+                        imageVector = ArrowBackIcon,
                         contentDescription = stringResource(id = R.string.go_back),
                         tint = MaterialTheme.colorScheme.onBackground
                     )
@@ -143,7 +144,7 @@ private fun MedicineAIToolbarPreview() {
             modifier = Modifier.fillMaxWidth(),
             startContent = {
                 Icon(
-                    imageVector = BoltIcon,
+                    imageVector = ArrowBackIcon,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier

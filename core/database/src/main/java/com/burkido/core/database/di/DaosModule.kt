@@ -2,6 +2,7 @@ package com.burkido.core.database.di
 
 import com.burkido.core.database.MedicineAIDatabase
 import com.burkido.core.database.dao.InboxDao
+import com.burkido.core.database.dao.InboxMessageDao
 import com.burkido.core.database.dao.MessageDao
 import com.burkido.core.database.dao.MessageFtsDao
 import dagger.Module
@@ -17,6 +18,11 @@ internal object DaosModule {
     fun provideInboxDao(
         database: MedicineAIDatabase,
     ): InboxDao = database.inboxDao()
+
+    @Provides
+    fun provideInboxMessageDao(
+        database: MedicineAIDatabase,
+    ): InboxMessageDao = database.inboxMessageDao()
 
     @Provides
     fun provideMessageDao(

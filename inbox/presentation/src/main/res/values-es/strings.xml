@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="all">Todo</string>
+    <string name="favorites">Favoritos</string>
+    <string name="new_chat_icon_cd">Un icono para iniciar un nuevo chat</string>
+    <string name="chats">Chats</string>
+    <string name="app_icon_cd">Icono de la aplicación</string>
+    <string name="cd_delete_selected">Eliminar elementos seleccionados de tu bandeja de entrada</string>
+    <string name="cd_cancel_selection">Cancelar la eliminación de elementos seleccionados</string>
+    <string name="selected_item_cd">Has seleccionado este elemento para eliminar. Puedes hacer clic de nuevo para deseleccionar.</string>
+    <string name="unselected_item_cd">No has seleccionado este elemento para eliminar. Puedes hacer clic para seleccionar.</string>
+    <string name="cd_deselect_all">Deseleccionar todos los elementos de la bandeja de entrada que seleccionaste</string>
+    <string name="cd_select_all">Seleccionar todos los elementos de la bandeja de entrada</string>
+</resources>
