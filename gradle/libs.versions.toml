@@ -50,11 +50,11 @@ timber = "5.0.1"
 
 # Project versions
 projectApplicationId = "com.burkido.medicineai"
-projectVersionName = "1.0.0-alpha02"
+projectVersionName = "1.0.0-alpha03"
 projectMinSdkVersion = "24"
 projectTargetSdkVersion = "35"
 projectCompileSdkVersion = "35"
-projectVersionCode = "4"
+projectVersionCode = "5"
 uiTextGoogleFonts = "1.7.8"
 firebaseAuthKtx = "23.2.0"
 
