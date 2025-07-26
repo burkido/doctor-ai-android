@@ -20,6 +20,16 @@ fun NavController.navigateToPaywall(
     navigate(route = PaywallRoute(screenCode = screenCode), navOptions = navOptions)
 }
 
+fun NavController.navigateToPaywallAndClearBackStack(
+    screenCode: String = "MAIN"
+) {
+    navigate(route = PaywallRoute(screenCode = screenCode)) {
+        popUpTo(graph.id) {
+            inclusive = true
+        }
+    }
+}
+
 fun NavGraphBuilder.paywallScreen(
     onCloseClick: (String, Boolean) -> Unit,
 ) {
