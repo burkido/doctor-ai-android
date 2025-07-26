@@ -10,9 +10,9 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navOptions
 import com.burkido.core.domain.UserPreferences
+import com.burkido.home.presentation.navigation.HomeRoute
 import com.burkido.home.presentation.navigation.navigateToHome
 import com.burkido.inbox.presentation.navigation.navigateToInbox
-import com.burkido.medicineai.navigation.HomeGraph
 import com.burkido.medicineai.navigation.TopLevelDestination
 import javax.inject.Inject
 
@@ -48,7 +48,7 @@ class MedicineAIAppState(val navController: NavHostController) {
             // Pop up to the start destination of the graph to
             // avoid building up a large stack of destinations
             // on the back stack as users select items
-            popUpTo(HomeGraph) {
+            popUpTo(HomeRoute()) {
                 saveState = true
             }
             // Avoid multiple copies of the same destination when
