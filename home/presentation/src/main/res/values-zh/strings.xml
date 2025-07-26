@@ -64,4 +64,17 @@
     <string name="sign_out_message">您确定要退出登录吗？</string>
     <string name="sign_out_anonymous_message">您以匿名身份使用应用。退出后，您的数据将不会被保存。确定要继续吗？</string>
     <string name="invalid_email_format">无效的电子邮件格式</string>
+    <string name="anatomy_title">Anatomy</string>
+    <string name="physiology_title">Physiology</string>
+    <string name="biochemistry_title">Biochemistry</string>
+    <string name="cell_biology_title">Cell Biology</string>
+    <string name="pathology_title">Pathology</string>
+    <string name="pharmacology_title">Pharmacology</string>
+    <string name="immunology_title">Immunology</string>
+    <string name="internal_medicine_title">Internal Medicine</string>
+    <string name="neurology_title">Neurology</string>
+    <string name="gynecology_title">Gynecology</string>
+    <string name="pediatrics_title">Pediatry</string>
+    <string name="quiz_title">USMLE</string>
+    <string name="default_title">-</string>
 </resources>

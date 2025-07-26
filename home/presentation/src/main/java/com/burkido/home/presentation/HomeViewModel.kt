@@ -246,10 +246,10 @@ class HomeViewModel @Inject constructor(
         _uiState.update { it.copy(navigateToRegister = true) }
     }
 
-    private fun onStartChatClick(topicTitle: String?, namespace: String, iconId: Int) {
+    private fun onStartChatClick(topicTitle: String, namespace: String, iconId: Int) {
         val topic = _uiState.value.topicItems.find { it.topic == namespace }
         topic?.let {
-            logger.logTopicClick(it)
+            logger.logTopicClick(topicTitle, namespace)
         }
 
         _uiState.update {

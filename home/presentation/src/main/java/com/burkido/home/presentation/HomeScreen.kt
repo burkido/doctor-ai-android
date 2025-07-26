@@ -21,6 +21,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
@@ -59,7 +60,6 @@ fun HomeRoute(
 
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
-    Log.d("HomeRoute", "Subscription purchased: $subscriptionPurchased")
     LaunchedEffect(subscriptionPurchased) {
         if (subscriptionPurchased) {
             viewModel.onAction(HomeAction.OnSubscriptionActionTaken)
@@ -170,6 +170,8 @@ private fun HomeScreen(
     state: HomeState,
     onAction: (HomeAction) -> Unit
 ) {
+    val context = LocalContext.current
+
     var isRemainingCreditExpanded by remember { mutableStateOf(false) }
     var isInviteFriendExpanded by remember { mutableStateOf(false) }
     var isProfileExpanded by remember { mutableStateOf(false) }
@@ -241,7 +243,7 @@ private fun HomeScreen(
             }
             items(
                 items = state.topicItems,
-                key = { item -> item.title },
+                key = { item -> item.title.asString(context) },
             ) { item ->
                 ExploreTopicItem(
                     item = item,
@@ -249,7 +251,7 @@ private fun HomeScreen(
                     onClick = {
                         onAction(
                             HomeAction.OnStartChatClick(
-                                item.title,
+                                item.title.asString(context),
                                 item.topic,
                                 item.icon
                             )
@@ -300,13 +302,13 @@ private fun HomeScreen(
 fun HomePreview() {
     val topicItems = listOf(
         ExploreTopicItemUi(
-            title = "Anatomy",
+            title = UiText.StringResource(R.string.anatomy_title),
             topic = "Anatomy",
             description = R.string.anatomy_description,
             icon = R.drawable.ic_outline_help_24
         ),
         ExploreTopicItemUi(
-            title = "Gynecology",
+            title = UiText.StringResource(R.string.gynecology_title),
             topic = "Gynecology",
             description = R.string.gynecology_description,
             icon = R.drawable.ic_outline_help_24
