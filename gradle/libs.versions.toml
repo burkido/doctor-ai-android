@@ -41,6 +41,7 @@ org-jetbrains-kotlin-jvm = "2.0.20"
 playServicesAuth = "21.3.0"
 playServicesAds = "24.1.0"
 mlkitLanguageId = "17.0.6"
+mlkitTextRecognition = "16.0.1"
 protobuf = "4.26.1"
 protobufPlugin = "0.9.4"
 room = "2.6.1"
@@ -123,6 +124,7 @@ ktor-serialization-kotlinx-json = { module = "io.ktor:ktor-serialization-kotlinx
 lottie-compose = { group = "com.airbnb.android", name = "lottie-compose", version.ref = "lottie" }
 material = { group = "com.google.android.material", name = "material", version.ref = "material" }
 mlkit-language-id = { group = "com.google.mlkit", name = "language-id", version.ref = "mlkitLanguageId" }
+mlkit-text-recognition = { group = "com.google.mlkit", name = "text-recognition", version.ref = "mlkitTextRecognition" }
 play-services-auth = { group = "com.google.android.gms", name = "play-services-auth", version.ref = "playServicesAuth" }
 play-services-ads = { group = "com.google.android.gms", name = "play-services-ads", version.ref = "playServicesAds" }
 protobuf-kotlin-lite = { group = "com.google.protobuf", name = "protobuf-kotlin-lite", version.ref = "protobuf" }

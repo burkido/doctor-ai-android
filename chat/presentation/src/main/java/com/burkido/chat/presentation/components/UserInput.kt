@@ -1,5 +1,7 @@
 package com.burkido.chat.presentation.components
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.MaterialTheme
@@ -16,14 +18,15 @@ import com.medicineai.chat.presentation.R
 fun UserInput(
     modifier: Modifier = Modifier,
     userInputState: TextFieldState,
-    onClickSendMessage: () -> Unit
+    onClickSendMessage: () -> Unit,
+    onDocumentScannerClick: () -> Unit
 ) {
     MedicineAIChatMessageInputTextField(
         modifier = modifier.padding(MaterialTheme.spacing.medium),
         state = userInputState,
-        endIcon = SendIcon,
         hint = stringResource(R.string.user_input_hint),
-        onSendMessage = onClickSendMessage
+        onSendMessage = onClickSendMessage,
+        onDocumentScannerClick = onDocumentScannerClick
     )
 }
 
@@ -31,10 +34,17 @@ fun UserInput(
 @Composable
 private fun UserInputPreview() {
     MedicineAITheme {
-        UserInput(
-            modifier = Modifier,
-            userInputState = TextFieldState(),
-            onClickSendMessage = {}
-        )
+        Box(
+            modifier = Modifier
+                .background(MaterialTheme.colorScheme.surfaceContainer)
+                .padding(MaterialTheme.spacing.medium)
+        ) {
+            UserInput(
+                modifier = Modifier,
+                userInputState = TextFieldState(),
+                onClickSendMessage = {},
+                onDocumentScannerClick = {}
+            )
+        }
     }
 }

@@ -1,23 +1,30 @@
 package com.burkido.presentation.designsystem.components
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalTextStyle
@@ -34,13 +41,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import com.burkido.presentation.designsystem.theme.DocumentScannerIcon
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
+import com.burkido.presentation.designsystem.theme.SendIcon
 import com.burkido.presentation.designsystem.theme.spacing
 import com.medicineai.core.presentation.designsystem.R
 
@@ -49,30 +57,42 @@ fun MedicineAIChatMessageInputTextField(
     state: TextFieldState,
     modifier: Modifier = Modifier,
     hint: String = stringResource(id = R.string.enter_message_placeholder),
-    endIcon: ImageVector? = Icons.AutoMirrored.Filled.Send,
     onSendMessage: () -> Unit,
+    onDocumentScannerClick: () -> Unit,
 ) {
     var isFocused by remember { mutableStateOf(false) }
+    val hasText = state.text.isNotEmpty()
+    
+    val animatedBorderColor by animateColorAsState(
+        targetValue = if (isFocused) {
+            MaterialTheme.colorScheme.onSurfaceVariant
+        } else {
+            Color.Transparent
+        },
+        animationSpec = tween(durationMillis = 150),
+        label = "border color"
+    )
 
-    Column(modifier = modifier) {
+    Row(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
         BasicTextField(
             state = state,
             lineLimits = TextFieldLineLimits.MultiLine(maxHeightInLines = 10),
             textStyle = LocalTextStyle.current.copy(color = MaterialTheme.colorScheme.onBackground),
             cursorBrush = SolidColor(MaterialTheme.colorScheme.onBackground),
             modifier = Modifier
-                .clip(RoundedCornerShape(MaterialTheme.spacing.medium))
+                .weight(1f)
+                .clip(MaterialTheme.shapes.medium)
                 .background(if (isFocused) MaterialTheme.colorScheme.primary.copy(alpha = 0.05f) else MaterialTheme.colorScheme.surface)
                 .border(
                     width = 1.dp,
-                    color = if (isFocused) {
-                        MaterialTheme.colorScheme.primary
-                    } else {
-                        Color.Transparent
-                    },
-                    shape = RoundedCornerShape(MaterialTheme.spacing.medium)
+                    color = animatedBorderColor,
+                    shape = MaterialTheme.shapes.medium
                 )
-                .padding(horizontal = MaterialTheme.spacing.smedium, vertical = MaterialTheme.spacing.extraSmall)
+                .padding(horizontal = MaterialTheme.spacing.smedium, vertical = MaterialTheme.spacing.small)
                 .onFocusChanged { isFocused = it.isFocused }
                 .animateContentSize(
                     animationSpec = spring(
@@ -83,34 +103,71 @@ fun MedicineAIChatMessageInputTextField(
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text, capitalization = KeyboardCapitalization.Sentences),
             onKeyboardAction = { onSendMessage() },
             decorator = { innerBox ->
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
+                Box(modifier = Modifier.fillMaxWidth()
                 ) {
-                    Box(modifier = Modifier.weight(1f)) {
-                        if (state.text.isEmpty() && !isFocused) {
-                            Text(
-                                text = hint,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
-                                style = MaterialTheme.typography.bodyMedium,
-                            )
-                        }
-                        innerBox()
+                    if (state.text.isEmpty() && !isFocused) {
+                        Text(
+                            text = hint,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
                     }
-                    if (endIcon != null) {
-                        IconButton(onClick = onSendMessage) {
-                            Icon(
-                                imageVector = endIcon,
-                                contentDescription = stringResource(R.string.send_message),
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
+                    innerBox()
                 }
             }
         )
+        
+        AnimatedContent(
+            targetState = hasText,
+            transitionSpec = {
+                (fadeIn(animationSpec = tween(150)) + scaleIn(
+                    animationSpec = tween(150),
+                    initialScale = 0.8f
+                )) togetherWith (fadeOut(animationSpec = tween(150)) + scaleOut(
+                    animationSpec = tween(150),
+                    targetScale = 0.8f
+                ))
+            },
+            label = "IconAnimation"
+        ) { showSendIcon ->
+            if (showSendIcon) {
+                IconButton(
+                    onClick = onSendMessage,
+                    modifier = Modifier
+                        .background(
+                            color = MaterialTheme.colorScheme.primary,
+                            shape = CircleShape
+                        )
+                        .size(ICON_BUTTON_SIZE.dp)
+                ) {
+                    Icon(
+                        imageVector = SendIcon,
+                        contentDescription = stringResource(R.string.send_message),
+                        tint = MaterialTheme.colorScheme.onPrimary
+                    )
+                }
+            } else {
+                IconButton(
+                    onClick = onDocumentScannerClick,
+                    modifier = Modifier
+                        .background(
+                            color = MaterialTheme.colorScheme.surfaceVariant,
+                            shape = CircleShape
+                        )
+                        .size(ICON_BUTTON_SIZE.dp)
+                ) {
+                    Icon(
+                        imageVector = DocumentScannerIcon,
+                        contentDescription = stringResource(R.string.scan_document),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+        }
     }
 }
+
+private const val ICON_BUTTON_SIZE = 42
 
 @PreviewLightDark
 @Composable
@@ -119,6 +176,7 @@ private fun MedicineAIChatMessageInputTextFieldPreview() {
         MedicineAIChatMessageInputTextField(
             state = rememberTextFieldState(),
             onSendMessage = { /* Handle message */ },
+            onDocumentScannerClick = { /* Handle document scan */ },
             hint = "Type your message...",
             modifier = Modifier.fillMaxWidth()
         )

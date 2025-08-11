@@ -42,7 +42,6 @@ import com.burkido.presentation.ui.HandleOneTimeEvent
 import com.burkido.presentation.ui.HandleOneTimeEventContent
 import com.medicineai.chat.presentation.R
 import com.medicineai.core.analytics.TrackScreenViewEvent
-import timber.log.Timber
 
 @Composable
 fun ChatScreen(
@@ -228,6 +227,9 @@ private fun ChatContent(
             onClickSendMessage = {
                 onAction(ChatAction.OnSendMessage(state.messageState.text.toString()))
             },
+            onDocumentScannerClick = {
+                // TODO: Implement document scanner functionality
+            }
         )
 
         BottomSheets(
