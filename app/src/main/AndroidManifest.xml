@@ -43,7 +43,7 @@
 
         <meta-data
             android:name="com.google.mlkit.vision.DEPENDENCIES"
-            android:value="langid"/>
+            android:value="langid, ocr" />
 
     </application>
 
