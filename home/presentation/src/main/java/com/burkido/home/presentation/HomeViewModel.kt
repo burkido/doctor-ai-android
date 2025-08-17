@@ -335,7 +335,7 @@ class HomeViewModel @Inject constructor(
     }
 
     private suspend fun loadAdUnitId() {
-        val adUnitId = adRepository.fetchAdUnitId("reward-home-display-test")
+        val adUnitId = adRepository.fetchAdUnitId("reward-home-display")
         Log.d("HomeViewModel", "[AD HANDLER HOME] Ad Unit ID: $adUnitId")
         _uiState.update { state ->
             state.copy(adUnitId = adUnitId)

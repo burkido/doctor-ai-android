@@ -295,7 +295,7 @@ class InboxViewModel @Inject constructor(
         }
 
     private suspend fun loadAdUnitId() {
-        adRepository.fetchAdUnitIdStream("native-ad-inbox-item-test")
+        adRepository.fetchAdUnitIdStream("native-ad-inbox-item")
             .collect { adUnitId = it }
     }
 

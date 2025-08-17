@@ -599,7 +599,7 @@ class ChatViewModel @Inject constructor(
     }
 
     private suspend fun loadAdUnitId() {
-        val adUnitId = adRepository.fetchAdUnitId("reward-message-display-test")
+        val adUnitId = adRepository.fetchAdUnitId("reward-message-display")
         _uiState.update { state ->
             state.copy(adUnitId = adUnitId)
         }

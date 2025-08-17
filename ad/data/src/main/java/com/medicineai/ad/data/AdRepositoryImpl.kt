@@ -19,26 +19,29 @@ class AdRepositoryImpl @Inject constructor(
 
     companion object {
         private const val REFRESH_THRESHOLD_MS = 24 * 60 * 60 * 1000L   // 24 hours
+        private const val TEST_SUFFIX = "-test"
     }
 
     override suspend fun fetchAdUnitId(adName: String): String {
-        val localAd = localAdDataSource.getAllAds().firstOrNull { it.name == adName }
+        val formattedAdName = formatAdName(adName)
+        val localAd = localAdDataSource.getAllAds().firstOrNull { it.name == formattedAdName }
 
         if (localAd != null && isAdFresh(localAd.lastUpdated)) {
             Timber.d("Using cached ad unit ID: ${localAd.adUnitId}")
             return localAd.adUnitId
         }
 
-        return fetchRemoteAdUnitId(adName)
+        return fetchRemoteAdUnitId(formattedAdName)
     }
 
     override fun fetchAdUnitIdStream(adName: String): Flow<String> = flow {
+        val formattedAdName = formatAdName(adName)
         emit("1")
-        val localAd = localAdDataSource.getAllAds().firstOrNull { it.name == adName }
+        val localAd = localAdDataSource.getAllAds().firstOrNull { it.name == formattedAdName }
 
-        if (isAdOutdated(adName)) {
-            Timber.d("Fetching fresh ad unit ID for: $adName")
-            val adUnitId = fetchRemoteAdUnitId(adName)
+        if (isAdOutdated(formattedAdName)) {
+            Timber.d("Fetching fresh ad unit ID for: $formattedAdName")
+            val adUnitId = fetchRemoteAdUnitId(formattedAdName)
             emit(adUnitId)
         } else {
             Timber.d("Using cached ad unit ID: ${localAd!!.adUnitId}")
@@ -47,7 +50,7 @@ class AdRepositoryImpl @Inject constructor(
     }.catch { error ->
         Timber.e("Error in fetchAdUnitIdFlow: $error")
         localAdDataSource
-            .getAdUnitId(adName)
+            .getAdUnitId(formatAdName(adName))
             ?.let { emit(it) } ?: emit("")
     }
 
@@ -62,17 +65,19 @@ class AdRepositoryImpl @Inject constructor(
     }
 
     override suspend fun deleteAd(adName: String) {
-        localAdDataSource.deleteAd(adName)
+        localAdDataSource.deleteAd(formatAdName(adName))
         Timber.d("Deleted ad: $adName")
     }
 
     override suspend fun forceRefreshAd(adName: String): String {
-        Timber.d("Force refreshing ad: $adName")
-        return fetchRemoteAdUnitId(adName)
+        val formattedAdName = formatAdName(adName)
+        Timber.d("Force refreshing ad: $formattedAdName")
+        return fetchRemoteAdUnitId(formattedAdName)
     }
 
     override suspend fun isAdOutdated(adName: String): Boolean {
-        val localAd = localAdDataSource.getAllAds().firstOrNull { it.name == adName }
+        val formattedAdName = formatAdName(adName)
+        val localAd = localAdDataSource.getAllAds().firstOrNull { it.name == formattedAdName }
         return localAd == null || !isAdFresh(localAd.lastUpdated)
     }
 
@@ -88,6 +93,14 @@ class AdRepositoryImpl @Inject constructor(
                 Timber.e("Failed to fetch ad unit ID for $adName: ${result.error}")
                 localAdDataSource.getAdUnitId(adName) ?: ""
             }
+        }
+    }
+
+    private fun formatAdName(adName: String): String {
+        return if (BuildConfig.DEBUG) {
+            "$adName$TEST_SUFFIX"
+        } else {
+            adName
         }
     }
 
