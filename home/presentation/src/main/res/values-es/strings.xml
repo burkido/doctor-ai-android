@@ -78,5 +78,6 @@
     <string name="sign_out_message">¿Está seguro de que desea cerrar sesión?</string>
     <string name="sign_out_anonymous_message">Está usando la aplicación de forma anónima. Al cerrar sesión, sus datos no se guardarán. ¿Desea continuar?</string>
     <string name="invalid_email_format">Formato de correo electrónico no válido</string>
+    <string name="invalid_redeem_code">Has ingresado un código incorrecto. Por favor verifícalo</string>
     <string name="default_title">-</string>
 </resources>

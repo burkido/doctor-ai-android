@@ -78,5 +78,6 @@
     <string name="sign_out_message">هل أنت متأكد أنك تريد تسجيل الخروج؟</string>
     <string name="sign_out_anonymous_message">أنت تستخدم التطبيق كضيف. عند تسجيل الخروج، لن يتم حفظ بيانات الجلسة الحالية. هل تريد المتابعة؟</string>
     <string name="invalid_email_format">يرجى إدخال بريد إلكتروني صالح</string>
+    <string name="invalid_redeem_code">لقد أدخلت رمزًا خاطئًا. يرجى التحقق</string>
     <string name="default_title">-</string>
 </resources>

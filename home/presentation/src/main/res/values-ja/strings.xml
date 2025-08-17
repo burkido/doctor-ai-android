@@ -78,5 +78,6 @@
     <string name="sign_out_message">本当にサインアウトしますか？</string>
     <string name="sign_out_anonymous_message">匿名ユーザーとして利用中です。サインアウトすると現在のセッションデータは保存されません。続行しますか？</string>
     <string name="invalid_email_format">有効なメールアドレスを入力してください</string>
+    <string name="invalid_redeem_code">間違ったコードを入力しました。確認してください</string>
     <string name="default_title">-</string>
 </resources>

@@ -39,7 +39,7 @@ fun RemainingCreditsBottomSheet(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    ,
+                    .padding(MaterialTheme.spacing.medium),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Image(
@@ -53,14 +53,12 @@ fun RemainingCreditsBottomSheet(
                         text = stringResource(R.string.remaining_credits_info),
                         color = MaterialTheme.colorScheme.onSurface,
                         style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.padding(horizontal = MaterialTheme.spacing.medium)
                     )
                     Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
                     Text(
                         text = stringResource(R.string.upgrade_to_pro),
                         color = MaterialTheme.colorScheme.primary,
                         style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.padding(horizontal = MaterialTheme.spacing.medium)
                     )
                     Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
                     MedicineAIActionButton(

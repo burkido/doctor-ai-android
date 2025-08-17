@@ -78,5 +78,6 @@
     <string name="sign_out_message">Möchten Sie sich wirklich abmelden?</string>
     <string name="sign_out_anonymous_message">Sie verwenden die App anonym. Nach dem Abmelden werden Ihre Daten nicht gespeichert. Möchten Sie fortfahren?</string>
     <string name="invalid_email_format">Ungültiges E-Mail-Format</string>
+    <string name="invalid_redeem_code">Sie haben einen falschen Code eingegeben. Bitte überprüfen Sie</string>
     <string name="default_title">-</string>
 </resources>

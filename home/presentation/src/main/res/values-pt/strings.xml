@@ -78,5 +78,6 @@
     <string name="gynecology_title">Ginecologia</string>
     <string name="pediatrics_title">Pediatria</string>
     <string name="quiz_title">USMLE</string>
+    <string name="invalid_redeem_code">Você inseriu um código incorreto. Por favor verifique</string>
     <string name="default_title">-</string>
 </resources>

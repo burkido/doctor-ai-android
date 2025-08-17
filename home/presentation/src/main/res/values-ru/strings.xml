@@ -78,5 +78,6 @@
     <string name="sign_out_message">Вы уверены, что хотите выйти?</string>
     <string name="sign_out_anonymous_message">Вы используете приложение анонимно. После выхода ваши данные не будут сохранены. Продолжить?</string>
     <string name="invalid_email_format">Неверный формат электронной почты</string>
+    <string name="invalid_redeem_code">Вы ввели неправильный код. Пожалуйста, проверьте</string>
     <string name="default_title">-</string>
 </resources>

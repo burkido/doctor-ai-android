@@ -23,6 +23,8 @@ import com.burkido.presentation.ui.UiText
  * @property isRedeemingCode Indicates if a redeem code operation is in progress.
  * @property isRedeemCodeSuccessful Indicates if the redeem code operation was successful.
  * @property isDeletingAccount Indicates if the account deletion process is in progress.
+ * @property showSuccessDialog Flag to show the success dialog.
+ * @property showErrorDialog Flag to show the error dialog.
  * @property userMessage A message to be displayed to the user.
  * @property navigateToSubscription Event flag to navigate to the subscription screen.
  * @property navigateToChat Event flag to navigate to the chat screen.
@@ -48,6 +50,8 @@ data class HomeState(
     val isRedeemingCode: Boolean = false,
     val isRedeemCodeSuccessful: Boolean = false,
     val isDeletingAccount: Boolean = false,
+    val showSuccessDialog: Boolean = false,
+    val showErrorDialog: Boolean = false,
     val userMessage: UiText = UiText.Empty,
     // Events
     val navigateToSubscription: Boolean = false,

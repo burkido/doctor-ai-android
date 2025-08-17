@@ -78,5 +78,6 @@
     <string name="sign_out_message">Sei sicuro di voler uscire?</string>
     <string name="sign_out_anonymous_message">Stai utilizzando l\'app come utente anonimo. Disconnettendoti, i dati della sessione corrente andranno persi. Vuoi continuare?</string>
     <string name="invalid_email_format">Inserisci un indirizzo email valido</string>
+    <string name="invalid_redeem_code">Hai inserito un codice sbagliato. Per favore controlla</string>
     <string name="default_title">-</string>
 </resources>

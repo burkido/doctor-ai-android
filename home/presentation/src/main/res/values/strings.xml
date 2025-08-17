@@ -79,4 +79,5 @@
     <string name="pediatrics_title">Pediatry</string>
     <string name="quiz_title">USMLE</string>
     <string name="default_title">-</string>
+    <string name="invalid_redeem_code">Yanlış kod girdiniz. Lütfen kontrol ediniz</string>
 </resources>

@@ -78,5 +78,6 @@
     <string name="sign_out_message">Êtes-vous sûr de vouloir vous déconnecter ?</string>
     <string name="sign_out_anonymous_message">Vous utilisez l\'application de manière anonyme. Après la déconnexion, vos données ne seront pas enregistrées. Voulez-vous continuer ?</string>
     <string name="invalid_email_format">Format d\'e-mail invalide</string>
+    <string name="invalid_redeem_code">Vous avez entré un code incorrect. Veuillez vérifier</string>
     <string name="default_title">-</string>
 </resources>

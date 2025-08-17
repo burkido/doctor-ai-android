@@ -106,8 +106,8 @@ fun HomeRoute(
     )
 
     HandleOneTimeEventContent(
-        state = state.userMessage,
-        shouldRender = { it != UiText.Empty },
+        state = state.showErrorDialog,
+        shouldRender = { it },
         content = {
             MedicineAIDialog(
                 title = stringResource(id = R.string.error),
@@ -118,19 +118,7 @@ fun HomeRoute(
     )
 
     HandleOneTimeEventContent(
-        state = state.isInvitationEmailSent,
-        shouldRender = { it },
-        content = {
-            MedicineAIDialog(
-                title = stringResource(id = R.string.congratulations),
-                onDismiss = { viewModel.onAction(HomeAction.OnConsumeAllUserRelatedEvents) },
-                description = state.userMessage.asString(),
-            )
-        }
-    )
-
-    HandleOneTimeEventContent(
-        state = state.isRedeemCodeSuccessful,
+        state = state.showSuccessDialog,
         shouldRender = { it },
         content = {
             MedicineAIDialog(
@@ -179,7 +167,9 @@ private fun HomeScreen(
     val adHandler = rememberAdHandler(
         adUnitId = state.adUnitId,
         isPremium = state.isPremium,
-        onRewardEarned = { rewardAmount -> onAction(HomeAction.OnRewardEarned(rewardAmount)) }
+        onRewardEarned = { rewardAmount ->
+            Log.d("HomeScreen", "[AD HANDLER HOME] Reward earned: $rewardAmount")
+            onAction(HomeAction.OnRewardEarned(rewardAmount)) }
     )
 
     LaunchedEffect(state.adUnitId) {

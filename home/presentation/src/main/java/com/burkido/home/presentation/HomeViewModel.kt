@@ -98,7 +98,10 @@ class HomeViewModel @Inject constructor(
         
         if (!isValidEmail(invitedFriendEmail)) {
             _uiState.update { 
-                it.copy(userMessage = UiText.StringResource(R.string.invalid_email_format))
+                it.copy(
+                    showErrorDialog = true,
+                    userMessage = UiText.StringResource(R.string.invalid_email_format)
+                )
             }
             return
         }
@@ -109,6 +112,7 @@ class HomeViewModel @Inject constructor(
                 is Result.Failure -> {
                     _uiState.update {
                         it.copy(
+                            showErrorDialog = true,
                             userMessage = UiText.DynamicString(result.getServerErrorAsStringOrEmpty()),
                             isInvitationEmailSending = false
                         )
@@ -122,6 +126,7 @@ class HomeViewModel @Inject constructor(
                         it.copy(
                             isInvitationEmailSending = false,
                             isInvitationEmailSent = true,
+                            showSuccessDialog = true,
                             userMessage = UiText.StringResource(R.string.invite_friend_success_message)
                         )
                     }
@@ -143,13 +148,17 @@ class HomeViewModel @Inject constructor(
                     _uiState.update { 
                         it.copy(
                             remainingCreditCount = newCreditCount,
-                            userMessage = UiText.StringResource(R.string.credit_earned_successfully, arrayOf(result.data))
+                            showSuccessDialog = true,
+                            userMessage = UiText.StringResource(R.string.credit_earned_successfully, arrayOf(amount))
                         )
                     }
                 }
                 is Result.Failure -> {
                     _uiState.update { 
-                        it.copy(userMessage = UiText.DynamicString(result.getServerErrorAsStringOrEmpty().orFallback("Failed to earn credit")))
+                        it.copy(
+                            showErrorDialog = true,
+                            userMessage = UiText.DynamicString(result.getServerErrorAsStringOrEmpty().orFallback("Failed to earn credit"))
+                        )
                     }
                 }
             }
@@ -164,7 +173,8 @@ class HomeViewModel @Inject constructor(
                 is Result.Failure -> {
                     _uiState.update {
                         it.copy(
-                            userMessage = UiText.DynamicString(result.getServerErrorAsStringOrEmpty()),
+                            showErrorDialog = true,
+                            userMessage = UiText.StringResource(R.string.invalid_redeem_code),
                             isRedeemingCode = false
                         )
                     }
@@ -175,6 +185,7 @@ class HomeViewModel @Inject constructor(
                         it.copy(
                             isRedeemingCode = false,
                             isRedeemCodeSuccessful = true,
+                            showSuccessDialog = true,
                             userMessage = UiText.StringResource(R.string.redeem_code_success_message)
                         )
                     }
@@ -211,6 +222,7 @@ class HomeViewModel @Inject constructor(
                 is Result.Failure -> {
                     _uiState.update {
                         it.copy(
+                            showErrorDialog = true,
                             userMessage = UiText.DynamicString(result.getServerErrorAsStringOrEmpty()),
                             isDeletingAccount = false
                         )
@@ -302,7 +314,15 @@ class HomeViewModel @Inject constructor(
     }
 
     private fun onConsumeAllUserRelatedEvents() {
-        _uiState.update { it.copy(userMessage = UiText.Empty, isInvitationEmailSent = false) }
+        _uiState.update { 
+            it.copy(
+                showSuccessDialog = false,
+                showErrorDialog = false,
+                userMessage = UiText.Empty,
+                isInvitationEmailSent = false,
+                isRedeemCodeSuccessful = false
+            )
+        }
     }
 
     private fun fetchInitialData() {
