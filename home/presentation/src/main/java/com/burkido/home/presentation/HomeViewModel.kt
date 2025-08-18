@@ -144,7 +144,7 @@ class HomeViewModel @Inject constructor(
         viewModelScope.launch {
             when (val result = homeRepository.postAddCredit(amount)) {
                 is Result.Success -> {
-                    val newCreditCount = (_uiState.value.remainingCreditCount + result.data).toShort()
+                    val newCreditCount = (_uiState.value.remainingCreditCount + amount).toShort()
                     _uiState.update { 
                         it.copy(
                             remainingCreditCount = newCreditCount,
