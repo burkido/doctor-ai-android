@@ -14,6 +14,7 @@ dependencies {
     implementation(libs.play.services.ads)
     implementation(libs.timber)
     implementation(libs.mlkit.text.recognition)
+    implementation(libs.bundles.richtext)
 
     implementation(projects.core.datastore)
     implementation(projects.core.domain)

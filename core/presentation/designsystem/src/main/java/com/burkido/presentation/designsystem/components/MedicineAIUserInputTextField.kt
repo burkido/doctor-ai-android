@@ -118,7 +118,7 @@ fun MedicineAIChatMessageInputTextField(
         )
         
         AnimatedContent(
-            targetState = true,
+            targetState = hasText,
             transitionSpec = {
                 (fadeIn(animationSpec = tween(150)) + scaleIn(
                     animationSpec = tween(150),

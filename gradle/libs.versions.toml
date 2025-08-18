@@ -46,6 +46,7 @@ mlkitLanguageId = "17.0.6"
 mlkitTextRecognition = "19.0.1"
 protobuf = "4.32.0"
 protobufPlugin = "0.9.5"
+richtext = "1.0.0-alpha03"
 room = "2.7.2"
 securityCryptoKtx = "1.1.0"
 secretsPlugin = "2.0.1"
@@ -129,6 +130,8 @@ play-services-auth = { group = "com.google.android.gms", name = "play-services-a
 play-services-ads = { group = "com.google.android.gms", name = "play-services-ads", version.ref = "playServicesAds" }
 protobuf-kotlin-lite = { group = "com.google.protobuf", name = "protobuf-kotlin-lite", version.ref = "protobuf" }
 protobuf-protoc = { group = "com.google.protobuf", name = "protoc", version.ref = "protobuf" }
+richtext-commonmark = { group = "com.halilibo.compose-richtext", name = "richtext-commonmark", version.ref = "richtext" }
+richtext-ui-material3 = { group = "com.halilibo.compose-richtext", name = "richtext-ui-material3", version.ref = "richtext" }
 room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
 room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "room" }
 room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
@@ -189,4 +192,8 @@ ktor = [
     "ktor-client-core",
     "ktor-client-logging",
     "ktor-serialization-kotlinx-json"
+]
+richtext = [
+    "richtext-commonmark",
+    "richtext-ui-material3"
 ]
