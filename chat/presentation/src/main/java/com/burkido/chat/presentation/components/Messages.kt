@@ -329,11 +329,7 @@ private fun MessageText(
     onUseCreditToDisplayMessageClick: (Long) -> Unit
 ) {
     if (isCreditSufficient && isLastAndAssistantMessage && !message.read) {
-//        TypewriterMarkdownEffect(
-//            text = message.content,
-//            onAnimationFinished = { onAssistantMessageAnimationIsOver(message.id) }
-//        )
-        TypewriterEffect(
+        TypewriterMarkdownEffect(
             text = message.content,
             onAnimationFinished = { onAssistantMessageAnimationIsOver(message.id) }
         )
