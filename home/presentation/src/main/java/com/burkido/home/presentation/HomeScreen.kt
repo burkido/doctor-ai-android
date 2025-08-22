@@ -168,7 +168,6 @@ private fun HomeScreen(
         adUnitId = state.adUnitId,
         isPremium = state.isPremium,
         onRewardEarned = { rewardAmount ->
-            Log.d("HomeScreen", "[AD HANDLER HOME] Reward earned: $rewardAmount")
             onAction(HomeAction.OnRewardEarned(rewardAmount)) }
     )
 
@@ -252,7 +251,8 @@ private fun HomeScreen(
         }
 
         RemainingCreditsBottomSheet(
-            isPremium = state.isPremium,
+            //isPremium = state.isPremium,
+            isPremium = false,
             isExpanded = isRemainingCreditExpanded,
             onDismiss = { isRemainingCreditExpanded = false },
             onUpgradeClick = { onAction(HomeAction.OnUpgradeClick) },

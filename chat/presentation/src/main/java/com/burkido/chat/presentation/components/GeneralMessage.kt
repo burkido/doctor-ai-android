@@ -104,10 +104,7 @@ fun GeneralMessage(
                         .padding(end = MaterialTheme.spacing.small)
                         .conditional(
                             condition = !isCreditSufficient && isLastAssistantMessage,
-                            ifTrue = {
-                                cloudy(radius = 20)
-                                    .clip(MaterialTheme.shapes.small)
-                            },
+                            ifTrue = { cloudy(radius = 20).clip(MaterialTheme.shapes.small) },
                         )
                 )
             } else {
@@ -117,16 +114,11 @@ fun GeneralMessage(
                         .padding(end = MaterialTheme.spacing.small)
                         .conditional(
                             condition = !isCreditSufficient && isLastAssistantMessage,
-                            ifTrue = {
-                                cloudy(radius = 20)
-                                    .clip(MaterialTheme.shapes.small)
-                            },
-                        ),
+                            ifTrue = { cloudy(radius = 20).clip(MaterialTheme.shapes.small) },
+                        )
                 ) {
                     val parser = remember { CommonmarkAstNodeParser() }
-                    val astNode = remember(parser) {
-                        parser.parse(content)
-                    }
+                    val astNode = remember(parser) { parser.parse(content) }
                     BasicMarkdown(astNode)
                 }
             }
@@ -252,7 +244,10 @@ fun GeneralMessage(
                             modifier = Modifier.size(16.dp)
                         )
                         Text(
-                            text = stringResource(R.string.display_msg_with_credit, remainingCredit),
+                            text = stringResource(
+                                R.string.display_msg_with_credit,
+                                remainingCredit
+                            ),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center,

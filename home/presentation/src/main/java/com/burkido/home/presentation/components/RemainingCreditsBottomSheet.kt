@@ -1,7 +1,12 @@
 package com.burkido.home.presentation.components
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -34,8 +39,11 @@ fun RemainingCreditsBottomSheet(
     if (isExpanded) {
         logger.logBottomSheetDisplayed("remaining_credits_sheet")
         logger.logRemainingCreditsView(if (isPremium) -1 else 0)
-        
-        MedicineAIBottomModalSheet(onDismissRequest = onDismiss) {
+
+        MedicineAIBottomModalSheet(
+            onDismissRequest = onDismiss,
+            skipPartiallyExpanded = true
+        ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -66,7 +74,7 @@ fun RemainingCreditsBottomSheet(
                         isLoading = false,
                         onClick = onUpgradeClick
                     )
-                    Spacer(modifier = Modifier.height(MaterialTheme.spacing.small))
+                    Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
                     MedicineAIOutlinedActionButton(
                         text = stringResource(R.string.watch_ad_to_earn_credit),
                         isLoading = false,
