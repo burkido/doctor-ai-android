@@ -54,11 +54,11 @@ timber = "5.0.1"
 
 # Project versions
 projectApplicationId = "com.burkido.medicineai"
-projectVersionName = "1.0.0"
+projectVersionName = "1.0.1"
 projectMinSdkVersion = "24"
 projectTargetSdkVersion = "36"
 projectCompileSdkVersion = "36"
-projectVersionCode = "10"
+projectVersionCode = "11"
 
 [libraries]
 adapty-bom = { module = "io.adapty:adapty-bom", version.ref = "adaptyBom" }
