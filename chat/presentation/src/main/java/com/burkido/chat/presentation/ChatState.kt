@@ -50,6 +50,7 @@ data class ChatState(
     val currentSearchResultIndex: Int = -1,
     val currentSearchResultMessageIndex: Int = -1,
     val navigateToUpgrade: Boolean = false,
+    val showImageSelectionBottomSheet: Boolean = false,
 )
 
 sealed interface MessageUi {

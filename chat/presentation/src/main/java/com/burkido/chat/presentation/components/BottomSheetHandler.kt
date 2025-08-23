@@ -15,6 +15,9 @@ class BottomSheetHandler {
     var isChatRenameBottomSheetExpanded by mutableStateOf(false)
         private set
     
+    var isImageSelectionBottomSheetExpanded by mutableStateOf(false)
+        private set
+    
     fun showCreditBottomSheet() {
         isCreditBottomSheetExpanded = true
     }
@@ -29,6 +32,14 @@ class BottomSheetHandler {
     
     fun hideChatRenameBottomSheet() {
         isChatRenameBottomSheetExpanded = false
+    }
+    
+    fun showImageSelectionBottomSheet() {
+        isImageSelectionBottomSheetExpanded = true
+    }
+    
+    fun hideImageSelectionBottomSheet() {
+        isImageSelectionBottomSheetExpanded = false
     }
 }
 

@@ -25,4 +25,6 @@ sealed interface ChatAction {
     data object OnJumpToBottomClick : ChatAction
     data object OnConsumeNavigateToUpgrade : ChatAction
     data object OnSubscriptionPurchased : ChatAction
+    data object OnDocumentScannerClick : ChatAction
+    data class OnImageSelected(val extractedText: String) : ChatAction
 }

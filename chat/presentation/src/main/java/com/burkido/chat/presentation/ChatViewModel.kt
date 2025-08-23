@@ -94,6 +94,8 @@ class ChatViewModel @Inject constructor(
             ChatAction.OnNewChatClick -> onNewChatClick()
             ChatAction.OnConsumeNavigateToUpgrade -> onConsumeNavigateToUpgrade()
             ChatAction.OnSubscriptionPurchased -> onSubscriptionPurchased()
+            ChatAction.OnDocumentScannerClick -> onDocumentScannerClick()
+            is ChatAction.OnImageSelected -> onImageSelected(action.extractedText)
         }
     }
 
@@ -615,5 +617,21 @@ class ChatViewModel @Inject constructor(
                 currentSearchResultMessageIndex = messageIndex
             )
         }
+    }
+
+    private fun onDocumentScannerClick() {
+        _uiState.update { state ->
+            state.copy(showImageSelectionBottomSheet = true)
+        }
+    }
+
+    private fun onImageSelected(extractedText: String) {
+        _uiState.update { state ->
+            state.copy(showImageSelectionBottomSheet = false)
+        }
+        
+        // Format the extracted text with a prefix and send it as a message
+        val formattedMessage = "Extracted text:\n\n$extractedText"
+        onSendMessage(formattedMessage)
     }
 }

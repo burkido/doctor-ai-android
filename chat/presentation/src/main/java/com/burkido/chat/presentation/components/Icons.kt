@@ -25,3 +25,10 @@ val CloseIcon: ImageVector
     @Composable
     get() = ImageVector.vectorResource(R.drawable.ic_round_close_24)
 
+val CameraIcon: ImageVector
+    @Composable
+    get() = ImageVector.vectorResource(R.drawable.ic_round_photo_camera_24)
+
+val GalleryIcon: ImageVector
+    @Composable
+    get() = ImageVector.vectorResource(R.drawable.ic_round_photo_library_24)

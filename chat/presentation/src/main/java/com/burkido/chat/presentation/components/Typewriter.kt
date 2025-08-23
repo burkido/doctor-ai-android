@@ -90,7 +90,7 @@ fun TypewriterEffect(
 fun TypewriterMarkdownEffect(
     text: String,
     modifier: Modifier = Modifier,
-    characterDelay: Long = 50L,
+    characterDelay: Long = 20L,
     onAnimationFinished: () -> Unit
 ) {
     val pinnableContainer = LocalPinnableContainer.current

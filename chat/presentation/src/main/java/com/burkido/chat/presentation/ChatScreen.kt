@@ -20,11 +20,14 @@ import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.launch
 import com.burkido.chat.presentation.components.AdHandler
 import com.burkido.chat.presentation.components.AnimatedBlurryText
 import com.burkido.chat.presentation.components.BottomSheetHandler
@@ -32,10 +35,15 @@ import com.burkido.chat.presentation.components.ChatMessages
 import com.burkido.chat.presentation.components.ChatRenameBottomSheet
 import com.burkido.chat.presentation.components.ChatTopBar
 import com.burkido.chat.presentation.components.CreditOverBottomSheet
+import com.burkido.chat.presentation.components.ImageSelectionBottomSheet
 import com.burkido.chat.presentation.components.ImportantMedicalWarningDialog
 import com.burkido.chat.presentation.components.UserInput
 import com.burkido.chat.presentation.components.rememberAdHandler
 import com.burkido.chat.presentation.components.rememberBottomSheetHandler
+import com.burkido.chat.presentation.util.TextExtractor
+import com.burkido.chat.presentation.util.rememberCameraLauncher
+import com.burkido.chat.presentation.util.rememberGalleryLauncher
+import com.burkido.chat.presentation.util.rememberImageHandler
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.burkido.presentation.ui.HandleOneTimeEvent
@@ -196,6 +204,35 @@ private fun ChatContent(
     bottomSheetHandler: BottomSheetHandler,
     adHandler: AdHandler
 ) {
+    val context = LocalContext.current
+    val coroutineScope = rememberCoroutineScope()
+    val imageHandler = rememberImageHandler()
+    
+    val cameraLauncher = rememberCameraLauncher(
+        imageHandler = imageHandler,
+        onImageCaptured = { uri ->
+            coroutineScope.launch {
+                TextExtractor.extractTextFromImage(context, uri)?.let { extractedText ->
+                    onAction(ChatAction.OnImageSelected(extractedText))
+                    imageHandler.cleanup()
+                }
+            }
+        },
+        onError = {
+            imageHandler.cleanup()
+        }
+    )
+    
+    val galleryLauncher = rememberGalleryLauncher(
+        onImageSelected = { uri ->
+            coroutineScope.launch {
+                TextExtractor.extractTextFromImage(context, uri)?.let { extractedText ->
+                    onAction(ChatAction.OnImageSelected(extractedText))
+                }
+            }
+        }
+    )
+    
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -228,7 +265,7 @@ private fun ChatContent(
                 onAction(ChatAction.OnSendMessage(state.messageState.text.toString()))
             },
             onDocumentScannerClick = {
-                // TODO: Implement document scanner functionality
+                bottomSheetHandler.showImageSelectionBottomSheet()
             }
         )
 
@@ -236,7 +273,14 @@ private fun ChatContent(
             state = state,
             bottomSheetHandler = bottomSheetHandler,
             onAction = onAction,
-            onWatchAdsClick = { adHandler.showAd() }
+            onWatchAdsClick = { adHandler.showAd() },
+            onCameraClick = {
+                val uri = imageHandler.createTempImageUri()
+                cameraLauncher.launch(uri)
+            },
+            onGalleryClick = {
+                galleryLauncher.launch("image/*")
+            }
         )
     }
 }
@@ -299,7 +343,9 @@ private fun BottomSheets(
     state: ChatState,
     bottomSheetHandler: BottomSheetHandler,
     onAction: (ChatAction) -> Unit,
-    onWatchAdsClick: () -> Unit
+    onWatchAdsClick: () -> Unit,
+    onCameraClick: () -> Unit,
+    onGalleryClick: () -> Unit
 ) {
     CreditOverBottomSheet(
         isExpanded = bottomSheetHandler.isCreditBottomSheetExpanded,
@@ -319,6 +365,13 @@ private fun BottomSheets(
             bottomSheetHandler.hideChatRenameBottomSheet()
         },
         renameInputState = state.updatableChatTitleState
+    )
+
+    ImageSelectionBottomSheet(
+        isExpanded = bottomSheetHandler.isImageSelectionBottomSheetExpanded,
+        onDismiss = { bottomSheetHandler.hideImageSelectionBottomSheet() },
+        onCameraClick = onCameraClick,
+        onGalleryClick = onGalleryClick
     )
 }
 
