@@ -17,6 +17,7 @@ dependencies {
     implementation(libs.bundles.richtext)
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.coroutines.play.services)
+    implementation(libs.image.cropper)
 
     implementation(projects.core.datastore)
     implementation(projects.core.domain)

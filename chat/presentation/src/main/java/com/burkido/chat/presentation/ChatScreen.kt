@@ -6,7 +6,6 @@ import android.content.pm.PackageManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -38,12 +37,12 @@ import androidx.core.content.ContextCompat
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.burkido.chat.presentation.components.AdHandler
-import com.burkido.chat.presentation.components.AnimatedBlurryText
 import com.burkido.chat.presentation.components.BottomSheetHandler
 import com.burkido.chat.presentation.components.ChatMessages
 import com.burkido.chat.presentation.components.ChatRenameBottomSheet
 import com.burkido.chat.presentation.components.ChatTopAppBar
 import com.burkido.chat.presentation.components.CreditOverBottomSheet
+import com.burkido.chat.presentation.components.ImageCropperDialog
 import com.burkido.chat.presentation.components.ImageSelectionBottomSheet
 import com.burkido.chat.presentation.components.ImportantMedicalWarningDialog
 import com.burkido.chat.presentation.components.LoadingIndicator
@@ -56,12 +55,10 @@ import com.burkido.chat.presentation.util.rememberGalleryLauncher
 import com.burkido.chat.presentation.util.rememberImageHandler
 import com.burkido.presentation.designsystem.components.ConfirmDialog
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
-import com.burkido.presentation.designsystem.theme.spacing
 import com.burkido.presentation.ui.HandleOneTimeEvent
 import com.burkido.presentation.ui.HandleOneTimeEventContent
 import com.medicineai.chat.presentation.R
 import com.medicineai.core.analytics.TrackScreenViewEvent
-import kotlinx.coroutines.launch
 
 @Composable
 fun ChatScreen(
@@ -100,6 +97,28 @@ fun ChatScreen(
     LaunchedEffect(hasPurchased) {
         if (hasPurchased) {
             viewModel.onAction(ChatAction.OnSubscriptionPurchased)
+        }
+    }
+
+    // Handle text extraction from cropped images
+    val context = LocalContext.current
+    LaunchedEffect(state.imageUriToProcess) {
+        state.imageUriToProcess?.let { uri ->
+            try {
+                val extractedText = TextExtractor.extractTextFromImage(context, uri)
+                if (extractedText != null) {
+                    viewModel.onAction(ChatAction.OnTextExtractedFromImage(extractedText))
+                } else {
+                    // Handle case where no text was found
+                    viewModel.onAction(ChatAction.OnTextExtractedFromImage("No text was detected in the image."))
+                }
+            } catch (e: Exception) {
+                // Handle extraction error
+                viewModel.onAction(ChatAction.OnTextExtractedFromImage("Failed to extract text from the image."))
+            } finally {
+                // Clear the processed URI after text extraction
+                viewModel.onAction(ChatAction.OnTextExtractionComplete)
+            }
         }
     }
 
@@ -194,12 +213,7 @@ private fun ChatContent(
     val cameraLauncher = rememberCameraLauncher(
         imageHandler = imageHandler,
         onImageCaptured = { uri ->
-            coroutineScope.launch {
-                TextExtractor.extractTextFromImage(context, uri)?.let { extractedText ->
-                    onAction(ChatAction.OnImageSelected(extractedText))
-                    imageHandler.cleanup()
-                }
-            }
+            onAction(ChatAction.OnImageCaptured(uri))
         },
         onError = {
             imageHandler.cleanup()
@@ -208,11 +222,7 @@ private fun ChatContent(
 
     val galleryLauncher = rememberGalleryLauncher(
         onImageSelected = { uri ->
-            coroutineScope.launch {
-                TextExtractor.extractTextFromImage(context, uri)?.let { extractedText ->
-                    onAction(ChatAction.OnImageSelected(extractedText))
-                }
-            }
+            onAction(ChatAction.OnImageSelectedFromGallery(uri))
         }
     )
 
@@ -293,6 +303,18 @@ private fun ChatContent(
                 onConfirm = {
                     onAction(ChatAction.OnDismissCameraRationaleDialog)
                     cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
+                }
+            )
+        }
+
+        if (state.showImageCropper) {
+            ImageCropperDialog(
+                imageUri = state.imageUriForCropping, // Use the cropping URI, not processing URI
+                onImageCropped = { croppedUri ->
+                    onAction(ChatAction.OnImageCropped(croppedUri))
+                },
+                onCropCancelled = {
+                    onAction(ChatAction.OnCropCancelled)
                 }
             )
         }

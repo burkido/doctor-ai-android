@@ -44,6 +44,7 @@ playServicesAuth = "21.4.0"
 playServicesAds = "24.5.0"
 mlkitLanguageId = "17.0.6"
 mlkitTextRecognition = "19.0.1"
+imageCropper = "4.3.3"
 protobuf = "4.32.0"
 protobufPlugin = "0.9.5"
 richtext = "1.0.0-alpha03"
@@ -126,6 +127,7 @@ lottie-compose = { group = "com.airbnb.android", name = "lottie-compose", versio
 material = { group = "com.google.android.material", name = "material", version.ref = "material" }
 mlkit-language-id = { group = "com.google.mlkit", name = "language-id", version.ref = "mlkitLanguageId" }
 mlkit-text-recognition = { group = "com.google.android.gms", name = "play-services-mlkit-text-recognition", version.ref = "mlkitTextRecognition" }
+image-cropper = { group = "com.vanniktech", name = "android-image-cropper", version.ref = "imageCropper" }
 play-services-auth = { group = "com.google.android.gms", name = "play-services-auth", version.ref = "playServicesAuth" }
 play-services-ads = { group = "com.google.android.gms", name = "play-services-ads", version.ref = "playServicesAds" }
 protobuf-kotlin-lite = { group = "com.google.protobuf", name = "protobuf-kotlin-lite", version.ref = "protobuf" }

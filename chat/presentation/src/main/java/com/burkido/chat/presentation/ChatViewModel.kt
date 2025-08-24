@@ -1,5 +1,6 @@
 package com.burkido.chat.presentation
 
+import android.net.Uri
 import androidx.compose.foundation.text.input.clearText
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -95,7 +96,12 @@ class ChatViewModel @Inject constructor(
             ChatAction.OnConsumeNavigateToUpgrade -> onConsumeNavigateToUpgrade()
             ChatAction.OnSubscriptionPurchased -> onSubscriptionPurchased()
             ChatAction.OnDocumentScannerClick -> onDocumentScannerClick()
-            is ChatAction.OnImageSelected -> onImageSelected(action.extractedText)
+            is ChatAction.OnImageCaptured -> onImageCaptured(action.imageUri)
+            is ChatAction.OnImageSelectedFromGallery -> onImageSelectedFromGallery(action.imageUri)
+            is ChatAction.OnImageCropped -> onImageCropped(action.croppedImageUri)
+            ChatAction.OnCropCancelled -> onCropCancelled()
+            is ChatAction.OnTextExtractedFromImage -> onImageSelected(action.extractedText)
+            ChatAction.OnTextExtractionComplete -> onTextExtractionComplete()
             is ChatAction.SubmitCameraPermissionInfo -> onSubmitCameraPermissionInfo(
                 action.isGranted,
                 action.showCameraPermissionRationale
@@ -630,14 +636,63 @@ class ChatViewModel @Inject constructor(
         }
     }
 
+    private fun onImageCaptured(imageUri: Uri) {
+        _uiState.update { state ->
+            state.copy(
+                showImageSelectionBottomSheet = false,
+                imageUriForCropping = imageUri, // Set image for cropping, not processing
+                showImageCropper = true
+            )
+        }
+    }
+
+    private fun onImageSelectedFromGallery(imageUri: Uri) {
+        _uiState.update { state ->
+            state.copy(
+                showImageSelectionBottomSheet = false,
+                imageUriForCropping = imageUri, // Set image for cropping, not processing
+                showImageCropper = true
+            )
+        }
+    }
+
+    private fun onImageCropped(croppedImageUri: Uri) {
+        _uiState.update { state ->
+            state.copy(
+                showImageCropper = false,
+                imageUriForCropping = null, // Clear the cropping URI
+                imageUriToProcess = croppedImageUri // Set cropped image for text extraction
+            )
+        }
+    }
+
+    private fun onCropCancelled() {
+        _uiState.update { state ->
+            state.copy(
+                showImageCropper = false,
+                imageUriForCropping = null, // Clear the cropping URI
+                imageUriToProcess = null // Clear any processing URI
+            )
+        }
+    }
+
     private fun onImageSelected(extractedText: String) {
         _uiState.update { state ->
-            state.copy(showImageSelectionBottomSheet = false)
+            state.copy(
+                showImageSelectionBottomSheet = false
+                // imageUriToProcess will be cleared by OnTextExtractionComplete action
+            )
         }
         
         // Format the extracted text with a prefix and send it as a message
         val formattedMessage = "Extracted text:\n\n$extractedText"
         onSendMessage(formattedMessage)
+    }
+
+    private fun onTextExtractionComplete() {
+        _uiState.update { state ->
+            state.copy(imageUriToProcess = null) // Clear the processed image URI
+        }
     }
 
     private fun onSubmitCameraPermissionInfo(
