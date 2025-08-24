@@ -4,7 +4,7 @@
     <string name="now">今</string>
     <string name="credit_over_title">クレジット終了</string>
     <string name="credit_over_description">応答を見たい場合は、下のボタンをクリックして広告を視聴できます。また、メンバーシップを取得すると、自由にチャットができ、広告を削除できます。</string>
-    <string name="primary_text_credit_over_label">広告を視聴して3クレジットを獲得</string>
+    <string name="primary_text_credit_over_label">広告を視聴して2クレジットを獲得</string>
     <string name="secondary_text_credit_over_label">メンバーシップを取得</string>
     <string name="thinking">考え中</string>
     <string name="message_saving_error">メッセージの保存中に不明なエラーが発生しました。</string>

@@ -4,7 +4,7 @@
     <string name="now">Maintenant</string>
     <string name="credit_over_title">Crédit épuisé</string>
     <string name="credit_over_description">Si vous souhaitez voir la réponse, vous pouvez regarder une publicité en cliquant sur le bouton ci-dessous. De plus, obtenir un abonnement vous permet de discuter comme vous le souhaitez et de supprimer les publicités.</string>
-    <string name="primary_text_credit_over_label">Regarder des publicités pour gagner 3 crédits</string>
+    <string name="primary_text_credit_over_label">Regarder des publicités pour gagner 2 crédits</string>
     <string name="secondary_text_credit_over_label">Obtenir un abonnement</string>
     <string name="thinking">Réflexion</string>
     <string name="message_saving_error">Une erreur inconnue s\'est produite lors de l\'enregistrement du message.</string>

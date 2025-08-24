@@ -4,7 +4,7 @@
     <string name="now">Ahora</string>
     <string name="credit_over_title">Crédito agotado</string>
     <string name="credit_over_description">Si desea ver la respuesta, puede ver un anuncio haciendo clic en el botón de abajo. Además, obtener una membresía le permite chatear como desee y eliminar los anuncios.</string>
-    <string name="primary_text_credit_over_label">Ver anuncios para ganar 3 créditos</string>
+    <string name="primary_text_credit_over_label">Ver anuncios para ganar 2 créditos</string>
     <string name="secondary_text_credit_over_label">Obtener una membresía</string>
     <string name="thinking">Pensando</string>
     <string name="message_saving_error">Ocurrió un error desconocido al guardar el mensaje.</string>

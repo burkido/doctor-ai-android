@@ -4,7 +4,7 @@
     <string name="now">Сейчас</string>
     <string name="credit_over_title">Кредиты закончились</string>
     <string name="credit_over_description">Если вы хотите увидеть ответ, вы можете посмотреть рекламу, нажав на кнопку ниже. Также, приобретение подписки позволяет вам общаться, как вы хотите, и убирает рекламу.</string>
-    <string name="primary_text_credit_over_label">Смотрите рекламу, чтобы получить 3 кредита</string>
+    <string name="primary_text_credit_over_label">Смотрите рекламу, чтобы получить 2 кредита</string>
     <string name="secondary_text_credit_over_label">Получить подписку</string>
     <string name="thinking">Думаю</string>
     <string name="message_saving_error">Произошла неизвестная ошибка при сохранении сообщения.</string>

@@ -4,7 +4,7 @@
     <string name="now">Adesso</string>
     <string name="credit_over_title">Crediti esauriti</string>
     <string name="credit_over_description">Se vuoi vedere la risposta, puoi guardare un annuncio cliccando sul pulsante qui sotto. Inoltre, sottoscrivere un abbonamento ti permette di chattare come preferisci e rimuovere gli annunci.</string>
-    <string name="primary_text_credit_over_label">Guarda gli annunci per guadagnare 3 crediti</string>
+    <string name="primary_text_credit_over_label">Guarda gli annunci per guadagnare 2 crediti</string>
     <string name="secondary_text_credit_over_label">Ottieni un abbonamento</string>
     <string name="thinking">Pensando</string>
     <string name="message_saving_error">Si è verificato un errore sconosciuto durante il salvataggio del messaggio.</string>

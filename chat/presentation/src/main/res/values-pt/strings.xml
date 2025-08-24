@@ -4,7 +4,7 @@
     <string name="now">Agora</string>
     <string name="credit_over_title">Crédito Esgotado</string>
     <string name="credit_over_description">Se você deseja ver a resposta, pode assistir a um anúncio clicando no botão abaixo. Além disso, ter uma assinatura permite que você converse como quiser e remove os anúncios.</string>
-    <string name="primary_text_credit_over_label">Assista a anúncios para ganhar 3 créditos</string>
+    <string name="primary_text_credit_over_label">Assista a anúncios para ganhar 2 créditos</string>
     <string name="secondary_text_credit_over_label">Obter uma assinatura</string>
     <string name="thinking">Pensando</string>
     <string name="message_saving_error">Ocorreu um erro desconhecido ao salvar a mensagem.</string>

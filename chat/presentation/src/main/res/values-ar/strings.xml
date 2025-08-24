@@ -4,7 +4,7 @@
     <string name="now">الآن</string>
     <string name="credit_over_title">انتهى الرصيد</string>
     <string name="credit_over_description">إذا كنت ترغب في رؤية الرد، يمكنك مشاهدة إعلان بالنقر على الزر أدناه. أيضًا، الحصول على عضوية يتيح لك الدردشة كما تشاء وإزالة الإعلانات.</string>
-    <string name="primary_text_credit_over_label">شاهد الإعلانات لكسب 3 رصيد</string>
+    <string name="primary_text_credit_over_label">شاهد الإعلانات لكسب 2 رصيد</string>
     <string name="secondary_text_credit_over_label">احصل على عضوية</string>
     <string name="thinking">جاري التفكير</string>
     <string name="message_saving_error">حدث خطأ غير معروف أثناء حفظ الرسالة.</string>

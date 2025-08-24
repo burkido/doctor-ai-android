@@ -4,7 +4,7 @@
     <string name="now">अभी</string>
     <string name="credit_over_title">क्रेडिट समाप्त</string>
     <string name="credit_over_description">यदि आप प्रतिक्रिया देखना चाहते हैं, तो नीचे दिए गए बटन पर क्लिक करके विज्ञापन देख सकते हैं। साथ ही, सदस्यता लेने से आप जैसे चाहें वैसे चैट कर सकते हैं और विज्ञापनों को हटा सकते हैं।</string>
-    <string name="primary_text_credit_over_label">3 क्रेडिट अर्जित करने के लिए विज्ञापन देखें</string>
+    <string name="primary_text_credit_over_label">2 क्रेडिट अर्जित करने के लिए विज्ञापन देखें</string>
     <string name="secondary_text_credit_over_label">सदस्यता प्राप्त करें</string>
     <string name="thinking">सोच रहा है</string>
     <string name="message_saving_error">संदेश सहेजने के दौरान एक अज्ञात त्रुटि हुई।</string>

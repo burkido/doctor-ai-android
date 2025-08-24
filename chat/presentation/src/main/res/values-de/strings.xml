@@ -4,7 +4,7 @@
     <string name="now">Jetzt</string>
     <string name="credit_over_title">Guthaben aufgebraucht</string>
     <string name="credit_over_description">Wenn Sie die Antwort sehen möchten, können Sie durch Klicken auf die Schaltfläche unten eine Anzeige ansehen. Mit einer Mitgliedschaft können Sie außerdem unbegrenzt chatten und Werbung entfernen.</string>
-    <string name="primary_text_credit_over_label">Werbung ansehen, um 3 Guthaben zu erhalten</string>
+    <string name="primary_text_credit_over_label">Werbung ansehen, um 2 Guthaben zu erhalten</string>
     <string name="secondary_text_credit_over_label">Eine Mitgliedschaft erwerben</string>
     <string name="thinking">Denkt nach</string>
     <string name="message_saving_error">Beim Speichern der Nachricht ist ein unbekannter Fehler aufgetreten.</string>

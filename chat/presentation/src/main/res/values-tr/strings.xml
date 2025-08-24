@@ -4,7 +4,7 @@
     <string name="now">Şimdi</string>
     <string name="credit_over_title">Kredi Bitti</string>
     <string name="credit_over_description">Yanıtı görmek istiyorsanız, aşağıdaki düğmeye tıklayarak reklam izleyebilirsiniz. Ayrıca, üyelik almak istediğiniz gibi sohbet etmenizi sağlar ve reklamları kaldırır.</string>
-    <string name="primary_text_credit_over_label">3 kredi kazanmak için reklam izle</string>
+    <string name="primary_text_credit_over_label">2 kredi kazanmak için reklam izle</string>
     <string name="secondary_text_credit_over_label">Üyelik Al</string>
     <string name="thinking">Düşünüyor</string>
     <string name="message_saving_error">Mesaj kaydedilirken bilinmeyen bir hata oluştu.</string>

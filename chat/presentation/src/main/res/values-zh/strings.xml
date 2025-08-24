@@ -4,7 +4,7 @@
     <string name="now">现在</string>
     <string name="credit_over_title">积分用尽</string>
     <string name="credit_over_description">如果您想查看回复，可以点击下方按钮观看广告。此外，获取会员资格可以让您随心聊天并移除广告。</string>
-    <string name="primary_text_credit_over_label">观看广告获得3个积分</string>
+    <string name="primary_text_credit_over_label">观看广告获得2个积分</string>
     <string name="secondary_text_credit_over_label">获取会员资格</string>
     <string name="thinking">思考中</string>
     <string name="message_saving_error">保存消息时发生未知错误。</string>
