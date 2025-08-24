@@ -57,12 +57,13 @@ fun MedicineAIChatMessageInputTextField(
     state: TextFieldState,
     modifier: Modifier = Modifier,
     hint: String = stringResource(id = R.string.enter_message_placeholder),
+    enabled: Boolean = true,
     onSendMessage: () -> Unit,
     onDocumentScannerClick: () -> Unit,
 ) {
     var isFocused by remember { mutableStateOf(false) }
     val hasText = state.text.isNotEmpty()
-    
+
     val animatedBorderColor by animateColorAsState(
         targetValue = if (isFocused) {
             MaterialTheme.colorScheme.onSurfaceVariant
@@ -80,6 +81,7 @@ fun MedicineAIChatMessageInputTextField(
     ) {
         BasicTextField(
             state = state,
+            enabled = enabled,
             lineLimits = TextFieldLineLimits.MultiLine(maxHeightInLines = 10),
             textStyle = LocalTextStyle.current.copy(color = MaterialTheme.colorScheme.onBackground),
             cursorBrush = SolidColor(MaterialTheme.colorScheme.onBackground),
@@ -103,8 +105,7 @@ fun MedicineAIChatMessageInputTextField(
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text, capitalization = KeyboardCapitalization.Sentences),
             onKeyboardAction = { onSendMessage() },
             decorator = { innerBox ->
-                Box(modifier = Modifier.fillMaxWidth()
-                ) {
+                Box(modifier = Modifier.fillMaxWidth()) {
                     if (state.text.isEmpty() && !isFocused) {
                         Text(
                             text = hint,
@@ -116,9 +117,9 @@ fun MedicineAIChatMessageInputTextField(
                 }
             }
         )
-        
+
         AnimatedContent(
-            targetState = hasText,
+            targetState = hasText && enabled,
             transitionSpec = {
                 (fadeIn(animationSpec = tween(150)) + scaleIn(
                     animationSpec = tween(150),
@@ -133,6 +134,7 @@ fun MedicineAIChatMessageInputTextField(
             if (showSendIcon) {
                 IconButton(
                     onClick = onSendMessage,
+                    enabled = enabled,
                     modifier = Modifier
                         .background(
                             color = MaterialTheme.colorScheme.primary,
@@ -149,6 +151,7 @@ fun MedicineAIChatMessageInputTextField(
             } else {
                 IconButton(
                     onClick = onDocumentScannerClick,
+                    enabled = enabled,
                     modifier = Modifier
                         .background(
                             color = MaterialTheme.colorScheme.surfaceVariant,
@@ -171,15 +174,30 @@ private const val ICON_BUTTON_SIZE = 42
 
 @PreviewLightDark
 @Composable
-private fun MedicineAIChatMessageInputTextFieldPreview() {
+private fun MedicineAIChatMessageInputTextFieldEnabledPreview() {
     MedicineAITheme {
         MedicineAIChatMessageInputTextField(
             state = rememberTextFieldState(),
             onSendMessage = { /* Handle message */ },
             onDocumentScannerClick = { /* Handle document scan */ },
             hint = "Type your message...",
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            enabled = true
         )
     }
 }
 
+@PreviewLightDark
+@Composable
+private fun MedicineAIChatMessageInputTextFieldDisabledPreview() {
+    MedicineAITheme {
+        MedicineAIChatMessageInputTextField(
+            state = rememberTextFieldState(),
+            onSendMessage = { /* Handle message */ },
+            onDocumentScannerClick = { /* Handle document scan */ },
+            hint = "Type your message...",
+            modifier = Modifier.fillMaxWidth(),
+            enabled = false
+        )
+    }
+}

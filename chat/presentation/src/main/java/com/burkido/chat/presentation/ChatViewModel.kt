@@ -3,6 +3,7 @@ package com.burkido.chat.presentation
 import android.content.Context
 import android.net.Uri
 import androidx.compose.foundation.text.input.clearText
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -667,7 +668,7 @@ class ChatViewModel @Inject constructor(
                 val extractedText = TextExtractor.extractTextFromImage(context, croppedImageUri)
 
                 if (extractedText != null) {
-                    onSendMessage(extractedText)
+                    _uiState.value.messageState.setTextAndPlaceCursorAtEnd(extractedText)
 
                     _uiState.update { state ->
                         state.copy(userMessage = UiText.Empty)

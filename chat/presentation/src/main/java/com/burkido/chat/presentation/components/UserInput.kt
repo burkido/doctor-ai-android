@@ -19,6 +19,7 @@ import com.medicineai.chat.presentation.R
 fun UserInput(
     modifier: Modifier = Modifier,
     userInputState: TextFieldState,
+    enabled: Boolean = true,
     onClickSendMessage: () -> Unit,
     onDocumentScannerClick: () -> Unit
 ) {
@@ -28,6 +29,7 @@ fun UserInput(
         modifier = modifier.padding(MaterialTheme.spacing.medium),
         state = userInputState,
         hint = stringResource(R.string.user_input_hint),
+        enabled = enabled,
         onSendMessage = {
             onClickSendMessage()
             keyboardController?.hide()

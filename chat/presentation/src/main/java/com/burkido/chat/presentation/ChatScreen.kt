@@ -198,7 +198,6 @@ private fun ChatContent(
     adHandler: AdHandler
 ) {
     val context = LocalContext.current
-    val coroutineScope = rememberCoroutineScope()
     val imageHandler = rememberImageHandler()
 
     val cameraLauncher = rememberCameraLauncher(
@@ -262,6 +261,7 @@ private fun ChatContent(
                 .navigationBarsPadding()
                 .imePadding(),
             userInputState = state.messageState,
+            enabled = state.isCreditSufficient,
             onClickSendMessage = {
                 onAction(ChatAction.OnSendMessage(state.messageState.text.toString()))
             },
@@ -300,7 +300,7 @@ private fun ChatContent(
 
         if (state.showImageCropper) {
             ImageCropperDialog(
-                imageUri = state.imageUriForCropping, // Use the cropping URI, not processing URI
+                imageUri = state.imageUriForCropping,
                 onImageCropped = { croppedUri ->
                     onAction(ChatAction.OnImageCropped(croppedUri))
                 },
