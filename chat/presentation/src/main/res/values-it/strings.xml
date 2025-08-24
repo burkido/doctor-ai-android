@@ -35,4 +35,8 @@
     <string name="no_results">Nessun risultato</string>
     <string name="display_msg_with_credit">Hai %1$s crediti disponibili. Puoi cliccare qui per visualizzare il messaggio usando 1 credito.</string>
     <string name="important_notice">Important Notice</string>
+    <string name="camera_permission_required_title">Camera Permission Required</string>
+    <string name="camera_permission_required_description">To take photos for text extraction, we need access to your camera. This permission is required to capture images that will be processed for text recognition.</string>
+    <string name="camera_permission_required_confirm_text">Grant Permission</string>
+    <string name="camera_permission_required_cancel_text">Cancel</string>
 </resources>

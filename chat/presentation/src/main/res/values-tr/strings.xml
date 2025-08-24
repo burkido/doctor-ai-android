@@ -35,4 +35,8 @@
     <string name="no_results">Sonuç yok</string>
     <string name="display_msg_with_credit">%1$s krediniz var. 1 kredi kullanarak mesajı görüntülemek için buraya tıklayabilirsiniz.</string>
     <string name="important_notice">Önemli Uyarı</string>
+    <string name="camera_permission_required_title">Camera Permission Required</string>
+    <string name="camera_permission_required_description">To take photos for text extraction, we need access to your camera. This permission is required to capture images that will be processed for text recognition.</string>
+    <string name="camera_permission_required_confirm_text">Grant Permission</string>
+    <string name="camera_permission_required_cancel_text">Cancel</string>
 </resources>

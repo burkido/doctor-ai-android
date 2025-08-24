@@ -44,4 +44,8 @@
     <string name="text_extraction_failed">Failed to extract text from image</string>
     <string name="no_text_found">No text found in the image</string>
     <string name="extracted_text_prefix">Extracted text:</string>
+    <string name="camera_permission_required_title">Camera Permission Required</string>
+    <string name="camera_permission_required_description">To take photos for text extraction, we need access to your camera. This permission is required to capture images that will be processed for text recognition.</string>
+    <string name="camera_permission_required_confirm_text">Grant Permission</string>
+    <string name="camera_permission_required_cancel_text">Cancel</string>
 </resources>

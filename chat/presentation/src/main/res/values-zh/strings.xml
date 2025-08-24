@@ -35,4 +35,8 @@
     <string name="no_results">无结果</string>
     <string name="display_msg_with_credit">您有 %1$s 积分可用。您可以点击此处使用 1 个积分显示消息。</string>
     <string name="important_notice">Important Notice</string>
+    <string name="camera_permission_required_title">Camera Permission Required</string>
+    <string name="camera_permission_required_description">To take photos for text extraction, we need access to your camera. This permission is required to capture images that will be processed for text recognition.</string>
+    <string name="camera_permission_required_confirm_text">Grant Permission</string>
+    <string name="camera_permission_required_cancel_text">Cancel</string>
 </resources>

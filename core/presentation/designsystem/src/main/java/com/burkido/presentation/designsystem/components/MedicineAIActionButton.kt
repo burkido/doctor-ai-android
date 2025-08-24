@@ -34,9 +34,9 @@ import kotlinx.coroutines.delay
 
 @Composable
 fun MedicineAIActionButton(
-    text: String,
-    isLoading: Boolean,
     modifier: Modifier = Modifier,
+    text: String,
+    isLoading: Boolean = false,
     enabled: Boolean = true,
     onClick: () -> Unit
 ) {
@@ -77,9 +77,9 @@ fun MedicineAIActionButton(
 
 @Composable
 fun MedicineAIOutlinedActionButton(
-    text: String,
-    isLoading: Boolean,
     modifier: Modifier = Modifier,
+    text: String,
+    isLoading: Boolean = false,
     enabled: Boolean = true,
     onClick: () -> Unit
 ) {

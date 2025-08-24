@@ -15,5 +15,7 @@
     <string name="today">اليوم</string>
     <string name="yesterday">أمس</string>
     <string name="common_error_description">حدث خطأ ما. يرجى المحاولة مرة أخرى لاحقًا.</string>
+    <string name="confirm">Confirm</string>
+    <string name="cancel">Cancel</string>
     <!-- Preview -->
 </resources>

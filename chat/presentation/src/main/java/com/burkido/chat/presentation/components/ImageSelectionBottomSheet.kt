@@ -21,6 +21,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import com.burkido.chat.presentation.components.CameraIcon
+import com.burkido.chat.presentation.components.GalleryIcon
 import com.burkido.presentation.designsystem.components.MedicineAIBottomModalSheet
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
@@ -57,13 +59,12 @@ private fun ImageSelectionContent(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(MaterialTheme.spacing.medium),
+            .padding(horizontal = MaterialTheme.spacing.medium),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
             text = stringResource(R.string.select_image_source),
             style = MaterialTheme.typography.headlineSmall,
-            fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center
         )
 
