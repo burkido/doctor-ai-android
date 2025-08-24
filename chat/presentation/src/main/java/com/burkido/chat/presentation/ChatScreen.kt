@@ -480,7 +480,6 @@ fun ChatScreenPreview() {
     }
 }
 
-// Permission utility extensions
 fun Context.hasCameraPermission(): Boolean {
     return ContextCompat.checkSelfPermission(
         this,

@@ -58,7 +58,13 @@ class InboxViewModel @Inject constructor(
             InboxAction.OnBackTriggered -> onBackTriggered()
             InboxAction.OnNewChatClick -> onStartNewChat()
             InboxAction.OnSelectAllToggle -> onSelectAllToggle()
-            is InboxAction.OnChatClick -> onChatClick(action.id, action.topicTitle, action.chatTitle, action.icon)
+            is InboxAction.OnChatClick -> onChatClick(
+                action.id,
+                action.topicTitle,
+                action.chatTitle,
+                action.icon
+            )
+
             is InboxAction.OnFavoriteClick -> onFavoriteClick(action.id)
             is InboxAction.OnEnterSelectionMode -> onEnterSelectionMode(action.initialSelectedId)
             InboxAction.OnExitSelectionMode -> onExitSelectionMode()
@@ -188,9 +194,8 @@ class InboxViewModel @Inject constructor(
 
     private fun collectInbox() {
         viewModelScope.launch {
-            // Load ad unit ID asynchronously
-            launch { loadAdUnitId() }
-            
+            loadAdUnitId()
+
             combine(
                 inboxRepository.getInboxStream(),
                 secureAuthDataStoreProvider.readValueStream().map { it.isPremium }

@@ -19,6 +19,7 @@ import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.burkido.presentation.ui.UiText
 import com.medicineai.inbox.presentation.R
+import timber.log.Timber
 
 @Composable
 fun AllContent(
@@ -73,6 +74,7 @@ fun AllContent(
                         }
 
                         item.nativeAd != null -> {
+                            Timber.d("[AD] Displaying native ad with headline: ${item.nativeAd.headline}")
                             CallNativeAd(nativeAd = item.nativeAd)
                         }
                     }
