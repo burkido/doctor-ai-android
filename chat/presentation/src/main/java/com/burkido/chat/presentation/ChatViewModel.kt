@@ -96,6 +96,11 @@ class ChatViewModel @Inject constructor(
             ChatAction.OnSubscriptionPurchased -> onSubscriptionPurchased()
             ChatAction.OnDocumentScannerClick -> onDocumentScannerClick()
             is ChatAction.OnImageSelected -> onImageSelected(action.extractedText)
+            is ChatAction.SubmitCameraPermissionInfo -> onSubmitCameraPermissionInfo(
+                action.isGranted,
+                action.showCameraPermissionRationale
+            )
+            ChatAction.OnDismissCameraRationaleDialog -> onDismissCameraRationaleDialog()
         }
     }
 
@@ -633,5 +638,20 @@ class ChatViewModel @Inject constructor(
         // Format the extracted text with a prefix and send it as a message
         val formattedMessage = "Extracted text:\n\n$extractedText"
         onSendMessage(formattedMessage)
+    }
+
+    private fun onSubmitCameraPermissionInfo(
+        isGranted: Boolean,
+        showCameraPermissionRationale: Boolean
+    ) {
+        _uiState.update {
+            it.copy(showCameraPermissionRationale = showCameraPermissionRationale)
+        }
+    }
+
+    private fun onDismissCameraRationaleDialog() {
+        _uiState.update {
+            it.copy(showCameraPermissionRationale = false)
+        }
     }
 }

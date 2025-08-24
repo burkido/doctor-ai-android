@@ -27,4 +27,6 @@ sealed interface ChatAction {
     data object OnSubscriptionPurchased : ChatAction
     data object OnDocumentScannerClick : ChatAction
     data class OnImageSelected(val extractedText: String) : ChatAction
+    data class SubmitCameraPermissionInfo(val isGranted: Boolean, val showCameraPermissionRationale: Boolean) : ChatAction
+    data object OnDismissCameraRationaleDialog : ChatAction
 }
