@@ -49,14 +49,15 @@ import com.burkido.chat.presentation.components.LoadingIndicator
 import com.burkido.chat.presentation.components.UserInput
 import com.burkido.chat.presentation.components.rememberAdHandler
 import com.burkido.chat.presentation.components.rememberBottomSheetHandler
-import com.burkido.chat.presentation.util.TextExtractor
 import com.burkido.chat.presentation.util.rememberCameraLauncher
 import com.burkido.chat.presentation.util.rememberGalleryLauncher
 import com.burkido.chat.presentation.util.rememberImageHandler
 import com.burkido.presentation.designsystem.components.ConfirmDialog
+import com.burkido.presentation.designsystem.components.MedicineAIDialog
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.ui.HandleOneTimeEvent
 import com.burkido.presentation.ui.HandleOneTimeEventContent
+import com.burkido.presentation.ui.UiText
 import com.medicineai.chat.presentation.R
 import com.medicineai.core.analytics.TrackScreenViewEvent
 
@@ -94,31 +95,21 @@ fun ChatScreen(
         onClear = { viewModel.onAction(ChatAction.OnConsumeNavigateToUpgrade) }
     )
 
+    HandleOneTimeEventContent(
+        state = state,
+        shouldRender = { it.userMessage != UiText.Empty },
+        content = {
+            MedicineAIDialog(
+                title = stringResource(id = R.string.error),
+                onDismiss = { viewModel.onAction(ChatAction.OnConsumeUserMessage) },
+                description = state.userMessage.asString(),
+            )
+        }
+    )
+
     LaunchedEffect(hasPurchased) {
         if (hasPurchased) {
             viewModel.onAction(ChatAction.OnSubscriptionPurchased)
-        }
-    }
-
-    // Handle text extraction from cropped images
-    val context = LocalContext.current
-    LaunchedEffect(state.imageUriToProcess) {
-        state.imageUriToProcess?.let { uri ->
-            try {
-                val extractedText = TextExtractor.extractTextFromImage(context, uri)
-                if (extractedText != null) {
-                    viewModel.onAction(ChatAction.OnTextExtractedFromImage(extractedText))
-                } else {
-                    // Handle case where no text was found
-                    viewModel.onAction(ChatAction.OnTextExtractedFromImage("No text was detected in the image."))
-                }
-            } catch (e: Exception) {
-                // Handle extraction error
-                viewModel.onAction(ChatAction.OnTextExtractedFromImage("Failed to extract text from the image."))
-            } finally {
-                // Clear the processed URI after text extraction
-                viewModel.onAction(ChatAction.OnTextExtractionComplete)
-            }
         }
     }
 

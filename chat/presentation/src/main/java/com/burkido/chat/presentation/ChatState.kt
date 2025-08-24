@@ -53,8 +53,7 @@ data class ChatState(
     val navigateToUpgrade: Boolean = false,
     val showImageSelectionBottomSheet: Boolean = false,
     val showCameraPermissionRationale: Boolean = false,
-    val imageUriForCropping: Uri? = null, // Image waiting to be cropped
-    val imageUriToProcess: Uri? = null, // Cropped image ready for text extraction
+    val imageUriForCropping: Uri? = null,
     val showImageCropper: Boolean = false,
 )
 

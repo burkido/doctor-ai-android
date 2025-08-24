@@ -13,9 +13,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,7 +24,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -37,6 +34,8 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.core.net.toUri
 import com.burkido.chat.presentation.util.ImageHandler
+import com.burkido.presentation.designsystem.components.MedicineAIActionButton
+import com.burkido.presentation.designsystem.components.MedicineAIOutlinedActionButton
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.canhub.cropper.CropImageView
@@ -199,7 +198,6 @@ fun ImageCropperDialog(
                     modifier = Modifier.padding(bottom = MaterialTheme.spacing.medium)
                 )
                 
-                // Image cropper view
                 imageUri?.let { uri ->
                     ImageCropper(
                         state = cropperState,
@@ -209,46 +207,39 @@ fun ImageCropperDialog(
                     )
                 }
                 
-                // Action buttons
                 Row(
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    OutlinedButton(
+                    MedicineAIOutlinedActionButton(
+                        text = stringResource(R.string.cancel),
                         onClick = onCropCancelled,
                         modifier = Modifier.weight(1f)
-                    ) {
-                        Text(stringResource(R.string.cancel))
-                    }
+                    )
                     
                     Spacer(modifier = Modifier.width(MaterialTheme.spacing.medium))
                     
-                    Button(
+                    MedicineAIActionButton(
+                        text = stringResource(R.string.crop_image),
                         onClick = {
                             coroutineScope.launch {
                                 try {
-                                    // Create a temporary URI for the cropped image
-                                    val croppedUri = imageHandler.createTempImageUri()
-                                    
-                                    // Crop and save the image
+                                    val tempCroppedUri = imageHandler.createTempImageUri()
+
                                     cropperState.crop(
                                         context = context,
-                                        saveUri = croppedUri,
+                                        saveUri = tempCroppedUri,
                                         format = Bitmap.CompressFormat.JPEG,
                                         quality = 85
                                     )
                                     
-                                    // Pass the cropped image URI back
-                                    onImageCropped(croppedUri)
+                                    onImageCropped(tempCroppedUri)
                                 } catch (e: Exception) {
-                                    // Handle cropping error
                                     onCropCancelled()
                                 }
                             }
                         },
                         modifier = Modifier.weight(1f)
-                    ) {
-                        Text(stringResource(R.string.crop_image))
-                    }
+                    )
                 }
             }
         }

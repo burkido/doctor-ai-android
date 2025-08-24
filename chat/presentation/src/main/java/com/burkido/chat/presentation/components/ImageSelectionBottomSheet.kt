@@ -21,8 +21,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import com.burkido.chat.presentation.components.CameraIcon
-import com.burkido.chat.presentation.components.GalleryIcon
 import com.burkido.presentation.designsystem.components.MedicineAIBottomModalSheet
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing

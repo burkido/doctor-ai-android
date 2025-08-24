@@ -1,5 +1,6 @@
 package com.burkido.chat.presentation
 
+import android.content.Context
 import android.net.Uri
 import androidx.compose.foundation.text.input.clearText
 import androidx.lifecycle.SavedStateHandle
@@ -23,13 +24,16 @@ import com.burkido.chat.presentation.extension.logSendMessage
 import com.burkido.chat.presentation.navigation.ChatRoute
 import com.burkido.chat.presentation.type.MessageType
 import com.burkido.chat.presentation.type.TopBarState
+import com.burkido.chat.presentation.util.TextExtractor
 import com.burkido.core.datastore.SecureAuthDatastoreProvider
 import com.burkido.core.domain.result.Result
 import com.burkido.core.domain.result.getContentOrNull
 import com.burkido.presentation.ui.UiText
 import com.medicineai.ad.domain.AdRepository
+import com.medicineai.chat.presentation.R
 import com.medicineai.core.analytics.Logger
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -44,6 +48,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class ChatViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val chatRepository: ChatRepository,
     private val languageIdentifierRepository: LanguageIdentifierRepository,
     private val secureAuthDataStoreProvider: SecureAuthDatastoreProvider,
@@ -79,10 +84,7 @@ class ChatViewModel @Inject constructor(
             ChatAction.OnPreviousSearchResult -> onPreviousSearchResult()
             is ChatAction.OnSendMessage -> onSendMessage(action.message)
             is ChatAction.OnRefreshMessage -> onRefreshMessage(action.id, action.message)
-            is ChatAction.OnAssistantMessageAnimationIsOver -> onAssistantMessageAnimationIsOver(
-                action.messageId
-            )
-
+            is ChatAction.OnAssistantMessageAnimationIsOver -> onAssistantMessageAnimationIsOver(action.messageId)
             is ChatAction.OnRewardEarned -> onRewardEarned(action.amount)
             is ChatAction.OnUseCreditToDisplayTheMessage -> onUseCreditToOpenTheMessage(action.messageId)
             is ChatAction.OnToggleMessageSelection -> onToggleMessageSelection(action.messageId)
@@ -100,13 +102,9 @@ class ChatViewModel @Inject constructor(
             is ChatAction.OnImageSelectedFromGallery -> onImageSelectedFromGallery(action.imageUri)
             is ChatAction.OnImageCropped -> onImageCropped(action.croppedImageUri)
             ChatAction.OnCropCancelled -> onCropCancelled()
-            is ChatAction.OnTextExtractedFromImage -> onImageSelected(action.extractedText)
-            ChatAction.OnTextExtractionComplete -> onTextExtractionComplete()
-            is ChatAction.SubmitCameraPermissionInfo -> onSubmitCameraPermissionInfo(
-                action.isGranted,
-                action.showCameraPermissionRationale
-            )
+            is ChatAction.SubmitCameraPermissionInfo -> onSubmitCameraPermissionInfo(action.isGranted, action.showCameraPermissionRationale)
             ChatAction.OnDismissCameraRationaleDialog -> onDismissCameraRationaleDialog()
+            ChatAction.OnConsumeUserMessage -> onConsumeUserMessage()
         }
     }
 
@@ -640,7 +638,7 @@ class ChatViewModel @Inject constructor(
         _uiState.update { state ->
             state.copy(
                 showImageSelectionBottomSheet = false,
-                imageUriForCropping = imageUri, // Set image for cropping, not processing
+                imageUriForCropping = imageUri,
                 showImageCropper = true
             )
         }
@@ -650,7 +648,7 @@ class ChatViewModel @Inject constructor(
         _uiState.update { state ->
             state.copy(
                 showImageSelectionBottomSheet = false,
-                imageUriForCropping = imageUri, // Set image for cropping, not processing
+                imageUriForCropping = imageUri,
                 showImageCropper = true
             )
         }
@@ -660,9 +658,30 @@ class ChatViewModel @Inject constructor(
         _uiState.update { state ->
             state.copy(
                 showImageCropper = false,
-                imageUriForCropping = null, // Clear the cropping URI
-                imageUriToProcess = croppedImageUri // Set cropped image for text extraction
+                imageUriForCropping = null
             )
+        }
+
+        viewModelScope.launch {
+            try {
+                val extractedText = TextExtractor.extractTextFromImage(context, croppedImageUri)
+
+                if (extractedText != null) {
+                    onSendMessage(extractedText)
+
+                    _uiState.update { state ->
+                        state.copy(userMessage = UiText.Empty)
+                    }
+                } else {
+                    _uiState.update { state ->
+                        state.copy(userMessage = UiText.StringResource(R.string.no_text_found))
+                    }
+                }
+            } catch (e: Exception) {
+                _uiState.update { state ->
+                    state.copy(userMessage = UiText.StringResource(R.string.text_extraction_failed))
+                }
+            }
         }
     }
 
@@ -670,28 +689,9 @@ class ChatViewModel @Inject constructor(
         _uiState.update { state ->
             state.copy(
                 showImageCropper = false,
-                imageUriForCropping = null, // Clear the cropping URI
-                imageUriToProcess = null // Clear any processing URI
-            )
-        }
-    }
+                imageUriForCropping = null
 
-    private fun onImageSelected(extractedText: String) {
-        _uiState.update { state ->
-            state.copy(
-                showImageSelectionBottomSheet = false
-                // imageUriToProcess will be cleared by OnTextExtractionComplete action
             )
-        }
-        
-        // Format the extracted text with a prefix and send it as a message
-        val formattedMessage = "Extracted text:\n\n$extractedText"
-        onSendMessage(formattedMessage)
-    }
-
-    private fun onTextExtractionComplete() {
-        _uiState.update { state ->
-            state.copy(imageUriToProcess = null) // Clear the processed image URI
         }
     }
 
@@ -699,14 +699,14 @@ class ChatViewModel @Inject constructor(
         isGranted: Boolean,
         showCameraPermissionRationale: Boolean
     ) {
-        _uiState.update {
-            it.copy(showCameraPermissionRationale = showCameraPermissionRationale)
-        }
+        _uiState.update { it.copy(showCameraPermissionRationale = showCameraPermissionRationale) }
     }
 
     private fun onDismissCameraRationaleDialog() {
-        _uiState.update {
-            it.copy(showCameraPermissionRationale = false)
-        }
+        _uiState.update { it.copy(showCameraPermissionRationale = false) }
+    }
+
+    private fun onConsumeUserMessage() {
+        _uiState.update { it.copy(userMessage = UiText.Empty) }
     }
 }
