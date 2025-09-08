@@ -249,7 +249,7 @@ class InboxViewModel @Inject constructor(
                 updateAdStateAtPosition(position) {
                     InboxListItem.NativeAd(nativeAd, isLoading = false)
                 }
-            } catch (e: Exception) {
+            } catch (_: Exception) {
                 updateAdStateAtPosition(position) {
                     InboxListItem.NativeAd(null, isLoading = false, error = true)
                 }
@@ -263,7 +263,11 @@ class InboxViewModel @Inject constructor(
     ) {
         _uiState.update { state ->
             val newItems = state.items.toMutableList()
-            if (position < newItems.size && newItems[position] is InboxListItem.NativeAd) {
+            val hasContentItems = state.items.filterIsInstance<InboxListItem.Content>().isNotEmpty()
+            
+            if (position < newItems.size && 
+                newItems[position] is InboxListItem.NativeAd && 
+                hasContentItems) {
                 newItems[position] = update()
             }
             state.copy(items = newItems)
