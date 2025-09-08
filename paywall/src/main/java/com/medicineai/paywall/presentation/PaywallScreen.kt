@@ -8,7 +8,6 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.ui.HandleOneTimeEvent
-import timber.log.Timber
 
 @Composable
 fun PaywallRoute(
