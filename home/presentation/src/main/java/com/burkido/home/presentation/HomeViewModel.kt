@@ -13,7 +13,6 @@ import com.burkido.home.domain.HomeRepository
 import com.burkido.home.presentation.extension.logConvertToNormalUserClick
 import com.burkido.home.presentation.extension.logDeleteAccountClick
 import com.burkido.home.presentation.extension.logDeleteAccountConfirm
-import com.burkido.home.presentation.extension.logFreeCreditView
 import com.burkido.home.presentation.extension.logHelpClick
 import com.burkido.home.presentation.extension.logInviteFriendClick
 import com.burkido.home.presentation.extension.logInviteFriendSend
@@ -60,7 +59,6 @@ class HomeViewModel @Inject constructor(
             HomeAction.OnSubscriptionActionTaken -> fetchInitialData()
             HomeAction.OnUpgradeClick -> onUpgradeClick()
             is HomeAction.OnInviteFriendClick -> onInviteFriendClick(action.invitedFriendEmail)
-            HomeAction.OnFreeCreditClick -> onFreeCreditClick()
             is HomeAction.OnEnterRedeemCodeClick -> onEnterRedeemCodeClick(action.redeemCode)
             HomeAction.OnHelpClick -> onHelpClick()
             HomeAction.OnRateUsClick -> onRateUsClick()
@@ -71,9 +69,9 @@ class HomeViewModel @Inject constructor(
             HomeAction.OnConvertToNormalUserClick -> onConvertToNormalUserClick()
             is HomeAction.OnStartChatClick -> onStartChatClick(action.topicTitle, action.namespace, action.iconId)
             HomeAction.OnConsumeSubscription -> onConsumeSubscription()
+            HomeAction.OnConsumeInAppReview -> onConsumeInAppReview()
             HomeAction.OnConsumeChat -> onConsumeChat()
             HomeAction.OnConsumeHelp -> onConsumeHelp()
-            HomeAction.OnConsumeRateUs -> onConsumeRateUs()
             HomeAction.OnConsumePrivacyPolicy -> onConsumePrivacyPolicy()
             HomeAction.OnConsumeTermsOfService -> onConsumeTermsOfService()
             HomeAction.OnConsumeLogin -> onConsumeLogin()
@@ -131,11 +129,6 @@ class HomeViewModel @Inject constructor(
         }
     }
 
-    private fun onFreeCreditClick() {
-        logger.logFreeCreditView()
-        // TODO("Not yet implemented")
-    }
-
     private fun onEnterRedeemCodeClick(redeemCode: String) {
         logger.logRedeemCodeClick()
         _uiState.update { it.copy(isRedeemingCode = true) }
@@ -172,7 +165,7 @@ class HomeViewModel @Inject constructor(
 
     private fun onRateUsClick() {
         logger.logRateUsClick()
-        _uiState.update { it.copy(navigateToRateUs = true) }
+        _uiState.update { it.copy(shouldLaunchInAppReview = true) }
     }
 
     private fun onPrivacyPolicyClick() {
@@ -187,7 +180,6 @@ class HomeViewModel @Inject constructor(
 
     private fun onDeleteAccountClick() {
         logger.logDeleteAccountClick()
-        _uiState.update { it.copy(isDeletingAccount = true) }
         viewModelScope.launch {
             when (val result = homeRepository.deleteAccount()) {
                 is Result.Failure -> {
@@ -195,7 +187,6 @@ class HomeViewModel @Inject constructor(
                         it.copy(
                             showErrorDialog = true,
                             userMessage = UiText.DynamicString(result.getServerErrorAsStringOrEmpty()),
-                            isDeletingAccount = false
                         )
                     }
                 }
@@ -203,7 +194,7 @@ class HomeViewModel @Inject constructor(
                 is Result.Success -> {
                     logger.logDeleteAccountConfirm()
                     userPreferences.setStartDestination("LOGIN")
-                    _uiState.update { it.copy(isDeletingAccount = false, navigateToLogin = true) }
+                    _uiState.update { it.copy(navigateToLogin = true) }
                 }
             }
         }
@@ -251,6 +242,10 @@ class HomeViewModel @Inject constructor(
         _uiState.update { it.copy(navigateToSubscription = false) }
     }
 
+    private fun onConsumeInAppReview() {
+        _uiState.update { it.copy(shouldLaunchInAppReview = false) }
+    }
+
     private fun onConsumeChat() {
         _uiState.update {
             it.copy(
@@ -262,10 +257,6 @@ class HomeViewModel @Inject constructor(
 
     private fun onConsumeHelp() {
         _uiState.update { it.copy(navigateToHelp = false) }
-    }
-
-    private fun onConsumeRateUs() {
-        _uiState.update { it.copy(navigateToRateUs = false) }
     }
 
     private fun onConsumePrivacyPolicy() {

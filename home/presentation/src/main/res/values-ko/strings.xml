@@ -46,7 +46,7 @@
     <string name="redeem_code_hint">크레딧을 얻으려면 상환 코드를 입력하세요</string>
     <string name="redeem_code_success_message">코드가 성공적으로 상환되었습니다! 추가 크레딧이 계정에 추가되었습니다.</string>
     <string name="credit_earned_successfully">축하합니다! 광고를 시청하여 %d 크레딧을 받았습니다.</string>
-    <string name="anonymous_user_info_msg">앱을 익명으로 사용하고 있습니다. 이메일로 무료 계정에 가입하여 더 많은 기능을 잠금 해제하고 추가 크레딧을 획득하세요!</string>
+    <string name="anonymous_user_info_msg">현재 게스트로 앱을 사용 중입니다. 무료로 가입하고 더 많은 기능을 이용하며 +10 보너스 크레딧을 받으세요!</string>
     <string name="sign_up_from_anonymous">더 많은 것을 위해 회원가입</string>
     <string name="app_name">DoctorAI</string>
     <string name="anatomy_description">신체 구조의 상세한 연구</string>
@@ -80,4 +80,5 @@
     <string name="invalid_email_format">잘못된 이메일 형식</string>
     <string name="invalid_redeem_code">잘못된 코드를 입력했습니다. 확인해 주세요</string>
     <string name="default_title">-</string>
+    <string name="account">Account</string>
 </resources>

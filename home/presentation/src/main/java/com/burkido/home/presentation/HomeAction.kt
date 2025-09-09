@@ -5,7 +5,6 @@ sealed interface HomeAction {
     data object OnSubscriptionActionTaken : HomeAction
     data object OnUpgradeClick : HomeAction
     data class OnInviteFriendClick(val invitedFriendEmail: String) : HomeAction
-    data object OnFreeCreditClick : HomeAction
     data class OnEnterRedeemCodeClick(val redeemCode: String) : HomeAction
     data object OnHelpClick : HomeAction
     data object OnRateUsClick : HomeAction
@@ -16,9 +15,9 @@ sealed interface HomeAction {
     data object OnConvertToNormalUserClick : HomeAction
     data class OnStartChatClick(val topicTitle: String = "", val namespace: String = "", val iconId: Int = 0) : HomeAction
     data object OnConsumeSubscription : HomeAction
+    data object OnConsumeInAppReview : HomeAction
     data object OnConsumeChat : HomeAction
     data object OnConsumeHelp : HomeAction
-    data object OnConsumeRateUs : HomeAction
     data object OnConsumePrivacyPolicy : HomeAction
     data object OnConsumeTermsOfService : HomeAction
     data object OnConsumeLogin : HomeAction

@@ -50,7 +50,7 @@
     <string name="redeem_code_hint">क्रेडिट अर्जित करने के लिए अपना रिडीम कोड दर्ज करें</string>
     <string name="redeem_code_success_message">आपका कोड सफलतापूर्वक रिडीम किया गया है! आपके खाते में अतिरिक्त क्रेडिट जोड़ दिए गए हैं।</string>
     <string name="credit_earned_successfully">बधाई हो! आपने विज्ञापन देखकर %d क्रेडिट कमाया है।</string>
-    <string name="anonymous_user_info_msg">आप ऐप को गुमनाम रूप से उपयोग कर रहे हैं। अधिक सुविधाओं को अनलॉक करने और अतिरिक्त क्रेडिट अर्जित करने के लिए अपने ईमेल से एक मुफ्त खाता बनाएं!</string>
+    <string name="anonymous_user_info_msg">आप ऐप को गेस्ट के रूप में इस्तेमाल कर रहे हैं। मुफ्त में साइन अप करें, और अधिक फीचर्स अनलॉक करें तथा +10 अतिरिक्त क्रेडिट्स पाएं!</string>
     <string name="sign_up_from_anonymous">अधिक के लिए साइन अप करें</string>
     <string name="app_name">DoctorAI</string>
     <string name="anatomy_description">शरीर की संरचना का विस्तृत अध्ययन</string>
@@ -80,4 +80,5 @@
     <string name="quiz_title">USMLE</string>
     <string name="invalid_redeem_code">आपने गलत कोड दर्ज किया है। कृपया जांच लें</string>
     <string name="default_title">-</string>
+    <string name="account">Account</string>
 </resources>

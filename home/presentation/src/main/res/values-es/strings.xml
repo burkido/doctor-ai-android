@@ -46,7 +46,7 @@
     <string name="redeem_code_hint">Ingrese su código de canje para ganar créditos</string>
     <string name="redeem_code_success_message">¡Su código ha sido canjeado con éxito! Se han agregado créditos adicionales a su cuenta.</string>
     <string name="credit_earned_successfully">¡Felicidades! Has ganado %d crédito(s) por ver el anuncio.</string>
-    <string name="anonymous_user_info_msg">Estás usando la aplicación de forma anónima. ¡Regístrate con una cuenta gratuita usando tu email para desbloquear más funciones y ganar créditos adicionales!</string>
+    <string name="anonymous_user_info_msg">Estás usando la aplicación como invitado. Regístrate gratis para desbloquear más funciones y obtener +10 créditos extra.</string>
     <string name="sign_up_from_anonymous">Regístrate para Desbloquear Más</string>
     <string name="app_name">DoctorAI</string>
     <string name="anatomy_description">Estudio detallado de la estructura corporal</string>
@@ -80,4 +80,5 @@
     <string name="invalid_email_format">Formato de correo electrónico no válido</string>
     <string name="invalid_redeem_code">Has ingresado un código incorrecto. Por favor verifícalo</string>
     <string name="default_title">-</string>
+    <string name="account">Account</string>
 </resources>

@@ -46,7 +46,7 @@
     <string name="redeem_code_hint">输入您的兑换码以获取点数</string>
     <string name="redeem_code_success_message">您的代码已成功兑换！额外点数已添加到您的账户。</string>
     <string name="credit_earned_successfully">恭喜！你通过观看广告获得了 %d 个积分。</string>
-    <string name="anonymous_user_info_msg">您正在匿名使用该应用。请用您的邮箱注册免费账户，以解锁更多功能并获得额外积分！</string>
+    <string name="anonymous_user_info_msg">您正在以访客身份使用应用。免费注册即可解锁更多功能，并获得 +10 额外积分！</string>
     <string name="sign_up_from_anonymous">注册以解锁更多功能</string>
     <string name="app_name">DoctorAI</string>
     <string name="anatomy_description">身体结构的详细研究</string>
@@ -80,4 +80,5 @@
     <string name="invalid_email_format">无效的电子邮件格式</string>
     <string name="invalid_redeem_code">您输入了错误的代码。请检查</string>
     <string name="default_title">-</string>
+    <string name="account">Account</string>
 </resources>

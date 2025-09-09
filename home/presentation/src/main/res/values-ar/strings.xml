@@ -46,7 +46,7 @@
     <string name="redeem_code_hint">أدخل رمز الاسترداد الخاص بك لكسب أرصدة</string>
     <string name="redeem_code_success_message">تم استرداد الرمز الخاص بك بنجاح! تمت إضافة أرصدة إضافية إلى حسابك.</string>
     <string name="credit_earned_successfully">تهانينا! لقد كسبت %d رصيد(اً) من خلال مشاهدة الإعلان.</string>
-    <string name="anonymous_user_info_msg">تستخدم التطبيق بشكل مجهول. سجل حساباً مجانياً بإيميلك لفتح المزيد من الميزات وكسب نقاط إضافية!</string>
+    <string name="anonymous_user_info_msg">أنت تستخدم التطبيق كضيف. اشترك بحساب مجاني لفتح المزيد من الميزات والحصول على +10 أرصدة إضافية!</string>
     <string name="sign_up_from_anonymous">سجل للحصول على المزيد</string>
     <string name="app_name">DoctorAI</string>
     <string name="anatomy_description">دراسة مفصلة لتركيب الجسم</string>
@@ -80,4 +80,5 @@
     <string name="invalid_email_format">يرجى إدخال بريد إلكتروني صالح</string>
     <string name="invalid_redeem_code">لقد أدخلت رمزًا خاطئًا. يرجى التحقق</string>
     <string name="default_title">-</string>
+    <string name="account">Account</string>
 </resources>

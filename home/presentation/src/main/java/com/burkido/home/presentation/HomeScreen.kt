@@ -15,6 +15,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -162,6 +163,11 @@ private fun HomeScreen(
     var isInviteFriendExpanded by remember { mutableStateOf(false) }
     var isProfileExpanded by remember { mutableStateOf(false) }
 
+    InAppReviewHandler(
+        shouldLaunch = state.shouldLaunchInAppReview,
+        onConsumeReview = { onAction(HomeAction.OnConsumeInAppReview) }
+    )
+
     Box(modifier = Modifier.fillMaxSize()) {
         LazyVerticalGrid(
             modifier = Modifier
@@ -249,8 +255,7 @@ private fun HomeScreen(
             isAnonymous = state.isAnonymous,
             creditCount = state.remainingCreditCount,
             isRedeemCodeLoading = state.isRedeemingCode,
-            isDeletingAccount = state.isDeletingAccount,
-            onUpgradeClick = { onAction(HomeAction.OnFreeCreditClick) },
+            onUpgradeClick = { onAction(HomeAction.OnUpgradeClick) },
             onEnterRedeemCodeClick = { onAction(HomeAction.OnEnterRedeemCodeClick(it)) },
             onHelpClick = { onAction(HomeAction.OnHelpClick) },
             onRateUsClick = { onAction(HomeAction.OnRateUsClick) },
@@ -260,6 +265,36 @@ private fun HomeScreen(
             onSignOutClick = { onAction(HomeAction.OnSignOutClick) },
             onConvertToNormalUserClick = { onAction(HomeAction.OnConvertToNormalUserClick) }
         )
+    }
+}
+
+@Composable
+private fun InAppReviewHandler(
+    shouldLaunch: Boolean,
+    onConsumeReview: () -> Unit
+) {
+    val context = LocalContext.current
+
+    LaunchedEffect(shouldLaunch) {
+        if (shouldLaunch) {
+            val activity = context as? androidx.activity.ComponentActivity
+            if (activity != null) {
+                // Create review manager and launch review
+                val reviewManager = com.google.android.play.core.review.ReviewManagerFactory.create(context)
+                val request = reviewManager.requestReviewFlow()
+
+                request.addOnCompleteListener { requestTask ->
+                    if (requestTask.isSuccessful) {
+                        val reviewInfo = requestTask.result
+                        val flow = reviewManager.launchReviewFlow(activity, reviewInfo)
+                        flow.addOnCompleteListener { _ ->
+                            // Review flow completed
+                        }
+                    }
+                }
+            }
+            onConsumeReview()
+        }
     }
 }
 

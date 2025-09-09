@@ -42,7 +42,6 @@ import com.burkido.home.presentation.components.icons.RateIcon
 import com.burkido.home.presentation.components.icons.RedeemIcon
 import com.burkido.home.presentation.components.icons.TermsOfServiceIcon
 import com.burkido.home.presentation.extension.logBottomSheetDisplayed
-import com.burkido.home.presentation.extension.logConvertToNormalUserClick
 import com.burkido.home.presentation.extension.logCopyUserId
 import com.burkido.home.presentation.extension.logDeleteAccountConfirm
 import com.burkido.home.presentation.extension.logProfileClick
@@ -62,7 +61,6 @@ fun ProfileBottomSheet(
     isAnonymous: Boolean,
     creditCount: Short,
     isRedeemCodeLoading: Boolean = false,
-    isDeletingAccount: Boolean = false,
     onDismiss: () -> Unit,
     onUpgradeClick: () -> Unit,
     onEnterRedeemCodeClick: (String) -> Unit,
@@ -86,7 +84,7 @@ fun ProfileBottomSheet(
 
     // DeleteAccount confirm state
     var showDeleteAccountConfirmation by remember { mutableStateOf(false) }
-    
+
     // SignOut confirm state
     var showSignOutConfirmation by remember { mutableStateOf(false) }
 
@@ -94,7 +92,9 @@ fun ProfileBottomSheet(
         logger.logBottomSheetDisplayed("profile_sheet")
         logger.logProfileClick()
 
-        MedicineAIBottomModalSheet(onDismissRequest = onDismiss) {
+        MedicineAIBottomModalSheet(
+            skipPartiallyExpanded = true,
+            onDismissRequest = onDismiss) {
             ProfileContent(
                 id = id,
                 isPremium = isPremium,
@@ -155,7 +155,7 @@ fun ProfileBottomSheet(
             onDeleteAccountClick()
         }
     )
-    
+
     SignOutConfirmDialog(
         display = showSignOutConfirmation,
         onDismiss = { showSignOutConfirmation = false },
@@ -200,6 +200,10 @@ private fun ProfileContent(
         ProfileIcon()
         Column(modifier = Modifier.fillMaxWidth()) {
             LanguageSection()
+            AccountSection(
+                isAnonymous = isAnonymous,
+                onConvertToNormalUserClick = onConvertToNormalUserClick
+            )
             SettingsSection(
                 id = id,
                 onRedeemCodeClick = onRedeemCodeClick,
@@ -210,35 +214,20 @@ private fun ProfileContent(
                 onTermsOfServiceClick = onTermsOfServiceClick
             )
         }
-        Text(
-            text = stringResource(R.string.delete_account),
-            color = MaterialTheme.colorScheme.onSurface,
-            style = MaterialTheme.typography.bodySmall,
-            modifier = Modifier
-                .padding(MaterialTheme.spacing.medium)
-                .clickable { onDeleteAccountClick() }
-        )
-        MedicineAIActionButton(
-            text = stringResource(R.string.sign_out),
-            isLoading = false,
-            enabled = true,
-            onClick = onSignOutClick
-        )
-        Spacer(modifier = Modifier.height(MaterialTheme.spacing.large))
-        if (isAnonymous) {
+        if (isAnonymous.not()) {
             Text(
-                text = stringResource(R.string.anonymous_user_info_msg),
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+                text = stringResource(R.string.delete_account),
+                color = MaterialTheme.colorScheme.onSurface,
                 style = MaterialTheme.typography.bodySmall,
-                modifier = Modifier.padding(MaterialTheme.spacing.medium)
+                modifier = Modifier
+                    .padding(MaterialTheme.spacing.medium)
+                    .clickable { onDeleteAccountClick() }
             )
-            Spacer(modifier = Modifier.height(MaterialTheme.spacing.extraSmall))
             MedicineAIActionButton(
-                text = stringResource(R.string.sign_up_from_anonymous),
+                text = stringResource(R.string.sign_out),
                 isLoading = false,
                 enabled = true,
-                onClick = onConvertToNormalUserClick,
-                modifier = Modifier.fillMaxWidth()
+                onClick = onSignOutClick
             )
         }
     }
@@ -283,7 +272,7 @@ private fun AccountStatusSection(
                 style = MaterialTheme.typography.titleMedium
             )
             Text(
-                text = "$creditCount ${stringResource(id = R.string.credits)}",
+                text = "$creditCount ${stringResource(id = R.string.credit)}",
                 color = MaterialTheme.colorScheme.onTertiaryContainer,
                 style = MaterialTheme.typography.bodySmall
             )
@@ -312,7 +301,7 @@ private fun LanguageSection() {
             color = MaterialTheme.colorScheme.onTertiaryContainer,
             style = MaterialTheme.typography.titleMedium
         )
-        Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
+        Spacer(modifier = Modifier.height(MaterialTheme.spacing.small))
 
         Text(
             text = stringResource(R.string.language_info_msg),
@@ -331,6 +320,33 @@ private fun LanguageSection() {
                 intent.data = uri
                 startActivity(context, intent, null)
             }
+        )
+        Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
+    }
+}
+
+@Composable
+fun AccountSection(isAnonymous: Boolean, onConvertToNormalUserClick: () -> Unit) {
+    if (isAnonymous) {
+        Text(
+            text = stringResource(R.string.account),
+            color = MaterialTheme.colorScheme.onTertiaryContainer,
+            style = MaterialTheme.typography.titleMedium
+        )
+        Spacer(modifier = Modifier.height(MaterialTheme.spacing.small))
+        Text(
+            text = stringResource(R.string.anonymous_user_info_msg),
+            color = MaterialTheme.colorScheme.onTertiaryContainer,
+            style = MaterialTheme.typography.bodyMedium
+        )
+        Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
+        MedicineAIActionButton(
+            text = stringResource(R.string.sign_up_from_anonymous),
+            isLoading = false,
+            enabled = true,
+            shape = MaterialTheme.shapes.large,
+            onClick = onConvertToNormalUserClick,
+            modifier = Modifier.fillMaxWidth()
         )
         Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
     }
@@ -407,7 +423,7 @@ private fun ProfileContentPreview() {
         ProfileContent(
             id = "123234234",
             isPremium = false,
-            isAnonymous = false,
+            isAnonymous = true,
             creditCount = 10,
             onFreeCreditClick = {},
             onRedeemCodeClick = {},
@@ -431,7 +447,7 @@ private fun ProfileBottomSheetPreview() {
             id = "123234234",
             isExpanded = true,
             isPremium = false,
-            isAnonymous = false,
+            isAnonymous = true,
             creditCount = 10,
             onDismiss = {},
             onUpgradeClick = {},

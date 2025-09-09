@@ -46,7 +46,7 @@
     <string name="redeem_code_hint">Geben Sie Ihren Einlösecode ein, um Guthaben zu erhalten</string>
     <string name="redeem_code_success_message">Ihr Code wurde erfolgreich eingelöst! Zusätzliches Guthaben wurde Ihrem Konto gutgeschrieben.</string>
     <string name="credit_earned_successfully">Glückwunsch! Du hast durch das Ansehen der Werbung %d Guthaben erhalten.</string>
-    <string name="anonymous_user_info_msg">Sie verwenden die App anonym. Erstellen Sie ein kostenloses Konto mit Ihrer E-Mail, um weitere Funktionen freizuschalten und zusätzliche Guthaben zu verdienen!</string>
+    <string name="anonymous_user_info_msg">"Du nutzt die App als Gast. Melde dich kostenlos an, um mehr Funktionen freizuschalten und +10 Bonusguthaben zu erhalten! "</string>
     <string name="sign_up_from_anonymous">Registrieren Sie sich für mehr</string>
     <string name="app_name">DoctorAI</string>
     <string name="anatomy_description">Detaillierte Studie der Körperstruktur</string>
@@ -80,4 +80,5 @@
     <string name="invalid_email_format">Ungültiges E-Mail-Format</string>
     <string name="invalid_redeem_code">Sie haben einen falschen Code eingegeben. Bitte überprüfen Sie</string>
     <string name="default_title">-</string>
+    <string name="account">Account</string>
 </resources>

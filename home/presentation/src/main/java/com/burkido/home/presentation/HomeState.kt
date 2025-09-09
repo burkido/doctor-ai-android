@@ -9,7 +9,6 @@ import com.burkido.presentation.ui.UiText
  *
  * @property id The unique identifier for the user.
  * @property isPremium Indicates if the user has a Pro subscription.
- * @property shouldShowHomeScreenFirst Controls whether the HomeScreen should be displayed or hidden.
  * @property isLoading Indicates if the Home screen is currently loading.
  * @property isAnonymous Indicates if the user is logged in anonymously.
  * @property remainingCreditCount The number of remaining credits the user has.
@@ -22,14 +21,13 @@ import com.burkido.presentation.ui.UiText
  * @property isInvitationEmailSent Indicates if an invite email has been sent.
  * @property isRedeemingCode Indicates if a redeem code operation is in progress.
  * @property isRedeemCodeSuccessful Indicates if the redeem code operation was successful.
- * @property isDeletingAccount Indicates if the account deletion process is in progress.
  * @property showSuccessDialog Flag to show the success dialog.
  * @property showErrorDialog Flag to show the error dialog.
  * @property userMessage A message to be displayed to the user.
  * @property navigateToSubscription Event flag to navigate to the subscription screen.
  * @property navigateToChat Event flag to navigate to the chat screen.
  * @property navigateToHelp Event flag to navigate to the help screen.
- * @property navigateToRateUs Event flag to navigate to the rate us screen.
+ * @property shouldLaunchInAppReview Event flag to launch the in-app review flow.
  * @property navigateToPrivacyPolicy Event flag to navigate to the privacy policy screen.
  * @property navigateToTermsOfService Event flag to navigate to the terms of service screen.
  * @property navigateToLogin Event flag to navigate to the login screen.
@@ -49,7 +47,6 @@ data class HomeState(
     val isInvitationEmailSent: Boolean = false,
     val isRedeemingCode: Boolean = false,
     val isRedeemCodeSuccessful: Boolean = false,
-    val isDeletingAccount: Boolean = false,
     val showSuccessDialog: Boolean = false,
     val showErrorDialog: Boolean = false,
     val userMessage: UiText = UiText.Empty,
@@ -57,7 +54,7 @@ data class HomeState(
     val navigateToSubscription: Boolean = false,
     val navigateToChat: Boolean = false,
     val navigateToHelp: Boolean = false,
-    val navigateToRateUs: Boolean = false,
+    val shouldLaunchInAppReview: Boolean = false,
     val navigateToPrivacyPolicy: Boolean = false,
     val navigateToTermsOfService: Boolean = false,
     val navigateToLogin: Boolean = false,

@@ -46,7 +46,7 @@
     <string name="redeem_code_hint">Kredi kazanmak için indirim kodunuzu girin</string>
     <string name="redeem_code_success_message">Kodunuz başarıyla kullanıldı! Hesabınıza ek krediler eklendi.</string>
     <string name="credit_earned_successfully">Tebrikler! Reklam izleyerek %d kredi kazandınız.</string>
-    <string name="anonymous_user_info_msg">Uygulamayı anonim olarak kullanıyorsunuz. Daha fazla özelliği açmak ve ekstra kredi kazanmak için e-postanızla ücretsiz hesap açın!</string>
+    <string name="anonymous_user_info_msg">Uygulamayı misafir olarak kullanıyorsunuz. Ücretsiz kaydolun, daha fazla özelliğin kilidini açın ve +10 bonus kredi kazanın!</string>
     <string name="sign_up_from_anonymous">Daha Fazlası İçin Kayıt Ol</string>
     <string name="app_name">DoctorAI</string>
     <string name="anatomy_description">Vücut yapısının detaylı incelemesi</string>
@@ -80,4 +80,5 @@
     <string name="sign_out_anonymous_message">Uygulamayı anonim olarak kullanıyorsunuz. Çıkış yaptıktan sonra verileriniz kaydedilmeyecek. Devam etmek istiyor musunuz?</string>
     <string name="invalid_email_format">Geçersiz e-posta formatı</string>
     <string name="invalid_redeem_code">Yanlış kod girdiniz. Lütfen kontrol ediniz</string>
+    <string name="account">Account</string>
 </resources>

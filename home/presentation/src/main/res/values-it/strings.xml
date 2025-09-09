@@ -46,7 +46,7 @@
     <string name="redeem_code_hint">Inserisci il tuo codice di riscatto per guadagnare crediti</string>
     <string name="redeem_code_success_message">Il tuo codice è stato riscattato con successo! Crediti aggiuntivi sono stati aggiunti al tuo account.</string>
     <string name="credit_earned_successfully">Congratulazioni! Hai guadagnato %d credito/i guardando l’annuncio.</string>
-    <string name="anonymous_user_info_msg">Stai usando l\'app in modo anonimo. Registra un account gratuito con la tua email per sbloccare più funzionalità e guadagnare crediti extra!</string>
+    <string name="anonymous_user_info_msg">Stai usando l’app come ospite. Registrati gratuitamente per sbloccare più funzioni e ottenere +10 crediti bonus!</string>
     <string name="sign_up_from_anonymous">Registrati per Sbloccare di Più</string>
     <string name="app_name">DoctorAI</string>
     <string name="anatomy_description">Studio dettagliato della struttura del corpo</string>
@@ -80,4 +80,5 @@
     <string name="invalid_email_format">Inserisci un indirizzo email valido</string>
     <string name="invalid_redeem_code">Hai inserito un codice sbagliato. Per favore controlla</string>
     <string name="default_title">-</string>
+    <string name="account">Account</string>
 </resources>

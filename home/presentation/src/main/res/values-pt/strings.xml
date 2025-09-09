@@ -50,7 +50,7 @@
     <string name="redeem_code_hint">Digite seu código de resgate para ganhar créditos</string>
     <string name="redeem_code_success_message">Seu código foi resgatado com sucesso! Créditos adicionais foram adicionados à sua conta.</string>
     <string name="credit_earned_successfully">Parabéns! Você ganhou %d crédito(s) ao assistir ao anúncio.</string>
-    <string name="anonymous_user_info_msg">Você está usando o aplicativo anonimamente. Cadastre uma conta gratuita com seu email para desbloquear mais recursos e ganhar créditos extras!</string>
+    <string name="anonymous_user_info_msg">Está a usar a aplicação como convidado. Registe-se gratuitamente para desbloquear mais funcionalidades e receber +10 créditos extra!</string>
     <string name="sign_up_from_anonymous">Cadastre-se para Desbloquear Mais</string>
     <string name="app_name">DoctorAI</string>
     <string name="anatomy_description">Estudo detalhado da estrutura corporal</string>
@@ -80,4 +80,5 @@
     <string name="quiz_title">USMLE</string>
     <string name="invalid_redeem_code">Você inseriu um código incorreto. Por favor verifique</string>
     <string name="default_title">-</string>
+    <string name="account">Account</string>
 </resources>

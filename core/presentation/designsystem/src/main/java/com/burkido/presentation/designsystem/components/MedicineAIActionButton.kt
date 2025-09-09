@@ -24,6 +24,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
@@ -38,6 +39,7 @@ fun MedicineAIActionButton(
     text: String,
     isLoading: Boolean = false,
     enabled: Boolean = true,
+    shape: Shape = MaterialTheme.shapes.extraLarge,
     onClick: () -> Unit
 ) {
     Button(
@@ -49,7 +51,7 @@ fun MedicineAIActionButton(
             disabledContainerColor = MaterialTheme.colorScheme.tertiaryContainer,
             disabledContentColor = MaterialTheme.colorScheme.onTertiary
         ),
-        shape = RoundedCornerShape(100f),
+        shape = shape,
         modifier = modifier
             .height(IntrinsicSize.Min)
     ) {

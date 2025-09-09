@@ -47,6 +47,7 @@ mlkitTextRecognition = "19.0.1"
 imageCropper = "4.3.3"
 protobuf = "4.32.0"
 protobufPlugin = "0.9.5"
+playReview = "2.0.2"
 richtext = "1.0.0-alpha03"
 room = "2.7.2"
 securityCryptoKtx = "1.1.0"
@@ -130,6 +131,8 @@ mlkit-text-recognition = { group = "com.google.android.gms", name = "play-servic
 image-cropper = { group = "com.vanniktech", name = "android-image-cropper", version.ref = "imageCropper" }
 play-services-auth = { group = "com.google.android.gms", name = "play-services-auth", version.ref = "playServicesAuth" }
 play-services-ads = { group = "com.google.android.gms", name = "play-services-ads", version.ref = "playServicesAds" }
+play-review = { group = "com.google.android.play", name = "review", version.ref = "playReview" }
+play-review-ktx = { group = "com.google.android.play", name = "review-ktx", version.ref = "playReview" }
 protobuf-kotlin-lite = { group = "com.google.protobuf", name = "protobuf-kotlin-lite", version.ref = "protobuf" }
 protobuf-protoc = { group = "com.google.protobuf", name = "protoc", version.ref = "protobuf" }
 richtext-commonmark = { group = "com.halilibo.compose-richtext", name = "richtext-commonmark", version.ref = "richtext" }

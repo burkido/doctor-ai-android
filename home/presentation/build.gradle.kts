@@ -10,6 +10,8 @@ android {
 
 dependencies {
     implementation(libs.kotlinx.serialization.json)
+    implementation(libs.play.review)
+    implementation(libs.play.review.ktx)
 
     implementation(projects.core.domain)
 

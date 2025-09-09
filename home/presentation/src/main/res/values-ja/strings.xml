@@ -46,7 +46,7 @@
     <string name="redeem_code_hint">クレジットを獲得するコードを入力してください</string>
     <string name="redeem_code_success_message">コードが正常に利用されました！追加クレジットがアカウントに追加されました。</string>
     <string name="credit_earned_successfully">おめでとうございます！広告を見て %d クレジットを獲得しました。</string>
-    <string name="anonymous_user_info_msg">アプリを匿名で使用しています。メールで無料アカウントにサインアップして、より多くの機能を解除し、追加のクレジットを獲得しましょう！</string>
+    <string name="anonymous_user_info_msg">ゲストとしてアプリを利用中です。無料でサインアップして、さらに多くの機能を利用し +10 ボーナスクレジット を獲得しましょう！</string>
     <string name="sign_up_from_anonymous">もっと解除するためにサインアップ</string>
     <string name="app_name">DoctorAI</string>
     <string name="anatomy_description">身体構造の詳細な研究</string>
@@ -80,4 +80,5 @@
     <string name="invalid_email_format">有効なメールアドレスを入力してください</string>
     <string name="invalid_redeem_code">間違ったコードを入力しました。確認してください</string>
     <string name="default_title">-</string>
+    <string name="account">Account</string>
 </resources>
