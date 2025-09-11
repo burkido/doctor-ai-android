@@ -38,7 +38,8 @@ fun UserRelatedTopBar(
     remainingCredit: String,
     onRemainingCreditClick: () -> Unit,
     onInviteFriendClick: () -> Unit,
-    onProfileClick: () -> Unit
+    onProfileClick: () -> Unit,
+    onRegisterClick: () -> Unit
 ) {
     Box(
         modifier = Modifier
@@ -62,7 +63,7 @@ fun UserRelatedTopBar(
                     onClick = onRemainingCreditClick
                 )
                 Spacer(modifier = Modifier.weight(1f))
-                ReferralActionButton(isPremium = isPremium, isAnonymous = isAnonymous, onClick = onInviteFriendClick)
+                ReferralActionButton(isPremium = isPremium, isAnonymous = isAnonymous, onInviteFriendClick = onInviteFriendClick, onRegisterClick = onRegisterClick)
                 Spacer(modifier = Modifier.width(MaterialTheme.spacing.medium))
                 Profile(onClick = onProfileClick)
             }
@@ -116,12 +117,14 @@ private fun RemainingCredit(
 }
 
 @Composable
-private fun ReferralActionButton(
+fun ReferralActionButton(
     isPremium: Boolean,
     isAnonymous: Boolean,
-    onClick: () -> Unit,
+    onInviteFriendClick: () -> Unit,
+    onRegisterClick: () -> Unit
 ) {
     val uiModel = rememberReferralActionUiModel(isPremium, isAnonymous) ?: return
+    val onClick = if (isPremium || !isAnonymous) onInviteFriendClick else onRegisterClick
 
     Row(
         modifier = Modifier
@@ -144,6 +147,7 @@ private fun ReferralActionButton(
         )
     }
 }
+
 
 @Composable
 private fun Profile(onClick: () -> Unit) {
@@ -173,7 +177,8 @@ private fun UserRelatedTopBarPreview() {
             remainingCredit = "10",
             onRemainingCreditClick = {},
             onInviteFriendClick = {},
-            onProfileClick = {}
+            onProfileClick = {},
+            onRegisterClick = {}
         )
     }
 }
@@ -189,7 +194,8 @@ private fun UserRelatedTopBarLoadingPreview() {
             remainingCredit = "10",
             onRemainingCreditClick = {},
             onInviteFriendClick = {},
-            onProfileClick = {}
+            onProfileClick = {},
+            onRegisterClick = {}
         )
     }
 }

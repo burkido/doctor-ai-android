@@ -15,7 +15,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -185,7 +184,8 @@ private fun HomeScreen(
                     remainingCredit = state.remainingCreditCount.toString(),
                     onRemainingCreditClick = { isRemainingCreditExpanded = true },
                     onInviteFriendClick = { isInviteFriendExpanded = true },
-                    onProfileClick = { isProfileExpanded = true }
+                    onProfileClick = { isProfileExpanded = true },
+                    onRegisterClick = { onAction(HomeAction.OnConvertToNormalUserClick) }
                 )
             }
             item(span = { GridItemSpan(maxLineSpan) }) {
@@ -235,8 +235,7 @@ private fun HomeScreen(
         }
 
         RemainingCreditsBottomSheet(
-            //isPremium = state.isPremium,
-            isPremium = false,
+            isPremium = state.isPremium,
             isExpanded = isRemainingCreditExpanded,
             onDismiss = { isRemainingCreditExpanded = false },
             onUpgradeClick = { onAction(HomeAction.OnUpgradeClick) }
