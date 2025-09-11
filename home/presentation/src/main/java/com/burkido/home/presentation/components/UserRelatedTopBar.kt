@@ -22,8 +22,8 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.burkido.home.presentation.components.icons.BoltIcon
 import com.burkido.home.presentation.components.icons.DiamondIcon
-import com.burkido.home.presentation.components.icons.InviteIcon
 import com.burkido.home.presentation.components.icons.PersonIcon
+import com.burkido.home.presentation.model.rememberReferralActionUiModel
 import com.burkido.presentation.designsystem.components.background.solarFlareShaderBackground
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
@@ -34,6 +34,7 @@ import com.medicineai.home.presentation.R
 fun UserRelatedTopBar(
     isLoading: Boolean,
     isPremium: Boolean,
+    isAnonymous: Boolean,
     remainingCredit: String,
     onRemainingCreditClick: () -> Unit,
     onInviteFriendClick: () -> Unit,
@@ -61,7 +62,7 @@ fun UserRelatedTopBar(
                     onClick = onRemainingCreditClick
                 )
                 Spacer(modifier = Modifier.weight(1f))
-                InviteFriend(onClick = onInviteFriendClick)
+                ReferralActionButton(isPremium = isPremium, isAnonymous = isAnonymous, onClick = onInviteFriendClick)
                 Spacer(modifier = Modifier.width(MaterialTheme.spacing.medium))
                 Profile(onClick = onProfileClick)
             }
@@ -115,23 +116,29 @@ private fun RemainingCredit(
 }
 
 @Composable
-private fun InviteFriend(onClick: () -> Unit) {
+private fun ReferralActionButton(
+    isPremium: Boolean,
+    isAnonymous: Boolean,
+    onClick: () -> Unit,
+) {
+    val uiModel = rememberReferralActionUiModel(isPremium, isAnonymous) ?: return
+
     Row(
         modifier = Modifier
             .clip(MaterialTheme.shapes.small)
-            .background(color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f))
+            .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f))
             .clickable(onClick = onClick)
             .padding(MaterialTheme.spacing.extraSmall),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
-            imageVector = InviteIcon,
-            contentDescription = stringResource(R.string.cd_invite_friend),
+            imageVector = uiModel.icon,
+            contentDescription = uiModel.contentDescription,
             tint = MaterialTheme.colorScheme.onPrimaryContainer
         )
         Spacer(modifier = Modifier.width(MaterialTheme.spacing.extraSmall))
         Text(
-            text = stringResource(R.string.invite),
+            text = stringResource(uiModel.textRes),
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onPrimaryContainer
         )
@@ -162,6 +169,7 @@ private fun UserRelatedTopBarPreview() {
         UserRelatedTopBar(
             isLoading = false,
             isPremium = true,
+            isAnonymous = false,
             remainingCredit = "10",
             onRemainingCreditClick = {},
             onInviteFriendClick = {},
@@ -177,6 +185,7 @@ private fun UserRelatedTopBarLoadingPreview() {
         UserRelatedTopBar(
             isLoading = true,
             isPremium = true,
+            isAnonymous = false,
             remainingCredit = "10",
             onRemainingCreditClick = {},
             onInviteFriendClick = {},

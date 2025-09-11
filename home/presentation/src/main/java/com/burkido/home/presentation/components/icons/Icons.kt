@@ -53,6 +53,6 @@ val PersonIcon: ImageVector
     @Composable
     get() = ImageVector.vectorResource(id = R.drawable.ic_round_person_24)
 
-val DiamondIconFilled: ImageVector
+val DiamondShineIconFilled: ImageVector
     @Composable
     get() = ImageVector.vectorResource(id = R.drawable.ic_rounded_diamond_shine_24)

@@ -181,6 +181,7 @@ private fun HomeScreen(
                 UserRelatedTopBar(
                     isLoading = state.isLoading,
                     isPremium = state.isPremium,
+                    isAnonymous = state.isAnonymous,
                     remainingCredit = state.remainingCreditCount.toString(),
                     onRemainingCreditClick = { isRemainingCreditExpanded = true },
                     onInviteFriendClick = { isInviteFriendExpanded = true },
