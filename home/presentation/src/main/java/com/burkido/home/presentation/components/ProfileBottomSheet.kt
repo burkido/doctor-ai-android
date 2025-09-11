@@ -94,7 +94,8 @@ fun ProfileBottomSheet(
 
         MedicineAIBottomModalSheet(
             skipPartiallyExpanded = true,
-            onDismissRequest = onDismiss) {
+            onDismissRequest = onDismiss
+        ) {
             ProfileContent(
                 id = id,
                 isPremium = isPremium,

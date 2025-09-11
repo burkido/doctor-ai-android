@@ -73,7 +73,7 @@
     <string name="neurology_title">Nöroloji</string>
     <string name="gynecology_title">Jinekoloji</string>
     <string name="pediatrics_title">Pediatri</string>
-    <string name="quiz_title">USMLE</string>
+    <string name="quiz_title">TUS - USMLE</string>
     <string name="default_title">-</string>
     <string name="sign_out_title">Çıkış Yap</string>
     <string name="sign_out_message">Çıkış yapmak istediğinizden emin misiniz?</string>
