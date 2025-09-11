@@ -80,7 +80,7 @@
     <string name="invalid_email_format">无效的电子邮件格式</string>
     <string name="invalid_redeem_code">您输入了错误的代码。请检查</string>
     <string name="default_title">-</string>
-    <string name="account">Account</string>
-    <string name="join_get_free_credits"><![CDATA[Join & Earn 10 Free Credits]]></string>
-    <string name="cd_join_get_free_credits">You can register to the app and earn 10 free credits</string>
+    <string name="account">账户</string>
+    <string name="join_get_free_credits"><![CDATA[加入并获得10个免费积分]]></string>
+    <string name="cd_join_get_free_credits">您可以注册应用并获得10个免费积分</string>
 </resources>

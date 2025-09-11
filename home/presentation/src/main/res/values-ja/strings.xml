@@ -80,7 +80,7 @@
     <string name="invalid_email_format">有効なメールアドレスを入力してください</string>
     <string name="invalid_redeem_code">間違ったコードを入力しました。確認してください</string>
     <string name="default_title">-</string>
-    <string name="account">Account</string>
-    <string name="join_get_free_credits"><![CDATA[Join & Earn 10 Free Credits]]></string>
-    <string name="cd_join_get_free_credits">You can register to the app and earn 10 free credits</string>
+    <string name="account">アカウント</string>
+    <string name="join_get_free_credits"><![CDATA[参加して10クレジットを獲得]]></string>
+    <string name="cd_join_get_free_credits">アプリに登録すると10クレジットを獲得できます</string>
 </resources>

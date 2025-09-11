@@ -80,7 +80,7 @@
     <string name="quiz_title">USMLE</string>
     <string name="invalid_redeem_code">आपने गलत कोड दर्ज किया है। कृपया जांच लें</string>
     <string name="default_title">-</string>
-    <string name="account">Account</string>
-    <string name="join_get_free_credits"><![CDATA[Join & Earn 10 Free Credits]]></string>
-    <string name="cd_join_get_free_credits">You can register to the app and earn 10 free credits</string>
+    <string name="account">खाता</string>
+    <string name="join_get_free_credits"><![CDATA[ज्वाइन करें और 10 मुफ्त क्रेडिट कमाएँ]]></string>
+    <string name="cd_join_get_free_credits">आप ऐप में पंजीकरण कर सकते हैं और 10 मुफ्त क्रेडिट कमा सकते हैं</string>
 </resources>

@@ -80,7 +80,7 @@
     <string name="sign_out_anonymous_message">Uygulamayı anonim olarak kullanıyorsunuz. Çıkış yaptıktan sonra verileriniz kaydedilmeyecek. Devam etmek istiyor musunuz?</string>
     <string name="invalid_email_format">Geçersiz e-posta formatı</string>
     <string name="invalid_redeem_code">Yanlış kod girdiniz. Lütfen kontrol ediniz</string>
-    <string name="account">Account</string>
-    <string name="join_get_free_credits"><![CDATA[Join & Earn 10 Free Credits]]></string>
-    <string name="cd_join_get_free_credits">You can register to the app and earn 10 free credits</string>
+    <string name="account">Hesap</string>
+    <string name="join_get_free_credits"><![CDATA[Kaydol ve 10 Kredi Kazan]]></string>
+    <string name="cd_join_get_free_credits">Uygulamaya kaydolabilir ve 10 ücretsiz kredi kazanabilirsiniz</string>
 </resources>

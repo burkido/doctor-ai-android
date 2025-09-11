@@ -80,7 +80,7 @@
     <string name="invalid_email_format">Format d\'e-mail invalide</string>
     <string name="invalid_redeem_code">Vous avez entré un code incorrect. Veuillez vérifier</string>
     <string name="default_title">-</string>
-    <string name="account">Account</string>
-    <string name="join_get_free_credits"><![CDATA[Join & Earn 10 Free Credits]]></string>
-    <string name="cd_join_get_free_credits">You can register to the app and earn 10 free credits</string>
+    <string name="account">Compte</string>
+    <string name="join_get_free_credits"><![CDATA[Rejoignez et obtenez 10 crédits gratuits]]></string>
+    <string name="cd_join_get_free_credits">Vous pouvez vous inscrire à l’application et obtenir 10 crédits gratuits</string>
 </resources>

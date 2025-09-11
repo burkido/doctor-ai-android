@@ -80,7 +80,7 @@
     <string name="invalid_email_format">يرجى إدخال بريد إلكتروني صالح</string>
     <string name="invalid_redeem_code">لقد أدخلت رمزًا خاطئًا. يرجى التحقق</string>
     <string name="default_title">-</string>
-    <string name="account">Account</string>
-    <string name="join_get_free_credits"><![CDATA[Join & Earn 10 Free Credits]]></string>
-    <string name="cd_join_get_free_credits">You can register to the app and earn 10 free credits</string>
+    <string name="account">الحساب</string>
+    <string name="join_get_free_credits"><![CDATA[انضم واحصل على 10 أرصدة مجانية]]></string>
+    <string name="cd_join_get_free_credits">يمكنك التسجيل في التطبيق والحصول على 10 أرصدة مجانية</string>
 </resources>

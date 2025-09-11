@@ -80,7 +80,7 @@
     <string name="quiz_title">USMLE</string>
     <string name="invalid_redeem_code">Você inseriu um código incorreto. Por favor verifique</string>
     <string name="default_title">-</string>
-    <string name="account">Account</string>
-    <string name="join_get_free_credits"><![CDATA[Join & Earn 10 Free Credits]]></string>
-    <string name="cd_join_get_free_credits">You can register to the app and earn 10 free credits</string>
+    <string name="account">Conta</string>
+    <string name="join_get_free_credits"><![CDATA[Participe e ganhe 10 créditos grátis]]></string>
+    <string name="cd_join_get_free_credits">Você pode se registrar no aplicativo e ganhar 10 créditos grátis</string>
 </resources>

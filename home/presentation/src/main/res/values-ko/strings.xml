@@ -80,7 +80,7 @@
     <string name="invalid_email_format">잘못된 이메일 형식</string>
     <string name="invalid_redeem_code">잘못된 코드를 입력했습니다. 확인해 주세요</string>
     <string name="default_title">-</string>
-    <string name="account">Account</string>
-    <string name="join_get_free_credits"><![CDATA[Join & Earn 10 Free Credits]]></string>
-    <string name="cd_join_get_free_credits">You can register to the app and earn 10 free credits</string>
+    <string name="account">계정</string>
+    <string name="join_get_free_credits"><![CDATA[가입하고 10 무료 크레딧 받기]]></string>
+    <string name="cd_join_get_free_credits">앱에 가입하면 10개의 무료 크레딧을 받을 수 있습니다</string>
 </resources>
