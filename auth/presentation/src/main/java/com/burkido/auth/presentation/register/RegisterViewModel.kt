@@ -67,6 +67,7 @@ class RegisterViewModel @Inject constructor(
             RegisterAction.OnRegisterClick -> onRegisterClick()
             RegisterAction.OnConsumeUserMessageEvent -> onConsumeUserMessageEvent()
             RegisterAction.OnConsumeLoginNavigationEvent -> onConsumeLoginNavigationEvent()
+            RegisterAction.OnConsumeVerificationNavigationEvent -> onConsumeVerificationNavigationEvent()
             RegisterAction.OnConsumeHomeNavigationEvent -> onConsumeHomeNavigationEvent()
         }
     }
@@ -105,7 +106,7 @@ class RegisterViewModel @Inject constructor(
 
     private fun onLoginClick() {
         logger.logLoginFromRegisterClick()
-        _uiState.update { it.copy(navigateToVerification = true) }
+        _uiState.update { it.copy(navigateToLogin = true) }
     }
 
     private fun onGoogleClick() {
@@ -218,6 +219,10 @@ class RegisterViewModel @Inject constructor(
     }
 
     private fun onConsumeLoginNavigationEvent() {
+        _uiState.update { it.copy(navigateToLogin = false) }
+    }
+
+    private fun onConsumeVerificationNavigationEvent() {
         _uiState.update { it.copy(navigateToVerification = false) }
     }
 

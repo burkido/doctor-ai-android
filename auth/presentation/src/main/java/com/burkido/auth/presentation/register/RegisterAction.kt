@@ -9,5 +9,6 @@ sealed interface RegisterAction {
     data object OnRegisterClick : RegisterAction
     data object OnConsumeUserMessageEvent : RegisterAction
     data object OnConsumeLoginNavigationEvent : RegisterAction
+    data object OnConsumeVerificationNavigationEvent : RegisterAction
     data object OnConsumeHomeNavigationEvent : RegisterAction
 }

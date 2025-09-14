@@ -20,7 +20,8 @@ fun NavController.navigateToRegister(
 }
 
 fun NavGraphBuilder.registerScreen(
-    onRegisterCompleted: () -> Unit,
+    onNavigateToLogin: () -> Unit,
+    onNavigateToVerification: () -> Unit,
     onNavigateToHome: () -> Unit
 ) {
     composable<RegisterRoute>(
@@ -31,7 +32,8 @@ fun NavGraphBuilder.registerScreen(
         )
     ) { _ ->
         RegisterScreen(
-            onNavigateToLogin = onRegisterCompleted,
+            onNavigateToLogin = onNavigateToLogin,
+            onNavigateToVerification = onNavigateToVerification,
             onNavigateToHome = onNavigateToHome
         )
     }

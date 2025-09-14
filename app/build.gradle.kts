@@ -14,8 +14,6 @@ android {
 
     signingConfigs {
         create("release") {
-            // For testing purposes - hardcoded values
-            // In production, use environment variables or a more secure approach
             storeFile = file("/path/to/keystore.jks")
             storePassword = "YOUR_KEYSTORE_PASSWORD"
             keyAlias = "key0"
@@ -34,7 +32,7 @@ android {
             signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
-            isDebuggable = false
+            isDebuggable = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
