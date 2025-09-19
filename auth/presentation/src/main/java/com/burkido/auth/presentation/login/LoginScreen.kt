@@ -86,7 +86,7 @@ fun LoginRoute(
 
     HandleOneTimeEventContent(
         state = state,
-        shouldRender = { it.userMessage != UiText.Empty },
+        condition = { it.userMessage != UiText.Empty },
         content = {
             MedicineAIDialog(
                 title = stringResource(id = R.string.error),
@@ -249,7 +249,7 @@ private fun LoginScreen(
     }
     HandleOneTimeEventContent(
         state = state,
-        shouldRender = { it.userMessage != UiText.Empty },
+        condition = { it.userMessage != UiText.Empty },
         content = {
             MedicineAIDialog(
                 title = stringResource(id = R.string.error),

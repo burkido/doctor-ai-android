@@ -40,39 +40,6 @@ internal fun Logger.logLoginFailure(errorMessage: String) =
         ),
     )
 
-internal fun Logger.logGoogleSignInAttempt() =
-    logEvent(
-        AnalyticsEvent(
-            type = Types.LOGIN,
-            extras = listOf(
-                Param(key = ParamKeys.METHOD, value = "google"),
-            ),
-        ),
-    )
-
-internal fun Logger.logGoogleSignInSuccess() =
-    logEvent(
-        AnalyticsEvent(
-            type = Types.LOGIN,
-            extras = listOf(
-                Param(key = ParamKeys.METHOD, value = "google"),
-                Param(key = ParamKeys.SUCCESS, value = "1"),
-            ),
-        ),
-    )
-
-internal fun Logger.logGoogleSignInFailure(errorMessage: String) =
-    logEvent(
-        AnalyticsEvent(
-            type = Types.LOGIN,
-            extras = listOf(
-                Param(key = ParamKeys.METHOD, value = "google"),
-                Param(key = ParamKeys.SUCCESS, value = "0"),
-                Param(key = ParamKeys.ERROR_MESSAGE, value = errorMessage),
-            ),
-        ),
-    )
-
 internal fun Logger.logAnonymousSignInAttempt() =
     logEvent(
         AnalyticsEvent(
@@ -162,42 +129,6 @@ internal fun Logger.logRegisterFailure(errorMessage: String, hasInviteCode: Bool
             type = Types.SIGN_UP,
             extras = listOf(
                 Param(key = ParamKeys.METHOD, value = "email"),
-                Param(key = ParamKeys.SUCCESS, value = "0"),
-                Param(key = ParamKeys.ERROR_MESSAGE, value = errorMessage),
-                Param(key = ParamKeys.HAS_INVITE_CODE, value = hasInviteCode.toString()),
-            ),
-        ),
-    )
-
-internal fun Logger.logGoogleRegisterAttempt(hasInviteCode: Boolean) =
-    logEvent(
-        AnalyticsEvent(
-            type = Types.SIGN_UP,
-            extras = listOf(
-                Param(key = ParamKeys.METHOD, value = "google"),
-                Param(key = ParamKeys.HAS_INVITE_CODE, value = hasInviteCode.toString()),
-            ),
-        ),
-    )
-
-internal fun Logger.logGoogleRegisterSuccess(hasInviteCode: Boolean) =
-    logEvent(
-        AnalyticsEvent(
-            type = Types.SIGN_UP,
-            extras = listOf(
-                Param(key = ParamKeys.METHOD, value = "google"),
-                Param(key = ParamKeys.SUCCESS, value = "1"),
-                Param(key = ParamKeys.HAS_INVITE_CODE, value = hasInviteCode.toString()),
-            ),
-        ),
-    )
-
-internal fun Logger.logGoogleRegisterFailure(errorMessage: String, hasInviteCode: Boolean) =
-    logEvent(
-        AnalyticsEvent(
-            type = Types.SIGN_UP,
-            extras = listOf(
-                Param(key = ParamKeys.METHOD, value = "google"),
                 Param(key = ParamKeys.SUCCESS, value = "0"),
                 Param(key = ParamKeys.ERROR_MESSAGE, value = errorMessage),
                 Param(key = ParamKeys.HAS_INVITE_CODE, value = hasInviteCode.toString()),

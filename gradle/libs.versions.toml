@@ -61,6 +61,7 @@ projectMinSdkVersion = "24"
 projectTargetSdkVersion = "36"
 projectCompileSdkVersion = "36"
 projectVersionCode = "13"
+firebaseCrashlyticsKtx = "20.0.1"
 
 [libraries]
 adapty-bom = { module = "io.adapty:adapty-bom", version.ref = "adaptyBom" }
@@ -150,6 +151,7 @@ firebase-crashlytics-gradlePlugin = { group = "com.google.firebase", name = "fir
 kotlin-gradlePlugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin" }
 ksp-gradlePlugin = { group = "com.google.devtools.ksp", name = "com.google.devtools.ksp.gradle.plugin", version.ref = "ksp" }
 room-gradlePlugin = { group = "androidx.room", name = "room-gradle-plugin", version.ref = "room" }
+firebase-crashlytics-ktx = { group = "com.google.firebase", name = "firebase-crashlytics-ktx", version.ref = "firebaseCrashlyticsKtx" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

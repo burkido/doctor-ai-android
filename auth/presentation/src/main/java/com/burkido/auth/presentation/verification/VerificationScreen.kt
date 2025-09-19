@@ -31,8 +31,8 @@ import com.burkido.presentation.ui.HandleOneTimeEventContent
 import com.burkido.presentation.ui.HandleOneTimeEventContentWithTimedDialog
 import com.burkido.presentation.ui.UiText
 import com.medicineai.auth.presentation.R
-import com.medicineai.core.analytics.TrackScreenViewEvent
 import com.medicineai.core.analytics.LocalAnalyticsHelper
+import com.medicineai.core.analytics.TrackScreenViewEvent
 
 @Composable
 fun VerificationScreen(
@@ -46,7 +46,7 @@ fun VerificationScreen(
 
     HandleOneTimeEventContentWithTimedDialog(
         state = state,
-        shouldRender = { it.verificationSuccess },
+        condition = { it.verificationSuccess },
         content = {
             VerificationSuccessDialog(
                 onDismiss = {  }
@@ -60,7 +60,7 @@ fun VerificationScreen(
 
     HandleOneTimeEventContentWithTimedDialog(
         state = state,
-        shouldRender = { it.resendSuccess },
+        condition = { it.resendSuccess },
         content = {
             CodeResendDialog(
                 isLoading = state.isLoading,
@@ -71,7 +71,7 @@ fun VerificationScreen(
 
     HandleOneTimeEventContent(
         state = state,
-        shouldRender = { it.userMessage != UiText.Empty },
+        condition = { it.userMessage != UiText.Empty },
         content = {
             MedicineAIDialog(
                 title = stringResource(id = R.string.error),

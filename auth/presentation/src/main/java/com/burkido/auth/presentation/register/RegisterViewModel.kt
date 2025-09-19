@@ -10,9 +10,6 @@ import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import com.burkido.auth.domain.AuthRepository
 import com.burkido.auth.domain.UserDataValidator
-import com.burkido.auth.presentation.extension.logGoogleRegisterAttempt
-import com.burkido.auth.presentation.extension.logGoogleRegisterFailure
-import com.burkido.auth.presentation.extension.logGoogleRegisterSuccess
 import com.burkido.auth.presentation.extension.logLoginFromRegisterClick
 import com.burkido.auth.presentation.extension.logRegisterAttempt
 import com.burkido.auth.presentation.extension.logRegisterFailure
@@ -110,16 +107,12 @@ class RegisterViewModel @Inject constructor(
     }
 
     private fun onGoogleClick() {
-        val hasInviteCode = _uiState.value.invitationCodeState.text.toString().trim().isNotEmpty()
-        logger.logGoogleRegisterAttempt(hasInviteCode)
-        
         viewModelScope.launch {
             val googleRegisterResult = authRepository.googleSignIn()
 
             // when can't get the account from google
             if (googleRegisterResult is Result.Failure) {
                 val errorMessage = googleRegisterResult.getServerErrorAsStringOrEmpty()
-                logger.logGoogleRegisterFailure(errorMessage, hasInviteCode)
                 _uiState.update { it.copy(userMessage = UiText.DynamicString(errorMessage)) }
                 return@launch
             }
@@ -137,7 +130,6 @@ class RegisterViewModel @Inject constructor(
             // when register failed somehow and user hasn't an account
             if (registerOverGoogleResult is Result.Failure) {
                 val errorMessage = registerOverGoogleResult.getServerErrorAsStringOrEmpty()
-                logger.logGoogleRegisterFailure(errorMessage, hasInviteCode)
                 _uiState.update {
                     it.copy(
                         isRegistering = false,
@@ -151,7 +143,6 @@ class RegisterViewModel @Inject constructor(
 
             if (loginOverGoogleResult is Result.Failure) {
                 val errorMessage = loginOverGoogleResult.getServerErrorAsStringOrEmpty()
-                logger.logGoogleRegisterFailure(errorMessage, hasInviteCode)
                 _uiState.update {
                     it.copy(
                         isRegistering = false,
@@ -162,7 +153,6 @@ class RegisterViewModel @Inject constructor(
             }
 
             // Registration and login successful
-            logger.logGoogleRegisterSuccess(hasInviteCode)
             userPreferences.setStartDestination("HOME")
             _uiState.update { it.copy(isRegistering = false, navigateToHome = true) }
         }

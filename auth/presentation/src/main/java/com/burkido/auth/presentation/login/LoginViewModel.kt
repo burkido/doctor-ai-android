@@ -11,9 +11,6 @@ import com.burkido.auth.presentation.extension.logAnonymousSignInAttempt
 import com.burkido.auth.presentation.extension.logAnonymousSignInFailure
 import com.burkido.auth.presentation.extension.logAnonymousSignInSuccess
 import com.burkido.auth.presentation.extension.logForgotPasswordClick
-import com.burkido.auth.presentation.extension.logGoogleSignInAttempt
-import com.burkido.auth.presentation.extension.logGoogleSignInFailure
-import com.burkido.auth.presentation.extension.logGoogleSignInSuccess
 import com.burkido.auth.presentation.extension.logLoginAttempt
 import com.burkido.auth.presentation.extension.logLoginFailure
 import com.burkido.auth.presentation.extension.logLoginSuccess
@@ -109,13 +106,10 @@ class LoginViewModel @Inject constructor(
 
     private fun onGoogleClick() {
         viewModelScope.launch {
-            logger.logGoogleSignInAttempt()
-            
             val googleLoginResult = authRepository.googleSignIn()
 
             if (googleLoginResult is Result.Failure) {
                 val errorMessage = googleLoginResult.getServerErrorAsStringOrEmpty()
-                logger.logGoogleSignInFailure(errorMessage)
                 _uiState.update { it.copy(userMessage = UiText.DynamicString(errorMessage)) }
                 return@launch
             }
@@ -125,14 +119,12 @@ class LoginViewModel @Inject constructor(
             val loginResult = authRepository.loginOverGoogle(googleLoginData.id, googleLoginData.email, googleLoginData.username)
 
             if (loginResult is Result.Success) {
-                logger.logGoogleSignInSuccess()
                 userPreferences.setStartDestination("HOME")
                 _uiState.update { it.copy(isGoogleLoading = false, navigateToHome = true) }
                 return@launch
             }
             
             val errorMessage = (loginResult as Result.Failure).getServerErrorAsStringOrEmpty()
-            logger.logGoogleSignInFailure(errorMessage)
             _uiState.update { 
                 it.copy(
                     isGoogleLoading = false, 

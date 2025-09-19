@@ -105,7 +105,7 @@ fun HomeRoute(
 
     HandleOneTimeEventContent(
         state = state.showErrorDialog,
-        shouldRender = { it },
+        condition = { it },
         content = {
             MedicineAIDialog(
                 title = stringResource(id = R.string.error),
@@ -117,7 +117,7 @@ fun HomeRoute(
 
     HandleOneTimeEventContent(
         state = state.showSuccessDialog,
-        shouldRender = { it },
+        condition = { it },
         content = {
             MedicineAIDialog(
                 title = stringResource(id = R.string.congratulations),

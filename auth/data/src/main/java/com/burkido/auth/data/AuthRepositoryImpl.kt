@@ -18,7 +18,6 @@ import com.burkido.core.network.post
 import com.burkido.core.network.postFormUrlEncoded
 import com.medicineai.core.analytics.Logger
 import io.ktor.client.HttpClient
-import timber.log.Timber
 import javax.inject.Inject
 
 class AuthRepositoryImpl @Inject constructor(
@@ -86,19 +85,28 @@ class AuthRepositoryImpl @Inject constructor(
                     remainingCredits = result.data.remainingCredits
                 )
             )
+        } else if (result is Result.Failure) {
+            val errorMessage = (result.error as? DataError.Network.Server)?.message.orEmpty()
+            logger.logGoogleSignInFailure(errorMessage)
         }
         return result.asEmptyDataResult()
     }
 
     override suspend fun googleSignIn(): Result<SocialLoginResult, DataError.Network> {
         return try {
+            logger.logGoogleSignInAttempt()
             googleAuthClient.connectSocialAccount()?.let { socialLoginResult ->
+                logger.logGoogleSignInSuccess()
                 Result.Success(socialLoginResult)
             } ?: run {
-                Result.Failure(DataError.Network.Server(message = "Google sign-in failed: No result returned"))
+                val errorMessage = "Google sign-in failed: No result returned"
+                logger.logGoogleSignInFailure(errorMessage)
+                Result.Failure(DataError.Network.Server(message = errorMessage))
             }
         } catch (e: Exception) {
-            Result.Failure(DataError.Network.Server(message = e.message ?: "Unknown error during Google sign-in"))
+            val errorMessage = e.message ?: "Unknown error during Google sign-in"
+            logger.logGoogleSignInFailure(errorMessage)
+            Result.Failure(DataError.Network.Server(message = errorMessage))
         }
     }
 
@@ -110,7 +118,6 @@ class AuthRepositoryImpl @Inject constructor(
         
         if (result is Result.Success) {
             handleAdaptyIdentify(result.data.userId, "Anonymous login successful, Adapty identify failed.")
-            Timber.d("[AUTH] Anonymous login successful, userId: ${result.data.userId} accessToken: ${result.data.accessToken}")
             saveAuthInfo(
                 AuthInfo(
                     accessToken = result.data.accessToken,
@@ -164,6 +171,9 @@ class AuthRepositoryImpl @Inject constructor(
         inviteCode: String?,
         inviterId: String?
     ): EmptyDataResult<DataError.Network> {
+        val hasInviteCode = !inviteCode.isNullOrEmpty()
+        logger.logGoogleRegisterAttempt(hasInviteCode)
+        
         val result = httpClient.post<RegisterOverGoogleRequest, GoogleRegisterResponse>(
             route = "auth/register-google",
             body = RegisterOverGoogleRequest(
@@ -175,6 +185,7 @@ class AuthRepositoryImpl @Inject constructor(
             )
         )
         if (result is Result.Success) {
+            logger.logGoogleRegisterSuccess(hasInviteCode)
             handleAdaptyIdentify(result.data.userId, "Google registration successful, Adapty identify failed.")
             saveAuthInfo(
                 AuthInfo(
@@ -186,6 +197,9 @@ class AuthRepositoryImpl @Inject constructor(
                     remainingCredits = result.data.remainingCredits
                 )
             )
+        } else if (result is Result.Failure) {
+            val errorMessage = (result.error as? DataError.Network.Server)?.message.orEmpty()
+            logger.logGoogleRegisterFailure(errorMessage, hasInviteCode)
         }
         return result.asEmptyDataResult()
     }

@@ -27,7 +27,6 @@ import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -82,7 +81,7 @@ fun ChatScreen(
 
     HandleOneTimeEventContent(
         state = state,
-        shouldRender = { it.showMedicalWarning },
+        condition = { it.showMedicalWarning },
         content = {
             ImportantMedicalWarningDialog(onDismiss = { viewModel.onAction(ChatAction.OnConsumeMedicalWarning) })
         }
@@ -97,7 +96,7 @@ fun ChatScreen(
 
     HandleOneTimeEventContent(
         state = state,
-        shouldRender = { it.userMessage != UiText.Empty },
+        condition = { it.userMessage != UiText.Empty },
         content = {
             MedicineAIDialog(
                 title = stringResource(id = R.string.error),

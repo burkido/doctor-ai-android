@@ -30,10 +30,10 @@ fun <T> HandleOneTimeEvent(
 @Composable
 fun <T> HandleOneTimeEventContent(
     state: T,
-    shouldRender: (T) -> Boolean,
+    condition: (T) -> Boolean,
     content: @Composable () -> Unit,
 ) {
-    if (shouldRender(state)) {
+    if (condition(state)) {
         content()
     }
 }
@@ -41,22 +41,22 @@ fun <T> HandleOneTimeEventContent(
 @Composable
 fun <T> HandleOneTimeEventContentWithTimedDialog(
     state: T,
-    shouldRender: (T) -> Boolean,
+    condition: (T) -> Boolean,
     durationMillis: Long = 2000L,
     content: @Composable () -> Unit,
-    onTimerComplete: (() -> Unit)? = null
+    onTimerComplete: () -> Unit = { },
 ) {
     var shouldShow by remember { mutableStateOf(false) }
 
     LaunchedEffect(state) {
-        shouldShow = shouldRender(state)
+        shouldShow = condition(state)
     }
 
     LaunchedEffect(key1 = state) {
         if (shouldShow) {
             delay(durationMillis)
             shouldShow = false
-            onTimerComplete?.invoke()
+            onTimerComplete.invoke()
         }
     }
 

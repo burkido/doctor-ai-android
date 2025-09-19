@@ -10,7 +10,6 @@ import com.burkido.core.domain.result.Result
 import com.medicineai.paywall.domain.PaywallRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.async
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.onStart
@@ -28,12 +27,16 @@ class MainViewModel @Inject constructor(
     private val secureDataStore: SecureAuthDatastoreProvider
 ) : ViewModel() {
 
+    init {
+        Timber.d("[Reinitializing Bug] MainViewModel initialized")
+    }
+
     private val _uiState = MutableStateFlow(MainState())
     val uiState = _uiState
         .onStart { fetchInitialData() }
         .stateIn(
             scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(stopTimeoutMillis = 5_000),
+            started = SharingStarted.Lazily,
             initialValue = MainState()
         )
 
@@ -75,18 +78,23 @@ class MainViewModel @Inject constructor(
                 }
             } else {
                 val anonLoginResult = authRepository.anonymousLogin()
+                val startDestination = if (anonLoginResult is Result.Success) {
+                    val updatedAuthInfo = secureDataStore.readValue()
+                    if (updatedAuthInfo.isPremium) "HOME" else "PAYWALL"
+                } else "LOGIN"
 
                 _uiState.update {
                     it.copy(
-                        startDestination = if (anonLoginResult is Result.Success) {
-                            // After anonymous login, check if user is premium
-                            val updatedAuthInfo = secureDataStore.readValue()
-                            if (updatedAuthInfo.isPremium) "HOME" else "PAYWALL"
-                        } else "LOGIN",
+                        startDestination = startDestination,
                         isCheckingAuth = false
                     )
                 }
             }
         }
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        Timber.d("[Reinitializing Bug] onCleared called in MainViewModel")
     }
 }

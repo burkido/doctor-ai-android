@@ -46,7 +46,7 @@ class GoogleAuthClient @Inject constructor(
                     email = authResult.user?.email.orEmpty(),
                     username = authResult.user?.displayName.orEmpty()
                 )
-            } catch (e: GoogleIdTokenParsingException) {
+            } catch (_: GoogleIdTokenParsingException) {
                 null
             }
         } else {
