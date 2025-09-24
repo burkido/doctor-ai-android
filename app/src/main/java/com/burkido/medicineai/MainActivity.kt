@@ -49,7 +49,6 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        Timber.d("[Reinitializing Bug] onCreate called in MainActivity")
         installSplashScreen().apply {
             setKeepOnScreenCondition { viewModel.uiState.value.isCheckingAuth }
         }
@@ -114,25 +113,5 @@ class MainActivity : ComponentActivity() {
         if (uri != null && intent.action == Intent.ACTION_VIEW) {
             deepLinkUri.value = uri
         }
-    }
-
-    override fun onPause() {
-        super.onPause()
-        Timber.d("[Reinitializing Bug] onPause called in MainActivity")
-    }
-
-    override fun onDestroy() {
-        super.onDestroy()
-        Timber.d("[Reinitializing Bug] onDestroy called in MainActivity")
-    }
-
-    override fun onResume() {
-        super.onResume()
-        Timber.d("[Reinitializing Bug] onResume called in MainActivity")
-    }
-
-    override fun onCreate(savedInstanceState: Bundle?, persistentState: PersistableBundle?) {
-        super.onCreate(savedInstanceState, persistentState)
-        Timber.d("[Reinitializing Bug] onCreate called in MainActivity")
     }
 }
