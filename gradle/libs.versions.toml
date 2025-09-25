@@ -1,6 +1,6 @@
 [versions]
 activityCompose = "1.10.1"
-adaptyBom = "3.10.0"
+adaptyBom = "3.11.0"
 agp = "8.12.0"
 androidTools = "31.12.0"
 androidxHiltNavigationCompose = "1.2.0"
@@ -60,7 +60,7 @@ projectVersionName = "1.0.4"
 projectMinSdkVersion = "24"
 projectTargetSdkVersion = "36"
 projectCompileSdkVersion = "36"
-projectVersionCode = "15"
+projectVersionCode = "16"
 
 [libraries]
 adapty-bom = { module = "io.adapty:adapty-bom", version.ref = "adaptyBom" }

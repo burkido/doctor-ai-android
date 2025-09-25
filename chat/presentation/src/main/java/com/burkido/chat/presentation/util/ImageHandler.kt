@@ -3,6 +3,8 @@ package com.burkido.chat.presentation.util
 import android.content.Context
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -71,7 +73,7 @@ fun rememberCameraLauncher(
     imageHandler: ImageHandler,
     onImageCaptured: (Uri) -> Unit,
     onError: () -> Unit = {}
-): androidx.activity.result.ActivityResultLauncher<Uri> {
+): ActivityResultLauncher<Uri> {
     return rememberLauncherForActivityResult(
         contract = ActivityResultContracts.TakePicture()
     ) { success ->
@@ -89,9 +91,9 @@ fun rememberCameraLauncher(
 fun rememberGalleryLauncher(
     onImageSelected: (Uri) -> Unit,
     onError: () -> Unit = {}
-): androidx.activity.result.ActivityResultLauncher<String> {
+): ActivityResultLauncher<PickVisualMediaRequest> {
     return rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.GetContent()
+        contract = ActivityResultContracts.PickVisualMedia()
     ) { uri ->
         if (uri != null) {
             onImageSelected(uri)

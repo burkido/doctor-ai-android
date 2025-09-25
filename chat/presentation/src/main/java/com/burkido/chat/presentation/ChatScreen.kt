@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -283,7 +284,11 @@ private fun ChatContent(
                 }
             },
             onGalleryClick = {
-                galleryLauncher.launch("image/*")
+                galleryLauncher.launch(
+                    PickVisualMediaRequest.Builder()
+                        .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                        .build()
+                )
             }
         )
 
@@ -388,19 +393,6 @@ private fun BottomSheets(
         onCameraClick = onCameraClick,
         onGalleryClick = onGalleryClick
     )
-}
-
-@Composable
-private fun ChatDialogs(
-    state: ChatState,
-    onAction: (ChatAction) -> Unit
-) {
-    if (state.showCameraPermissionRationale) {
-        CameraPermissionRationaleDialog(
-            onDismiss = { onAction(ChatAction.OnDismissCameraRationaleDialog) },
-            onConfirm = { onAction(ChatAction.OnDismissCameraRationaleDialog) }
-        )
-    }
 }
 
 @Composable
