@@ -99,14 +99,10 @@ class AuthRepositoryImpl @Inject constructor(
                 logger.logGoogleSignInSuccess()
                 Result.Success(socialLoginResult)
             } ?: run {
-                val errorMessage = "Google sign-in failed: No result returned"
-                logger.logGoogleSignInFailure(errorMessage)
-                Result.Failure(DataError.Network.Server(message = errorMessage))
+                Result.Failure(DataError.Network.Server(message = "Google sign-in failed: No result returned"))
             }
         } catch (e: Exception) {
-            val errorMessage = e.message ?: "Unknown error during Google sign-in"
-            logger.logGoogleSignInFailure(errorMessage)
-            Result.Failure(DataError.Network.Server(message = errorMessage))
+            Result.Failure(DataError.Network.Server(message = e.message ?: "Unknown error during Google sign-in"))
         }
     }
 
