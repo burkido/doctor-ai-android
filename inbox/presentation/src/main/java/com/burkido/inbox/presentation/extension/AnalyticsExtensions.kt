@@ -84,27 +84,6 @@ internal fun Logger.logDeleteChats(count: Int, chatTitles: List<String>) =
         ),
     )
 
-internal fun Logger.logAdImpression(position: Int) =
-    logEvent(
-        AnalyticsEvent(
-            type = "inbox_ad_impression",
-            extras = listOf(
-                Param(key = "position", value = position.toString()),
-            ),
-        ),
-    )
-
-internal fun Logger.logAdLoadFailure(position: Int, errorMessage: String) =
-    logEvent(
-        AnalyticsEvent(
-            type = "inbox_ad_load_failure",
-            extras = listOf(
-                Param(key = "position", value = position.toString()),
-                Param(key = "error", value = errorMessage),
-            ),
-        ),
-    )
-
 internal fun Logger.logBackPressed(isSelectionMode: Boolean) =
     logEvent(
         AnalyticsEvent(
