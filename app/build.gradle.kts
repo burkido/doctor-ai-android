@@ -14,8 +14,6 @@ android {
 
     signingConfigs {
         create("release") {
-            // For testing purposes - hardcoded values
-            // In production, use environment variables or a more secure approach
             storeFile = file("/path/to/keystore.jks")
             storePassword = "YOUR_KEYSTORE_PASSWORD"
             keyAlias = "key0"
