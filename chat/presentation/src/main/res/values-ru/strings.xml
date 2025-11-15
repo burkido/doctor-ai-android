@@ -4,7 +4,7 @@
     <string name="now">Сейчас</string>
     <string name="credit_over_title">Кредиты закончились</string>
     <string name="credit_over_description">Если вы хотите увидеть ответ, вы можете посмотреть рекламу, нажав на кнопку ниже. Также, приобретение подписки позволяет вам общаться, как вы хотите, и убирает рекламу.</string>
-    <string name="primary_text_credit_over_label">Смотрите рекламу, чтобы получить 3 кредита</string>
+    <string name="primary_text_credit_over_label">Смотрите рекламу, чтобы получить 2 кредита</string>
     <string name="secondary_text_credit_over_label">Получить подписку</string>
     <string name="thinking">Думаю</string>
     <string name="message_saving_error">Произошла неизвестная ошибка при сохранении сообщения.</string>
@@ -34,5 +34,23 @@
     <string name="cd_previous_search_result">Перейти к предыдущему результату поиска</string>
     <string name="no_results">Нет результатов</string>
     <string name="display_msg_with_credit">У вас есть %1$s доступных кредитов. Вы можете нажать здесь, чтобы отобразить сообщение, используя 1 кредит.</string>
-    <string name="important_notice">Important Notice</string>
+    <string name="important_notice">Важное уведомление</string>
+    <string name="select_image_source">Извлечь текст из изображения</string>
+    <string name="select_image_source_description">Сделайте или выберите фото для захвата текста. Идеально подходит для вопросов, заметок или документов.</string>
+    <string name="camera">Камера</string>
+    <string name="gallery">Галерея</string>
+    <string name="take_photo">Сделать фото</string>
+    <string name="choose_photo">Выбрать фото</string>
+    <string name="text_extraction_failed">Не удалось извлечь текст из изображения. Пожалуйста, попробуйте еще раз.</string>
+    <string name="no_text_found">Текст в изображении не найден. Пожалуйста, попробуйте другое изображение.</string>
+    <string name="camera_permission_required_title">Требуется разрешение камеры</string>
+    <string name="camera_permission_required_description">Для съемки фотографий для извлечения текста нам нужен доступ к вашей камере. Это разрешение необходимо для захвата изображений, которые будут обработаны для распознавания текста.</string>
+    <string name="camera_permission_required_confirm_text">Предоставить разрешение</string>
+    <string name="camera_permission_required_cancel_text">Отмена</string>
+    <string name="crop_image">Обрезать изображение</string>
+    <string name="crop_image_title">Обрезать изображение</string>
+    <string name="crop_image_description">Выберите часть изображения, содержащую текст, который вы хотите извлечь.</string>
+    <string name="crop_image_placeholder">Интерфейс обрезки изображения появится здесь</string>
+    <string name="cancel">Отмена</string>
+    <string name="error">Ошибка</string>
 </resources>

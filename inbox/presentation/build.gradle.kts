@@ -9,15 +9,7 @@ android {
 }
 
 dependencies {
-    implementation(libs.coil.compose)
     implementation(libs.kotlinx.serialization.json)
-    implementation(libs.play.services.ads)
-    implementation(libs.timber)
-
-    implementation(projects.core.datastore)
-    implementation(projects.core.domain)
-
-    implementation(projects.ad.domain)
 
     implementation(projects.inbox.domain)
 }

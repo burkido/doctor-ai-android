@@ -29,33 +29,8 @@ import com.burkido.home.presentation.model.ExploreTopicItemUi
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.burkido.presentation.ui.LoadingContainer
+import com.burkido.presentation.ui.UiText
 import com.medicineai.home.presentation.R
-
-@Composable
-fun ExploreTopics(
-    modifier: Modifier = Modifier,
-    items: List<ExploreTopicItemUi>,
-    isLoading: Boolean,
-    onClick: (String) -> Unit
-) {
-    Column(
-        modifier = modifier.fillMaxWidth()
-    ) {
-        Text(
-            text = stringResource(R.string.explore),
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.padding(bottom = MaterialTheme.spacing.small)
-        )
-
-        LazyVerticalGrid(
-            columns = GridCells.Adaptive(minSize = 128.dp),
-        ) {
-            items(items) { item ->
-                ExploreTopicItem(item, isLoading, onClick = { onClick(item.title) })
-            }
-        }
-    }
-}
 
 @Composable
 fun ExploreTopicItem(
@@ -74,7 +49,6 @@ fun ExploreTopicItem(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(140.dp)
                 .background(MaterialTheme.colorScheme.surfaceContainer)
                 .clickable { onClick() }
                 .padding(MaterialTheme.spacing.medium),
@@ -82,7 +56,7 @@ fun ExploreTopicItem(
         ) {
             Icon(
                 imageVector = ImageVector.vectorResource(id = item.icon),
-                contentDescription = item.title,
+                contentDescription = item.title.asString(),
                 tint = MaterialTheme.colorScheme.onBackground,
                 modifier = Modifier.size(32.dp)
             )
@@ -90,7 +64,7 @@ fun ExploreTopicItem(
             Spacer(modifier = Modifier.height(MaterialTheme.spacing.small))
             
             Text(
-                text = item.title,
+                text = item.title.asString(),
                 color = MaterialTheme.colorScheme.onBackground,
                 textAlign = TextAlign.Center,
                 style = MaterialTheme.typography.titleSmall,
@@ -106,9 +80,8 @@ fun ExploreTopicItem(
                 color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f),
                 textAlign = TextAlign.Center,
                 style = MaterialTheme.typography.bodySmall,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f), // Takes remaining space
+                modifier = Modifier.fillMaxWidth(),
+                minLines = 3,
                 maxLines = 3,
                 overflow = TextOverflow.Ellipsis
             )
@@ -121,29 +94,36 @@ fun ExploreTopicItem(
 fun ExploreTopicsPreview() {
     val sampleItems = listOf(
         ExploreTopicItemUi(
-            title = "Biochemistry",
+            title = UiText.StringResource(R.string.biochemistry_title),
             topic = "Biochemistry",
             description = R.string.biochemistry_description,
             icon = R.drawable.ic_outline_bolt_24
         ),
         ExploreTopicItemUi(
-            title = "Neurology",
+            title = UiText.StringResource(R.string.neurology_title),
             topic = "Neurology",
             description = R.string.neurology_description,
             icon = R.drawable.ic_outline_bolt_24
         ),
         ExploreTopicItemUi(
-            title = "Pathology",
+            title = UiText.StringResource(R.string.pathology_title),
             topic = "Pathology",
             description = R.string.pathology_description,
             icon = R.drawable.ic_outline_bolt_24
         )
     )
     MedicineAITheme {
-        ExploreTopics(
-            items = sampleItems,
-            isLoading = false,
-            onClick = {}
-        )
+        LazyVerticalGrid(
+            columns = GridCells.Fixed(2),
+            modifier = Modifier.padding(MaterialTheme.spacing.medium)
+        ) {
+            items(sampleItems) { item ->
+                ExploreTopicItem(
+                    item = item,
+                    isLoading = false,
+                    onClick = {}
+                )
+            }
+        }
     }
 }

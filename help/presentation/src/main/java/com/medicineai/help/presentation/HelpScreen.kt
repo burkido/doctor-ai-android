@@ -68,7 +68,7 @@ fun HelpScreen(
 
         HandleOneTimeEventContent(
             state = state,
-            shouldRender = { it.showSuccessDialog },
+            condition = { it.showSuccessDialog },
             content = {
                 MedicineAIDialog(
                     title = stringResource(id = R.string.feedback_success_title),

@@ -10,12 +10,12 @@ android {
 
 dependencies {
     implementation(libs.kotlinx.serialization.json)
-    implementation(libs.play.services.ads)
+    implementation(libs.play.review)
+    implementation(libs.play.review.ktx)
 
     implementation(projects.core.domain)
 
     implementation(projects.paywall)
 
-    implementation(projects.ad.domain)
     implementation(projects.home.domain)
 }

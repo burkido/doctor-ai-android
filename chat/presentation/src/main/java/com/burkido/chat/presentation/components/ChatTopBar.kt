@@ -36,11 +36,40 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import com.burkido.chat.presentation.ChatAction
+import com.burkido.chat.presentation.ChatState
 import com.burkido.chat.presentation.type.TopBarState
 import com.burkido.presentation.designsystem.components.background.solarFlareShaderBackground
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.medicineai.chat.presentation.R
+
+@Composable
+fun ChatTopAppBar(
+    state: ChatState,
+    onAction: (ChatAction) -> Unit,
+) {
+    ChatTopBar(
+        topicTitle = state.chatTitle,
+        selectedCount = state.selectedMessageIds.size,
+        topBarState = state.topBarState,
+        onBackClick = { onAction(ChatAction.OnBackClick) },
+        onRenameClick = { onAction(ChatAction.OnRenameClick) },
+        onDeleteChatClick = { onAction(ChatAction.OnDeleteChatClick) },
+        onNewChatClick = { onAction(ChatAction.OnNewChatClick) },
+        onSearchClick = { onAction(ChatAction.OnSearchClick) },
+        onSearchQueryChanged = { query -> onAction(ChatAction.OnSearchQueryChanged(query)) },
+        onNextSearchResult = { onAction(ChatAction.OnNextSearchResult) },
+        onPreviousSearchResult = { onAction(ChatAction.OnPreviousSearchResult) },
+        onSearchClosed = { onAction(ChatAction.OnSearchClosed) },
+        searchQuery = state.searchQuery,
+        searchResultCount = state.searchResultCount,
+        currentSearchResultIndex = state.currentSearchResultIndex,
+        isSearchActive = state.isSearchActive,
+        onDeleteSelectedMessages = { onAction(ChatAction.OnDeleteSelectedMessages(state.selectedMessageIds)) },
+        onClearSelection = { onAction(ChatAction.OnClearSelections) }
+    )
+}
 
 /**
  * Main ChatTopBar composable that determines which specific TopBar to display based on the current state

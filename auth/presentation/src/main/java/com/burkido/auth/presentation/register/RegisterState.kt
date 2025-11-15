@@ -38,6 +38,7 @@ data class RegisterState(
     val isRegisterEnabled: Boolean = false,
     // Events
     val userMessage: UiText = UiText.Empty,
+    val navigateToLogin: Boolean = false,
     val navigateToVerification: Boolean = false,
     val navigateToHome: Boolean = false
 )

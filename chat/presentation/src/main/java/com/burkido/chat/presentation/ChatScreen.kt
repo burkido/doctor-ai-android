@@ -1,6 +1,13 @@
 package com.burkido.chat.presentation
 
+import android.Manifest
+import android.content.Context
+import android.content.pm.PackageManager
+import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,6 +20,7 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -21,28 +29,37 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.burkido.chat.presentation.components.AdHandler
-import com.burkido.chat.presentation.components.AnimatedBlurryText
 import com.burkido.chat.presentation.components.BottomSheetHandler
 import com.burkido.chat.presentation.components.ChatMessages
 import com.burkido.chat.presentation.components.ChatRenameBottomSheet
-import com.burkido.chat.presentation.components.ChatTopBar
+import com.burkido.chat.presentation.components.ChatTopAppBar
 import com.burkido.chat.presentation.components.CreditOverBottomSheet
+import com.burkido.chat.presentation.components.ImageCropperDialog
+import com.burkido.chat.presentation.components.ImageSelectionBottomSheet
 import com.burkido.chat.presentation.components.ImportantMedicalWarningDialog
+import com.burkido.chat.presentation.components.LoadingIndicator
 import com.burkido.chat.presentation.components.UserInput
 import com.burkido.chat.presentation.components.rememberAdHandler
 import com.burkido.chat.presentation.components.rememberBottomSheetHandler
+import com.burkido.chat.presentation.util.rememberCameraLauncher
+import com.burkido.chat.presentation.util.rememberGalleryLauncher
+import com.burkido.chat.presentation.util.rememberImageHandler
+import com.burkido.presentation.designsystem.components.ConfirmDialog
+import com.burkido.presentation.designsystem.components.MedicineAIDialog
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
-import com.burkido.presentation.designsystem.theme.spacing
 import com.burkido.presentation.ui.HandleOneTimeEvent
 import com.burkido.presentation.ui.HandleOneTimeEventContent
+import com.burkido.presentation.ui.UiText
 import com.medicineai.chat.presentation.R
 import com.medicineai.core.analytics.TrackScreenViewEvent
-import timber.log.Timber
 
 @Composable
 fun ChatScreen(
@@ -65,7 +82,7 @@ fun ChatScreen(
 
     HandleOneTimeEventContent(
         state = state,
-        shouldRender = { it.showMedicalWarning },
+        condition = { it.showMedicalWarning },
         content = {
             ImportantMedicalWarningDialog(onDismiss = { viewModel.onAction(ChatAction.OnConsumeMedicalWarning) })
         }
@@ -76,6 +93,18 @@ fun ChatScreen(
         condition = { it.navigateToUpgrade },
         onEvent = onNavigateToPaywall,
         onClear = { viewModel.onAction(ChatAction.OnConsumeNavigateToUpgrade) }
+    )
+
+    HandleOneTimeEventContent(
+        state = state,
+        condition = { it.userMessage != UiText.Empty },
+        content = {
+            MedicineAIDialog(
+                title = stringResource(id = R.string.error),
+                onDismiss = { viewModel.onAction(ChatAction.OnConsumeUserMessage) },
+                description = state.userMessage.asString(),
+            )
+        }
     )
 
     LaunchedEffect(hasPurchased) {
@@ -160,43 +189,50 @@ private fun ChatScreen(
 }
 
 @Composable
-private fun ChatTopAppBar(
-    state: ChatState,
-    onAction: (ChatAction) -> Unit,
-) {
-    ChatTopBar(
-        topicTitle = state.chatTitle,
-        selectedCount = state.selectedMessageIds.size,
-        topBarState = state.topBarState,
-        onBackClick = { onAction(ChatAction.OnBackClick) },
-        onRenameClick = { onAction(ChatAction.OnRenameClick) },
-        onDeleteChatClick = { onAction(ChatAction.OnDeleteChatClick) },
-        onNewChatClick = { onAction(ChatAction.OnNewChatClick) },
-        onSearchClick = { onAction(ChatAction.OnSearchClick) },
-        onSearchQueryChanged = { query -> onAction(ChatAction.OnSearchQueryChanged(query)) },
-        onNextSearchResult = { onAction(ChatAction.OnNextSearchResult) },
-        onPreviousSearchResult = { onAction(ChatAction.OnPreviousSearchResult) },
-        onSearchClosed = { onAction(ChatAction.OnSearchClosed) },
-        searchQuery = state.searchQuery,
-        searchResultCount = state.searchResultCount,
-        currentSearchResultIndex = state.currentSearchResultIndex,
-        isSearchActive = state.isSearchActive,
-        onDeleteSelectedMessages = {
-            onAction(ChatAction.OnDeleteSelectedMessages(state.selectedMessageIds))
-        },
-        onClearSelection = { onAction(ChatAction.OnClearSelections) }
-    )
-}
-
-@Composable
 private fun ChatContent(
     modifier: Modifier,
     state: ChatState,
-    listState: androidx.compose.foundation.lazy.LazyListState,
+    listState: LazyListState,
     onAction: (ChatAction) -> Unit,
     bottomSheetHandler: BottomSheetHandler,
     adHandler: AdHandler
 ) {
+    val context = LocalContext.current
+    val imageHandler = rememberImageHandler()
+
+    val cameraLauncher = rememberCameraLauncher(
+        imageHandler = imageHandler,
+        onImageCaptured = { uri ->
+            onAction(ChatAction.OnImageCaptured(uri))
+        },
+        onError = {
+            imageHandler.cleanup()
+        }
+    )
+
+    val galleryLauncher = rememberGalleryLauncher(
+        onImageSelected = { uri ->
+            onAction(ChatAction.OnImageSelectedFromGallery(uri))
+        }
+    )
+
+    val cameraPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) {
+            cameraLauncher.launch(imageHandler.createTempImageUri())
+        } else {
+            val activity = context as ComponentActivity
+            val showCameraPermissionRationale = activity.shouldShowCameraPermissionRationale()
+            onAction(
+                ChatAction.SubmitCameraPermissionInfo(
+                    isGranted = false,
+                    showCameraPermissionRationale = showCameraPermissionRationale
+                )
+            )
+        }
+    }
+
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -225,24 +261,65 @@ private fun ChatContent(
                 .navigationBarsPadding()
                 .imePadding(),
             userInputState = state.messageState,
+            enabled = state.isCreditSufficient,
             onClickSendMessage = {
                 onAction(ChatAction.OnSendMessage(state.messageState.text.toString()))
             },
+            onDocumentScannerClick = {
+                bottomSheetHandler.showImageSelectionBottomSheet()
+            }
         )
 
         BottomSheets(
             state = state,
             bottomSheetHandler = bottomSheetHandler,
             onAction = onAction,
-            onWatchAdsClick = { adHandler.showAd() }
+            onWatchAdsClick = { adHandler.showAd() },
+            onCameraClick = {
+                if (context.hasCameraPermission()) {
+                    val uri = imageHandler.createTempImageUri()
+                    cameraLauncher.launch(uri)
+                } else {
+                    cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
+                }
+            },
+            onGalleryClick = {
+                galleryLauncher.launch(
+                    PickVisualMediaRequest.Builder()
+                        .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                        .build()
+                )
+            }
         )
+
+        if (state.showCameraPermissionRationale) {
+            CameraPermissionRationaleDialog(
+                onDismiss = { onAction(ChatAction.OnDismissCameraRationaleDialog) },
+                onConfirm = {
+                    onAction(ChatAction.OnDismissCameraRationaleDialog)
+                    cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
+                }
+            )
+        }
+
+        if (state.showImageCropper) {
+            ImageCropperDialog(
+                imageUri = state.imageUriForCropping,
+                onImageCropped = { croppedUri ->
+                    onAction(ChatAction.OnImageCropped(croppedUri))
+                },
+                onCropCancelled = {
+                    onAction(ChatAction.OnCropCancelled)
+                }
+            )
+        }
     }
 }
 
 @Composable
 private fun MessagesList(
     state: ChatState,
-    listState: androidx.compose.foundation.lazy.LazyListState,
+    listState: LazyListState,
     onAction: (ChatAction) -> Unit,
     onWatchAdsClick: (Long) -> Unit
 ) {
@@ -282,22 +359,13 @@ private fun MessagesList(
 }
 
 @Composable
-private fun LoadingIndicator() {
-    AnimatedBlurryText(
-        text = stringResource(R.string.thinking),
-        modifier = Modifier.padding(
-            horizontal = MaterialTheme.spacing.medium,
-            vertical = MaterialTheme.spacing.small
-        )
-    )
-}
-
-@Composable
 private fun BottomSheets(
     state: ChatState,
     bottomSheetHandler: BottomSheetHandler,
     onAction: (ChatAction) -> Unit,
-    onWatchAdsClick: () -> Unit
+    onWatchAdsClick: () -> Unit,
+    onCameraClick: () -> Unit,
+    onGalleryClick: () -> Unit
 ) {
     CreditOverBottomSheet(
         isExpanded = bottomSheetHandler.isCreditBottomSheetExpanded,
@@ -317,6 +385,28 @@ private fun BottomSheets(
             bottomSheetHandler.hideChatRenameBottomSheet()
         },
         renameInputState = state.updatableChatTitleState
+    )
+
+    ImageSelectionBottomSheet(
+        isExpanded = bottomSheetHandler.isImageSelectionBottomSheetExpanded,
+        onDismiss = { bottomSheetHandler.hideImageSelectionBottomSheet() },
+        onCameraClick = onCameraClick,
+        onGalleryClick = onGalleryClick
+    )
+}
+
+@Composable
+private fun CameraPermissionRationaleDialog(
+    onDismiss: () -> Unit,
+    onConfirm: () -> Unit
+) {
+    ConfirmDialog(
+        title = stringResource(R.string.camera_permission_required_title),
+        description = stringResource(R.string.camera_permission_required_description),
+        confirmText = stringResource(R.string.camera_permission_required_confirm_text),
+        cancelText = stringResource(R.string.camera_permission_required_cancel_text),
+        onConfirm = onConfirm,
+        onDismiss = onDismiss
     )
 }
 
@@ -379,4 +469,18 @@ fun ChatScreenPreview() {
             onAction = {}
         )
     }
+}
+
+fun Context.hasCameraPermission(): Boolean {
+    return ContextCompat.checkSelfPermission(
+        this,
+        Manifest.permission.CAMERA
+    ) == PackageManager.PERMISSION_GRANTED
+}
+
+fun ComponentActivity.shouldShowCameraPermissionRationale(): Boolean {
+    return ActivityCompat.shouldShowRequestPermissionRationale(
+        this,
+        Manifest.permission.CAMERA
+    )
 }

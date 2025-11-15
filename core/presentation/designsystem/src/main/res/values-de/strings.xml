@@ -15,5 +15,7 @@
     <string name="today">Heute</string>
     <string name="yesterday">Gestern</string>
     <string name="common_error_description">Etwas ist schief gelaufen. Bitte versuchen Sie es später erneut.</string>
+    <string name="confirm">Confirm</string>
+    <string name="cancel">Cancel</string>
     <!-- Preview -->
 </resources>

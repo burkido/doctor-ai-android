@@ -4,7 +4,6 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -35,7 +34,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
@@ -44,6 +42,9 @@ import com.burkido.presentation.designsystem.theme.BoltIcon
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
 import com.burkido.presentation.ui.conditional
+import com.halilibo.richtext.commonmark.CommonmarkAstNodeParser
+import com.halilibo.richtext.markdown.BasicMarkdown
+import com.halilibo.richtext.ui.material3.RichText
 import com.medicineai.chat.presentation.R
 import com.skydoves.cloudy.cloudy
 import kotlinx.coroutines.delay
@@ -103,28 +104,23 @@ fun GeneralMessage(
                         .padding(end = MaterialTheme.spacing.small)
                         .conditional(
                             condition = !isCreditSufficient && isLastAssistantMessage,
-                            ifTrue = {
-                                cloudy(radius = 20)
-                                    .clip(MaterialTheme.shapes.small)
-                            },
+                            ifTrue = { cloudy(radius = 20).clip(MaterialTheme.shapes.small) },
                         )
                 )
             } else {
-                Text(
-                    text = content,
-                    style = MaterialTheme.typography.bodyMedium,
+                RichText(
                     modifier = Modifier
                         .weight(1f)
                         .padding(end = MaterialTheme.spacing.small)
                         .conditional(
                             condition = !isCreditSufficient && isLastAssistantMessage,
-                            ifTrue = {
-                                cloudy(radius = 20)
-                                    .clip(MaterialTheme.shapes.small)
-                            },
-                        ),
-                    color = textColor
-                )
+                            ifTrue = { cloudy(radius = 20).clip(MaterialTheme.shapes.small) },
+                        )
+                ) {
+                    val parser = remember { CommonmarkAstNodeParser() }
+                    val astNode = remember(parser) { parser.parse(content) }
+                    BasicMarkdown(astNode)
+                }
             }
 
             Text(
@@ -248,7 +244,10 @@ fun GeneralMessage(
                             modifier = Modifier.size(16.dp)
                         )
                         Text(
-                            text = stringResource(R.string.display_msg_with_credit, remainingCredit),
+                            text = stringResource(
+                                R.string.display_msg_with_credit,
+                                remainingCredit
+                            ),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center,
@@ -269,15 +268,26 @@ fun GeneralMessage(
 
 @PreviewLightDark
 @Composable
-fun PreviewGeneralMessage() {
+private fun PreviewGeneralMessage() {
     MedicineAITheme {
         GeneralMessage(
+            modifier = Modifier.background(MaterialTheme.colorScheme.surfaceVariant),
             id = 1L,
-            content = "This is a test message",
+            content = """
+            # Hello World!
+            
+            This is a **test message** with *markdown support*!
+            
+            - Item 1
+            - Item 2
+            - Item 3
+            
+            Here's some `inline code` and a [link](https://example.com).
+            """.trimIndent(),
             timestamp = System.currentTimeMillis(),
             role = MessageType.ASSISTANT,
             failed = false,
-            isCreditSufficient = false,
+            isCreditSufficient = true,
             remainingCredit = 2,
             isLastAssistantMessage = true,
             onRefreshClick = { _, _ -> },

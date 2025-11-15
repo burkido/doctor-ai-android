@@ -9,11 +9,11 @@ android {
 }
 
 dependencies {
-    implementation(libs.googleid)
-    implementation(libs.firebase.auth.ktx)
-    implementation(libs.timber)
     implementation(platform(libs.adapty.bom))
     implementation(libs.adapty)
+    implementation(libs.firebase.auth.ktx)
+    implementation(libs.googleid)
+    implementation(libs.timber)
 
     implementation(projects.core.analytics)
     implementation(projects.auth.domain)

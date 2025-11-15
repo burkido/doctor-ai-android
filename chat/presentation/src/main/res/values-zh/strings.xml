@@ -4,7 +4,7 @@
     <string name="now">现在</string>
     <string name="credit_over_title">积分用尽</string>
     <string name="credit_over_description">如果您想查看回复，可以点击下方按钮观看广告。此外，获取会员资格可以让您随心聊天并移除广告。</string>
-    <string name="primary_text_credit_over_label">观看广告获得3个积分</string>
+    <string name="primary_text_credit_over_label">观看广告获得2个积分</string>
     <string name="secondary_text_credit_over_label">获取会员资格</string>
     <string name="thinking">思考中</string>
     <string name="message_saving_error">保存消息时发生未知错误。</string>
@@ -34,5 +34,23 @@
     <string name="cd_previous_search_result">转到上一个搜索结果</string>
     <string name="no_results">无结果</string>
     <string name="display_msg_with_credit">您有 %1$s 积分可用。您可以点击此处使用 1 个积分显示消息。</string>
-    <string name="important_notice">Important Notice</string>
+    <string name="important_notice">重要通知</string>
+    <string name="select_image_source">从图像提取文本</string>
+    <string name="select_image_source_description">拍摄或选择照片来捕获文本。非常适合问题、笔记或文档。</string>
+    <string name="camera">相机</string>
+    <string name="gallery">图库</string>
+    <string name="take_photo">拍照</string>
+    <string name="choose_photo">选择照片</string>
+    <string name="text_extraction_failed">无法从图像中提取文本。请重试。</string>
+    <string name="no_text_found">在图像中未找到文本。请尝试其他图像。</string>
+    <string name="camera_permission_required_title">需要相机权限</string>
+    <string name="camera_permission_required_description">为了拍照进行文本提取，我们需要访问您的相机。此权限是捕获将用于文本识别处理的图像所必需的。</string>
+    <string name="camera_permission_required_confirm_text">授予权限</string>
+    <string name="camera_permission_required_cancel_text">取消</string>
+    <string name="crop_image">裁剪图像</string>
+    <string name="crop_image_title">裁剪图像</string>
+    <string name="crop_image_description">选择包含您要提取的文本的图像部分。</string>
+    <string name="crop_image_placeholder">图像裁剪界面将在此处显示</string>
+    <string name="cancel">取消</string>
+    <string name="error">错误</string>
 </resources>

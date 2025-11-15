@@ -11,7 +11,7 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
-fun Inbox.toUi(isPremium: Boolean): InboxUi {
+fun Inbox.toUi(): InboxUi {
     return InboxUi(
         id = id,
         appIcon = icon.toIconUi(),
@@ -20,7 +20,7 @@ fun Inbox.toUi(isPremium: Boolean): InboxUi {
         lastMessage = lastMessage,
         date = timestamp.toHumanReadableDate(),
         isFavorite = isFavorite,
-        isPremium = isPremium
+        isPremium = false
     )
 }
 

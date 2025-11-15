@@ -40,7 +40,7 @@
     <string name="free_account_description">DoctorAI uses artificial intelligence and database services to answer your medical questions based on medical books. If your question matches content from the books in our system with at least 51% similarity, 2 credits will be deducted. If there is no matching content, only 1 credit will be deducted.You can upgrade to a premium membership for unlimited access. Upcoming features include voice chat, MRI analysis, and support for other medical documents.</string>
     <string name="delete_account">Delete Account</string>
     <string name="delete_account_title">Delete Account</string>
-    <string name="delete_account_message">You are about to delete your account. This proccess cannot be undone. All your data will be permanently deleted.</string>
+    <string name="delete_account_message">You are about to delete your account. This process cannot be undone. All your data will be permanently deleted.</string>
     <string name="confirm">Confirm</string>
     <string name="cancel">Cancel</string>
     <string name="error">Error</string>
@@ -49,7 +49,7 @@
     <string name="redeem_code_hint">Enter your redeem code to earn credits</string>
     <string name="redeem_code_success_message">Your code has been successfully redeemed! Additional credits have been added to your account.</string>
     <string name="credit_earned_successfully">Congratulations! You earned %d credit(s) by watching the ad.</string>
-    <string name="anonymous_user_info_msg">You\'re using the app anonymously. Sign up a free account with your email to unlock more features and earn extra credits!</string>
+    <string name="anonymous_user_info_msg">You’re using the app as a guest. Sign up for a free account to unlock more features and get +10 bonus</string>
     <string name="sign_up_from_anonymous">Sign Up to Unlock More</string>
     <string name="app_name">DoctorAI</string>
     <string name="anatomy_description">Detailed study of the body structure</string>
@@ -63,7 +63,24 @@
     <string name="neurology_description">Clinical guide to neurological disorders</string>
     <string name="gynecology_description">Comprehensive gynecologic conditions and care</string>
     <string name="pediatrics_description">Complete care guide for children</string>
-    <string name="quiz_description">USMLE Preperation</string>
+    <string name="quiz_description">USMLE Preparation</string>
     <string name="default_description">General medical content and concepts</string>
     <string name="invalid_email_format">Please enter a valid email address</string>
+    <string name="anatomy_title">Anatomy</string>
+    <string name="physiology_title">Physiology</string>
+    <string name="biochemistry_title">Biochemistry</string>
+    <string name="cell_biology_title">Cell Biology</string>
+    <string name="pathology_title">Pathology</string>
+    <string name="pharmacology_title">Pharmacology</string>
+    <string name="immunology_title">Immunology</string>
+    <string name="internal_medicine_title">Internal Medicine</string>
+    <string name="neurology_title">Neurology</string>
+    <string name="gynecology_title">Gynecology</string>
+    <string name="pediatrics_title">Pediatry</string>
+    <string name="quiz_title">USMLE</string>
+    <string name="default_title">-</string>
+    <string name="invalid_redeem_code">You entered wrong redeem code. Please check try again.</string>
+    <string name="account">Account</string>
+    <string name="join_get_free_credits"><![CDATA[Join & Earn 10 Free Credits]]></string>
+    <string name="cd_join_get_free_credits">You can register to the app and earn 10 free credits</string>
 </resources>

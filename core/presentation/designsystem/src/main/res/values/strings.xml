@@ -11,9 +11,12 @@
     <string name="resend">Resend</string>
     <string name="app_logo_icon">App Logo Icon</string>
     <string name="send_message">Send message</string>
+    <string name="scan_document">Scan document</string>
     <string name="enter_message_placeholder">You can enter your message here</string>
     <string name="today">Today</string>
     <string name="yesterday">Yesterday</string>
     <string name="common_error_description">Something went wrong. Please try again later.</string>
+    <string name="confirm">Confirm</string>
+    <string name="cancel">Cancel</string>
     <!-- Preview -->
 </resources>

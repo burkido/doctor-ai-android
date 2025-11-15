@@ -15,5 +15,7 @@
     <string name="today">आज</string>
     <string name="yesterday">कल</string>
     <string name="common_error_description">कुछ गलत हो गया। कृपया बाद में पुनः प्रयास करें।</string>
+    <string name="confirm">Confirm</string>
+    <string name="cancel">Cancel</string>
     <!-- Preview -->
 </resources>

@@ -4,7 +4,7 @@
     <string name="now">الآن</string>
     <string name="credit_over_title">انتهى الرصيد</string>
     <string name="credit_over_description">إذا كنت ترغب في رؤية الرد، يمكنك مشاهدة إعلان بالنقر على الزر أدناه. أيضًا، الحصول على عضوية يتيح لك الدردشة كما تشاء وإزالة الإعلانات.</string>
-    <string name="primary_text_credit_over_label">شاهد الإعلانات لكسب 3 رصيد</string>
+    <string name="primary_text_credit_over_label">شاهد الإعلانات لكسب 2 رصيد</string>
     <string name="secondary_text_credit_over_label">احصل على عضوية</string>
     <string name="thinking">جاري التفكير</string>
     <string name="message_saving_error">حدث خطأ غير معروف أثناء حفظ الرسالة.</string>
@@ -34,5 +34,23 @@
     <string name="cd_previous_search_result">انتقل إلى نتيجة البحث السابقة</string>
     <string name="no_results">لا توجد نتائج</string>
     <string name="display_msg_with_credit">لديك %1$s رصيد متاح. يمكنك النقر هنا لعرض الرسالة باستخدام 1 رصيد.</string>
-    <string name="important_notice">Important Notice</string>
+    <string name="important_notice">إشعار مهم</string>
+    <string name="select_image_source">استخراج النص من الصورة</string>
+    <string name="select_image_source_description">التقط صورة أو اختر واحدة لالتقاط النص. مثالية للأسئلة والملاحظات والمستندات.</string>
+    <string name="camera">الكاميرا</string>
+    <string name="gallery">المعرض</string>
+    <string name="take_photo">التقط صورة</string>
+    <string name="choose_photo">اختر صورة</string>
+    <string name="text_extraction_failed">لم يتمكن من استخراج النص من الصورة. يرجى المحاولة مرة أخرى.</string>
+    <string name="no_text_found">لم يتم العثور على نص في الصورة. يرجى تجربة صورة أخرى.</string>
+    <string name="camera_permission_required_title">مطلوب إذن الكاميرا</string>
+    <string name="camera_permission_required_description">لالتقاط الصور لاستخراج النص، نحتاج إلى الوصول إلى الكاميرا الخاصة بك. هذا الإذن مطلوب لالتقاط الصور التي ستتم معالجتها لتمييز النص.</string>
+    <string name="camera_permission_required_confirm_text">منح الإذن</string>
+    <string name="camera_permission_required_cancel_text">إلغاء</string>
+    <string name="crop_image">اقتصاص الصورة</string>
+    <string name="crop_image_title">اقتصاص الصورة</string>
+    <string name="crop_image_description">حدد الجزء من الصورة الذي يحتوي على النص الذي تريد استخراجه.</string>
+    <string name="crop_image_placeholder">ستظهر واجهة اقتصاص الصورة هنا</string>
+    <string name="cancel">إلغاء</string>
+    <string name="error">خطأ</string>
 </resources>

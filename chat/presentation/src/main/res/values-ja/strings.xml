@@ -4,7 +4,7 @@
     <string name="now">今</string>
     <string name="credit_over_title">クレジット終了</string>
     <string name="credit_over_description">応答を見たい場合は、下のボタンをクリックして広告を視聴できます。また、メンバーシップを取得すると、自由にチャットができ、広告を削除できます。</string>
-    <string name="primary_text_credit_over_label">広告を視聴して3クレジットを獲得</string>
+    <string name="primary_text_credit_over_label">広告を視聴して2クレジットを獲得</string>
     <string name="secondary_text_credit_over_label">メンバーシップを取得</string>
     <string name="thinking">考え中</string>
     <string name="message_saving_error">メッセージの保存中に不明なエラーが発生しました。</string>
@@ -34,5 +34,23 @@
     <string name="cd_previous_search_result">前の検索結果へ</string>
     <string name="no_results">結果なし</string>
     <string name="display_msg_with_credit">%1$sクレジットが利用可能です。1クレジットを使ってメッセージを表示するにはここをクリックできます。</string>
-    <string name="important_notice">Important Notice</string>
+    <string name="important_notice">重要なお知らせ</string>
+    <string name="select_image_source">画像からテキストを抽出</string>
+    <string name="select_image_source_description">テキストを取得するために写真を撮るか選択してください。質問、メモ、文書に最適です。</string>
+    <string name="camera">カメラ</string>
+    <string name="gallery">ギャラリー</string>
+    <string name="take_photo">写真を撮る</string>
+    <string name="choose_photo">写真を選択</string>
+    <string name="text_extraction_failed">画像からテキストを抽出できませんでした。再試行してください。</string>
+    <string name="no_text_found">画像にテキストが見つかりませんでした。他の画像をお試しください。</string>
+    <string name="camera_permission_required_title">カメラ許可が必要です</string>
+    <string name="camera_permission_required_description">テキスト抽出のために写真を撮るには、カメラへのアクセスが必要です。この許可は、テキスト認識のために処理される画像を撮影するのに必要です。</string>
+    <string name="camera_permission_required_confirm_text">許可を与える</string>
+    <string name="camera_permission_required_cancel_text">キャンセル</string>
+    <string name="crop_image">画像をクロップ</string>
+    <string name="crop_image_title">画像をクロップ</string>
+    <string name="crop_image_description">抽出したいテキストが含まれている画像の部分を選択してください。</string>
+    <string name="crop_image_placeholder">画像クロップインターフェースがここに表示されます</string>
+    <string name="cancel">キャンセル</string>
+    <string name="error">エラー</string>
 </resources>

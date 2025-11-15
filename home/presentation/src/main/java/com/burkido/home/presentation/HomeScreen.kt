@@ -1,6 +1,5 @@
 package com.burkido.home.presentation
 
-import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -21,6 +20,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
@@ -32,7 +32,6 @@ import com.burkido.home.presentation.components.MessageWriter
 import com.burkido.home.presentation.components.ProfileBottomSheet
 import com.burkido.home.presentation.components.RemainingCreditsBottomSheet
 import com.burkido.home.presentation.components.UserRelatedTopBar
-import com.burkido.home.presentation.components.rememberAdHandler
 import com.burkido.home.presentation.model.ExploreTopicItemUi
 import com.burkido.presentation.designsystem.components.MedicineAIDialog
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
@@ -59,7 +58,6 @@ fun HomeRoute(
 
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
-    Log.d("HomeRoute", "Subscription purchased: $subscriptionPurchased")
     LaunchedEffect(subscriptionPurchased) {
         if (subscriptionPurchased) {
             viewModel.onAction(HomeAction.OnSubscriptionActionTaken)
@@ -106,8 +104,8 @@ fun HomeRoute(
     )
 
     HandleOneTimeEventContent(
-        state = state.userMessage,
-        shouldRender = { it != UiText.Empty },
+        state = state.showErrorDialog,
+        condition = { it },
         content = {
             MedicineAIDialog(
                 title = stringResource(id = R.string.error),
@@ -118,20 +116,8 @@ fun HomeRoute(
     )
 
     HandleOneTimeEventContent(
-        state = state.isInvitationEmailSent,
-        shouldRender = { it },
-        content = {
-            MedicineAIDialog(
-                title = stringResource(id = R.string.congratulations),
-                onDismiss = { viewModel.onAction(HomeAction.OnConsumeAllUserRelatedEvents) },
-                description = state.userMessage.asString(),
-            )
-        }
-    )
-
-    HandleOneTimeEventContent(
-        state = state.isRedeemCodeSuccessful,
-        shouldRender = { it },
+        state = state.showSuccessDialog,
+        condition = { it },
         content = {
             MedicineAIDialog(
                 title = stringResource(id = R.string.congratulations),
@@ -170,29 +156,16 @@ private fun HomeScreen(
     state: HomeState,
     onAction: (HomeAction) -> Unit
 ) {
+    val context = LocalContext.current
+
     var isRemainingCreditExpanded by remember { mutableStateOf(false) }
     var isInviteFriendExpanded by remember { mutableStateOf(false) }
     var isProfileExpanded by remember { mutableStateOf(false) }
 
-    val adHandler = rememberAdHandler(
-        adUnitId = state.adUnitId,
-        isPremium = state.isPremium,
-        onRewardEarned = { rewardAmount -> onAction(HomeAction.OnRewardEarned(rewardAmount)) }
+    InAppReviewHandler(
+        shouldLaunch = state.shouldLaunchInAppReview,
+        onConsumeReview = { onAction(HomeAction.OnConsumeInAppReview) }
     )
-
-    LaunchedEffect(state.adUnitId) {
-        if (state.adUnitId.isNotEmpty()) {
-            adHandler.loadRewardedAd()
-        }
-    }
-
-    LaunchedEffect(adHandler.showAdTrigger) {
-        Log.d("HomeScreen", "[AD HANDLER HOME] Ad show trigger: ${adHandler.showAdTrigger}")
-        if (adHandler.showAdTrigger) {
-            Log.d("HomeScreen", "[AD HANDLER HOME] Handling ad show")
-            adHandler.handleAdShow()
-        }
-    }
 
     Box(modifier = Modifier.fillMaxSize()) {
         LazyVerticalGrid(
@@ -207,10 +180,12 @@ private fun HomeScreen(
                 UserRelatedTopBar(
                     isLoading = state.isLoading,
                     isPremium = state.isPremium,
+                    isAnonymous = state.isAnonymous,
                     remainingCredit = state.remainingCreditCount.toString(),
                     onRemainingCreditClick = { isRemainingCreditExpanded = true },
                     onInviteFriendClick = { isInviteFriendExpanded = true },
-                    onProfileClick = { isProfileExpanded = true }
+                    onProfileClick = { isProfileExpanded = true },
+                    onRegisterClick = { onAction(HomeAction.OnConvertToNormalUserClick) }
                 )
             }
             item(span = { GridItemSpan(maxLineSpan) }) {
@@ -241,7 +216,7 @@ private fun HomeScreen(
             }
             items(
                 items = state.topicItems,
-                key = { item -> item.title },
+                key = { item -> item.title.asString(context) },
             ) { item ->
                 ExploreTopicItem(
                     item = item,
@@ -249,7 +224,7 @@ private fun HomeScreen(
                     onClick = {
                         onAction(
                             HomeAction.OnStartChatClick(
-                                item.title,
+                                item.title.asString(context),
                                 item.topic,
                                 item.icon
                             )
@@ -263,8 +238,7 @@ private fun HomeScreen(
             isPremium = state.isPremium,
             isExpanded = isRemainingCreditExpanded,
             onDismiss = { isRemainingCreditExpanded = false },
-            onUpgradeClick = { onAction(HomeAction.OnUpgradeClick) },
-            onWatchAdClick = { adHandler.showAd() }
+            onUpgradeClick = { onAction(HomeAction.OnUpgradeClick) }
         )
         InviteFriendBottomSheet(
             emailState = state.invitedFriendEmailState,
@@ -281,8 +255,7 @@ private fun HomeScreen(
             isAnonymous = state.isAnonymous,
             creditCount = state.remainingCreditCount,
             isRedeemCodeLoading = state.isRedeemingCode,
-            isDeletingAccount = state.isDeletingAccount,
-            onUpgradeClick = { onAction(HomeAction.OnFreeCreditClick) },
+            onUpgradeClick = { onAction(HomeAction.OnUpgradeClick) },
             onEnterRedeemCodeClick = { onAction(HomeAction.OnEnterRedeemCodeClick(it)) },
             onHelpClick = { onAction(HomeAction.OnHelpClick) },
             onRateUsClick = { onAction(HomeAction.OnRateUsClick) },
@@ -295,18 +268,48 @@ private fun HomeScreen(
     }
 }
 
+@Composable
+private fun InAppReviewHandler(
+    shouldLaunch: Boolean,
+    onConsumeReview: () -> Unit
+) {
+    val context = LocalContext.current
+
+    LaunchedEffect(shouldLaunch) {
+        if (shouldLaunch) {
+            val activity = context as? androidx.activity.ComponentActivity
+            if (activity != null) {
+                // Create review manager and launch review
+                val reviewManager = com.google.android.play.core.review.ReviewManagerFactory.create(context)
+                val request = reviewManager.requestReviewFlow()
+
+                request.addOnCompleteListener { requestTask ->
+                    if (requestTask.isSuccessful) {
+                        val reviewInfo = requestTask.result
+                        val flow = reviewManager.launchReviewFlow(activity, reviewInfo)
+                        flow.addOnCompleteListener { _ ->
+                            // Review flow completed
+                        }
+                    }
+                }
+            }
+            onConsumeReview()
+        }
+    }
+}
+
 @PreviewLightDark
 @Composable
 fun HomePreview() {
     val topicItems = listOf(
         ExploreTopicItemUi(
-            title = "Anatomy",
+            title = UiText.StringResource(R.string.anatomy_title),
             topic = "Anatomy",
             description = R.string.anatomy_description,
             icon = R.drawable.ic_outline_help_24
         ),
         ExploreTopicItemUi(
-            title = "Gynecology",
+            title = UiText.StringResource(R.string.gynecology_title),
             topic = "Gynecology",
             description = R.string.gynecology_description,
             icon = R.drawable.ic_outline_help_24

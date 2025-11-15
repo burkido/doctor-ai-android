@@ -1,10 +1,13 @@
 package com.burkido.chat.presentation.components
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.burkido.presentation.designsystem.components.MedicineAIChatMessageInputTextField
@@ -16,14 +19,22 @@ import com.medicineai.chat.presentation.R
 fun UserInput(
     modifier: Modifier = Modifier,
     userInputState: TextFieldState,
-    onClickSendMessage: () -> Unit
+    enabled: Boolean = true,
+    onClickSendMessage: () -> Unit,
+    onDocumentScannerClick: () -> Unit
 ) {
+    val keyboardController = LocalSoftwareKeyboardController.current
+    
     MedicineAIChatMessageInputTextField(
         modifier = modifier.padding(MaterialTheme.spacing.medium),
         state = userInputState,
-        endIcon = SendIcon,
         hint = stringResource(R.string.user_input_hint),
-        onSendMessage = onClickSendMessage
+        enabled = enabled,
+        onSendMessage = {
+            onClickSendMessage()
+            keyboardController?.hide()
+        },
+        onDocumentScannerClick = onDocumentScannerClick
     )
 }
 
@@ -31,10 +42,17 @@ fun UserInput(
 @Composable
 private fun UserInputPreview() {
     MedicineAITheme {
-        UserInput(
-            modifier = Modifier,
-            userInputState = TextFieldState(),
-            onClickSendMessage = {}
-        )
+        Box(
+            modifier = Modifier
+                .background(MaterialTheme.colorScheme.surfaceContainer)
+                .padding(MaterialTheme.spacing.medium)
+        ) {
+            UserInput(
+                modifier = Modifier,
+                userInputState = TextFieldState(),
+                onClickSendMessage = {},
+                onDocumentScannerClick = {}
+            )
+        }
     }
 }

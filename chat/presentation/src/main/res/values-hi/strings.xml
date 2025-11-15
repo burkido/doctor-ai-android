@@ -4,7 +4,7 @@
     <string name="now">अभी</string>
     <string name="credit_over_title">क्रेडिट समाप्त</string>
     <string name="credit_over_description">यदि आप प्रतिक्रिया देखना चाहते हैं, तो नीचे दिए गए बटन पर क्लिक करके विज्ञापन देख सकते हैं। साथ ही, सदस्यता लेने से आप जैसे चाहें वैसे चैट कर सकते हैं और विज्ञापनों को हटा सकते हैं।</string>
-    <string name="primary_text_credit_over_label">3 क्रेडिट अर्जित करने के लिए विज्ञापन देखें</string>
+    <string name="primary_text_credit_over_label">2 क्रेडिट अर्जित करने के लिए विज्ञापन देखें</string>
     <string name="secondary_text_credit_over_label">सदस्यता प्राप्त करें</string>
     <string name="thinking">सोच रहा है</string>
     <string name="message_saving_error">संदेश सहेजने के दौरान एक अज्ञात त्रुटि हुई।</string>
@@ -34,5 +34,23 @@
     <string name="cd_previous_search_result">पिछले खोज परिणाम पर जाएं</string>
     <string name="no_results">कोई परिणाम नहीं</string>
     <string name="display_msg_with_credit">आपके पास %1$s क्रेडिट उपलब्ध हैं। 1 क्रेडिट का उपयोग करके संदेश प्रदर्शित करने के लिए आप यहां क्लिक कर सकते हैं।</string>
-    <string name="important_notice">Important Notice</string>
+    <string name="important_notice">महत्वपूर्ण सूचना</string>
+    <string name="select_image_source">छवि से पाठ निकालें</string>
+    <string name="select_image_source_description">पाठ कैप्चर करने के लिए फोटो लें या चुनें। प्रश्नों, नोट्स या दस्तावेजों के लिए उत्तम।</string>
+    <string name="camera">कैमरा</string>
+    <string name="gallery">गैलरी</string>
+    <string name="take_photo">फोटो लें</string>
+    <string name="choose_photo">फोटो चुनें</string>
+    <string name="text_extraction_failed">छवि से पाठ निकाला नहीं जा सका। कृपया पुनः प्रयास करें।</string>
+    <string name="no_text_found">छवि में कोई पाठ नहीं मिला। कृपया दूसरी छवि आज़माएं।</string>
+    <string name="camera_permission_required_title">कैमरा अनुमति आवश्यक</string>
+    <string name="camera_permission_required_description">पाठ निकासी के लिए फोटो लेने हेतु, हमें आपके कैमरे तक पहुंच की आवश्यकता है। यह अनुमति उन छवियों को कैप्चर करने के लिए आवश्यक है जिन्हें पाठ पहचान के लिए संसाधित किया जाएगा।</string>
+    <string name="camera_permission_required_confirm_text">अनुमति दें</string>
+    <string name="camera_permission_required_cancel_text">रद्द करें</string>
+    <string name="crop_image">छवि क्रॉप करें</string>
+    <string name="crop_image_title">छवि क्रॉप करें</string>
+    <string name="crop_image_description">छवि का वह भाग चुनें जिसमें वह पाठ है जिसे आप निकालना चाहते हैं।</string>
+    <string name="crop_image_placeholder">छवि क्रॉपिंग इंटरफ़ेस यहाँ दिखाई देगा</string>
+    <string name="cancel">रद्द करें</string>
+    <string name="error">त्रुटि</string>
 </resources>

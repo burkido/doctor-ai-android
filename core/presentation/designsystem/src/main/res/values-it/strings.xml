@@ -15,5 +15,7 @@
     <string name="today">Oggi</string>
     <string name="yesterday">Ieri</string>
     <string name="common_error_description">Qualcosa è andato storto. Riprova più tardi.</string>
+    <string name="confirm">Confirm</string>
+    <string name="cancel">Cancel</string>
     <!-- Preview -->
 </resources>

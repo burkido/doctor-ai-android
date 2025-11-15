@@ -4,7 +4,7 @@
     <string name="now">Jetzt</string>
     <string name="credit_over_title">Guthaben aufgebraucht</string>
     <string name="credit_over_description">Wenn Sie die Antwort sehen möchten, können Sie durch Klicken auf die Schaltfläche unten eine Anzeige ansehen. Mit einer Mitgliedschaft können Sie außerdem unbegrenzt chatten und Werbung entfernen.</string>
-    <string name="primary_text_credit_over_label">Werbung ansehen, um 3 Guthaben zu erhalten</string>
+    <string name="primary_text_credit_over_label">Werbung ansehen, um 2 Guthaben zu erhalten</string>
     <string name="secondary_text_credit_over_label">Eine Mitgliedschaft erwerben</string>
     <string name="thinking">Denkt nach</string>
     <string name="message_saving_error">Beim Speichern der Nachricht ist ein unbekannter Fehler aufgetreten.</string>
@@ -34,5 +34,23 @@
     <string name="cd_previous_search_result">Zum vorherigen Suchergebnis gehen</string>
     <string name="no_results">Keine Ergebnisse</string>
     <string name="display_msg_with_credit">Sie haben %1$s Guthaben verfügbar. Sie können hier klicken, um die Nachricht mit 1 Guthaben anzuzeigen.</string>
-    <string name="important_notice">Important Notice</string>
+    <string name="important_notice">Wichtiger Hinweis</string>
+    <string name="select_image_source">Text aus Bild extrahieren</string>
+    <string name="select_image_source_description">Machen oder wählen Sie ein Foto, um Text zu erfassen. Perfekt für Fragen, Notizen oder Dokumente.</string>
+    <string name="camera">Kamera</string>
+    <string name="gallery">Galerie</string>
+    <string name="take_photo">Foto aufnehmen</string>
+    <string name="choose_photo">Foto auswählen</string>
+    <string name="text_extraction_failed">Text konnte nicht aus dem Bild extrahiert werden. Bitte versuchen Sie es erneut.</string>
+    <string name="no_text_found">Kein Text im Bild gefunden. Bitte versuchen Sie ein anderes Bild.</string>
+    <string name="camera_permission_required_title">Kamera-Berechtigung erforderlich</string>
+    <string name="camera_permission_required_description">Um Fotos für die Textextraktion aufzunehmen, benötigen wir Zugriff auf Ihre Kamera. Diese Berechtigung ist erforderlich, um Bilder aufzunehmen, die für die Texterkennung verarbeitet werden.</string>
+    <string name="camera_permission_required_confirm_text">Berechtigung erteilen</string>
+    <string name="camera_permission_required_cancel_text">Abbrechen</string>
+    <string name="crop_image">Bild zuschneiden</string>
+    <string name="crop_image_title">Bild zuschneiden</string>
+    <string name="crop_image_description">Wählen Sie den Teil des Bildes aus, der den zu extrahierenden Text enthält.</string>
+    <string name="crop_image_placeholder">Die Bildzuschnitt-Oberfläche wird hier angezeigt</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="error">Fehler</string>
 </resources>

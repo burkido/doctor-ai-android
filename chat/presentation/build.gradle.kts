@@ -13,6 +13,11 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.play.services.ads)
     implementation(libs.timber)
+    implementation(libs.mlkit.text.recognition)
+    implementation(libs.bundles.richtext)
+    implementation(libs.kotlinx.coroutines.core)
+    implementation(libs.kotlinx.coroutines.play.services)
+    implementation(libs.image.cropper)
 
     implementation(projects.core.datastore)
     implementation(projects.core.domain)

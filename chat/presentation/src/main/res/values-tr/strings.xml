@@ -4,7 +4,7 @@
     <string name="now">Şimdi</string>
     <string name="credit_over_title">Kredi Bitti</string>
     <string name="credit_over_description">Yanıtı görmek istiyorsanız, aşağıdaki düğmeye tıklayarak reklam izleyebilirsiniz. Ayrıca, üyelik almak istediğiniz gibi sohbet etmenizi sağlar ve reklamları kaldırır.</string>
-    <string name="primary_text_credit_over_label">3 kredi kazanmak için reklam izle</string>
+    <string name="primary_text_credit_over_label">2 kredi kazanmak için reklam izle</string>
     <string name="secondary_text_credit_over_label">Üyelik Al</string>
     <string name="thinking">Düşünüyor</string>
     <string name="message_saving_error">Mesaj kaydedilirken bilinmeyen bir hata oluştu.</string>
@@ -35,4 +35,22 @@
     <string name="no_results">Sonuç yok</string>
     <string name="display_msg_with_credit">%1$s krediniz var. 1 kredi kullanarak mesajı görüntülemek için buraya tıklayabilirsiniz.</string>
     <string name="important_notice">Önemli Uyarı</string>
+    <string name="select_image_source">Görüntüden Metin Çıkar</string>
+    <string name="select_image_source_description">Metin yakalamak için fotoğraf çekin veya seçin. Sorular, notlar veya belgeler için mükemmel.</string>
+    <string name="camera">Kamera</string>
+    <string name="gallery">Galeri</string>
+    <string name="take_photo">Fotoğraf Çek</string>
+    <string name="choose_photo">Fotoğraf Seç</string>
+    <string name="text_extraction_failed">Görüntüden metin çıkarılamadı. Lütfen tekrar deneyin.</string>
+    <string name="no_text_found">Görüntüde metin bulunamadı. Lütfen başka bir görüntü deneyin.</string>
+    <string name="camera_permission_required_title">Kamera İzni Gerekli</string>
+    <string name="camera_permission_required_description">Metin çıkarma için fotoğraf çekmek amacıyla kameranıza erişmemiz gerekiyor. Bu izin, metin tanıma için işlenecek görüntüleri yakalamak için gereklidir.</string>
+    <string name="camera_permission_required_confirm_text">İzin Ver</string>
+    <string name="camera_permission_required_cancel_text">İptal</string>
+    <string name="crop_image">Görüntüyü Kırp</string>
+    <string name="crop_image_title">Görüntüyü Kırp</string>
+    <string name="crop_image_description">Çıkarmak istediğiniz metni içeren görüntünün bölümünü seçin.</string>
+    <string name="crop_image_placeholder">Görüntü kırpma arayüzü burada görünecek</string>
+    <string name="cancel">İptal</string>
+    <string name="error">Hata</string>
 </resources>

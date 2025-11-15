@@ -1,6 +1,7 @@
 package com.medicineai.paywall.presentation
 
 import android.content.Context
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -35,6 +36,8 @@ fun PaywallContent(
     onCloseClick: () -> Unit,
     onRetry: () -> Unit,
 ) {
+    BackHandler { onCloseClick() }
+
     Box(
         modifier = modifier.fillMaxSize()
     ) {

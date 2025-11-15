@@ -15,5 +15,7 @@
     <string name="today">今天</string>
     <string name="yesterday">昨天</string>
     <string name="common_error_description">出了点问题。请稍后再试。</string>
+    <string name="confirm">Confirm</string>
+    <string name="cancel">Cancel</string>
     <!-- Preview -->
 </resources>

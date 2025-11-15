@@ -1,6 +1,9 @@
 package com.burkido.chat.presentation
 
+import android.content.Context
+import android.net.Uri
 import androidx.compose.foundation.text.input.clearText
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -22,13 +25,16 @@ import com.burkido.chat.presentation.extension.logSendMessage
 import com.burkido.chat.presentation.navigation.ChatRoute
 import com.burkido.chat.presentation.type.MessageType
 import com.burkido.chat.presentation.type.TopBarState
+import com.burkido.chat.presentation.util.TextExtractor
 import com.burkido.core.datastore.SecureAuthDatastoreProvider
 import com.burkido.core.domain.result.Result
 import com.burkido.core.domain.result.getContentOrNull
 import com.burkido.presentation.ui.UiText
 import com.medicineai.ad.domain.AdRepository
+import com.medicineai.chat.presentation.R
 import com.medicineai.core.analytics.Logger
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -43,6 +49,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class ChatViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val chatRepository: ChatRepository,
     private val languageIdentifierRepository: LanguageIdentifierRepository,
     private val secureAuthDataStoreProvider: SecureAuthDatastoreProvider,
@@ -78,10 +85,7 @@ class ChatViewModel @Inject constructor(
             ChatAction.OnPreviousSearchResult -> onPreviousSearchResult()
             is ChatAction.OnSendMessage -> onSendMessage(action.message)
             is ChatAction.OnRefreshMessage -> onRefreshMessage(action.id, action.message)
-            is ChatAction.OnAssistantMessageAnimationIsOver -> onAssistantMessageAnimationIsOver(
-                action.messageId
-            )
-
+            is ChatAction.OnAssistantMessageAnimationIsOver -> onAssistantMessageAnimationIsOver(action.messageId)
             is ChatAction.OnRewardEarned -> onRewardEarned(action.amount)
             is ChatAction.OnUseCreditToDisplayTheMessage -> onUseCreditToOpenTheMessage(action.messageId)
             is ChatAction.OnToggleMessageSelection -> onToggleMessageSelection(action.messageId)
@@ -94,6 +98,14 @@ class ChatViewModel @Inject constructor(
             ChatAction.OnNewChatClick -> onNewChatClick()
             ChatAction.OnConsumeNavigateToUpgrade -> onConsumeNavigateToUpgrade()
             ChatAction.OnSubscriptionPurchased -> onSubscriptionPurchased()
+            ChatAction.OnDocumentScannerClick -> onDocumentScannerClick()
+            is ChatAction.OnImageCaptured -> onImageCaptured(action.imageUri)
+            is ChatAction.OnImageSelectedFromGallery -> onImageSelectedFromGallery(action.imageUri)
+            is ChatAction.OnImageCropped -> onImageCropped(action.croppedImageUri)
+            ChatAction.OnCropCancelled -> onCropCancelled()
+            is ChatAction.SubmitCameraPermissionInfo -> onSubmitCameraPermissionInfo(action.isGranted, action.showCameraPermissionRationale)
+            ChatAction.OnDismissCameraRationaleDialog -> onDismissCameraRationaleDialog()
+            ChatAction.OnConsumeUserMessage -> onConsumeUserMessage()
         }
     }
 
@@ -599,7 +611,7 @@ class ChatViewModel @Inject constructor(
     }
 
     private suspend fun loadAdUnitId() {
-        val adUnitId = adRepository.fetchAdUnitId("reward-message-display-test")
+        val adUnitId = adRepository.fetchAdUnitId("reward-message-display")
         _uiState.update { state ->
             state.copy(adUnitId = adUnitId)
         }
@@ -615,5 +627,87 @@ class ChatViewModel @Inject constructor(
                 currentSearchResultMessageIndex = messageIndex
             )
         }
+    }
+
+    private fun onDocumentScannerClick() {
+        _uiState.update { state ->
+            state.copy(showImageSelectionBottomSheet = true)
+        }
+    }
+
+    private fun onImageCaptured(imageUri: Uri) {
+        _uiState.update { state ->
+            state.copy(
+                showImageSelectionBottomSheet = false,
+                imageUriForCropping = imageUri,
+                showImageCropper = true
+            )
+        }
+    }
+
+    private fun onImageSelectedFromGallery(imageUri: Uri) {
+        _uiState.update { state ->
+            state.copy(
+                showImageSelectionBottomSheet = false,
+                imageUriForCropping = imageUri,
+                showImageCropper = true
+            )
+        }
+    }
+
+    private fun onImageCropped(croppedImageUri: Uri) {
+        _uiState.update { state ->
+            state.copy(
+                showImageCropper = false,
+                imageUriForCropping = null
+            )
+        }
+
+        viewModelScope.launch {
+            try {
+                val extractedText = TextExtractor.extractTextFromImage(context, croppedImageUri)
+
+                if (extractedText != null) {
+                    _uiState.value.messageState.setTextAndPlaceCursorAtEnd(extractedText)
+
+                    _uiState.update { state ->
+                        state.copy(userMessage = UiText.Empty)
+                    }
+                } else {
+                    _uiState.update { state ->
+                        state.copy(userMessage = UiText.StringResource(R.string.no_text_found))
+                    }
+                }
+            } catch (e: Exception) {
+                _uiState.update { state ->
+                    state.copy(userMessage = UiText.StringResource(R.string.text_extraction_failed))
+                }
+            }
+        }
+    }
+
+    private fun onCropCancelled() {
+        _uiState.update { state ->
+            state.copy(
+                showImageCropper = false,
+                imageUriForCropping = null
+
+            )
+        }
+    }
+
+    private fun onSubmitCameraPermissionInfo(
+        isGranted: Boolean,
+        showCameraPermissionRationale: Boolean
+    ) {
+        _uiState.update { it.copy(showCameraPermissionRationale = showCameraPermissionRationale) }
+    }
+
+    private fun onDismissCameraRationaleDialog() {
+        _uiState.update { it.copy(showCameraPermissionRationale = false) }
+    }
+
+    private fun onConsumeUserMessage() {
+        _uiState.update { it.copy(userMessage = UiText.Empty) }
     }
 }

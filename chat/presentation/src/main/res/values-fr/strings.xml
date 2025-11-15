@@ -4,7 +4,7 @@
     <string name="now">Maintenant</string>
     <string name="credit_over_title">Crédit épuisé</string>
     <string name="credit_over_description">Si vous souhaitez voir la réponse, vous pouvez regarder une publicité en cliquant sur le bouton ci-dessous. De plus, obtenir un abonnement vous permet de discuter comme vous le souhaitez et de supprimer les publicités.</string>
-    <string name="primary_text_credit_over_label">Regarder des publicités pour gagner 3 crédits</string>
+    <string name="primary_text_credit_over_label">Regarder des publicités pour gagner 2 crédits</string>
     <string name="secondary_text_credit_over_label">Obtenir un abonnement</string>
     <string name="thinking">Réflexion</string>
     <string name="message_saving_error">Une erreur inconnue s\'est produite lors de l\'enregistrement du message.</string>
@@ -34,5 +34,23 @@
     <string name="cd_previous_search_result">Aller au résultat de recherche précédent</string>
     <string name="no_results">Aucun résultat</string>
     <string name="display_msg_with_credit">Vous avez %1$s crédits disponibles. Vous pouvez cliquer ici pour afficher le message en utilisant 1 crédit.</string>
-    <string name="important_notice">Important Notice</string>
+    <string name="important_notice">Avis Important</string>
+    <string name="select_image_source">Extraire le texte de l\'image</string>
+    <string name="select_image_source_description">Prenez ou choisissez une photo pour capturer le texte. Parfait pour les questions, notes ou documents.</string>
+    <string name="camera">Caméra</string>
+    <string name="gallery">Galerie</string>
+    <string name="take_photo">Prendre une photo</string>
+    <string name="choose_photo">Choisir une photo</string>
+    <string name="text_extraction_failed">Impossible d\'extraire le texte de l\'image. Veuillez réessayer.</string>
+    <string name="no_text_found">Aucun texte trouvé dans l\'image. Veuillez essayer une autre image.</string>
+    <string name="camera_permission_required_title">Permission de caméra requise</string>
+    <string name="camera_permission_required_description">Pour prendre des photos pour l\'extraction de texte, nous avons besoin d\'accéder à votre caméra. Cette permission est requise pour capturer des images qui seront traitées pour la reconnaissance de texte.</string>
+    <string name="camera_permission_required_confirm_text">Accorder la permission</string>
+    <string name="camera_permission_required_cancel_text">Annuler</string>
+    <string name="crop_image">Recadrer l\'image</string>
+    <string name="crop_image_title">Recadrer l\'image</string>
+    <string name="crop_image_description">Sélectionnez la partie de l\'image qui contient le texte que vous souhaitez extraire.</string>
+    <string name="crop_image_placeholder">L\'interface de recadrage d\'image apparaîtra ici</string>
+    <string name="cancel">Annuler</string>
+    <string name="error">Erreur</string>
 </resources>

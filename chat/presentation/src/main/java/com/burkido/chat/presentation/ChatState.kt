@@ -1,5 +1,6 @@
 package com.burkido.chat.presentation
 
+import android.net.Uri
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.text.input.TextFieldState
 import com.burkido.chat.domain.Message
@@ -50,6 +51,10 @@ data class ChatState(
     val currentSearchResultIndex: Int = -1,
     val currentSearchResultMessageIndex: Int = -1,
     val navigateToUpgrade: Boolean = false,
+    val showImageSelectionBottomSheet: Boolean = false,
+    val showCameraPermissionRationale: Boolean = false,
+    val imageUriForCropping: Uri? = null,
+    val showImageCropper: Boolean = false,
 )
 
 sealed interface MessageUi {

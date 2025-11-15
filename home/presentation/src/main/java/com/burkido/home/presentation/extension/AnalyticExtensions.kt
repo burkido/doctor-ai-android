@@ -101,13 +101,13 @@ internal fun Logger.logDeleteAccountConfirm() =
         ),
     )
 
-internal fun Logger.logTopicClick(topic: ExploreTopicItemUi) =
+internal fun Logger.logTopicClick(title: String, topic: String) =
     logEvent(
         AnalyticsEvent(
             type = "topic_click",
             extras = listOf(
-                Param(key = "topic_name", value = topic.title),
-                Param(key = "topic_category", value = topic.topic),
+                Param(key = "topic_name", value = title),
+                Param(key = "topic_category", value = topic),
             ),
         ),
     )

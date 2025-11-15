@@ -34,7 +34,6 @@ import com.burkido.presentation.ui.HandleOneTimeEvent
 import com.burkido.presentation.ui.HandleOneTimeEventContent
 import com.burkido.presentation.ui.UiText
 import com.medicineai.auth.presentation.R
-import com.medicineai.core.analytics.LocalAnalyticsHelper
 import com.medicineai.core.analytics.TrackScreenViewEvent
 
 @Composable
@@ -59,7 +58,7 @@ fun SetPasswordRoute(
 
     HandleOneTimeEventContent(
         state = state,
-        shouldRender = { it.userErrorMessage != UiText.Empty },
+        condition = { it.userErrorMessage != UiText.Empty },
         content = {
             MedicineAIDialog(
                 title = stringResource(id = R.string.error),
@@ -70,7 +69,7 @@ fun SetPasswordRoute(
     )
     HandleOneTimeEventContent(
         state = state,
-        shouldRender = { it.userSuccessMessage != UiText.Empty },
+        condition = { it.userSuccessMessage != UiText.Empty },
         content = {
             MedicineAIDialog(
                 title = stringResource(id = R.string.success),

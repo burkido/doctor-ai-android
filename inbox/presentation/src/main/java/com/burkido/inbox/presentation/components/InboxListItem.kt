@@ -51,7 +51,7 @@ fun InboxListItem(
     onToggleSelection: () -> Unit
 ) {
     val logger = LocalAnalyticsHelper.current
-    
+
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -113,11 +113,13 @@ fun InboxListItem(
                 )
             },
             headlineContent = {
-                Text(
-                    text = item.topicTitle,
-                    style = MaterialTheme.typography.titleSmall,
-                    modifier = Modifier.padding(top = MaterialTheme.spacing.extraSmall)
-                )
+                if (item.topicTitle.isNotEmpty()) {
+                    Text(
+                        text = item.topicTitle,
+                        style = MaterialTheme.typography.titleSmall,
+                        modifier = Modifier.padding(top = MaterialTheme.spacing.extraSmall)
+                    )
+                }
             },
             supportingContent = {
                 Text(
@@ -145,9 +147,9 @@ fun InboxListItem(
                             contentDescription = null,
                             modifier = Modifier
                                 .clip(MaterialTheme.shapes.medium)
-                                .clickable { 
+                                .clickable {
                                     logger.logToggleFavorite(!item.isFavorite)
-                                    onFavoriteClick(item.id) 
+                                    onFavoriteClick(item.id)
                                 }
                         )
                     }

@@ -1,5 +1,7 @@
 package com.burkido.chat.presentation
 
+import android.net.Uri
+
 sealed interface ChatAction {
     data object OnBackClick : ChatAction
     data class OnChatRenamed(val updatedChatTitle: String) : ChatAction
@@ -25,4 +27,12 @@ sealed interface ChatAction {
     data object OnJumpToBottomClick : ChatAction
     data object OnConsumeNavigateToUpgrade : ChatAction
     data object OnSubscriptionPurchased : ChatAction
+    data object OnDocumentScannerClick : ChatAction
+    data class OnImageCaptured(val imageUri: Uri) : ChatAction
+    data class OnImageSelectedFromGallery(val imageUri: Uri) : ChatAction
+    data class OnImageCropped(val croppedImageUri: Uri) : ChatAction
+    data object OnCropCancelled : ChatAction
+    data class SubmitCameraPermissionInfo(val isGranted: Boolean, val showCameraPermissionRationale: Boolean) : ChatAction
+    data object OnDismissCameraRationaleDialog : ChatAction
+    data object OnConsumeUserMessage : ChatAction
 }

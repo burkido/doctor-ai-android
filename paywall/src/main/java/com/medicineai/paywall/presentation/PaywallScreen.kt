@@ -8,7 +8,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.ui.HandleOneTimeEvent
-import timber.log.Timber
+import java.util.Collections.emptyList
 
 @Composable
 fun PaywallRoute(
@@ -17,7 +17,7 @@ fun PaywallRoute(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
-    val placementId = "yearly_weekly_paywall_placement"
+    val placementId = "yearly_weekly_paywall_placement_2"
 
     LaunchedEffect(Unit) {
         viewModel.loadPaywall(placementId)

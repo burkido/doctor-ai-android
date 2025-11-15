@@ -106,10 +106,11 @@ internal val MedicineAITypography = Typography(
         lineHeight = 20.sp,
         letterSpacing = 0.1.sp,
     ),
+    // TODO: Let compose-richtext to use provided TextStyle. It currently uses bodyLarge as a default one. So consider providing different fontSize if you use bodyLarge in other places.
     bodyLarge = TextStyle(
         fontFamily = Poppins,
         fontWeight = FontWeight.Normal,
-        fontSize = 16.sp,
+        fontSize = 14.sp,
         lineHeight = 24.sp,
         letterSpacing = 0.5.sp,
         lineHeightStyle = LineHeightStyle(

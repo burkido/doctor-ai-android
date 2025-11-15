@@ -15,6 +15,7 @@ import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.admanager.AdManagerAdRequest
 import com.google.android.gms.ads.rewarded.RewardedAd
 import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
+import timber.log.Timber
 
 @Stable
 class AdHandler(
@@ -36,7 +37,7 @@ class AdHandler(
         if (!isPremium && rewardedAd == null && !isAdLoading) {
             isAdLoading = true
             val adRequest = AdManagerAdRequest.Builder().build()
-            
+
             RewardedAd.load(
                 context,
                 adUnitId,

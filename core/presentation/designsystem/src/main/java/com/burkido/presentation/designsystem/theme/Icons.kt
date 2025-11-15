@@ -16,3 +16,11 @@ val BoltIcon: ImageVector
 val ArrowBackIcon: ImageVector
     @Composable
     get() = ImageVector.vectorResource(id = R.drawable.ic_round_arrow_back_24)
+
+val SendIcon: ImageVector
+    @Composable
+    get() = ImageVector.vectorResource(id = R.drawable.ic_round_send_24)
+
+val DocumentScannerIcon: ImageVector
+    @Composable
+    get() = ImageVector.vectorResource(id = R.drawable.ic_outline_document_scanner_24)

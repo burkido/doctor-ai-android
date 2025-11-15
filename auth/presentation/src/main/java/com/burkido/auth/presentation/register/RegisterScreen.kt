@@ -53,6 +53,7 @@ import com.medicineai.core.analytics.TrackScreenViewEvent
 @Composable
 fun RegisterRoute(
     onNavigateToLogin: () -> Unit,
+    onNavigateToVerification: () -> Unit,
     onNavigateToHome: () -> Unit,
     viewModel: RegisterViewModel = hiltViewModel()
 ) {
@@ -66,21 +67,28 @@ fun RegisterRoute(
 
     HandleOneTimeEvent(
         state = state,
-        condition = { it.navigateToVerification },
-        onEvent = onNavigateToLogin, // successful registration or login click
+        condition = { it.navigateToLogin },
+        onEvent = onNavigateToLogin,
         onClear = { viewModel.onAction(RegisterAction.OnConsumeLoginNavigationEvent) }
     )
 
     HandleOneTimeEvent(
         state = state,
+        condition = { it.navigateToVerification },
+        onEvent = onNavigateToVerification,
+        onClear = { viewModel.onAction(RegisterAction.OnConsumeVerificationNavigationEvent) }
+    )
+
+    HandleOneTimeEvent(
+        state = state,
         condition = { it.navigateToHome },
-        onEvent = onNavigateToHome, // successful registration or login click
+        onEvent = onNavigateToHome,
         onClear = { viewModel.onAction(RegisterAction.OnConsumeHomeNavigationEvent) }
     )
 
     HandleOneTimeEventContent(
         state = state,
-        shouldRender = { it.userMessage != UiText.Empty },
+        condition = { it.userMessage != UiText.Empty },
         content = {
             MedicineAIDialog(
                 title = stringResource(id = R.string.error),

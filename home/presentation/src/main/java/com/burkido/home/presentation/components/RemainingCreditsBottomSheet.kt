@@ -1,7 +1,12 @@
 package com.burkido.home.presentation.components
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -14,7 +19,6 @@ import com.burkido.home.presentation.extension.logBottomSheetDisplayed
 import com.burkido.home.presentation.extension.logRemainingCreditsView
 import com.burkido.presentation.designsystem.components.MedicineAIActionButton
 import com.burkido.presentation.designsystem.components.MedicineAIBottomModalSheet
-import com.burkido.presentation.designsystem.components.MedicineAIOutlinedActionButton
 import com.burkido.presentation.designsystem.theme.MedicineAILogo
 import com.burkido.presentation.designsystem.theme.MedicineAITheme
 import com.burkido.presentation.designsystem.theme.spacing
@@ -26,20 +30,22 @@ fun RemainingCreditsBottomSheet(
     isPremium: Boolean,
     isExpanded: Boolean,
     onDismiss: () -> Unit,
-    onUpgradeClick: () -> Unit,
-    onWatchAdClick: () -> Unit
+    onUpgradeClick: () -> Unit
 ) {
     val logger = LocalAnalyticsHelper.current
 
     if (isExpanded) {
         logger.logBottomSheetDisplayed("remaining_credits_sheet")
         logger.logRemainingCreditsView(if (isPremium) -1 else 0)
-        
-        MedicineAIBottomModalSheet(onDismissRequest = onDismiss) {
+
+        MedicineAIBottomModalSheet(
+            onDismissRequest = onDismiss,
+            skipPartiallyExpanded = true
+        ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    ,
+                    .padding(MaterialTheme.spacing.medium),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Image(
@@ -53,27 +59,18 @@ fun RemainingCreditsBottomSheet(
                         text = stringResource(R.string.remaining_credits_info),
                         color = MaterialTheme.colorScheme.onSurface,
                         style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.padding(horizontal = MaterialTheme.spacing.medium)
                     )
                     Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
                     Text(
                         text = stringResource(R.string.upgrade_to_pro),
                         color = MaterialTheme.colorScheme.primary,
                         style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.padding(horizontal = MaterialTheme.spacing.medium)
                     )
                     Spacer(modifier = Modifier.height(MaterialTheme.spacing.medium))
                     MedicineAIActionButton(
                         text = stringResource(R.string.upgrade),
                         isLoading = false,
                         onClick = onUpgradeClick
-                    )
-                    Spacer(modifier = Modifier.height(MaterialTheme.spacing.small))
-                    MedicineAIOutlinedActionButton(
-                        text = stringResource(R.string.watch_ad_to_earn_credit),
-                        isLoading = false,
-                        onClick = onWatchAdClick,
-                        modifier = Modifier.fillMaxWidth()
                     )
                 } else {
                     Text(
@@ -96,8 +93,7 @@ fun RemainingCreditsBottomSheetPreview() {
             isPremium = false,
             isExpanded = true,
             onDismiss = {},
-            onUpgradeClick = {},
-            onWatchAdClick = {}
+            onUpgradeClick = {}
         )
     }
 }
