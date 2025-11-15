@@ -35,7 +35,7 @@ suspend inline fun <reified T> responseToResult(response: HttpResponse): Result<
     }
 }
 
-fun constructRoute(route: String): String = "https://***REMOVED***/api/v1/$route"
+fun constructRoute(route: String): String = "https://YOUR_API_BASE_URL/api/v1/$route"
 
 @Serializable
 data class ErrorResponse(val detail: String)
